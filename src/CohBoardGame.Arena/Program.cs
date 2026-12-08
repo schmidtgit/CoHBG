@@ -172,7 +172,7 @@ static void Train(Options options)
         var points = new ConcurrentBag<(string Faction, string Who, double Points)>();
         try
         {
-        Parallel.ForEach(jobs, new ParallelOptions { MaxDegreeOfParallelism = options.Parallel, CancellationToken = stop.Token }, job =>
+        Parallel.ForEach(Partitioner.Create(jobs, EnumerablePartitionerOptions.NoBuffering), new ParallelOptions { MaxDegreeOfParallelism = options.Parallel, CancellationToken = stop.Token }, job =>
         {
             var mine = job.Who == "incumbent" ? champions[job.F.Name] : candidates[job.F.Name];
             var reference = options.WithDefaults && job.Who != "mirror" && job.Seed % 4 == 2; // half the cross games
@@ -242,7 +242,7 @@ static void League(Options options)
         }
     }
     var points = new ConcurrentBag<(string Faction, string Opponent, double Points)>();
-    Parallel.ForEach(jobs, new ParallelOptions { MaxDegreeOfParallelism = options.Parallel }, job =>
+    Parallel.ForEach(Partitioner.Create(jobs, EnumerablePartitionerOptions.NoBuffering), new ParallelOptions { MaxDegreeOfParallelism = options.Parallel }, job =>
     {
         var (left, right) = job.ALeft ? (job.A, job.B) : (job.B, job.A);
         var (wl, wr) = job.ALeft ? (a[job.A.Name], b[job.B.Name]) : (b[job.B.Name], a[job.A.Name]);
