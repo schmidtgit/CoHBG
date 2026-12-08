@@ -26,8 +26,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   and silently change the board. `[Owner · done]`
 - **P-3 Board data is transcribed, not invented.** Unit stats come from the printed Building Boards. Mark
   uncertain values `UNVERIFIED` in code and ask the owner. `[Owner · done · Content/*]`
-- **P-4 Always two teams.** Team 1 spawns on the left of Across the Don and along the top of Moro River, Team 2 on
-  the opposite edge. Vehicles bought or placed start facing the other team's Spawn Area. `[Owner · done · GameSetup, GameMap.TowardsEnemySpawn]`
+- **P-4 Always two teams.** Team 1 spawns on the left of Across the Don and along the top of Moro River and Trois
+  Ponts, Team 2 on the opposite edge. Vehicles bought or placed start facing the other team's Spawn Area. `[Owner · done · GameSetup, GameMap.TowardsEnemySpawn]`
 - **P-5 Every change is logged and replayable.** Each change to the board, rule-following or sandbox, is a
   `GameAction` that includes the player's choices; a game is its setup plus the action list, which replays exactly,
   can be stepped back (undo) and is saved as a file. `[Owner · done · Log/GameHistory]`
@@ -51,8 +51,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   `[R 4.1.1 · done · Tile.PermanentTankTrap]`
 - **MAP-8** Flags (control points) carry resource icons. Each icon gives +1 of that resource as income to the team
   holding it, so two Fuel icons give 2 Fuel. A dual-resource hex is captured as one. `[R 7.0, Owner · done · ControlPoint]`
-- **MAP-9** Each team has a Spawn Area: on Across the Don, the hexes labelled 1 or 2; on Moro River, the hexes under
-  the "TEAM 1 SPAWN" and "TEAM 2 SPAWN" banners. Every Spawn Area hex is also a
+- **MAP-9** Each team has a Spawn Area: on Across the Don, the hexes labelled 1 or 2; on Moro River and Trois Ponts, the
+  hexes under the "TEAM 1 SPAWN" and "TEAM 2 SPAWN" banners. Every Spawn Area hex is also a
   *Retreat Point* and a reinforcement point for that team. `[R 2.4, 4.2, 7.6 · done (area) · Tile.SpawnArea]`
 
 ### Buildings
@@ -532,7 +532,8 @@ These settle questions the rulebook leaves open. They are folded into the rules 
 13. Forced-out passengers: the player picks the hex.
 14. End round clears Retreating. A failed Assault waits for the player. If in doubt, let the user resolve.
 15. Map transcriptions are best-effort; the owner fixes details by hand.
-16. Starting stockpile: 6 Manpower, 6 Fuel, 6 Munitions on Across the Don and on Moro River.
+16. Starting stockpile: 6 Manpower, 6 Fuel, 6 Munitions on Across the Don and on Moro River; 6 Manpower, 4 Fuel,
+    4 Munitions on Trois Ponts.
 17. Supply Phase: Infantry heal in the starting locations or next to a unit with heal; vehicles heal next to a unit
     with a wrench.
 18. XP: 1 per round, plus 1 per enemy unit fired at; losing a unit gives its owner 1 XP. Killing a unit gives 1 VP.

@@ -24,7 +24,7 @@ using CohBoardGame.Model.Log;
 // src/CohBoardGame.Ai/Weights; missing files use the built-in weights)  --max-rounds R  --parallel P  --dice-seed D
 // --first-game (4 turns a round, First Game Rules; default: the Operations Deck sets each round's turns)
 // --mirrors  --generations G  --reps R  --spread X  --share X  --margin X  --vs-dir DIR
-// --map across-the-don|moro-river (default across-the-don; an id or name from Maps.All).
+// --map across-the-don|moro-river|trois-ponts (default across-the-don; an id or name from Maps.All).
 // Dice are real (operating system randomness, rolled after both sides commit their targets) unless --dice-seed is
 // given; training seeds them so the candidate and the incumbent face the same rolls (a fairer comparison).
 

@@ -20,8 +20,8 @@ dotnet publish src/CohBoardGame.Viewer -c Release -o publish   # static site in 
 ```
 
 To host under a sub-path (e.g. GitHub Pages `/repo/`), change `<base href="/">` in `wwwroot/index.html`.
-`wwwroot/maps/across-the-don.png` and `moro-river.webp` are pictures of the printed boards, used only for the "Printed
-map" overlay; leave them out of a public site if you prefer.
+`wwwroot/maps/across-the-don.png`, `moro-river.webp` and `trois-ponts.webp` are pictures of the printed boards, used only
+for the "Printed map" overlay; leave them out of a public site if you prefer.
 
 ## Viewer
 
@@ -312,3 +312,16 @@ flags and spawn labels), so both maps share `MoroRiverPanels` and the same `At(c
 point-symmetric except Team 2's Fuel + Munitions flag at (4,7) (the mirror of Team 1's (7,2) would be (4,8)). It also
 has light cover in (0,3), (0,7), (12,5) and (12,7), which Across the Don's spawn labels hide. Play it in the arena with
 `--map moro-river`.
+
+## Trois Ponts transcription
+
+`MapLibrary.TroisPonts()` was read from `wwwroot/maps/trois-ponts.webp` (overlay calibration `BoardLayout.TroisPonts`,
+fitted to the printed grid lines). Its rows are the other way round from the Moro River panels: even rows have 13 hexes
+from the left edge, odd rows 12 starting half a hex in. It keeps the shared `At(column, row)` positions (saved games
+use them), so even rows are columns 0–12 and odd rows columns 1–12 (138 hexes). Team 1 spawns in (0,0)–(9,0) under the
+"TEAM 1 SPAWN" banner, Team 2 in (3,10)–(12,10). Its 12 flags are point-symmetric and total 6 Manpower, 4 Fuel, 4
+Munitions and 6 VP, counting each large single icon ((10,4), (2,6) Manpower; (5,5), (8,5) VP) as one (UNVERIFIED);
+the starting stockpile is 6/4/4. The terrain is not symmetric. Water: (7,2), (7,3), (7,7), (7,8), (8,10); the three
+bridges (8,2), (6,4) and (8,9) are ordinary hexes. Red lines: (9,1) SW and SE (pond), (6,2)–(7,1) and (6,3)–(6,4). No
+tank traps. Cover lines were picked out by colour and checked by eye; lines under the spawn banners ((7,1) NE, (4,10) W
+and SW) are guesses. Play it in the arena with `--map trois-ponts`.

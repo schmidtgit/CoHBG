@@ -24,10 +24,14 @@ public sealed record BoardLayout(
     /// <summary>"Moro River": the same panels, in an image that matches Across the Don's pixel for pixel (912 × 682 px).</summary>
     public static readonly BoardLayout MoroRiver = AcrossTheDon with { Height = 682, Background = "maps/moro-river.webp" };
 
+    /// <summary>"Trois Ponts", fitted to the printed grid lines of its image (686 × 513 px).</summary>
+    public static readonly BoardLayout TroisPonts = new(25.8, 42.6, 52.48, 42.9, 686, 513, "maps/trois-ponts.webp");
+
     private static readonly Dictionary<string, BoardLayout> ByMap = new()
     {
         [Maps.AcrossTheDon.Id] = AcrossTheDon,
         [Maps.MoroRiver.Id] = MoroRiver,
+        [Maps.TroisPonts.Id] = TroisPonts,
     };
 
     public static BoardLayout For(MapEntry map) =>

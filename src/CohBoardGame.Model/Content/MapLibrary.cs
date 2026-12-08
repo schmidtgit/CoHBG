@@ -77,6 +77,125 @@ public static class MapLibrary
     }
 
     /// <summary>
+    /// "Trois Ponts" ("three bridges"): 11 rows of full hexes, alternating 13 hexes (even rows, from the left edge) and
+    /// 12 hexes (odd rows, starting half a hex in) — the opposite of the Moro River panels. Positions use the same
+    /// <see cref="At"/> as every map, so even rows are columns 0–12 and odd rows columns 1–12. Half hexes cut by the
+    /// board edge are not part of the map. Team 1 spawns along the top edge and Team 2 along the bottom, under the
+    /// printed "TEAM 1 SPAWN" and "TEAM 2 SPAWN" banners. Flags and Spawn Areas are point-symmetric; the terrain is
+    /// not. Best-effort reading of the printed map: check it with the viewer's "Printed map" overlay.
+    /// </summary>
+    public static GameMap TroisPonts()
+    {
+        const int rows = 11;
+        var b = new MapBuilder("Trois Ponts");
+        for (var row = 0; row < rows; row++)
+            for (var col = row % 2 == 0 ? 0 : 1; col <= 12; col++)
+                b.AddHex(At(col, row));
+
+        b.SetSpawnArea(Team1, Enumerable.Range(0, 10).Select(col => At(col, 0)).ToArray());
+        b.SetSpawnArea(Team2, Enumerable.Range(3, 10).Select(col => At(col, 10)).ToArray());
+
+        // Flags. The large single icons at (10,4), (2,6) (Manpower) and (5,5), (8,5) (Victory) count 1 each
+        // (UNVERIFIED), which makes the flags total 6 Manpower, 4 Fuel, 4 Munitions, like the 6/4/4 starting stockpile.
+        b.SetControlPoint(At(12, 1), Manpower, Victory);
+        b.SetControlPoint(At(4, 3), Munitions, Manpower);
+        b.SetControlPoint(At(8, 3), Fuel, Munitions);
+        b.SetControlPoint(At(0, 4), Fuel, Victory);
+        b.SetControlPoint(At(10, 4), Manpower);
+        b.SetControlPoint(At(5, 5), Victory);
+        b.SetControlPoint(At(8, 5), Victory);
+        b.SetControlPoint(At(2, 6), Manpower);
+        b.SetControlPoint(At(12, 6), Fuel, Victory);
+        b.SetControlPoint(At(5, 7), Fuel, Munitions);
+        b.SetControlPoint(At(9, 7), Munitions, Manpower);
+        b.SetControlPoint(At(1, 9), Manpower, Victory);
+
+        // The river (hexes ringed in red). The three bridges are ordinary hexes: wooden at (8,2) and (8,9), stone at
+        // (6,4) between the two buildings. The ponds at (9,1)/(9,2)/(10,1) and the water in (6,4) are not ringed.
+        b.SetWater(At(7, 2), At(7, 3), At(7, 7), At(7, 8), At(8, 10));
+
+        // Buildings (grey outline), one hex each.
+        b.AddBuilding(StructureKind.Building, At(11, 2));
+        b.AddBuilding(StructureKind.Building, At(5, 4));
+        b.AddBuilding(StructureKind.Building, At(7, 4));
+        b.AddBuilding(StructureKind.Building, At(8, 7));
+        b.AddBuilding(StructureKind.Building, At(1, 8));
+        b.AddBuilding(StructureKind.Building, At(5, 8));
+        b.AddBuilding(StructureKind.DestroyedBuilding, At(3, 3), At(10, 8));
+
+        // Heavy cover (green lines), drawn inside the listed hex.
+        var heavy = CoverLevel.Heavy;
+        b.SetCover(At(1, 1), heavy, West, SouthWest, SouthEast);
+        b.SetCover(At(7, 1), heavy, NorthWest, West, SouthWest, SouthEast, East);
+        b.SetCover(At(7, 1), heavy, NorthEast); // UNVERIFIED: under the TEAM 1 SPAWN banner
+        b.SetCover(At(0, 2), heavy, East, SouthEast);
+        b.SetCover(At(1, 2), heavy, NorthWest, West, SouthWest, SouthEast, East);
+        b.SetCover(At(6, 2), heavy, East, SouthEast);
+        b.SetCover(At(2, 3), heavy, West, SouthWest);
+        b.SetCover(At(6, 3), heavy, East, SouthEast);
+        b.SetCover(At(8, 3), heavy, West, NorthWest, NorthEast);
+        b.SetCover(At(11, 3), heavy, East, SouthEast);
+        b.SetCover(At(1, 4), heavy, NorthEast, East, SouthEast);
+        b.SetCover(At(10, 4), heavy, SouthWest);
+        b.SetCover(At(11, 4), heavy, East, NorthEast, NorthWest, West, SouthWest, SouthEast);
+        b.SetCover(At(1, 5), heavy, East, SouthEast);
+        b.SetCover(At(2, 5), heavy, NorthWest, West, SouthWest, SouthEast);
+        b.SetCover(At(5, 5), heavy, West, SouthWest);
+        b.SetCover(At(8, 5), heavy, NorthEast, East);
+        b.SetCover(At(9, 5), heavy, NorthWest, NorthEast);
+        b.SetCover(At(11, 5), heavy, NorthWest, NorthEast, East, West, SouthWest);
+        b.SetCover(At(1, 6), heavy, NorthWest, NorthEast);
+        b.SetCover(At(2, 6), heavy, West, NorthEast);
+        b.SetCover(At(4, 6), heavy, East, SouthEast);
+        b.SetCover(At(6, 6), heavy, East, SouthEast, SouthWest);
+        b.SetCover(At(7, 6), heavy, West, SouthWest);
+        b.SetCover(At(10, 6), heavy, NorthEast, East);
+        b.SetCover(At(6, 7), heavy, NorthEast, East);
+        b.SetCover(At(11, 7), heavy, West, NorthWest, NorthEast, East);
+        b.SetCover(At(6, 8), heavy, NorthEast, East);
+        b.SetCover(At(8, 8), heavy, West, SouthWest);
+        b.SetCover(At(11, 8), heavy, NorthWest, NorthEast);
+        b.SetCover(At(4, 9), heavy, West, NorthWest, NorthEast, SouthWest);
+        b.SetCover(At(7, 9), heavy, NorthEast, East);
+        b.SetCover(At(9, 9), heavy, SouthWest);
+        b.SetCover(At(4, 10), heavy, West, SouthWest); // UNVERIFIED: under the TEAM 2 SPAWN banner
+
+        // Light cover (yellow lines). The edge hexes ringed in yellow get every side.
+        var light = CoverLevel.Light;
+        HexDirection[] ring = [East, NorthEast, NorthWest, West, SouthWest, SouthEast];
+        foreach (var hex in new[] { At(12, 0), At(0, 4), At(12, 4), At(12, 5), At(0, 6), At(11, 6), At(12, 6), At(12, 7), At(0, 10) })
+            b.SetCover(hex, light, ring);
+        b.SetCover(At(4, 1), light, SouthWest, SouthEast);
+        b.SetCover(At(9, 1), light, NorthWest, NorthEast);
+        b.SetCover(At(12, 1), light, NorthEast);
+        b.SetCover(At(0, 2), light, NorthWest, West);
+        b.SetCover(At(3, 2), light, NorthEast, East);
+        b.SetCover(At(4, 2), light, NorthWest, West);
+        b.SetCover(At(12, 2), light, NorthEast, East);
+        b.SetCover(At(1, 3), light, West, SouthWest);
+        b.SetCover(At(12, 3), light, SouthWest, SouthEast);
+        b.SetCover(At(9, 4), light, SouthWest, SouthEast);
+        b.SetCover(At(1, 5), light, NorthWest, West, SouthWest);
+        b.SetCover(At(10, 5), light, NorthWest, West);
+        b.SetCover(At(1, 7), light, NorthWest, West, SouthWest);
+        b.SetCover(At(3, 7), light, East, SouthEast);
+        b.SetCover(At(4, 7), light, NorthWest, West);
+        b.SetCover(At(0, 8), light, NorthEast, NorthWest, West, SouthWest);
+        b.SetCover(At(12, 8), light, NorthWest, NorthEast, East);
+        b.SetCover(At(1, 9), light, West, SouthWest);
+        b.SetCover(At(10, 9), light, NorthWest, West);
+        b.SetCover(At(12, 10), light, NorthEast, East);
+
+        // Red impassable lines between land hexes (water hexes are impassable anyway): the pond's bank at (9,1), the
+        // stream between (6,2) and (7,1), and the bank under the stone bridge between (6,3) and (6,4).
+        b.SetImpassable(At(9, 1), SouthWest, SouthEast);
+        b.SetImpassable(At(6, 2), NorthEast);
+        b.SetImpassable(At(6, 4), NorthWest);
+
+        return b.Build();
+    }
+
+    /// <summary>
     /// The printed Moro River panels: 11 rows of full hexes, alternating 12 hexes (even rows, starting half a hex in)
     /// and 13 hexes (odd rows). Half hexes cut by the board edge are not part of the map. The river, buildings, tank
     /// traps, cover and red lines are the same in every scenario on these panels; flags and Spawn Areas are not.
@@ -161,7 +280,8 @@ public static class MapLibrary
 
     /// <summary>
     /// Board position on the Moro River panels (Across the Don, Moro River): column counted from the left edge of the
-    /// row, row from the top. Even rows (12 hexes) start half a hex further right than odd rows (13 hexes).
+    /// row, row from the top. Even rows (12 hexes) start half a hex further right than odd rows (13 hexes). Trois Ponts
+    /// uses the same positions, so its odd rows, which start half a hex in, begin at column 1.
     /// </summary>
     public static HexCoord At(int column, int row) => new(column - (row + (row & 1)) / 2, row);
 
