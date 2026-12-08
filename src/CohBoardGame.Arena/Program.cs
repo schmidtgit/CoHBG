@@ -26,7 +26,7 @@ using CohBoardGame.Model.Log;
 // --mirrors  --generations G  --reps R  --spread X  --share X  --margin X  --vs-dir DIR  --with-defaults
 // --checkpoint N  --bench-games N  --bench-margin X  --reset-below X (training; see Train)
 // --map all|ID[,ID...] (default all: games rotate through every map in Maps.All, both sides of a pairing on the same
-// map; or one or more ids or names, e.g. --map moro-river or --map trois-ponts).
+// map; or one or more ids or names, e.g. --map moro-river).
 // Dice are real (operating system randomness, rolled after both sides commit their targets) unless --dice-seed is
 // given; training seeds them so the candidate and the incumbent face the same rolls (a fairer comparison).
 
