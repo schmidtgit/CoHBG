@@ -34,8 +34,10 @@ public static class Targeting
         {
             if (unit.Team != team || !Combat.CanAttack(unit) || (attackers is not null && !attackers(unit)))
                 continue;
+            // A heavy vehicle may split its damage by type; one with HE Splash (Sturmtiger) shells one hex instead, its
+            // other dice going to the unit on it (SplashOptions).
             var types = unit.Stats.Attacks.Select(a => a.Type).Distinct().ToList();
-            if (unit.Type.CanSplitDamage() && types.Count > 1)
+            if (unit.Type.CanSplitDamage() && types.Count > 1 && !Combat.HasSplash(unit))
                 shooters.AddRange(types.Select(t => new Shooter(unit, t)));
             else
                 shooters.Add(new Shooter(unit, null));

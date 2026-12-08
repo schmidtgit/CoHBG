@@ -31,9 +31,10 @@ internal static class TierBuildings
     /// <summary>
     /// How good <paramref name="hex"/> is for the building's emplacement, in purchase-score points: its guns (the Schwerer
     /// Panzer HQ's AP) against the enemy within reach, a flag under it (held while it stands: nobody else can stand there),
-    /// the steps the units of its tier save by spawning next to it (<see cref="StepsSaved"/>), less the risk of losing it
-    /// (it never moves, so what can hit it next round and half of what can get there the round after count, and a loss
-    /// costs the truck, the building and a VP for the enemy) and less a Spawn Area hex it would take from new units.
+    /// the steps the units of its tier save by spawning next to it (<see cref="StepsSaved"/>, only as long as it stands),
+    /// less the risk of losing it (it never moves, so what can hit it next round and half of what can get there the round
+    /// after count, and a loss costs the truck, the building and a VP for the enemy) and less a Spawn Area hex it would
+    /// take from new units.
     /// </summary>
     public static double SiteValue(BoardRead board, AiWeights w, UnitProfile emplacement, HexCoord hex)
     {
@@ -52,7 +53,7 @@ internal static class TierBuildings
             score += w.EmplacementOnFlag * board.FlagWorth(hex) / 3;
         if (tile.SpawnArea == board.Team)
             score -= w.TierSpawnBlock;
-        return score + w.TierForward * Math.Min(4, StepsSaved(board, hex));
+        return score + w.TierForward * Math.Min(4, StepsSaved(board, hex)) * (1 - risk);
     }
 
     /// <summary>

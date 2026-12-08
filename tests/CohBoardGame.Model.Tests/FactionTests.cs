@@ -1,4 +1,5 @@
 using CohBoardGame.Model.Content;
+using CohBoardGame.Model.Log;
 
 namespace CohBoardGame.Model.Tests;
 
@@ -152,6 +153,43 @@ public class NewMechanicsTests
         var before = game.EconomyOf(T2).Stockpile;
         Purchasing.Spawn(game, T2, Dak.AssaultGrenadiers, halftrack.Hex!.Value);
         Assert.Equal(before.Manpower - 2, game.EconomyOf(T2).Stockpile.Manpower);
+    }
+
+    [Fact]
+    public void Sdkfz_250_discount_needs_a_half_track_that_spawned_this_round()
+    {
+        var game = NewGame(Factions.Us, Factions.Dak);
+        game.UpdateEconomy(T2, e => e with { Tier = 2, FreeSpawns = 0 });
+        var hex = SpawnHex(game, T2);
+        var full = Dak.AssaultGrenadiers.Cost;
+        Assert.Equal(full, Purchasing.PriceOf(game, T2, Dak.AssaultGrenadiers, hex)); // no half-track there
+
+        var halftrack = Purchasing.Spawn(game, T2, Dak.SdKfz250, hex);
+        Assert.Equal(full - new ResourceAmounts(Manpower: 2), Purchasing.PriceOf(game, T2, Dak.AssaultGrenadiers, hex));
+        Assert.Equal(full, Purchasing.PriceOf(game, T2, Dak.AssaultGrenadiers, SpawnHex(game, T2, 1))); // only into the half-track
+
+        game.EndRound();
+        Assert.Equal(full, Purchasing.PriceOf(game, T2, Dak.AssaultGrenadiers, halftrack.Hex!.Value)); // a round later: full price
+    }
+
+    [Fact]
+    public void The_half_track_discount_is_logged_and_replays()
+    {
+        var history = new GameHistory(GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Dak));
+        var spawn = history.Game.State.Map.SpawnArea(T2).OrderBy(h => h.R).ToList();
+        for (var i = 0; i < Game.StartingInfantry; i++)
+            history.Do(new BuyUnit(T2, Dak.AssaultGrenadiers.Name, spawn[i])); // the free starting infantry
+        history.Do(new SetTier(T2, 2));
+        history.Do(new BuyUnit(T2, Dak.SdKfz250.Name, spawn[3]));
+        var before = history.Game.EconomyOf(T2).Stockpile;
+
+        var outcome = history.Do(new BuyUnit(T2, Dak.AssaultGrenadiers.Name, spawn[3]));
+
+        Assert.Contains("for 2 Manpower", outcome.Text);
+        Assert.Equal(before.Manpower - 2, history.Game.EconomyOf(T2).Stockpile.Manpower);
+        var replay = GameHistory.FromJson(history.ToJson(), out var problem);
+        Assert.Null(problem);
+        Assert.Equal(history.Game.EconomyOf(T2), replay.Game.EconomyOf(T2));
     }
 
     [Fact]

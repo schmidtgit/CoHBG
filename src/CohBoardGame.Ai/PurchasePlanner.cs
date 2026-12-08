@@ -239,6 +239,24 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
 
     // ------------------------------------------------------------------------------------------------ units
 
+    /// <summary>
+    /// Whether Infantry worth buying (at least <see cref="AiWeights.PurchaseThreshold"/>) could spawn into this transport
+    /// right after it, for its passenger discount (SdKfz 250, FAC-7).
+    /// </summary>
+    private bool FollowedAtDiscount(BoardRead board, UnitProfile transport, bool free, HexCoord? at, ResourceAmounts? price)
+    {
+        var discount = transport.PassengerSpawnDiscount;
+        if (discount == default || free || at is not null || w.SpawnDiscount == 0)
+            return false;
+        var game = board.Game;
+        var left = game.EconomyOf(board.Team).Stockpile - (price ?? transport.Cost);
+        return game.Setup[board.Team].Faction.Units.Any(p => p.Type == UnitType.Infantry
+            && Purchasing.IsUnlocked(game, board.Team, p) && Purchasing.WithinLimits(game, board.Team, p)
+            && Affordable(left, p.Cost - discount)
+            && UnitScore(board, p, free: false, price: p.Cost - discount) >= w.PurchaseThreshold);
+    }
+
+
     /// <param name="at">For an emplacement: the hex it would be built on (it never moves).</param>
     /// <param name="price">What it costs on its spawn hex (less inside a discounting transport); null: its printed cost.</param>
     private double UnitScore(BoardRead board, UnitProfile profile, bool free, HexCoord? at = null, ResourceAmounts? price = null)
@@ -277,6 +295,10 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         // more for each rider without a seat, ranged ones most.
         if (stats.Has(UnitTraits.Transport))
         {
+            // Infantry spawned into it this round cost less (SdKfz 250): if one worth buying at that price can follow it
+            // now, the two are one purchase, so the saving counts and so does that Infantry as its rider. Otherwise the
+            // half-track is bought for what it is, not for a discount never used.
+            var followed = FollowedAtDiscount(board, profile, free, at, price);
             var seats = board.Own.Count(u => u.Stats.Has(UnitTraits.Transport) && board.Game.State.PassengerOf(u.Id) is null);
             var riders = board.Own
                 .Where(u => u.Type == UnitType.Infantry && !u.Profile.IsWeaponTeam && u.CarriedBy is null && !u.Has(UnitStatus.Retreating))
@@ -284,18 +306,12 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
                 .OrderByDescending(v => v)
                 .Skip(seats)
                 .Take(2)
-                .Sum();
-            score += w.TransportValue * riders;
-
-            // Infantry spawned into it this round cost less (SdKfz 250): the saving counts if one can follow it now.
-            if (profile.PassengerSpawnDiscount != default && !free && at is null)
-            {
-                var left = board.Game.EconomyOf(board.Team).Stockpile - (price ?? profile.Cost);
-                var follows = board.Game.Setup[board.Team].Faction.Units.Any(p => p.Type == UnitType.Infantry
-                    && Purchasing.IsUnlocked(board.Game, board.Team, p) && Affordable(left, p.Cost - profile.PassengerSpawnDiscount));
-                if (follows)
-                    score += w.SpawnDiscount * UnitValues.Of(profile.PassengerSpawnDiscount);
-            }
+                .ToList();
+            if (followed && riders.Count == 0)
+                riders.Add(1);
+            score += w.TransportValue * riders.Sum();
+            if (followed)
+                score += w.SpawnDiscount * UnitValues.Of(profile.PassengerSpawnDiscount);
         }
 
         // OKW: a supply truck may become the next Tier Building (not while that building's own desire is being worked out).
