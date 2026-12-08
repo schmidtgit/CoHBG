@@ -35,8 +35,8 @@ public interface IGameAi
     GameAction? NextPurchase(Game game, TeamId team);
 
     /// <summary>
-    /// Where a unit whose Assault failed retreats: one of <paramref name="options"/> (the nearest empty hex towards a
-    /// Retreat Point, the player's choice which).
+    /// Where a unit whose Assault failed retreats: one of <paramref name="options"/> (one hex back, the player's choice
+    /// which; see <see cref="Retreat.AfterFailedAssault"/>).
     /// </summary>
     HexCoord RetreatAfterFailedAssault(Game game, TeamId team, UnitId unit, IReadOnlySet<HexCoord> options);
 }
@@ -100,18 +100,12 @@ public sealed class HeuristicAi : IGameAi
 
     public GameAction? NextPurchase(Game game, TeamId team) => _purchases.Next(game, team);
 
-    /// <summary>The nearest hex that is closer to home (the Spawn Area), preferring the safest of equally near ones.</summary>
+    /// <summary>The safest of the hexes towards a Retreat Point (or, if none is, of them all).</summary>
     public HexCoord RetreatAfterFailedAssault(Game game, TeamId team, UnitId unit, IReadOnlySet<HexCoord> options)
     {
-        var knowledge = MapKnowledge.For(game.State.Map);
-        var from = game.State.LocationOf(game.State[unit]);
-        var homeward = options.Where(h => knowledge.DistanceToSpawn(team, h) < knowledge.DistanceToSpawn(team, from)).ToList();
         var threat = ThreatMap.Against(game.State, team, enemyTurnsLeft: 4, moversPerTurn: _weights.ThreatMovers);
-        var moved = game.State[unit];
-        return (homeward.Count > 0 ? homeward : options.ToList())
-            .OrderBy(h => h.DistanceTo(from))
-            .ThenBy(h => threat.DangerTo(game.State, moved with { Hex = h }))
-            .ThenBy(h => knowledge.DistanceToSpawn(team, h))
-            .First();
+        var retreating = game.State[unit];
+        return ManeuverPlanner.SafestTowardsHome(game.State, retreating, options, threat)
+            ?? options.OrderBy(h => threat.DangerTo(game.State, retreating with { Hex = h })).ThenBy(h => h.R).ThenBy(h => h.Q).First();
     }
 }
