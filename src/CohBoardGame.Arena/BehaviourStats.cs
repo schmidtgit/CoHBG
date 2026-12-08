@@ -39,6 +39,15 @@ internal static class BehaviourStats
         public readonly Dictionary<string, double> Kills = [];
         public readonly Dictionary<string, int> Lost = [];
         public double TotalDamage;
+        public readonly Dictionary<string, int> Commanders = [];    // commander picked
+        public readonly List<(int Tier, int Round)> Unlocks = [];
+        public int FreeUnits;
+        public int ProductionOn;
+        public int Producing;                                        // producing units counted at each income step
+        public int EliteSwaps;
+        public int Heals;
+        public int Advances;
+        public int Trades;
     }
 
     public static string Run(string directory)
@@ -180,6 +189,35 @@ internal static class BehaviourStats
             case BuildTier build:
                 of(build.Team).TierBuilds.Add((build.Tier, before.Round, build.Tier <= before.EconomyOf(build.Team).Tier, build.Truck is not null));
                 break;
+            case ChooseCommander choose:
+                Add(of(choose.Team).Commanders, choose.Commander);
+                break;
+            case UnlockCommanderTier unlock:
+                of(unlock.Team).Unlocks.Add((unlock.Tier, before.Round));
+                break;
+            case SpawnCommanderUnit spawn:
+                of(spawn.Team).FreeUnits++;
+                foreach (var unit in after.State.Units.Where(u => !before.State.TryGetUnit(u.Id, out _)))
+                    Add(of(unit.Team).Bought, unit.Profile.Name + " (free)");
+                break;
+            case ToggleProduction toggle when after.State.TryGetUnit(toggle.Unit, out var producer) && producer.Production is not null:
+                of(producer.Team).ProductionOn++;
+                break;
+            case MakeEliteVehicle elite when after.State.TryGetUnit(elite.Unit, out var vehicle):
+                of(vehicle.Team).EliteSwaps++;
+                break;
+            case CommanderHeal heal when after.State.TryGetUnit(heal.Unit, out var healed):
+                of(healed.Team).Heals++;
+                break;
+            case PantherAdvance advance when after.State.TryGetUnit(advance.Unit, out var panther):
+                of(panther.Team).Advances++;
+                break;
+            case TradeExperience trade:
+                of(trade.Team).Trades++;
+                break;
+            case CollectIncome income:
+                of(income.Team).Producing += CommanderRules.Production(before.State, income.Team) is var made ? made.Manpower + made.Fuel + made.Munitions : 0;
+                break;
         }
 
         foreach (var gone in before.State.Units.Where(u => !after.State.TryGetUnit(u.Id, out _)))
@@ -217,6 +255,9 @@ internal static class BehaviourStats
                 $"({(t.TotalDamage == 0 ? 0 : 100 * t.PassengerDamage / t.TotalDamage):0}% of all), kills {t.PassengerKills:0.#}");
             text.AppendLine(c, $"  transports lost with a passenger: {t.TransportsLostLoaded}");
             text.AppendLine(c, $"  MG set-ups {t.MgSetUps}, pins {t.Pins}, overwatch damage {t.OverwatchDamage}");
+            text.AppendLine(c, $"  commander: {List(t.Commanders, Int)}; {CommanderTiers(t)}");
+            text.AppendLine(c, $"  commander abilities: {t.FreeUnits} free units, {t.ProductionOn} production toggles ({t.Producing} resources produced), " +
+                $"{t.EliteSwaps} elite vehicles, {t.Heals} paid heals/repairs, {t.Advances} Panther advances, {t.Trades} XP trades");
             text.AppendLine(c, $"  damage by unit: {List(t.Damage, Dec)}");
             text.AppendLine(c, $"  kills by unit: {List(t.Kills, Dec)}");
             text.AppendLine(c, $"  lost: {List(t.Lost, Int)}");
@@ -224,6 +265,16 @@ internal static class BehaviourStats
         foreach (var problem in problems)
             text.AppendLine(c, $"REPLAY PROBLEM {problem}");
         return text.ToString();
+    }
+
+    /// <summary>For each commander tier: how often it was unlocked and the average round.</summary>
+    private static string CommanderTiers(Tally t)
+    {
+        var c = CultureInfo.InvariantCulture;
+        var parts = t.Unlocks.GroupBy(u => u.Tier).OrderBy(g => g.Key)
+            .Select(g => string.Create(c, $"tier {g.Key} {g.Count()}x (round {g.Average(u => u.Round):0.0})"))
+            .ToList();
+        return parts.Count == 0 ? "no tiers unlocked" : string.Join(", ", parts);
     }
 
     /// <summary>For each tier: in how many games it was built and the average round; rebuilds and trucks converted (OKW).</summary>

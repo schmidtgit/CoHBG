@@ -1,3 +1,5 @@
+using CohBoardGame.Model.Content;
+
 namespace CohBoardGame.Ai;
 
 /// <summary>
@@ -133,6 +135,8 @@ public sealed class ManeuverPlanner(AiWeights w, Random random)
         BuildDefenses a => a.Unit,
         ToggleCaptureMode a => a.Unit,
         RetreatUnit a => a.Unit,
+        ToggleProduction a => a.Unit,
+        PantherAdvance a => a.Unit,
         _ => null,
     };
 
@@ -222,6 +226,9 @@ public sealed class ManeuverPlanner(AiWeights w, Random random)
             }
 
             var actions = Math.Min(CommandPoints.Available(unit), cpLeft + CommandPoints.SpeedDiceLeft(unit));
+            // Commander abilities first: Panther Advance costs no action, and gives the Speed Dice it moves on.
+            foreach (var step in CommanderSteps(game, unit, actions))
+                yield return step;
             if (actions <= 0)
                 continue;
 
@@ -259,6 +266,67 @@ public sealed class ManeuverPlanner(AiWeights w, Random random)
             {
                 yield return [new RotateUnit(unit.Id, 1)];
                 yield return [new RotateUnit(unit.Id, -1)];
+            }
+        }
+    }
+
+    /// <summary>
+    /// Commander abilities in the Maneuver Phase:
+    /// <list type="bullet">
+    /// <item>Infantry Doctrine tier 2 (CMD-7): take a No Fire die to produce on a flag we hold (where the unit stands, or
+    /// after stepping onto one), for each resource the flag gives; drop it to fire or move on. The evaluator weighs the
+    /// resource against the fire given up and the flags it could neutralize instead.</item>
+    /// <item>Elite Vehicle Doctrine tier 4 (CMD-13): Panther Advance (2 Munitions) with a move of the Command Panther or of
+    /// one of the Infantry next to it, each on the Speed Die the advance gives.</item>
+    /// </list>
+    /// </summary>
+    private static IEnumerable<IReadOnlyList<GameAction>> CommanderSteps(Game game, Unit unit, int actions)
+    {
+        var state = game.State;
+        if (actions >= 1 && unit.Type == UnitType.Infantry && CommanderRules.WhyCannotToggleProduction(state, unit) is null)
+        {
+            if (unit.Production is not null)
+            {
+                yield return [new ToggleProduction(unit.Id)];
+            }
+            else
+            {
+                foreach (var resource in CommanderRules.ProducibleAt(state, unit.Team, unit.Hex!.Value))
+                    yield return [new ToggleProduction(unit.Id, resource)];
+                if (actions >= 2)
+                {
+                    foreach (var (hex, cost) in Movement.RangeOf(state, unit).Destinations)
+                    {
+                        if (cost <= 0 || cost + 1 > actions)
+                            continue;
+                        foreach (var resource in CommanderRules.ProducibleAt(state, unit.Team, hex))
+                            yield return [new MoveUnit(unit.Id, hex), new ToggleProduction(unit.Id, resource)];
+                    }
+                }
+            }
+        }
+
+        if (unit.Profile == Commanders.CommandPanther && CommanderRules.WhyCannotAdvance(state, unit) is null
+            && game.EconomyOf(unit.Team).Stockpile.Munitions >= CommanderRules.AdvanceCost)
+        {
+            var advance = new PantherAdvance(unit.Id);
+            var boosted = unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1 };
+            var shadow = state.Clone();
+            shadow.Put(boosted);
+            foreach (var (hex, cost) in Movement.RangeOf(shadow, boosted).Destinations)
+            {
+                if (cost > 0 && cost <= actions + 1)
+                    yield return [advance, new MoveUnit(unit.Id, hex)];
+            }
+            foreach (var rider in CommanderRules.AdvanceGroup(state, unit).Skip(1))
+            {
+                var walker = rider with { GrantedSpeedDice = rider.GrantedSpeedDice + 1 };
+                shadow.Put(walker);
+                foreach (var (hex, cost) in Movement.RangeOf(shadow, walker).Destinations)
+                {
+                    if (cost == 1)
+                        yield return [advance, new MoveUnit(rider.Id, hex)];
+                }
             }
         }
     }
