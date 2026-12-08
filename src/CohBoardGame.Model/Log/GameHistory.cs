@@ -67,6 +67,16 @@ public sealed class GameHistory
     /// <summary>Shows the board after the first <paramref name="position"/> actions (0: the start).</summary>
     public void Seek(int position) => Position = Math.Clamp(position, 0, _log.Count);
 
+    /// <summary>Discards the actions after <see cref="Position"/>, as a new action would: undoing them for good.</summary>
+    public void Truncate()
+    {
+        if (AtEnd)
+            return;
+        _log.RemoveRange(Position, _log.Count - Position);
+        _games.RemoveRange(Position + 1, _games.Count - Position - 1);
+        Version++;
+    }
+
     public GameRecord ToRecord() => GameRecord.For(Setup, _log.ToList());
 
     public string ToJson() => ToRecord().ToJson();

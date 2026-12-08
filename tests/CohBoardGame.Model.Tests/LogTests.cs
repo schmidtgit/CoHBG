@@ -128,6 +128,7 @@ public class LogTests
             new SpawnCommanderUnit(Us, 4, "Riflemen", hex, HexDirection.East, [1, 0]), new SpawnCommanderUnit(Ger, 2, "Kubelwagen", hex),
             new ToggleProduction(new UnitId(1), ResourceType.Fuel), new ToggleProduction(new UnitId(1)), new MakeEliteVehicle(new UnitId(2)),
             new CommanderHeal(new UnitId(1)), new PantherAdvance(new UnitId(3)), new TradeExperience(Ger, ResourceType.Munitions),
+            new CaptureFlag(hex), new CollectIncome(Ger), new CheckVictory(),
         ];
         var record = GameRecord.For(NewHistory().Setup, actions.Select(a => new LoggedAction(1, "", a)).ToList());
 

@@ -205,6 +205,62 @@
         </div>
     </div>
 
+    @if (S.Flow is { } match)
+    {
+        var at = match.Position;
+        var turn = Turn(at);
+        <div class="turn-banner @(turn is { } t ? $"team-{t.Team.Value}" : "") @(turn?.Yours == true ? "yours" : "")">
+            <div class="phase-bar">
+                <span class="round-no">Round @S.Game.Round</span>
+                @foreach (var (on, label) in PhaseChips(at))
+                {
+                    <span class="phase @(on ? "on" : "")">@label</span>
+                }
+            </div>
+            @if (turn is { } now)
+            {
+                <div class="whose-row">
+                    <span class="whose"><b>@S.TeamName(now.Team)</b>@(S.Human == now.Team ? " (you)" : S.AiTeams.Contains(now.Team) ? " (computer)" : "") · @now.What</span>
+                    @if (now.Cp is { } cp)
+                    {
+                        <span class="cp" title="Command Points left in this turn">
+                            @for (var i = 0; i < ManeuverPlanner.CpPerTurn; i++)
+                            {
+                                <span class="pip @(i < cp ? "full" : "")"></span>
+                            }
+                            <b>@cp</b>&nbsp;of @ManeuverPlanner.CpPerTurn CP left
+                        </span>
+                    }
+                </div>
+            }
+            else if (at.Step == MatchStep.Damage)
+            {
+                <div class="whose-row"><span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first" : "Step 2: every other unit") · @(S.AtTable ? "both teams assign their damage" : "assign your damage")</span></div>
+            }
+            @if (S.History.AtEnd && (S.Acting is not null && at.Step is MatchStep.Maneuver or MatchStep.FinalRetreats or MatchStep.Purchases || S.Undoable is not null))
+            {
+                <div class="buttons">
+                    @if (S.Acting is not null && at.Step == MatchStep.Maneuver && at.Begun)
+                    {
+                        <button class="primary" @onclick="S.EndHumanStep">End turn @at.Turn</button>
+                    }
+                    @if (S.Acting is not null && at.Step == MatchStep.FinalRetreats)
+                    {
+                        <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
+                    }
+                    @if (S.Acting is not null && at.Step == MatchStep.Purchases)
+                    {
+                        <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
+                    }
+                    @if (S.Undoable is { } last)
+                    {
+                        <button class="undo" title="Take back: @last.Text" @onclick="S.Undo">↶ Undo</button>
+                    }
+                </div>
+            }
+        </div>
+    }
+
     <header class="controls">
         <div class="title-row">
             <h1>@S.State.Map.Name <span class="round">· Round @S.Game.Round</span></h1>
@@ -226,19 +282,33 @@
         @if (S.Flow is { } flow)
         {
             var position = flow.Position;
-            var yours = S.Human is { } me && (position.Team == me || S.IsHumanStep(MatchStep.Damage)) && IsDecisionForPerson(position);
+            var yours = (S.Acting is not null || S.IsHumanStep(MatchStep.Damage)) && IsDecisionForPerson(position);
             <div class="match-card @(yours ? "your-step" : "")">
                 <p class="step">@StepText(flow, position)</p>
                 @if (S.OperationText() is { } operation)
                 {
                     <p class="hint">@operation@(S.Game.OperationsDiscard.Count > 0 ? $" Discarded cards (top/bottom): {string.Join(", ", S.Game.OperationsDiscard.Select(c => $"{c.Top}/{c.Bottom}"))}." : "")</p>
                 }
-                @if (S.News.Count > 0)
+                @{ var supply = position.Step is MatchStep.Purchases or MatchStep.Over ? S.SupplyLines() : []; }
+                @if (supply.Count > 0)
+                {
+                    <div class="supply-report">
+                        <b>Supply Phase</b>
+                        <ul>
+                            @foreach (var line in supply)
+                            {
+                                <li>@line</li>
+                            }
+                        </ul>
+                    </div>
+                }
+                @{ var news = S.News.Where(l => !supply.Contains(l)).ToList(); /* the Supply Phase is listed above */ }
+                @if (news.Count > 0)
                 {
                     <details class="moves" open>
                         <summary>@(S.Human is null ? "Latest" : "Since your last move") · newest first</summary>
                         <ul>
-                            @foreach (var line in S.News.Reverse())
+                            @foreach (var line in Enumerable.Reverse(news))
                             {
                                 <li>@line</li>
                             }
@@ -250,20 +320,9 @@
                     <div class="buttons">
                         @if (S.OperationToPick is { } card)
                         {
-                            <button class="primary" title="The computer only learns: short, 2–4 turns" @onclick="() => S.PickOperation(OperationSide.Top)">Top: @card.Top turns</button>
-                            <button class="primary" title="The computer only learns: long, 3–5 turns" @onclick="() => S.PickOperation(OperationSide.Bottom)">Bottom: @card.Bottom turns</button>
-                        }
-                        @if (S.IsHumanStep(MatchStep.Maneuver) && position.Begun)
-                        {
-                            <button class="primary" @onclick="S.EndHumanStep">End turn @position.Turn</button>
-                        }
-                        @if (S.IsHumanStep(MatchStep.FinalRetreats))
-                        {
-                            <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
-                        }
-                        @if (S.IsHumanStep(MatchStep.Purchases))
-                        {
-                            <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
+                            var other = S.AtTable ? "The other team" : "The computer";
+                            <button class="primary" title="@other only learns: short, 2–4 turns" @onclick="() => S.PickOperation(OperationSide.Top)">Top: @card.Top turns</button>
+                            <button class="primary" title="@other only learns: long, 3–5 turns" @onclick="() => S.PickOperation(OperationSide.Bottom)">Bottom: @card.Bottom turns</button>
                         }
                         @if (S.IsHumanStep(MatchStep.FailedAssault) && S.Unloading is null)
                         {
@@ -276,6 +335,8 @@
                 {
                     <p class="hint">You are looking back in the log. The match goes on from the latest action (⏭); an action from here discards the later ones.</p>
                 }
+                @if (S.VersusAi)
+                {
                 <div class="buttons pace">
                     <span class="label">Computer</span>
                     @foreach (var (value, label, title) in Paces)
@@ -291,6 +352,7 @@
                         <span class="thinking">playing…</span>
                     }
                 </div>
+                }
                 @if (computerProblem is not null)
                 {
                     <p class="message">@computerProblem</p>
@@ -310,7 +372,7 @@
             </div>
         }
         <div class="buttons tools">
-            @if (!S.VersusAi || sandbox)
+            @if (FreeTools)
             {
                 @foreach (var (tool, label) in Tools)
                 {
@@ -320,16 +382,16 @@
             else
             {
                 <button class="@(S.Tool == Tool.Select ? "on" : "")" @onclick="() => { S.Tool = Tool.Select; S.Refresh(); }">Select</button>
-                @if (S.Human is { } buyer)
+                @if ((S.Human ?? S.Acting) is { } buyer)
                 {
                     <button class="@(S.Tool == Tool.Add ? "on" : "")" @onclick="() => { S.AddTeam = buyer; S.BuyMode = true; S.Tool = Tool.Add; S.Refresh(); }">Buy unit</button>
                 }
             }
         </div>
-        <p class="hint">@(S.VersusAi && !sandbox ? VersusHint(S.Tool) : ToolHint(S.Tool))</p>
+        <p class="hint">@(!FreeTools ? VersusHint(S.Tool) : ToolHint(S.Tool))</p>
         @if (S.Tool == Tool.Add)
         {
-            @if (!S.VersusAi || sandbox)
+            @if (FreeTools)
             {
                 <div class="buttons">
                     <span class="label">For</span>
@@ -378,9 +440,12 @@
             }
         </div>
         <div class="buttons actions">
-            @if (!S.VersusAi || sandbox)
+            @if (FreeTools)
             {
-                <button class="end-round" title="Both teams collect income; units get their CP back" @onclick="S.EndRound">End round</button>
+                @if (S.Flow is null)
+                {
+                    <button class="end-round" title="Both teams collect income; units get their CP back" @onclick="S.EndRound">End round</button>
+                }
                 @if (confirmRestart)
                 {
                     <span class="label">Wipe the board?</span>
@@ -392,7 +457,7 @@
                     <button @onclick="() => confirmRestart = true">Restart game</button>
                 }
             }
-            @if (S.VersusAi)
+            @if (S.Flow is not null)
             {
                 <label class="check" title="Tools to place, move and adjust anything by hand (they bypass the match)"><input type="checkbox" @bind="sandbox" /> Sandbox tools</label>
             }
@@ -430,9 +495,16 @@
                 <p class="hint">
                     @if (machineGuns)
                     {
-                        <text>Set-up machine guns fire first, at the same time as the computer's: what they hit is pinned and cannot fire this phase. </text>
+                        <text>Set-up machine guns fire first@(S.AtTable ? ", both teams'" : ", at the same time as the computer's"): what they hit is pinned and cannot fire this phase. </text>
                     }
-                    Tap one of your units, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses). The computer commits its targets at the same time, before any dice are rolled.
+                    @if (S.AtTable)
+                    {
+                        <text>Both teams assign all their damage: tap a unit, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses), or Suggest targets. Then roll the dice for everyone at once.</text>
+                    }
+                    else
+                    {
+                        <text>Tap one of your units, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses). The computer commits its targets at the same time, before any dice are rolled.</text>
+                    }
                 </p>
                 @if (guns.Count == 0)
                 {
@@ -491,7 +563,7 @@
                     @(r.Destinations.Count - 1) hexes, @r.Assaults.Count assaults
                 </p>
 
-                @if (S.VersusAi && S.CanCommand(u) && u.Type == UnitType.Infantry && S.History.AtEnd
+                @if (S.Flow is not null && S.CanCommand(u) && u.Team == S.Position?.Team && u.Type == UnitType.Infantry && S.History.AtEnd
                      && (S.IsHumanStep(MatchStep.Maneuver) && S.Position?.Begun == true || S.IsHumanStep(MatchStep.FinalRetreats)))
                 {
                     <div class="buttons">
@@ -499,7 +571,7 @@
                         <button title="Infantry may retreat towards a Retreat Point; it cannot act again this round" @onclick="S.StartRetreat">Retreat…</button>
                     </div>
                 }
-                @if (u.Has(UnitStatus.Assaulting) && (!S.VersusAi || sandbox))
+                @if (u.Has(UnitStatus.Assaulting) && (FreeTools))
                 {
                     <div class="buttons">
                         <span class="label">Assaulting</span>
@@ -586,7 +658,7 @@
                         }
                     </div>
                 }
-                @if (!S.VersusAi || sandbox)
+                @if (FreeTools)
                 {
                 <details class="sandbox" open="@u.IsAdjusted()">
                     <summary>Adjust (sandbox)@(u.IsAdjusted() ? " · adjusted" : "")</summary>
@@ -644,12 +716,12 @@
                     <div class="team-head">
                         <b class="team-text-@id.Value">@team.Faction.Name@(S.AiTeams.Contains(id) ? " (computer)" : S.Human == id ? " (you)" : "")</b>
                         <span>Tier @e.Tier · @team.Faction.Building(e.Tier).Name</span>
-                        @if (next is not null && (!S.VersusAi || sandbox || id == S.Human))
+                        @if (next is not null && (FreeTools || S.IsHuman(id)))
                         {
                             <button title="@(next.Emplacement is null ? "" : "Converts a supply truck (the selected one, or your only one)")" disabled="@(!CanBuyNow)"
                                     @onclick="() => S.BuildNextTier(id)">Build @next.Name (@next.Cost)</button>
                         }
-                        @foreach (var lost in Purchasing.RebuildableBuildings(S.Game, id).Where(_ => !S.VersusAi || sandbox || id == S.Human))
+                        @foreach (var lost in Purchasing.RebuildableBuildings(S.Game, id).Where(_ => FreeTools || S.IsHuman(id)))
                         {
                             <button title="Its emplacement was destroyed; convert another supply truck" @onclick="() => S.Build(id, lost)">Rebuild @lost.Name (@lost.Cost)</button>
                         }
@@ -660,7 +732,7 @@
                             <span class="stock @(e.Stockpile[type] < 0 ? "negative" : "")">
                                 <span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@e.Stockpile[type]
                                 <small>+@S.Income(id)[type]</small>
-                                @if (!S.VersusAi || sandbox)
+                                @if (FreeTools)
                                 {
                                     <button @onclick="() => S.AdjustStockpile(id, type, -1)">−</button><button @onclick="() => S.AdjustStockpile(id, type, 1)">+</button>
                                 }
@@ -668,7 +740,7 @@
                         }
                         <span class="stock @(e.Experience < 0 ? "negative" : "")">
                             XP @e.Experience
-                            @if (!S.VersusAi || sandbox)
+                            @if (FreeTools)
                             {
                                 <button @onclick="() => S.AdjustExperience(id, -1)">−</button><button @onclick="() => S.AdjustExperience(id, 1)">+</button>
                             }
@@ -680,7 +752,7 @@
                     }
                 </div>
             }
-            <p class="hint">Small numbers are income per round (base 1 + flags), collected @(S.VersusAi ? "in the Supply Phase" : "at End round"). Stockpiles may go negative.</p>
+            <p class="hint">Small numbers are income per round (base 1 + flags), collected @(S.Flow is not null ? "in the Supply Phase" : "at End round"). Stockpiles may go negative.</p>
         </div>
 
         <div class="card log">
@@ -804,13 +876,44 @@
     private bool disposed;
     private string? computerProblem;
 
-    /// <summary>Sandbox tools against the computer: place, move and adjust anything by hand.</summary>
+    /// <summary>Sandbox tools in a match: place, move and adjust anything by hand.</summary>
     private bool sandbox;
+
+    /// <summary>The full set of tools: always on a free board; in a match, when Sandbox tools are ticked.</summary>
+    private bool FreeTools => S.Flow is null || sandbox;
 
     private bool DamageStep => S.IsHumanStep(MatchStep.Damage) && S.History.AtEnd;
 
     /// <summary>Against the computer, upgrades and buildings are bought on the person's purchase pick.</summary>
-    private bool CanBuyNow => !S.VersusAi || S.IsHumanStep(MatchStep.Purchases);
+    private bool CanBuyNow => S.Flow is null || S.IsHumanStep(MatchStep.Purchases);
+
+    /// <summary>The round's phases, the current one on (Setup only while starting units are placed).</summary>
+    private static IEnumerable<(bool On, string Label)> PhaseChips(MatchPosition p)
+    {
+        if (p.Step is MatchStep.Start or MatchStep.Setup)
+            yield return (true, "Setup");
+        yield return (p.Step is MatchStep.Operation or MatchStep.Maneuver or MatchStep.FinalRetreats, "Maneuver");
+        yield return (p.Step is MatchStep.Damage or MatchStep.FailedAssault, "Damage");
+        yield return (p.Step is MatchStep.Supply or MatchStep.Purchases or MatchStep.EndOfRound, "Supply");
+    }
+
+    /// <summary>Whose step it is, what it is, and the CP left in a Maneuver turn (null: no team's step, e.g. the Damage Phase).</summary>
+    private (TeamId Team, string What, int? Cp, bool Yours)? Turn(MatchPosition p)
+    {
+        if (p.Team is not { } team || p.Step == MatchStep.Over)
+            return null;
+        var yours = S.IsHuman(team) && BoardSession.IsDecision(p);
+        return p.Step switch
+        {
+            MatchStep.Setup => (team, $"places starting infantry ({S.EconomyOf(team).FreeSpawns} left)", null, yours),
+            MatchStep.Operation => (team, p.Begun ? "picks the Operation" : "draws an Operations card", null, yours),
+            MatchStep.Maneuver => (team, $"turn {p.Turn} of {S.TurnsText(p.Turn)}", p.Begun ? S.CpLeftThisTurn : null, yours),
+            MatchStep.FinalRetreats => (team, "final retreats", null, yours),
+            MatchStep.FailedAssault => (team, "failed assault: retreat", null, yours),
+            MatchStep.Purchases => (team, "buys, one pick at a time", null, yours),
+            _ => null,
+        };
+    }
 
     private void SetPace(Pace value)
     {
@@ -867,8 +970,10 @@
     private string StepText(MatchFlow flow, MatchPosition p)
     {
         string Name(TeamId? team) => team is { } t ? S.TeamName(t) : "";
-        var mine = S.Human is { } me && p.Team == me;
+        var mine = p.Team is { } acting && S.IsHuman(acting);
         var who = Name(p.Team) + (S.Human is null ? "" : " (computer)");
+        if (S.AtTable)
+            return TableStepText(p, Name);
         var first = S.Game.FirstTeam is null ? "" : $"Round {S.Game.Round}, {Name(S.Game.FirstThisRound)} goes first. ";
         return p.Step switch
         {
@@ -894,6 +999,34 @@
             MatchStep.Purchases => $"{who} is buying…",
             MatchStep.EndOfRound => "The round ends…",
             _ => S.Game.Winner is { } winner ? $"{Name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
+        };
+    }
+
+    /// <summary>The step for two people at the table: every step is one team's (or both teams', in the Damage Phase).</summary>
+    private string TableStepText(MatchPosition p, Func<TeamId?, string> name)
+    {
+        var team = name(p.Team);
+        var other = p.Team is { } t ? name(S.Game.Other(t)) : "";
+        var first = S.Game.FirstTeam is null ? "" : $"Round {S.Game.Round}, {name(S.Game.FirstThisRound)} goes first. ";
+        return p.Step switch
+        {
+            MatchStep.Start => "Rolling for turn order…",
+            MatchStep.Setup => $"{first}{team}: place your free starting infantry. Pick a unit, then tap a highlighted spawn hex ({S.EconomyOf(p.Team!.Value).FreeSpawns} left).",
+            MatchStep.Operation when p.Begun && S.OperationToPick is { } card => $"{first}{team} drew an Operations card: pick its top option ({card.Top} turns) or its bottom one ({card.Bottom} turns). {other} only learns \"short, 2–4\" or \"long, 3–5\", so {other} looks away.",
+            MatchStep.Operation => $"{first}{team} draws an Operations card…",
+            MatchStep.Maneuver when p.Begun => $"{team}, turn {p.Turn} of {S.TurnsText(p.Turn)}: {S.CpLeftThisTurn} of {ManeuverPlanner.CpPerTurn} CP left. Tap a unit, then where it goes (green), what it assaults (orange) or the transport it gets into (blue). End turn when done; then {other} moves.",
+            MatchStep.Maneuver => $"{team}'s turn {p.Turn} is starting…",
+            MatchStep.FinalRetreats => $"Final retreats, {team}: select Infantry and press Retreat… to pull it back, or Done retreating.",
+            MatchStep.Damage => S.MachineGunStep
+                ? "Damage Phase, step 1: assign the set-up machine guns' targets (both teams), then fire them."
+                : "Damage Phase, step 2: assign every other unit's target (both teams), then roll the dice.",
+            MatchStep.FailedAssault => p.Unit is { } id && S.State.TryGetUnit(id, out var unit)
+                ? $"{team}'s {unit.Profile.Name} failed its assault: tap where it retreats to (towards a Retreat Point)."
+                : $"{team}'s assault failed: pick where the unit retreats to.",
+            MatchStep.Supply => "Supply Phase: flags are captured, income collected and VP scored…",
+            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit (Buy unit), building (Economy) or upgrade (select a unit){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
+            MatchStep.EndOfRound => "The round ends…",
+            _ => S.Game.Winner is { } winner ? $"{name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
         };
     }
 

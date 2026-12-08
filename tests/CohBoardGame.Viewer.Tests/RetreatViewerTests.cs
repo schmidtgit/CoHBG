@@ -18,6 +18,8 @@ public class RetreatViewerTests : BunitContext
     private IRenderedComponent<Home> StartGame()
     {
         var cut = Render<Home>();
+        // Positions are set up by hand: the free board, where sandbox tools are at hand and nothing waits for turns.
+        cut.FindAll("button.choice").First(b => b.TextContent.StartsWith("Free board")).Click();
         cut.FindAll(".teams > div")[0].QuerySelectorAll("button.choice").First(b => b.TextContent == "US").Click();
         cut.FindAll(".teams > div")[1].QuerySelectorAll("button.choice").First(b => b.TextContent == "Wehrmacht").Click();
         cut.Find("button.start").Click();

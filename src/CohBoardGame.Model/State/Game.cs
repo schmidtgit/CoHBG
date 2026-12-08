@@ -192,21 +192,45 @@ public sealed class Game
         var incomes = Setup.Teams.ToDictionary(t => t.Team, t => Income(t.Team));
         foreach (var (team, income) in incomes)
             UpdateEconomy(team, e => e with { Stockpile = e.Stockpile + income });
+        var (bonus, winner) = CheckVictory();
+        return new SupplyReport(captured, incomes, bonus, winner);
+    }
 
+    /// <summary>
+    /// Supply Phase step 2 for one team: its income (base income plus its flags, VP from Victory flags) goes into its
+    /// stockpile. Returns the income. A full game does this team by team after capturing (<see cref="Flags.ChangeAt"/>).
+    /// </summary>
+    public ResourceAmounts CollectIncome(TeamId team)
+    {
+        if (IsOver)
+            throw new InvalidOperationException("The game is over.");
+        var income = Income(team);
+        UpdateEconomy(team, e => e with { Stockpile = e.Stockpile + income });
+        return income;
+    }
+
+    /// <summary>
+    /// Supply Phase step 3: once a team has reached <see cref="VictoryTarget"/> the game ends: the team holding the most
+    /// Victory flags gets 3 bonus VP (none on a tie), most VP wins, and a tie goes to the team that went first in round
+    /// 1. Returns the team that got the bonus and the winner (both null while the game goes on).
+    /// </summary>
+    public (TeamId? Bonus, TeamId? Winner) CheckVictory()
+    {
+        if (IsOver)
+            throw new InvalidOperationException("The game is over.");
+        if (!Setup.Teams.Any(t => VictoryPoints(t.Team) >= VictoryTarget))
+            return (null, null);
         TeamId? bonus = null;
-        if (Setup.Teams.Any(t => VictoryPoints(t.Team) >= VictoryTarget))
+        var held = Setup.Teams.ToDictionary(t => t.Team, t => Flags.VictoryFlagsHeldBy(State, t.Team));
+        var most = held.Values.Max();
+        if (held.Values.Count(v => v == most) == 1)
         {
-            var held = Setup.Teams.ToDictionary(t => t.Team, t => Flags.VictoryFlagsHeldBy(State, t.Team));
-            var most = held.Values.Max();
-            if (held.Values.Count(v => v == most) == 1)
-            {
-                bonus = held.Single(p => p.Value == most).Key;
-                UpdateEconomy(bonus.Value, e => e with { Stockpile = e.Stockpile + new ResourceAmounts(Victory: VictoryFlagBonus) });
-            }
-            var first = FirstTeam ?? Setup.Team1.Team;
-            Winner = VictoryPoints(first) >= VictoryPoints(Other(first)) ? first : Other(first);
+            bonus = held.Single(p => p.Value == most).Key;
+            UpdateEconomy(bonus.Value, e => e with { Stockpile = e.Stockpile + new ResourceAmounts(Victory: VictoryFlagBonus) });
         }
-        return new SupplyReport(captured, incomes, bonus, Winner);
+        var first = FirstTeam ?? Setup.Team1.Team;
+        Winner = VictoryPoints(first) >= VictoryPoints(Other(first)) ? first : Other(first);
+        return (bonus, Winner);
     }
 
     /// <summary>

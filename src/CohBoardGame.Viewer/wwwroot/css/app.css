@@ -108,14 +108,15 @@ html, body {
 .viewer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 21rem;
-    grid-template-rows: auto 1fr;
-    grid-template-areas: "map controls" "map info";
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "map turn" "map controls" "map info";
     gap: .75rem 1rem;
     padding: 1rem;
     align-items: start;
 }
 
 .map-area { grid-area: map; position: relative; min-width: 0; }
+.turn-banner { grid-area: turn; }
 .controls { grid-area: controls; }
 .info { grid-area: info; }
 
@@ -193,7 +194,7 @@ html, body {
 @media (max-width: 820px) {
     .viewer {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "controls" "map" "info";
+        grid-template-areas: "turn" "controls" "map" "info";
         padding: .5rem;
         gap: .5rem;
     }
@@ -394,3 +395,33 @@ html, body {
 .match-card .moves summary { cursor: pointer; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-size: .72rem; }
 .match-card .moves ul { margin: .2rem 0 0; padding-left: 1.1rem; max-height: 12rem; overflow-y: auto; }
 .match-card .moves li + li { color: var(--muted); }
+
+/* The match: round and phase, whose turn it is and the CP left, and the step's main button. Stays on screen. */
+.turn-banner {
+    position: sticky; top: 0; z-index: 20; align-self: start;
+    padding: .45rem .7rem; border-radius: 6px; background: #fff; border-left: 6px solid #b9b3a5;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+}
+.turn-banner.team-1 { border-left-color: var(--team-1); }
+.turn-banner.team-2 { border-left-color: var(--team-2); }
+.turn-banner.yours { background: #f1fbf3; }
+.turn-banner .phase-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .75rem; }
+.turn-banner .round-no { font-weight: 600; margin-right: .2rem; }
+.turn-banner .phase { padding: .1rem .5rem; border-radius: 999px; border: 1px solid #cfc8b8; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.turn-banner .phase.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.turn-banner .whose-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .8rem; margin-top: .3rem; }
+.turn-banner .whose { font-size: 1.15rem; }
+.turn-banner.team-1 .whose b { color: var(--team-1); }
+.turn-banner.team-2 .whose b { color: var(--team-2); }
+.turn-banner .cp { display: inline-flex; align-items: center; gap: .25rem; font-size: 1rem; white-space: nowrap; }
+.turn-banner .cp b { font-size: 1.35rem; }
+.turn-banner .pip { width: .9rem; height: .9rem; border-radius: 50%; border: 2px solid var(--ink); }
+.turn-banner .pip.full { background: #26b050; border-color: #1d8a3e; }
+.turn-banner .buttons { margin-top: .35rem; }
+.turn-banner .buttons .primary { font-size: 1rem; font-weight: 600; }
+.match-card .supply-report { margin: .2rem 0 .45rem; padding: .35rem .5rem; border-radius: 4px; background: #f6f3ea; font-size: .85rem; }
+.match-card .supply-report ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+@media (max-width: 820px) {
+    .turn-banner { padding: .35rem .55rem; }
+    .turn-banner .whose { font-size: 1.05rem; }
+}

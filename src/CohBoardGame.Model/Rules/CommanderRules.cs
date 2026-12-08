@@ -145,7 +145,7 @@ public static class CommanderRules
 
         // Spawned like a purchase (faction, built tier, limits, spawn hexes), then the price is given back: it is free.
         var economy = game.EconomyOf(team);
-        var unit = Purchasing.Spawn(game, team, profile, hex, facing ?? Sandbox.StartFacing(team, profile));
+        var unit = Purchasing.Spawn(game, team, profile, hex, facing ?? Sandbox.StartFacing(game.State.Map, team, profile));
         game.SetEconomy(team, economy);
         for (var slot = 0; slot < upgrades; slot++)
             unit = unit.Purchase(slot, options is not null && slot < options.Count ? options[slot] : 0);

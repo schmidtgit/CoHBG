@@ -72,6 +72,9 @@ public readonly record struct ActionOutcome(string Text, UnitId? Unit = null);
 [JsonDerivedType(typeof(CommanderHeal), "commanderHeal")]
 [JsonDerivedType(typeof(PantherAdvance), "pantherAdvance")]
 [JsonDerivedType(typeof(TradeExperience), "tradeExperience")]
+[JsonDerivedType(typeof(CaptureFlag), "captureFlag")]
+[JsonDerivedType(typeof(CollectIncome), "collectIncome")]
+[JsonDerivedType(typeof(CheckVictory), "checkVictory")]
 public abstract record GameAction
 {
     /// <summary>Changes the game, or throws <see cref="InvalidOperationException"/> without changing it meaningfully.</summary>
@@ -420,6 +423,62 @@ public sealed record CollectSupply : GameAction
             text += $" GAME OVER{bonus}: {LogText.Team(game, winner)} wins.";
         }
         return new(text);
+    }
+}
+
+/// <summary>
+/// Supply Phase step 1 at one flag: the unit holding it captures it, or neutralizes an enemy flag it cannot capture
+/// (<see cref="Flags.ChangeAt"/>). A full game logs one per flag that changes hands, then <see cref="CollectIncome"/>
+/// per team and <see cref="CheckVictory"/>, so every step of the phase has its own line.
+/// </summary>
+public sealed record CaptureFlag(HexCoord Hex) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        CheckOnMap(game, Hex);
+        if (game.State.Map[Hex].ControlPoint is null)
+            throw new InvalidOperationException($"{LogText.Hex(Hex)} has no flag.");
+        if (Flags.ChangeAt(game.State, Hex, game.Round) is not { } change)
+        {
+            var owner = game.State.FlagAt(Hex) is { } held ? $"held by {LogText.Team(game, held)}" : "neutral";
+            return new($"Supply: the flag at {LogText.Hex(Hex)} stays {owner}.");
+        }
+        game.State.UpdateHex(Hex, h => h with { Controller = change.To });
+        var unit = game.State[change.By];
+        var who = $"{LogText.Unit(game, unit)} ({unit.Id})";
+        return new(change.To is not null
+            ? $"Supply: {who} captures {LogText.Hex(Hex)}{(change.From is { } from ? $" from {LogText.Team(game, from)}" : "")}."
+            : $"Supply: {who} neutralizes {LogText.Team(game, change.From!.Value)}'s flag at {LogText.Hex(Hex)}.", unit.Id);
+    }
+}
+
+/// <summary>Supply Phase step 2 for one team: it collects its income, VP from Victory flags included; <see cref="Game.CollectIncome"/>.</summary>
+public sealed record CollectIncome(TeamId Team) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var income = game.CollectIncome(Team);
+        var stock = game.EconomyOf(Team).Stockpile;
+        var vp = income.Victory > 0 ? $" and scores {income.Victory} VP (now {stock.Victory})" : "";
+        return new($"Supply: {LogText.Team(game, Team)} collects {LogText.Resources(income with { Victory = 0 })}{vp}. " +
+                   $"Stockpile {stock.Manpower} Manpower, {stock.Fuel} Fuel, {stock.Munitions} Munitions.");
+    }
+}
+
+/// <summary>
+/// Supply Phase step 3: once a team has reached the VP target the game ends (+3 VP for the most Victory flags, most VP
+/// wins); <see cref="Game.CheckVictory"/>. Purchases follow if it goes on.
+/// </summary>
+public sealed record CheckVictory : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var (bonus, winner) = game.CheckVictory();
+        var score = string.Join(" – ", game.Setup.Teams.Select(t => $"{t.Faction.Name} {game.VictoryPoints(t.Team)}"));
+        if (winner is not { } won)
+            return new($"Supply: VP {score}; the game ends at {game.VictoryTarget}. On to purchases.");
+        var extra = bonus is { } b ? $" (+{Game.VictoryFlagBonus} VP to {LogText.Team(game, b)} for the most Victory flags)" : "";
+        return new($"Supply: VP {score}{extra}. GAME OVER: {LogText.Team(game, won)} wins.");
     }
 }
 
@@ -824,6 +883,19 @@ public static class LogText
     public static string Unit(Game game, Piece unit) => $"{Team(game, unit.Team)} {unit.Profile.Name}";
 
     public static string Signed(int amount) => amount >= 0 ? $"+{amount}" : $"−{-amount}";
+
+    /// <summary>"2 Manpower, 1 Fuel and 1 Munitions" (VP as "VP"), or "nothing".</summary>
+    public static string Resources(ResourceAmounts amounts)
+    {
+        var parts = Enum.GetValues<ResourceType>().Where(t => amounts[t] != 0)
+            .Select(t => $"{amounts[t]} {(t == ResourceType.Victory ? "VP" : t.ToString())}").ToList();
+        return parts.Count switch
+        {
+            0 => "nothing",
+            1 => parts[0],
+            _ => $"{string.Join(", ", parts.Take(parts.Count - 1))} and {parts[^1]}",
+        };
+    }
 
     internal static string Inside(Game game, Piece unit) =>
         unit.CarriedBy is { } transport ? $" in the {game.State[transport].Profile.Name}" : "";
