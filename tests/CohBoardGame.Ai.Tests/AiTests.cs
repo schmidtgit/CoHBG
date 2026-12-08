@@ -386,7 +386,14 @@ public class GuideBehaviourTests
         var planner = new PurchasePlanner(eager, new Random(1));
         Assert.Contains(planner.Scores(game, TestBoard.Us), s => s.Action is BuyUnit && s.Score >= eager.PurchaseThreshold);
 
-        Assert.IsType<BuyUpgrade>(planner.Next(game, TestBoard.Us));
+        // The commander (picked with the XP, its tiers unlocked) comes first too; then the upgrade, before any unit.
+        var next = planner.Next(game, TestBoard.Us);
+        for (var i = 0; i < 6 && next is ChooseCommander or UnlockCommanderTier or SpawnCommanderUnit; i++)
+        {
+            next!.Apply(game);
+            next = planner.Next(game, TestBoard.Us);
+        }
+        Assert.IsType<BuyUpgrade>(next);
     }
 
     [Fact]

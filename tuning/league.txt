@@ -87,3 +87,10 @@ British 54%; mirrors 9/24). Not adopted: no faction clearly better.
 2026-12-08: manual 6-faction training run (train --generations 1000 --reps 3, stopped after 356 generations; all-factions/).
 Its weights vs the built-in ones on merged main (2ac1bf2), 144 games: A 51.4% (US 21%, Wehrmacht 50%, Soviet 75%,
 British 71%, OKW 38%, DAK 54%). Adopted: Soviet and British. US, Wehrmacht, OKW and DAK stay.
+
+2026-12-08: tried two VP-risk knobs (every lost unit is a VP for the enemy): ExposureVp (the evaluator counts the kill
+VP of every exposed unit, not only in the endgame) and UnitVpRisk (purchases penalise fragile units: Jeeps,
+Kubelwagens, trucks). Built-in weights with them on (A) vs off (B), 144 games: A 45.8%. Dropped.
+Other checks on 60 games (Moro River, Across the Don): OKW buys 4 SWS trucks in round 1 and converts two into Tier 2/3
+by round 2; only ~0.7 trucks per game are lost. Voluntary retreats ~1.9 per game. MG purchases follow the trained
+MachineGunValue (US 0.3 … Wehrmacht 4.5). OKW and DAK still run on default weights: the best lever left is training them.

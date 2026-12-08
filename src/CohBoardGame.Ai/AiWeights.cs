@@ -428,6 +428,69 @@ public sealed record AiWeights
     /// </summary>
     public double SpawnDiscount { get; init; } = 1;
 
+    // --------------------------------------------------------------- universal commanders (CMD-5 to CMD-13)
+
+    /// <summary>Picking a commander: weight on what Chris's Infantry Doctrine's tiers are worth to the army.</summary>
+    public double InfantryDoctrine { get; init; } = 1;
+
+    /// <summary>Picking a commander: weight on what the Elite Vehicle Doctrine's tiers are worth to the army.</summary>
+    public double EliteDoctrine { get; init; } = 1;
+
+    /// <summary>
+    /// Picking a commander: how much the units the faction can still buy count next to those on the board (each vehicle
+    /// the roster offers stands in for this share of one on the board), so a vehicle army can pick vehicles before its
+    /// first vehicle arrives.
+    /// </summary>
+    public double CommanderRoster { get; init; } = 0.5;
+
+    /// <summary>Weight of a commander tier's value per XP, against XP upgrades (which count by <see cref="UpgradePerCost"/>).</summary>
+    public double CommanderTier { get; init; } = 1;
+
+    /// <summary>Rounds a tier's lasting effect is counted for (at most the rounds the game probably has left).</summary>
+    public double CommanderHorizon { get; init; } = 2;
+
+    /// <summary>
+    /// Saving XP for the next commander tier: an XP upgrade waits while it scores below this share of the tier (per XP),
+    /// until the tier is bought.
+    /// </summary>
+    public double CommanderSaving { get; init; } = 1;
+
+    /// <summary>
+    /// Infantry Doctrine tier 1 (4 CP Infantry): what a 4th CP a round is worth to an Infantry unit, as a share of a
+    /// Speed Die's mobility (it adds no CP to the team's turns).
+    /// </summary>
+    public double FourCpValue { get; init; } = 0.6;
+
+    /// <summary>
+    /// Infantry Doctrine tier 2: value of a producing unit's extra resource this Supply Phase (per point of its income
+    /// value), against the fire it gives up and the flags it could neutralize instead.
+    /// </summary>
+    public double ProductionValue { get; init; } = 1;
+
+    /// <summary>Share of a free commander unit's price that its tier counts.</summary>
+    public double FreeUnitValue { get; init; } = 0.8;
+
+    /// <summary>Weight of paid healing and repair (2 Munitions for 1 Health), against Munitions upgrades.</summary>
+    public double HealValue { get; init; } = 1;
+
+    /// <summary>Elite Vehicle Doctrine tier 1: weight of the Defense die a vehicle gains for its Speed Dice.</summary>
+    public double EliteSwap { get; init; } = 1;
+
+    /// <summary>
+    /// How much the Speed Dice an Elite Vehicle loses count against the swap (their mobility value: nothing once the
+    /// vehicle is in position near the fighting).
+    /// </summary>
+    public double EliteMobilityLoss { get; init; } = 1;
+
+    /// <summary>Elite Vehicle Doctrine tier 3: access to the Command Panther, as a share of its price, when it can be paid for soon.</summary>
+    public double CommandPantherAccess { get; init; } = 0.4;
+
+    /// <summary>Elite Vehicle Doctrine tier 4: value of Panther Advance per round with the Command Panther in play.</summary>
+    public double AdvanceValue { get; init; } = 1;
+
+    /// <summary>With every tier unlocked: weight of trading 2 XP for the resource the team needs most.</summary>
+    public double ExperienceTrade { get; init; } = 1;
+
     public static AiWeights Default { get; } = new();
 
     /// <summary>The file name trained weights for a faction are saved under, e.g. "wehrmacht.json".</summary>
