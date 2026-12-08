@@ -83,3 +83,7 @@ Vehicles idle in the Spawn Area per unit-round: 26% before Presence, 6–9% with
 2026-12-08: manual training run (train --generations 100 --reps 10 --out manual-run, stopped after 64 generations).
 Its weights (manual-run/weights) vs the previous built-in weights, 96 games: A 45.8% (US 33%, Wehrmacht 42%, Soviet 54%,
 British 54%; mirrors 9/24). Not adopted: no faction clearly better.
+
+2026-12-08: manual 6-faction training run (train --generations 1000 --reps 3, stopped after 356 generations; all-factions/).
+Its weights vs the built-in ones on merged main (2ac1bf2), 144 games: A 51.4% (US 21%, Wehrmacht 50%, Soviet 75%,
+British 71%, OKW 38%, DAK 54%). Adopted: Soviet and British. US, Wehrmacht, OKW and DAK stay.
