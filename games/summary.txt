@@ -1,0 +1,28 @@
+2026-12-08 04:27: 20 games, seed 91
+game 001: US (left) vs US (right): US wins, US 21 – US 17, 7 rounds, 253 actions, 6s
+game 002: US (left) vs US (right): US wins, US 26 – US 20, 8 rounds, 281 actions, 7s
+game 003: US (left) vs Wehrmacht (right): US wins, US 25 – Wehrmacht 12, 7 rounds, 236 actions, 6s
+game 004: Wehrmacht (left) vs US (right): Wehrmacht wins, Wehrmacht 27 – US 7, 6 rounds, 201 actions, 6s
+game 005: US (left) vs Soviet (right): Soviet wins, US 10 – Soviet 25, 6 rounds, 231 actions, 5s
+game 006: Soviet (left) vs US (right): Soviet wins, Soviet 25 – US 21, 8 rounds, 289 actions, 6s
+game 007: US (left) vs British (right): British wins, US 23 – British 26, 8 rounds, 298 actions, 6s
+game 008: British (left) vs US (right): British wins, British 25 – US 25, 8 rounds, 285 actions, 6s
+game 009: Wehrmacht (left) vs Wehrmacht (right): Wehrmacht wins, Wehrmacht 25 – Wehrmacht 21, 8 rounds, 246 actions, 5s
+game 010: Wehrmacht (left) vs Wehrmacht (right): Wehrmacht wins, Wehrmacht 19 – Wehrmacht 24, 9 rounds, 302 actions, 6s
+game 011: Wehrmacht (left) vs Soviet (right): Soviet wins, Wehrmacht 16 – Soviet 25, 7 rounds, 255 actions, 6s
+game 012: Soviet (left) vs Wehrmacht (right): Soviet wins, Soviet 25 – Wehrmacht 15, 7 rounds, 241 actions, 5s
+game 013: Wehrmacht (left) vs British (right): British wins, Wehrmacht 17 – British 25, 7 rounds, 230 actions, 5s
+game 014: British (left) vs Wehrmacht (right): Wehrmacht wins, British 21 – Wehrmacht 21, 8 rounds, 265 actions, 6s
+game 015: Soviet (left) vs Soviet (right): Soviet wins, Soviet 27 – Soviet 20, 8 rounds, 319 actions, 6s
+game 016: Soviet (left) vs Soviet (right): Soviet wins, Soviet 21 – Soviet 19, 7 rounds, 271 actions, 5s
+game 017: Soviet (left) vs British (right): Soviet wins, Soviet 24 – British 21, 7 rounds, 254 actions, 5s
+game 018: British (left) vs Soviet (right): Soviet wins, British 15 – Soviet 25, 7 rounds, 251 actions, 5s
+game 019: British (left) vs British (right): British wins, British 22 – British 27, 8 rounds, 264 actions, 5s
+game 020: British (left) vs British (right): British wins, British 28 – British 19, 8 rounds, 250 actions, 5s
+
+Wins (row vs column, either side; total leaves out mirror games):
+                     US  Wehrmacht     Soviet    British      total
+US                    -     1/2        0/2        0/2        17%
+Wehrmacht        1/2             -     0/2        1/2        33%
+Soviet           2/2        2/2             -     2/2       100%
+British          2/2        1/2        0/2             -     50%

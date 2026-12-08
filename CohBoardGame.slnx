@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CohBoardGame.Ai/CohBoardGame.Ai.csproj" />
+    <Project Path="src/CohBoardGame.Arena/CohBoardGame.Arena.csproj" />
+    <Project Path="src/CohBoardGame.Model/CohBoardGame.Model.csproj" />
+    <Project Path="src/CohBoardGame.Viewer/CohBoardGame.Viewer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CohBoardGame.Ai.Tests/CohBoardGame.Ai.Tests.csproj" />
+    <Project Path="tests/CohBoardGame.Model.Tests/CohBoardGame.Model.Tests.csproj" />
+    <Project Path="tests/CohBoardGame.Viewer.Tests/CohBoardGame.Viewer.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,137 @@
+using System.Collections.Immutable;
+using CohBoardGame.Model.Hexes;
+using CohBoardGame.Model.Map;
+
+namespace CohBoardGame.Model.Units;
+
+/// <summary>A kind of unit, as printed on a Building Board / Commander card. Shared by all its instances.</summary>
+public sealed record UnitProfile
+{
+    public required string Name { get; init; }
+
+    /// <summary>A few letters for a counter on the board.</summary>
+    public string ShortName { get; init; } = "";
+
+    public required UnitType Type { get; init; }
+
+    public string Faction { get; init; } = "";
+
+    /// <summary>The Tier Building Board it is bought from (1-3).</summary>
+    public int Tier { get; init; } = 1;
+
+    /// <summary>Price to spawn it (Manpower and Fuel).</summary>
+    public ResourceAmounts Cost { get; init; }
+
+    /// <summary>At most this many may be in play at once (e.g. the US Major), or null for no limit.</summary>
+    public int? MaxInPlay { get; init; }
+
+    /// <summary>The upgrades printed on its row: usually one XP and one Munitions upgrade.</summary>
+    public ImmutableArray<UnitUpgrade> Upgrades { get; init; } = [];
+
+    /// <summary>For units of this tier, this emplacement is a spawn point (OKW Tier Buildings): spawn adjacent with Slow.</summary>
+    public int? SpawnPointForTier { get; init; }
+
+    /// <summary>An emplacement that only a builder with this ability can construct (OKW Flak Gun: Sturmpioneers).</summary>
+    public UnitTraits RequiredBuilder { get; init; }
+
+    /// <summary>Price cut for Infantry spawned into this transport in the round it spawned (SdKfz 250: 2 Manpower).</summary>
+    public ResourceAmounts PassengerSpawnDiscount { get; init; }
+
+    /// <summary>Printed abilities the rules model does not apply (shown to the player).</summary>
+    public string Notes { get; init; } = "";
+
+    /// <summary>
+    /// Mortar, MG and AT gun teams: Infantry that spawn packed up and must set up (1 CP) to fire,
+    /// and pack up (1 CP) to move.
+    /// </summary>
+    public bool IsWeaponTeam { get; init; }
+
+    public required UnitStats BaseStats { get; init; }
+
+    /// <summary>Weapon Teams, units that set up like them and damage-dealing Emplacements must be set up to fire.</summary>
+    public bool RequiresSetUp => IsWeaponTeam || BaseStats.Has(UnitTraits.SetsUp) || (Type == UnitType.Emplacement && !BaseStats.Attacks.IsEmpty);
+}
+
+/// <summary>Status dice on a unit.</summary>
+[Flags]
+public enum UnitStatus : byte
+{
+    None = 0,
+    /// <summary>Packed up / No Fire: cannot fire. A Weapon Team can only move while it has this.</summary>
+    NoFire = 1 << 0,
+    /// <summary>Pinned Infantry cannot assign damage, neutralize or capture. Removed in the Supply Phase.</summary>
+    Pinned = 1 << 1,
+    /// <summary>Retreating Infantry cannot attack, capture, build, spend CP or be reinforced.</summary>
+    Retreating = 1 << 2,
+    /// <summary>The unit sits on an enemy-held hex (or a defense it cannot normally enter) it is assaulting.</summary>
+    Assaulting = 1 << 4,
+    /// <summary>Slow for its first round, e.g. after spawning next to a veteran US Major (one CP less).</summary>
+    Slowed = 1 << 3,
+}
+
+/// <summary>
+/// One unit on the board. Immutable: change it with <c>with</c> and store it back with
+/// <see cref="State.GameState.Put"/>, which keeps the occupancy rules.
+/// </summary>
+public sealed record Unit
+{
+    public required UnitId Id { get; init; }
+
+    public required PlayerId Owner { get; init; }
+
+    public required TeamId Team { get; init; }
+
+    public required UnitProfile Profile { get; init; }
+
+    /// <summary>Current stats: profile stats with purchased upgrades applied.</summary>
+    public required UnitStats Stats { get; init; }
+
+    /// <summary>Current health (Infantry: figures in the tray). Can reach 0 before removal in Damage Phase step 5.</summary>
+    public required int Health { get; init; }
+
+    /// <summary>The hex it stands on; null while carried in a transport.</summary>
+    public HexCoord? Hex { get; init; }
+
+    /// <summary>The transport carrying it, if any.</summary>
+    public UnitId? CarriedBy { get; init; }
+
+    /// <summary>
+    /// The flat side it faces. Always set for heavy vehicles; set for Weapon Teams and Emplacements
+    /// when they set up (it fixes their Firing Arc). Null for units that fire in every direction.
+    /// </summary>
+    public HexDirection? Facing { get; init; }
+
+    public UnitStatus Status { get; init; }
+
+    /// <summary>CP spent on this unit this round.</summary>
+    public int CpSpent { get; init; }
+
+    /// <summary>Speed Dice used this round.</summary>
+    public int SpeedDiceUsed { get; init; }
+
+    /// <summary>Emplacements this unit has constructed this round (one per Wrench).</summary>
+    public int ConstructionsThisRound { get; init; }
+
+    /// <summary>The round it was spawned in (0 when placed outside a <see cref="State.Game"/>).</summary>
+    public int SpawnedInRound { get; init; }
+
+    /// <summary>Upgrades bought for this unit (already applied to <see cref="Stats"/>).</summary>
+    public ImmutableArray<PurchasedUpgrade> PurchasedUpgrades { get; init; } = [];
+
+    public UnitType Type => Profile.Type;
+
+    public bool Has(UnitStatus status) => (Status & status) == status;
+
+    public Unit With(UnitStatus status, bool on) => this with { Status = on ? Status | status : Status & ~status };
+
+    /// <summary>Must be set up to fire (it may gain or lose this through upgrades).</summary>
+    public bool RequiresSetUp =>
+        Profile.IsWeaponTeam || Stats.Has(UnitTraits.SetsUp) || (Type == UnitType.Emplacement && !Stats.Attacks.IsEmpty);
+
+    /// <summary>Set up and able to fire (for units that need setting up).</summary>
+    public bool IsSetUp => RequiresSetUp && !Has(UnitStatus.NoFire);
+
+    public bool IsDestroyed => Health <= 0;
+
+    public override string ToString() => $"{Id} {Profile.Name} [{Team}] hp {Health}/{Stats.MaxHealth} at {(object?)Hex ?? $"in {CarriedBy}"}";
+}

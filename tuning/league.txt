@@ -1,0 +1,81 @@
+2026-12-08 03:42: league, src/CohBoardGame.Ai/Weights (A) vs defaults (B), 128 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               5/8        7/8        6/8        4/8        69%
+Wehrmacht        4/8        3/8        4/8        3/8        44%
+Soviet           1/8        4/8        6/8        5/8        50%
+British          6/8        7/8        6/8        8/8        84%
+A scores 61.7% overall.
+
+2026-12-08 04:08: league, src/CohBoardGame.Ai/Weights (A) vs defaults (B), 128 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               4/8        7/8        5/8        7/8        72%
+Wehrmacht        7/8        5/8        8/8        7/8        84%
+Soviet           1/8        4/8        7/8        5/8        53%
+British          3/8        4/8        5/8        7/8        59%
+A scores 67.2% overall.
+
+2026-12-08 04:08: league, src/CohBoardGame.Ai/Weights (A) vs tuning/weights-round1 (B), 128 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               4/8        6/8        5/8        5/8        63%
+Wehrmacht        5/8        8/8        8/8        6/8        84%
+Soviet           2/8        4/8        5/8        4/8        47%
+British          7/8        7/8        7/8        3/8        75%
+A scores 67.2% overall.
+
+2026-12-08 04:26: league, src/CohBoardGame.Ai/Weights (A) vs tuning/weights-round3 (B), 128 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               4/8        6/8        8/8        3/8        66%
+Wehrmacht        2/8        6/8        8/8        4/8        63%
+Soviet           5/8        3/8        6/8        5/8        59%
+British          2/8        2/8        3/8        3/8        31%
+A scores 54.7% overall.
+
+2026-12-08 04:26: league, src/CohBoardGame.Ai/Weights (A) vs defaults (B), 128 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               6/8        8/8        6/8        8/8        88%
+Wehrmacht        7/8        7/8        8/8        8/8        94%
+Soviet           5/8        5/8        8/8        8/8        81%
+British          4/8        6/8        7/8        8/8        78%
+A scores 85.2% overall.
+
+2026-12-08 08:24: league, src/CohBoardGame.Ai/Weights (A) vs tuning/weights-round4 (B), 256 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               7/16       4/16       4/16      14/16       45%
+Wehrmacht        7/16       9/16      11/16      12/16       61%
+Soviet          10/16      11/16      11/16      15/16       73%
+British          3/16       4/16       6/16       7/16       31%
+A scores 52.7% overall.
+
+2026-12-08 08:24: league, src/CohBoardGame.Ai/Weights (A) vs defaults (B), 128 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               4/8        6/8        1/8        8/8        59%
+Wehrmacht        8/8        7/8        4/8        7/8        81%
+Soviet           7/8        7/8        4/8        8/8        81%
+British          5/8        7/8        5/8        4/8        66%
+A scores 71.9% overall.
+
+2026-12-08 08:54: league, /tmp/claude-1000/-home-schmidt-Projects/f58dc1da-71ca-4670-8c81-86deda0170c7/scratchpad/w6 (A) vs src/CohBoardGame.Ai/Weights (B), 128 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               3/8        3/8        0/8        4/8        31%
+Wehrmacht        5/8        2/8        5/8        5/8        53%
+Soviet           8/8        4/8        6/8        8/8        81%
+British          4/8        5/8        3/8        1/8        41%
+A scores 51.6% overall.
+Adopted: Soviet from round 6; US, Wehrmacht, British stay round 5a.
+
+2026-12-08 09:30: league, /tmp/claude-1000/-home-schmidt-Projects/f58dc1da-71ca-4670-8c81-86deda0170c7/scratchpad/w7 (A) vs src/CohBoardGame.Ai/Weights (B), 128 games
+A \ vs B             US  Wehrmacht     Soviet    British      total
+US               4/8        1/8        1/8        4/8        31%
+Wehrmacht        7/8        2/8        6/8        4/8        59%
+Soviet           7/8        4/8        6/8        7/8        75%
+British          5/8        4/8        1/8        6/8        50%
+A scores 53.9% overall.
+Adopted: Soviet from round 7 (75%); US, Wehrmacht, British stay (31%, 59%, 50%: not clearly better). Round-7 weights in tuning/weights-round7.
+
+2026-12-08: new knobs Presence (0.25), TierWait (0.5), UpgradeRisk (0.7), with the Operations Deck. Built-in weights
+(all on) vs the same weights with the knob(s) at 0:
+  all three off   64 games  A 65.6%  (mirrors 13/16)
+  Presence off    96 games  A 59.4%
+  UpgradeRisk off 96 games  A 51.0%  (neutral)
+  TierWait off    96 games  A 47.9%  (neutral; trained NextTier is high for US 20 / Wehrmacht 30: self-play likes fast tech)
+Vehicles idle in the Spawn Area per unit-round: 26% before Presence, 6–9% with it.

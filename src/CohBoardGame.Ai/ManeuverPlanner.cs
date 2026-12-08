@@ -1,0 +1,348 @@
+namespace CohBoardGame.Ai;
+
+/// <summary>
+/// Plays a Maneuver turn one step at a time. A step is a short sequence of actions for one unit: a move; an Assault; a
+/// move and set up; pack up, move and set up; setting up (weapon teams, emplacements); a turn; building defenses;
+/// switching a T-70 to capturing; a retreat. Each candidate step is tried on a copy of the game and scored with the
+/// <see cref="Evaluator"/>; the best one is played if it beats doing nothing. This keeps the search small: it never looks
+/// at combinations of units, and the evaluator's damage forecast stands in for looking ahead.
+/// </summary>
+public sealed class ManeuverPlanner(AiWeights w, Random random)
+{
+    /// <summary>CP each player may spend per turn (rulebook 4.1; the number of turns comes from the Operation, or is 4).</summary>
+    public const int CpPerTurn = 3;
+
+    /// <summary>Every candidate step with its score (no noise), best first, and the score of doing nothing (for explaining).</summary>
+    public (double Baseline, IReadOnlyList<(IReadOnlyList<GameAction> Step, double Score)> Steps) Ranked(Game game, TeamId team, int cpLeft, EvalContext context)
+    {
+        var ranked = new List<(IReadOnlyList<GameAction> Step, double Score)>();
+        foreach (var step in Candidates(game, team, cpLeft, context.Threat))
+        {
+            var trial = game.Clone();
+            var before = CpSpent(trial, team);
+            if (TryApply(trial, step) && CpSpent(trial, team) - before <= cpLeft)
+                ranked.Add((step, Evaluator.Score(trial, team, w, context)));
+        }
+        return (Evaluator.Score(game, team, w, context), ranked.OrderByDescending(r => r.Score).ToList());
+    }
+
+    /// <summary>The best next step for the team, or null to end its turn.</summary>
+    public IReadOnlyList<GameAction>? Next(Game game, TeamId team, int cpLeft, EvalContext context)
+    {
+        var baseline = Evaluator.Score(game, team, w, context);
+        IReadOnlyList<GameAction>? best = null;
+        var bestScore = baseline + w.MinimumGain;
+        foreach (var step in Candidates(game, team, cpLeft, context.Threat))
+        {
+            var trial = game.Clone();
+            var before = CpSpent(trial, team);
+            if (!TryApply(trial, step) || CpSpent(trial, team) - before > cpLeft)
+                continue;
+            var score = Evaluator.Score(trial, team, w, context) + w.Noise * (random.NextDouble() - 0.5);
+            if (score > bestScore)
+            {
+                bestScore = score;
+                best = step;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// The final retreat step at the end of the Maneuver Phase (nobody moves after it): retreat each Infantry unit whose
+    /// retreat makes the position better (it would die for nothing, or saves VP). Applied to <paramref name="game"/>.
+    /// </summary>
+    public IReadOnlyList<GameAction> FinalRetreats(Game game, TeamId team)
+    {
+        var context = new EvalContext(game, team, TurnContext.Settled, w);
+        var retreats = new List<GameAction>();
+        for (var i = 0; i < 12; i++)
+        {
+            var bestScore = Evaluator.Score(game, team, w, context) + w.MinimumGain;
+            GameAction? best = null;
+            foreach (var unit in game.State.Units.Where(u => u.Team == team && CanRetreat(u)))
+            {
+                if (RetreatTarget(game.State, unit, context.Threat) is not { } to)
+                    continue;
+                var retreat = new RetreatUnit(unit.Id, to);
+                var trial = game.Clone();
+                if (!TryApply(trial, [retreat]))
+                    continue;
+                var score = Evaluator.Score(trial, team, w, context);
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    best = retreat;
+                }
+            }
+            if (best is null)
+                break;
+            best.Apply(game);
+            retreats.Add(best);
+        }
+        return retreats;
+    }
+
+    /// <summary>
+    /// Turns of 3 CP the team wants this round: each unit with a step that would improve the position (by more than
+    /// <see cref="AiWeights.MinimumGain"/>) wants the CP of its best one. Units in position (a set-up mortar or machine gun
+    /// with targets, a squad holding its flag) want none, and Speed Dice are free.
+    /// </summary>
+    public double WantedTurns(Game game, TeamId team)
+    {
+        var context = new EvalContext(game, team, TurnContext.For(1, Operations.FirstGameTurns, weGoFirst: true), w);
+        var baseline = Evaluator.Score(game, team, w, context);
+        var best = new Dictionary<UnitId, (double Gain, int Cp)>();
+        foreach (var step in Candidates(game, team, CpPerTurn, context.Threat))
+        {
+            if (Actor(step[0]) is not { } unit)
+                continue;
+            var trial = game.Clone();
+            var before = CpSpent(trial, team);
+            if (!TryApply(trial, step) || CpSpent(trial, team) - before is var cp && cp > CpPerTurn)
+                continue;
+            var gain = Evaluator.Score(trial, team, w, context) - baseline;
+            if (gain > w.MinimumGain && (!best.TryGetValue(unit, out var b) || gain > b.Gain))
+                best[unit] = (gain, cp);
+        }
+        return best.Values.Sum(b => b.Cp) / (double)CpPerTurn;
+    }
+
+    /// <summary>
+    /// The option of this round's Operations card closest to the turns the team wants (times
+    /// <see cref="AiWeights.OperationTurns"/>); on a tie the fewer turns, as the enemy moves last and would use the extra
+    /// one to react.
+    /// </summary>
+    public OperationSide PickOperation(Game game, TeamId team)
+    {
+        var card = game.Operation?.Card ?? throw new InvalidOperationException("No Operations card has been drawn.");
+        var wanted = WantedTurns(game, team) * w.OperationTurns;
+        return new[] { OperationSide.Top, OperationSide.Bottom }
+            .OrderBy(side => Math.Abs(card.Turns(side) - wanted))
+            .ThenBy(card.Turns)
+            .First();
+    }
+
+    /// <summary>The unit an action of a Maneuver step is for.</summary>
+    private static UnitId? Actor(GameAction action) => action switch
+    {
+        MoveUnit a => a.Unit,
+        SetUpUnit a => a.Unit,
+        PackUpUnit a => a.Unit,
+        RotateUnit a => a.Unit,
+        BuildDefenses a => a.Unit,
+        ToggleCaptureMode a => a.Unit,
+        RetreatUnit a => a.Unit,
+        _ => null,
+    };
+
+    /// <summary>CP the team's units have spent this round (Speed Dice are free and not counted).</summary>
+    public static int CpSpent(Game game, TeamId team) => game.State.Units.Where(u => u.Team == team).Sum(u => u.CpSpent);
+
+    private static bool CanRetreat(Unit unit) =>
+        unit.Type == UnitType.Infantry && unit.Hex is not null && !unit.Has(UnitStatus.Assaulting) && !unit.Has(UnitStatus.Retreating);
+
+    /// <summary>The safest hex closer to home within a retreat's six steps, or null if none is closer.</summary>
+    public static HexCoord? RetreatTarget(GameState state, Unit unit, ThreatMap threat)
+    {
+        var knowledge = MapKnowledge.For(state.Map);
+        var at = state.LocationOf(unit);
+        var homeward = Retreat.Destinations(state, unit)
+            .Where(h => knowledge.DistanceToSpawn(unit.Team, h) < knowledge.DistanceToSpawn(unit.Team, at))
+            .ToList();
+        if (homeward.Count == 0)
+            return null;
+        return homeward
+            .OrderBy(h => threat.DangerTo(state, unit with { Hex = h }))
+            .ThenBy(h => knowledge.DistanceToSpawn(unit.Team, h))
+            .First();
+    }
+
+    private static bool TryApply(Game game, IReadOnlyList<GameAction> step)
+    {
+        try
+        {
+            foreach (var action in step)
+                action.Apply(game);
+            return true;
+        }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or KeyNotFoundException)
+        {
+            return false;
+        }
+    }
+
+    private IEnumerable<IReadOnlyList<GameAction>> Candidates(Game game, TeamId team, int cpLeft, ThreatMap threat)
+    {
+        var state = game.State;
+        foreach (var unit in state.Units.Where(u => u.Team == team).ToList())
+        {
+            if (unit.Has(UnitStatus.Retreating) || unit.Has(UnitStatus.Assaulting))
+                continue;
+
+            // Badly hurt Infantry under threat may run home (free, any time in our turn).
+            if (CanRetreat(unit) && unit.Health <= w.RetreatHealth * unit.Stats.MaxHealth && threat.DangerTo(state, unit) > 0
+                && RetreatTarget(state, unit, threat) is { } home)
+            {
+                yield return [new RetreatUnit(unit.Id, home)];
+            }
+
+            var actions = Math.Min(CommandPoints.Available(unit), cpLeft + CommandPoints.SpeedDiceLeft(unit));
+            if (actions <= 0)
+                continue;
+
+            foreach (var step in DefenseSteps(state, unit, threat))
+                yield return step;
+            if (unit.Stats.Has(UnitTraits.FireCaptureToggle))
+                yield return [new ToggleCaptureMode(unit.Id)];
+
+            if (unit.Type == UnitType.Emplacement)
+            {
+                foreach (var step in EmplacementSteps(state, unit, actions))
+                    yield return step;
+                continue;
+            }
+            if (unit.RequiresSetUp)
+            {
+                foreach (var step in WeaponTeamSteps(state, unit, actions))
+                    yield return step;
+                continue;
+            }
+
+            var range = Movement.RangeOf(state, unit);
+            foreach (var (hex, cost) in range.Destinations.Concat(range.Embarks))
+            {
+                if (cost > 0 && cost <= actions)
+                    yield return [new MoveUnit(unit.Id, hex)];
+            }
+            // Assaults: fight and take the hex in the same round, and stop the defender neutralizing our flag.
+            foreach (var (hex, cost) in range.Assaults)
+            {
+                if (cost <= actions && !range.Destinations.ContainsKey(hex) && state.HolderAt(hex) is { } defender && defender.Team != team)
+                    yield return [new MoveUnit(unit.Id, hex)];
+            }
+            if (unit.Type.HasPermanentFacing())
+            {
+                yield return [new RotateUnit(unit.Id, 1)];
+                yield return [new RotateUnit(unit.Id, -1)];
+            }
+        }
+    }
+
+    /// <summary>
+    /// Battlefield defenses on the unit's hex: wire and a tank trap when it stands on a flag (so the flag holds after it
+    /// leaves), sandbags facing the nearest enemy when the enemy is close.
+    /// </summary>
+    private static IEnumerable<IReadOnlyList<GameAction>> DefenseSteps(GameState state, Unit unit, ThreatMap threat)
+    {
+        if (Defenses.WhyCannotBuild(state, unit) is not null)
+            yield break;
+        var hex = state.LocationOf(unit);
+        var here = state.HexAt(hex);
+        if (state.Map[hex].ControlPoint is not null)
+        {
+            if (!here.BarbedWire)
+                yield return [new BuildDefenses(unit.Id, [new DefensePiece(DefenseKind.BarbedWire)])];
+            if (!state.HasTankTrap(hex))
+                yield return [new BuildDefenses(unit.Id, [new DefensePiece(DefenseKind.TankTrap)])];
+        }
+        if (unit.Type.BenefitsFromCover() && unit.Hex is not null)
+        {
+            var enemies = state.Units.Where(u => u.Team != unit.Team && u.Hex is { } at && at.DistanceTo(hex) <= 6).ToList();
+            if (enemies.Count == 0)
+                yield break;
+            var towards = MapKnowledge.Towards(hex, enemies.MinBy(e => e.Hex!.Value.DistanceTo(hex))!.Hex!.Value);
+            foreach (var facing in new[] { towards, towards.Rotate(-1) })
+            {
+                if ((Defenses.SandbagSides(facing) & ~here.Sandbags) != HexDirectionSet.None)
+                    yield return [new BuildDefenses(unit.Id, [new DefensePiece(DefenseKind.Sandbags, facing)])];
+            }
+        }
+    }
+
+    /// <summary>Emplacements never move: set up facing the best arc, or turn the arc (pack up and set up: 2 actions).</summary>
+    private static IEnumerable<IReadOnlyList<GameAction>> EmplacementSteps(GameState state, Unit unit, int actions)
+    {
+        if (!unit.RequiresSetUp || unit.Hex is not { } hex)
+            yield break;
+        if (!unit.IsSetUp)
+        {
+            if (WeaponTeams.CanSetUp(state, unit))
+            {
+                foreach (var facing in Facings(state, unit, hex).Take(2))
+                    yield return [new SetUpUnit(unit.Id, facing)];
+            }
+        }
+        else if (actions >= 2)
+        {
+            var best = Facings(state, unit, hex).First();
+            if (best != unit.Facing)
+                yield return [new PackUpUnit(unit.Id), new SetUpUnit(unit.Id, best)];
+        }
+    }
+
+    private IEnumerable<IReadOnlyList<GameAction>> WeaponTeamSteps(GameState state, Unit unit, int actions)
+    {
+        if (unit.IsSetUp)
+        {
+            yield return [new PackUpUnit(unit.Id)];
+            if (actions >= 2 && unit.Hex is { } at && Facings(state, unit, at).First() is var turnTo && turnTo != unit.Facing)
+                yield return [new PackUpUnit(unit.Id), new SetUpUnit(unit.Id, turnTo)];
+            if (actions < 3 || unit.Hex is null)
+                yield break;
+            var packed = CommandPoints.Spend(unit, 1).With(UnitStatus.NoFire, true);
+            var range = Movement.RangeOf(state, packed);
+            foreach (var (hex, cost) in range.Destinations)
+            {
+                if (cost > 0 && cost + 2 <= actions && WeaponTeams.CanSetUpAt(state, unit, hex))
+                    yield return [new PackUpUnit(unit.Id), new MoveUnit(unit.Id, hex), new SetUpUnit(unit.Id, BestFacing(state, unit, hex))];
+            }
+            yield break;
+        }
+
+        if (unit.Hex is { } here && WeaponTeams.CanSetUp(state, unit))
+        {
+            foreach (var facing in Facings(state, unit, here).Take(2))
+                yield return [new SetUpUnit(unit.Id, facing)];
+        }
+        var moves = Movement.RangeOf(state, unit);
+        foreach (var (hex, cost) in moves.Destinations.Concat(moves.Embarks))
+        {
+            if (cost <= 0 || cost > actions)
+                continue;
+            yield return [new MoveUnit(unit.Id, hex)];
+            if (cost + 1 <= actions && moves.Destinations.ContainsKey(hex) && WeaponTeams.CanSetUpAt(state, unit, hex))
+                yield return [new MoveUnit(unit.Id, hex), new SetUpUnit(unit.Id, BestFacing(state, unit, hex))];
+        }
+    }
+
+    private static HexDirection BestFacing(GameState state, Unit unit, HexCoord hex) => Facings(state, unit, hex).First();
+
+    /// <summary>
+    /// Facings for a weapon team or emplacement at <paramref name="hex"/>, best first: the enemy value its arc covers,
+    /// then flags (machine guns count them more: their Overwatch denies them), then simply towards the nearest enemy.
+    /// </summary>
+    private static IEnumerable<HexDirection> Facings(GameState state, Unit unit, HexCoord hex)
+    {
+        var enemies = state.Units.Where(u => u.Team != unit.Team && u.Hex is not null).ToList();
+        var indirect = unit.Stats.Attacks.Any(a => a.Indirect);
+        var machineGun = unit.Stats.Has(UnitTraits.MachineGun);
+        var flags = MapKnowledge.For(state.Map).Flags;
+        var nearest = enemies.Count > 0 ? enemies.MinBy(e => e.Hex!.Value.DistanceTo(hex))!.Hex!.Value : hex;
+        var towards = enemies.Count > 0 ? MapKnowledge.Towards(hex, nearest) : HexDirection.East;
+        bool Covers(HexDirection f, HexCoord at, int extra)
+        {
+            var d = at.DistanceTo(hex);
+            return d >= unit.Stats.MinRange && d <= unit.Stats.Range + extra && FiringArc.Contains(hex, f, at)
+                && (indirect || !LineOfSight.IsBlockedByBuildings(state, hex, at));
+        }
+        return HexDirections.All
+            .Select(f => (Facing: f, Score:
+                enemies.Where(e => Covers(f, e.Hex!.Value, 1))
+                    .Sum(e => UnitValues.Of(e) * unit.Stats.Attacks.Sum(a => UnitValues.DieAgainst(a.Type, e.Type)))
+                + (machineGun ? 2.0 : 0.5) * flags.Count(flag => Covers(f, flag, 0))
+                + (f == towards ? 0.01 : 0)))
+            .OrderByDescending(x => x.Score)
+            .Select(x => x.Facing);
+    }
+}

@@ -1,0 +1,223 @@
+@page "/"
+@using CohBoardGame.Model
+@using CohBoardGame.Model.Content
+@using CohBoardGame.Model.Log
+@using CohBoardGame.Model.State
+@using CohBoardGame.Viewer.Board
+@using CohBoardGame.Ai
+@inject IJSRuntime JS
+
+@if (session is null)
+{
+    <PageTitle>CoH Board Game · New game</PageTitle>
+
+    <main class="setup">
+        <h1>Company of Heroes · board game</h1>
+        <p class="hint">Pick the map, the factions and who plays them: two people at a table (copy the table onto the board as you play), you against the computer, or the computer against itself.</p>
+
+        <section class="players">
+            <h2>Players</h2>
+            <div class="choices">
+                <button class="choice @(mode == Mode.Table ? "on" : "")" @onclick="() => SetMode(Mode.Table)">Two people at the table</button>
+                <button class="choice @(mode == Mode.VersusComputer ? "on" : "")" @onclick="() => SetMode(Mode.VersusComputer)">Me against the computer</button>
+                <button class="choice @(mode == Mode.Watch ? "on" : "")" @onclick="() => SetMode(Mode.Watch)">Watch the computer play itself</button>
+            </div>
+            @if (mode == Mode.VersusComputer)
+            {
+                <div class="choices side">
+                    <span class="label">I play</span>
+                    <button class="choice @(humanTeam == 1 ? "on" : "")" @onclick="() => SetHuman(1)"><span class="team-text-1">Team 1</span> (@team1.Name)</button>
+                    <button class="choice @(humanTeam == 2 ? "on" : "")" @onclick="() => SetHuman(2)"><span class="team-text-2">Team 2</span> (@team2.Name)</button>
+                </div>
+            }
+            @if (mode != Mode.Table)
+            {
+                <div class="choices side">
+                    <span class="label">Turns per round</span>
+                    <button class="choice @(operationsDeck ? "on" : "")" title="Full Game Rules: the team going first draws an Operations card and picks 2–4 or 3–5 turns; the other team only knows which" @onclick="() => operationsDeck = true">Operations Deck (2–5)</button>
+                    <button class="choice @(operationsDeck ? "" : "on")" title="First Game Rules: always 4 turns" @onclick="() => operationsDeck = false">Always 4</button>
+                </div>
+                <p class="hint">The computer plays @string.Join(", ", HeuristicAi.Factions.Select(f => f.Name)). It follows the rulebook's round: @(operationsDeck ? "the team going first draws an Operations card and picks the number of Maneuver turns (the other team only learns short 2–4 or long 3–5)" : "four Maneuver turns each"), 3 CP per turn, the Damage Phase (machine guns first), supply, then purchases one at a time.</p>
+            }
+        </section>
+
+        <section>
+            <h2>Map</h2>
+            <div class="choices">
+                @foreach (var map in Maps.All)
+                {
+                    <button class="choice @(map == selectedMap ? "on" : "")" @onclick="() => selectedMap = map">@map.Name</button>
+                }
+            </div>
+        </section>
+
+        <section class="teams">
+            <div>
+                <h2><span class="team-text-1">Team 1</span> · spawns left@(IsComputer(1) ? " · computer" : "")</h2>
+                <div class="choices">
+                    @foreach (var faction in Factions.All)
+                    {
+                        <button class="choice @(faction == team1 ? "on" : "")" disabled="@(IsComputer(1) && !HeuristicAi.Plays(faction))"
+                                title="@(IsComputer(1) && !HeuristicAi.Plays(faction) ? $"The computer does not play {faction.Name} yet" : "")" @onclick="() => team1 = faction">@faction.Name</button>
+                    }
+                </div>
+            </div>
+            <div>
+                <h2><span class="team-text-2">Team 2</span> · spawns right@(IsComputer(2) ? " · computer" : "")</h2>
+                <div class="choices">
+                    @foreach (var faction in Factions.All)
+                    {
+                        <button class="choice @(faction == team2 ? "on" : "")" disabled="@(IsComputer(2) && !HeuristicAi.Plays(faction))"
+                                title="@(IsComputer(2) && !HeuristicAi.Plays(faction) ? $"The computer does not play {faction.Name} yet" : "")" @onclick="() => team2 = faction">@faction.Name</button>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <button class="start" @onclick="Start">Start</button>
+
+        <section class="saved">
+            <h2>Saved games</h2>
+            @if (autosave is { } last)
+            {
+                <button class="continue" @onclick="Continue">Continue last game</button>
+                <span class="hint">@last.Team1 vs @last.Team2@(Opponent(last)) · round @(last.Actions.Count > 0 ? last.Actions[^1].Round : 1) · @Actions(last.Actions.Count)</span>
+            }
+            <label class="load">
+                Load a game file
+                <InputFile OnChange="LoadFile" accept=".json,application/json" />
+            </label>
+            @if (loadProblem is not null)
+            {
+                <p class="message">@loadProblem</p>
+            }
+            <p class="hint">A loaded game can be stepped through action by action in its log, and played on from any point.</p>
+        </section>
+    </main>
+}
+else
+{
+    <BoardView S="session" OnNewGame="BackToSetup" />
+}
+
+@code {
+    private BoardSession? session;
+    private MapEntry selectedMap = Maps.All[0];
+    private Faction team1 = Factions.Us;
+    private Faction team2 = Factions.Wehrmacht;
+
+    private GameRecord? autosave;
+
+    private static string Actions(int count) => count == 1 ? "1 action" : $"{count} actions";
+    private string? loadProblem;
+
+    private enum Mode { Table, VersusComputer, Watch }
+
+    private Mode mode = Mode.Table;
+    private int humanTeam = 1;
+    private bool operationsDeck = true;
+
+    private bool IsComputer(int team) => mode == Mode.Watch || (mode == Mode.VersusComputer && team != humanTeam);
+
+    private void SetMode(Mode value)
+    {
+        mode = value;
+        KeepComputerFactions();
+    }
+
+    private void SetHuman(int team)
+    {
+        humanTeam = team;
+        KeepComputerFactions();
+    }
+
+    /// <summary>A team the computer plays gets a faction it can play.</summary>
+    private void KeepComputerFactions()
+    {
+        if (IsComputer(1) && !HeuristicAi.Plays(team1))
+            team1 = HeuristicAi.Factions.First(f => f != team2);
+        if (IsComputer(2) && !HeuristicAi.Plays(team2))
+            team2 = HeuristicAi.Factions.First(f => f != team1);
+    }
+
+    private void Start()
+    {
+        var setup = GameSetup.Create(selectedMap, team1, team2);
+        var computer = new List<TeamId>();
+        if (IsComputer(1))
+            computer.Add(setup.Team1.Team);
+        if (IsComputer(2))
+            computer.Add(setup.Team2.Team);
+        session = new BoardSession(setup, computer, operationsDeck);
+    }
+
+    private static string Opponent(GameRecord record) => record.AiTeams switch
+    {
+        { Count: >= 2 } => " · computer vs computer",
+        { Count: 1 } teams => $" · computer plays {(teams[0].Value == 1 ? record.Team1 : record.Team2)}",
+        _ => "",
+    };
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await ReadAutosave();
+    }
+
+    private async Task BackToSetup()
+    {
+        session = null;
+        await ReadAutosave();
+    }
+
+    private async Task ReadAutosave()
+    {
+        try
+        {
+            if (await JS.InvokeAsync<string?>("localStorage.getItem", BoardView.AutosaveKey) is { Length: > 0 } json)
+            {
+                autosave = GameRecord.FromJson(json);
+                StateHasChanged();
+            }
+        }
+        catch (Exception e) when (e is JSException or InvalidDataException)
+        {
+            // Nothing usable kept in this browser.
+        }
+    }
+
+    private void Continue()
+    {
+        if (autosave is { } record)
+            Open(record, "Continued the last game.");
+    }
+
+    private async Task LoadFile(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            await using var stream = e.File.OpenReadStream(maxAllowedSize: 20_000_000);
+            using var reader = new StreamReader(stream);
+            Open(GameRecord.FromJson(await reader.ReadToEndAsync()), $"Loaded {e.File.Name}.");
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException)
+        {
+            loadProblem = ex.Message;
+        }
+    }
+
+    /// <summary>Replays a saved game; if part of it no longer replays, opens what does and says where it stopped.</summary>
+    private void Open(GameRecord record, string loaded)
+    {
+        try
+        {
+            var history = GameHistory.FromRecord(record, out var problem);
+            loadProblem = null;
+            session = new BoardSession(history, problem is null ? $"{loaded} {Actions(history.Log.Count)} replayed." : $"{loaded} {problem}", record.AiTeams);
+        }
+        catch (InvalidDataException ex)
+        {
+            loadProblem = ex.Message;
+        }
+    }
+}

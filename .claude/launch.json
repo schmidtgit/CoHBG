@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "coh-viewer",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "src/CohBoardGame.Viewer",
+        "--launch-profile",
+        "http"
+      ],
+      "port": 5280
+    }
+  ]
+}

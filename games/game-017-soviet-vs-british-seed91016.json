@@ -1,0 +1,2593 @@
+{
+  "format": "coh-board-game-log",
+  "version": 1,
+  "map": "across-the-don",
+  "team1": "Soviet",
+  "team2": "British",
+  "actions": [
+    {
+      "round": 1,
+      "text": "Match to 21 VP: British goes first in round 1.",
+      "action": {
+        "type": "startMatch",
+        "firstTeam": 2,
+        "victoryPoints": 21
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,9) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,7) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,1) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (12,9) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "12,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (12,1) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (12,3) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (12,9) → (9,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (0,7) → (4,7) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (0,1) → (1,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (12,1) → (9,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (1,1) → (3,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (3,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (12,3) → (9,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (0,9) → (3,10) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Damage phase: no attacks. XP Soviet +1, British +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [],
+        "dice": ""
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet captured (3,1), British captured (9,1), British captured (9,3), British captured (9,9); Soviet income 1 Manpower, 1 Fuel, 3 Munitions; British income 3 Manpower, 3 Fuel, 3 Munitions. VP Soviet 0 – British 0.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British built the Platoon Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Support Kampaneye (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "British built the Company Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Armor Kampaneye (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Universal Carrier at (12,5) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet bought Conscripts at (0,9) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Universal Carrier at (12,3) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Universal Carrier at (12,7) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "12,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Round 1 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (3,1) → (5,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (4,7) → (4,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (3,10) → (4,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (9,3) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section built barbed wire at (9,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (4,10) → (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (0,9) → (3,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (9,1) → (6,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing NorthEast at (5,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (5,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing East at (3,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (9,9) → (8,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing NorthEast at (5,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: no attacks. XP Soviet +1, British +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [],
+        "dice": ""
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British captured (6,0), Soviet captured (5,3), Soviet captured (4,5), British captured (8,5), Soviet captured (3,9), Soviet captured (5,10); Soviet income 4 Manpower, 2 Fuel, 4 Munitions, 3 Victory; British income 4 Manpower, 4 Fuel, 3 Munitions, 2 Victory. VP Soviet 3 – British 2.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought Conscripts at (0,7) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought SU-76 Assault Gun at (0,5) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-76 Assault Gun",
+        "hex": "0,5",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "British bought Mortar Emplacement at (7,7) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Mortar Emplacement",
+        "hex": "7,7",
+        "builder": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Round 2 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built barbed wire at (6,0).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Mortar Emplacement set up facing West.",
+      "action": {
+        "type": "setUp",
+        "unit": 13,
+        "facing": "West"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section moved (6,0) → (5,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts assaults (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built a tank trap at (5,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built barbed wire at (5,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built barbed wire at (3,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (12,7) → (9,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built sandbags facing West at (8,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (4,5) → (7,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (12,3) → (8,4) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (5,3) → (6,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "6,1"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built a tank trap at (3,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Mortar Emplacement packed up.",
+      "action": {
+        "type": "packUp",
+        "unit": 13
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Mortar Emplacement set up facing NorthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 13,
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built sandbags facing SouthEast at (5,0).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (0,7) → (3,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (3,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 11,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: Soviet Conscripts at (7,7) −4 from Infantry Section, Infantry Section, Universal Carrier, 0 of 1 defense blocked, DESTROYED; Soviet Conscripts at (7,5) −2 from Universal Carrier; Soviet Conscripts at (6,1) −1 from Infantry Section; British Universal Carrier at (8,4) −1 from Conscripts, 1 of 1 defense blocked; British Mortar Emplacement at (7,7) −1 from Conscripts, 0 of 1 defense blocked. XP Soviet +4, British +4. VP British +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 2,
+            "target": 9
+          },
+          {
+            "attacker": 3,
+            "hex": "6,0"
+          },
+          {
+            "attacker": 1,
+            "target": 13
+          },
+          {
+            "attacker": 9,
+            "target": 2
+          },
+          {
+            "attacker": 6,
+            "target": 1
+          },
+          {
+            "attacker": 4,
+            "target": 1
+          },
+          {
+            "attacker": 10,
+            "target": 1
+          },
+          {
+            "attacker": 5,
+            "target": 3
+          }
+        ],
+        "dice": "SIF"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet captured (3,7), British captured (7,7); Soviet income 4 Manpower, 4 Fuel, 4 Munitions, 3 Victory; British income 4 Manpower, 4 Fuel, 4 Munitions, 3 Victory. VP Soviet 6 – British 6.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet SU-76 Assault Gun: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British bought Churchill at (12,9) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Churchill",
+        "hex": "12,9",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet bought Conscripts at (0,1) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: British Mortar Emplacement +1, British Universal Carrier +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts assaults (7,7) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts assaults (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing NorthWest at (6,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (0,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 15,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (5,0) → (3,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (6,1) → (9,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section got into the Universal Carrier at (9,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier moved (8,4) → (9,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier moved (9,7) → (8,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (3,9) → (7,9) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "7,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier moved (12,5) → (9,2) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet SU-76 Assault Gun moved (0,5) → (1,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier assaults (9,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (8,7) → (7,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "7,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts retreats (9,1) → (5,5).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: Soviet Conscripts at (8,5) −0 from Mortar Emplacement, HE rolled 0; British Infantry Section at (7,8) −1 from Conscripts; British Infantry Section at (3,1) −1 from SU-76 Assault Gun, HE rolled 1; Soviet Conscripts at (7,7) −4 from Infantry Section, Infantry Section, Universal Carrier, 0 of 1 defense blocked, DESTROYED; British Mortar Emplacement at (7,7) −3 from Conscripts, Conscripts, 1 of 2 defense blocked, DESTROYED. Neutralized (3,1). XP Soviet +5, British +4. VP Soviet +1, British +1. Soviet Conscripts took (8,5). British Universal Carrier took (9,1).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 2,
+            "target": 13
+          },
+          {
+            "attacker": 11,
+            "target": 13
+          },
+          {
+            "attacker": 12,
+            "target": 5
+          },
+          {
+            "attacker": 8,
+            "target": 4
+          },
+          {
+            "attacker": 13,
+            "target": 2
+          },
+          {
+            "attacker": 6,
+            "target": 11
+          },
+          {
+            "attacker": 4,
+            "target": 11
+          },
+          {
+            "attacker": 10,
+            "target": 11
+          }
+        ],
+        "dice": "SASAF"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: British captured (3,1), Soviet captured (8,5); Soviet income 4 Manpower, 5 Fuel, 2 Munitions, 4 Victory; British income 4 Manpower, 3 Fuel, 6 Munitions, 2 Victory. VP Soviet 11 – British 9.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Churchill: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet SU-76 Assault Gun: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section: +1 Sight & Range for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet bought Conscripts at (0,3) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British bought Churchill at (12,5) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Churchill",
+        "hex": "12,5",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Churchill: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier moved (8,8) → (5,10) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier moved (9,1) → (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "10,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier moved (9,2) → (10,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "10,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (5,5) → (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (0,3) → (1,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section moved (3,1) → (3,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "3,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (8,5) → (6,8) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "6,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section moved (7,8) → (8,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "8,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section built sandbags facing NorthWest at (8,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts assaults (5,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (0,1) → (3,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section got out at (3,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section built sandbags facing East at (3,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (7,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: Soviet Conscripts at (6,8) −1 from Infantry Section, DESTROYED; Soviet Conscripts at (5,10) −1 from Universal Carrier; British Universal Carrier at (5,10) −2 from Conscripts, Conscripts, 2 of 3 defense blocked, DESTROYED. Neutralized (3,1), (7,7). XP Soviet +3, British +4. VP Soviet +1, British +1. Defenses destroyed at (5,3), (3,9), (5,10). Soviet Conscripts took (5,10).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 2,
+            "target": 10
+          },
+          {
+            "attacker": 8,
+            "target": 10
+          },
+          {
+            "attacker": 4,
+            "target": 2
+          },
+          {
+            "attacker": 5,
+            "hex": "5,3"
+          },
+          {
+            "attacker": 6,
+            "hex": "3,9"
+          },
+          {
+            "attacker": 10,
+            "target": 8
+          }
+        ],
+        "dice": "HIP"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet captured (3,1), Soviet captured (7,7); Soviet income 4 Manpower, 5 Fuel, 5 Munitions, 5 Victory; British income 4 Manpower, 3 Fuel, 3 Munitions, 1 Victory. VP Soviet 17 – British 11.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Universal Carrier at (12,3) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Mortar Emplacement at (3,9) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Mortar Emplacement",
+        "hex": "3,9",
+        "builder": 6
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet bought Conscripts at (0,1) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built a tank trap at (7,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built a tank trap at (5,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (3,1) → (5,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "5,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built barbed wire at (7,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section moved (3,4) → (5,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 19,
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-76 Assault Gun assaults (5,3) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section moved (3,10) → (3,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (5,0) → (6,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "6,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (5,10) → (3,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier assaults (6,1) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (1,5) → (3,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "3,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built sandbags facing NorthWest at (3,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section moved (8,10) → (5,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts retreats (7,7) → (2,4).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: British Infantry Section at (5,3) −3 from SU-76 Assault Gun, Conscripts, HE rolled 2, 1 of 2 defense blocked; British Universal Carrier at (6,1) −1 from Conscripts, 1 of 2 defense blocked; Soviet SU-76 Assault Gun at (5,3) −1 from Infantry Section; Soviet Conscripts at (6,1) −2 from Universal Carrier; British Mortar Emplacement at (3,9) −1 from Conscripts, 1 of 1 defense blocked. Neutralized (3,7), (3,9), (5,10). XP Soviet +4, British +3. Defenses destroyed at (6,1), (7,7).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 15,
+            "target": 9
+          },
+          {
+            "attacker": 12,
+            "target": 5
+          },
+          {
+            "attacker": 8,
+            "target": 19
+          },
+          {
+            "attacker": 16,
+            "target": 5
+          },
+          {
+            "attacker": 9,
+            "target": 15
+          },
+          {
+            "attacker": 19,
+            "hex": "7,7"
+          },
+          {
+            "attacker": 4,
+            "hex": "5,10"
+          },
+          {
+            "attacker": 5,
+            "target": 12
+          }
+        ],
+        "dice": "HFPAIP"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier's assault failed: retreated to (7,1).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 9,
+        "retreatTo": "7,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-76 Assault Gun's assault failed: retreated to (4,2).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 12,
+        "retreatTo": "4,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: British captured (5,3), British captured (3,7), British captured (3,9), British captured (5,10); Soviet income 1 Manpower, 3 Fuel, 4 Munitions, 3 Victory; British income 7 Manpower, 5 Fuel, 4 Munitions, 3 Victory. VP Soviet 20 – British 14.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement: HE Splash for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British bought Cromwell at (12,7) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Cromwell",
+        "hex": "12,7",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Cromwell: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought SU-76 Assault Gun at (0,7) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-76 Assault Gun",
+        "hex": "0,7",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Cromwell: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-76 Assault Gun: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section moved (5,3) → (3,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (10,2) → (11,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "11,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (12,3) → (11,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (2,4) → (5,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-76 Assault Gun assaults (3,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts assaults (3,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts built sandbags facing East at (6,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 15,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (3,4) → (4,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section moved (5,10) → (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section retreats (3,1) → (8,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 5,
+        "to": "8,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts assaults (3,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts built sandbags facing NorthEast at (5,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section moved (3,7) → (4,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (7,1) → (9,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-76 Assault Gun moved (0,7) → (1,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "1,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Mortar Emplacement packed up.",
+      "action": {
+        "type": "packUp",
+        "unit": 19
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Mortar Emplacement set up facing NorthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 19,
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (0,1) → (3,3) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: British Infantry Section at (4,5) −6 from Conscripts, SU-76 Assault Gun, Conscripts, HE rolled 2, 0 of 3 defense blocked, DESTROYED; British Mortar Emplacement at (3,9) −3 from Conscripts, Conscripts, 1 of 2 defense blocked, DESTROYED; Soviet Conscripts at (3,3) −3 from Mortar Emplacement, Infantry Section (incl. HE Splash), HE rolled 1, 0 of 1 defense blocked, DESTROYED. Neutralized (5,3), (4,5), (7,7). XP Soviet +4, British +4. VP Soviet +2, British +1. Defenses destroyed at (6,0). Soviet Conscripts took (3,9). Soviet SU-76 Assault Gun took (3,1). Soviet Conscripts took (3,7).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 8,
+            "target": 19
+          },
+          {
+            "attacker": 15,
+            "hex": "6,0"
+          },
+          {
+            "attacker": 16,
+            "target": 19
+          },
+          {
+            "attacker": 3,
+            "target": 6
+          },
+          {
+            "attacker": 22,
+            "target": 6
+          },
+          {
+            "attacker": 20,
+            "target": 6
+          },
+          {
+            "attacker": 19,
+            "hex": "2,4"
+          },
+          {
+            "attacker": 6,
+            "target": 20
+          }
+        ],
+        "dice": "SIHFSFIFF"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet captured (5,3), Soviet captured (3,7), British captured (7,7), Soviet captured (3,9); Soviet income 3 Manpower, 4 Fuel, 4 Munitions, 2 Victory; British income 5 Manpower, 3 Fuel, 4 Munitions, 3 Victory. VP Soviet 24 – British 21. GAME OVER (+3 VP to British for the most Victory flags): Soviet wins.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    }
+  ]
+}

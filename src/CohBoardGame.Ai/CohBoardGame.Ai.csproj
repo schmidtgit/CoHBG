@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="CohBoardGame.Model" />
+    <Using Include="CohBoardGame.Model.Dice" />
+    <Using Include="CohBoardGame.Model.Hexes" />
+    <Using Include="CohBoardGame.Model.Log" />
+    <Using Include="CohBoardGame.Model.Map" />
+    <Using Include="CohBoardGame.Model.Rules" />
+    <Using Include="CohBoardGame.Model.State" />
+    <Using Include="CohBoardGame.Model.Units" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CohBoardGame.Model\CohBoardGame.Model.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Trained weights per faction (written by "CohBoardGame.Arena train"). -->
+    <EmbeddedResource Include="Weights\*.json" LogicalName="Weights.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

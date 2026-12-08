@@ -1,0 +1,490 @@
+# Company of Heroes Board Game: rules reference for agents
+
+The rules of the *Company of Heroes Board Game* (2nd edition rulebook 2.07, Full Game Rules) as this project
+understands them, plus rulings the project owner confirmed. Use it to implement and check rules code.
+
+## How to read this file
+
+- Each rule has an ID (`MOV-3`), one statement, and a tag: `[source · status · code]`.
+- **Source**: `R 4.1.2` = rulebook section; `Owner` = ruling confirmed by the project owner (it wins over the
+  rulebook text where they differ); `Board` = printed on a Building Board.
+- **Status**:
+  - `done` – enforced by the model;
+  - `partial` – enforced with a stated gap;
+  - `user` – deliberately left to the player (the tool offers a choice or sandbox control);
+  - `todo` – not implemented.
+- **Code**: the main type or method, in `src/CohBoardGame.Model` unless it says `Viewer`.
+- Terms in *italics* are defined in the [Glossary](#glossary).
+
+## Project principles (apply to every rule)
+
+- **P-1 Semi-sandbox.** Normal actions follow the rules. Players can still set up situations the rules can't
+  produce: free placement, repositioning, hand-adjusted stats, negative stockpiles. Never block a sandbox edit
+  because it breaks a rule. `[Owner · done · Viewer BoardSession]`
+- **P-2 If in doubt, let the user resolve.** When the model cannot know the outcome (dice not rolled, an ambiguous
+  rule, "towards a Retreat Point"), leave the state pending and give the player an explicit choice. Do not guess
+  and silently change the board. `[Owner · done]`
+- **P-3 Board data is transcribed, not invented.** Unit stats come from the printed Building Boards. Mark
+  uncertain values `UNVERIFIED` in code and ask the owner. `[Owner · done · Content/*]`
+- **P-4 Always two teams.** Team 1 spawns on the left, Team 2 on the right of Across the Don. `[Owner · done · GameSetup]`
+- **P-5 Every change is logged and replayable.** Each change to the board, rule-following or sandbox, is a
+  `GameAction` that includes the player's choices; a game is its setup plus the action list, which replays exactly,
+  can be stepped back (undo) and is saved as a file. `[Owner · done · Log/GameHistory]`
+
+---
+
+## 1. Board and geometry
+
+- **MAP-1** The board is a grid of pointy-top hexes. Hexes cut in half by the board edge are not part of the map.
+  `[Owner · done · HexCoord, MapLibrary]`
+- **MAP-2** Range and distance are counted in hex steps; adjacent hexes are 1 apart. `[R 5.1 · done · HexCoord.DistanceTo]`
+- **MAP-3** Each hex side can carry a printed *cover line*: light (+1 die) or heavy (+2 dice). The line is drawn inside
+  one hex and protects only that hex. `[Owner · done · HexEdges.Cover]`
+- **MAP-4** A red line marks an impassable edge. It blocks both hexes, so it is always stored on both sides. A side
+  can have cover and a red line at the same time. `[Owner · done · HexEdges.IsImpassable, MapBuilder.SetImpassable]`
+- **MAP-5** Units cannot move, spawn, repair, reinforce or build emplacements across a red line. Red lines do not
+  block sight. `[R 4.1 · done · Movement.CanStep, Supply]`
+- **MAP-6** Water hexes cannot be entered. A footbridge is an open hex with a permanent tank trap, so only Infantry
+  cross it. `[R 4.1, Owner · done · Terrain.Water]`
+- **MAP-7** A printed tank-trap symbol is a permanent tank trap: it blocks vehicles and cannot be destroyed.
+  `[R 4.1.1 · done · Tile.PermanentTankTrap]`
+- **MAP-8** Flags (control points) carry resource icons. Each icon gives +1 of that resource as income to the team
+  holding it, so two Fuel icons give 2 Fuel. A dual-resource hex is captured as one. `[R 7.0, Owner · done · ControlPoint]`
+- **MAP-9** Each team has a Spawn Area: on Across the Don, the hexes labelled 1 or 2. Every Spawn Area hex is also a
+  *Retreat Point* and a reinforcement point for that team. `[R 2.4, 4.2, 7.6 · done (area) · Tile.SpawnArea]`
+
+### Buildings
+
+- **BLD-1** Building hexes have dark grey outlines; destroyed buildings have purple ones. Only Infantry may enter
+  either kind. `[R 4.1.1, Owner · done · UnitTypeRules.CanEnterStructures]`
+- **BLD-2** Adjacent building hexes form one multi-hex building. The barns on Across the Don are each one building over
+  two hexes. `[R 10.2, Owner · done · Tile.BuildingId]`
+- **BLD-3** Each hex of a multi-hex building has its own health and is destroyed on its own. A destroyed hex becomes
+  a separate, single-hex destroyed building. `[R 10.2, Owner · done · GameState.BuildingAt]`
+- **BLD-4** Standard building health is 2, bunkers have 4 (variant: 3 and 6). The Cathedral is indestructible except
+  its tower. Destroyed buildings are indestructible. `[R 5.6.1, 10.1 · partial (data only) · StructureKindExtensions]`
+- **BLD-5** Only HE and Flame damage buildings. When a unit inside is attacked, all HE and Flame assigned to it also
+  hits the building, whatever the unit's defense rolls. A visible building can be targeted directly. Buildings never
+  roll defense. `[R 5.6.1 · todo]`
+- **BLD-6** When a building is destroyed, the units inside retreat at the end of the Damage Phase to the nearest
+  empty hex towards a chosen allied Retreat Point. They still fight that phase. `[R 5.6.1 · todo (P-2: player picks)]`
+- **BLD-7** A control point in a building that is destroyed is neutralized that round and cannot be captured that
+  round. `[R 7.2 · todo]`
+
+---
+
+## 2. Units
+
+### Types
+
+- **UNIT-1** There are four unit types, shown by the colour of the health heart: Infantry (green), Light Vehicle
+  (yellow), Heavy Vehicle (red), Emplacement (purple). `[R 2.3 · done · UnitType]`
+- **UNIT-2** Weapon Teams (mortars, MGs, AT guns, Raketenwerfer) are Infantry. They spawn packed up. They fire only
+  when *set up* and move only when packed up. `[R 4.1.2 · done · UnitProfile.IsWeaponTeam, WeaponTeams]`
+- **UNIT-3** "Has Firing Arc and Setup like a Weapon Team" on a vehicle means the same set-up rules apply: 88mm Flak,
+  Flakvierling, and the SdKfz 250 after its mortar upgrade. `[Board · done · UnitTraits.SetsUp]`
+- **UNIT-4** One unit per hex. Exceptions: an *Assault* puts a second unit on the hex, and a passenger rides inside
+  its transport. `[R 4.1 · done · GameState.Put]`
+- **UNIT-5** A Building Board row gives health, range (greyed icons are a minimum range), attack dice, bonus
+  abilities, cost (Manpower and Fuel), and the XP and Munitions upgrades. `[R 2.2 · done · UnitProfile, UnitStats]`
+
+### Building Board icon conventions
+
+| Icon | Meaning | Model |
+|---|---|---|
+| curved arrow over a damage icon | turreted: fires in every direction | `AttackDie.Fixed = false` |
+| straight arrow over a damage icon | fixed: only into the forward Firing Arc | `AttackDie.Fixed = true` |
+| arc over HE or Flame | indirect: fires over buildings and smoke, still needs spotting | `AttackDie.Indirect` |
+| soldier with sparks | Close Range Firepower: AI at range 1 and in Assaults, not changed by range upgrades | `AttackDie.CloseRange` |
+| greyed range icons | cannot attack at those ranges | `UnitStats.MinRange` |
+| eye (blue) | +1 sight; two eyes plus "Spots Camo" = +2 sight and spots camouflage | `Sight`, `SpotsCamo` |
+| eye and crosshair | +1 sight and +1 range | `BoardIcons.SightAndRange` |
+| shield (blue, white) | +1 static defense die every Damage Phase | `UnitStats.DefenseDice` |
+| black shield in Bonus | built-in defense die, same as above; stacks with Frontal Armor (Brummbär from the front vs AP: 2 + 1 = 3 dice) | `DefenseDice` `[Owner]` |
+| wrench | build defenses / emplacements, repair | `Wrenches` |
+| runner (Speed) | Speed Die: a free action each round | `SpeedDice` (a count) |
+| turtle (Slow) | −1 CP limit per icon; "Remove Slow" upgrades cancel one | `Slow` |
+| veteran chevrons | an upgrade whose ability has no dice icon of its own (e.g. Reinforce, Major spawn point) | named `UpgradeEffect` |
+| OR between upgrade icons | choose one option | `UnitUpgrade.Options` |
+| an upgrade printed twice | it can be bought twice | two upgrade slots |
+| plane-target icon | anti-aircraft (only matters against commander air abilities) | `UnitTraits.AntiAircraft` |
+| no-fire die on the portrait | spawns packed up (No Fire) | `UnitStatus.NoFire` |
+
+### Factions
+
+- **FAC-1** Six factions, each with three Tier Buildings. Tier 1 (HQ) is built at the start; Tier 2 must be built
+  before Tier 3. `[R 7.4 · done · Factions, Purchasing.BuildNextTier]`
+- **FAC-2** Every faction's Tier 2 costs 1 Manpower + 2 Fuel and Tier 3 costs 1 Manpower + 3 Fuel.
+  `[Owner · done · Factions.Tier2Cost]`
+- **FAC-3** British emplacements (Mortar, Bofors) are bought and then built next to an own Infantry unit with a wrench
+  (EMP rules). `[Owner · done · Purchasing.SpawnHexes]`
+- **FAC-4** OKW builds Tier 2 and 3 by converting an SWS Supply Truck into the building's emplacement on the truck's
+  hex. Only one of each tier can be on the map at a time. If it is destroyed, the tier stays unlocked and another
+  truck may rebuild it. Units of that tier may spawn adjacent to it with Slow for their first round (Double Slow if
+  already Slow), or in the Spawn Area. Passengers in the converted truck get out and retreat (TRN-7).
+  `[R 7.4, Board, Owner · done · Purchasing.Build]`
+- **FAC-5** OKW Sturmpioneers build Flak Gun emplacements (their Munitions column). Each costs 4 Munitions, and they
+  may keep building new ones as long as they can pay, one per wrench per round like any emplacement.
+  `[Owner · done · Okw.FlakGun]`
+- **FAC-6** US Major: only one at a time. Retreat Point and Reinforce. XP upgrade: Infantry may spawn adjacent to him
+  with Slow for their first round. `[Board · done (spawn, limit) · UsForces.Major]`
+- **FAC-7** SdKfz 250: Infantry spawned into it in the round it spawned cost 2 Manpower less. `[Board · done · PassengerSpawnDiscount]`
+- **FAC-8** Board abilities not applied by the model: Centaur Strafing Fire (targets two adjacent units), Command
+  Tiger's capture order, "treat AP/HE as AI against planes". `[Board · user · UnitProfile.Notes]`
+- **FAC-9** Fire/capture vehicles (Soviet T-70, DAK's toggle unit) fire by default; 1 CP switches them to capturing
+  (No Fire: they cannot fire, but capture like a Capture vehicle) and 1 CP switches back.
+  `[R 4.1.6 · done · Flags.ToggleCaptureMode, ToggleCaptureMode]`
+
+---
+
+## 3. Game flow
+
+- **FLOW-1** Each round has three phases: Maneuver, Damage, Supply. A full game logs them as `BeginTurn` and
+  `EndTurn` (per turn), `EndRetreats` (per team, after the final retreat step), `ResolveDamage`, `CollectSupply`,
+  purchases and `EndPurchases`, `FinishRound`; where a match stands is read off these, so it can be stepped back and
+  played on. Games against the computer (and AI vs AI) run this structure; the table companion's End round does
+  income and the end of the round in one step.
+  `[R 3.0 · done · Ai.MatchFlow, Game.CollectSupply, Game.FinishRound, Game.EndRound]`
+- **FLOW-2** Turn order: in round 1, each team rolls 3 damage dice. Most green symbols goes first; black symbols break
+  ties; re-roll if still tied. The first team then alternates every round.
+  `[R 4.0 · done · Ai.MatchFlow (roll), Game.StartMatch, Game.FirstThisRound]`
+- **FLOW-3** Setup: the team going second places all its starting units first.
+  `[R 4.0 · done (matches with the computer) · Ai.MatchFlow]`
+- **FLOW-4** Operations Deck (full game): at the start of the Maneuver Phase, the first team draws a card and secretly
+  picks its top (2–4 turns) or bottom (3–5 turns) option; the other team is told only which side. It reveals the card
+  once every team has had that many turns and discards it face up (the discard pile is public). The rulebook does not
+  list the 14 cards; they are from the strategy guide (top/bottom: 4/5 ×2, 3/5 ×2, 2/5, 4/3 ×3, 3/4 ×3, 2/4 ×2, 2/3).
+  When all 14 have been used the discard pile is shuffled back in (`UNVERIFIED`: the rulebook does not say). Matches
+  with the computer use the deck unless started with 4 turns (First Game Rules); the drawn card is in the log action
+  (so replays draw the same) but not in the log line. The AI that picks counts the turns of 3 CP it wants (each unit
+  with a step worth taking wants that step's CP; units in position want none) and takes the closest option, the fewer
+  turns on a tie (the other team moves last). The AI that did not pick weighs the turns it may still get by the cards
+  it has not seen. `[R 4.0.1, guide · done · Game.DrawOperation, Game.PickOperation, Rules.Operations,
+  Ai.MatchFlow, Ai.ManeuverPlanner.PickOperation, Ai.TurnContext.Known]`
+- **FLOW-5** Game end: check in Supply step 3. 1 vs 1 thresholds are Short 18, Medium 21, Long 24 VP; team games 21 /
+  24 / 27. The team with the most VP income from Victory flags gets +3 VP (none on a tie). Most VP wins; on a tie the
+  team that started first wins. A normal game is 21 VP. `[R 2.2, 7.3, Owner · done · Game.CollectSupply]`
+
+---
+
+## 4. Maneuver Phase
+
+### Command Points
+
+- **CP-1** Teams alternate turns. In each turn every player on the team spends up to 3 CP on their own units; unused
+  CP are lost. Speed Dice don't count towards the 3.
+  `[R 4.1 · done (matches with the computer: the Operation's turns, or 4, of 3 CP; checked for the person too) · Ai.MatchFlow.WhyNot]`
+- **CP-2** A unit can receive at most 3 CP per round (`CpLimit`). Each Slow icon lowers this by 1. *Slowed* lowers it
+  by 1 more for one round. `[R 4.1, 4.1.6 · done · CommandPoints.Limit]`
+- **CP-3** Speed Dice are free actions used before any CP, and they don't count towards the limit. A second Speed Die
+  gives a second free action. `[R 4.1.5, Owner · done · CommandPoints.Spend]`
+- **CP-4** End of round: CP and Speed Dice come back. `[R · done · CommandPoints.Refresh]`
+
+### Movement
+
+- **MOV-1** Each hex moved costs 1 CP. `[R 4.1 · done · Movement.RangeOf]`
+- **MOV-2** Units may move through other units, allied or enemy, but not end on them. `[R 4.1 · done]`
+- **MOV-3** No unit may enter water, cross a red line, or enter a building unless it is Infantry. `[R 4.1 · done · Movement.CanStep]`
+- **MOV-4** Barbed wire stops Infantry. Tank traps (built or printed) stop all vehicles. A unit already on such a hex
+  may leave it. `[R 4.1.1 · done]`
+- **MOV-5** Heavy vehicles face a flat side. For 1 CP they may: move forward or back then rotate one tick; rotate one
+  tick then move; move without rotating; or rotate in place. `[R 4.1.7 · done · Movement.HeavyVehicleSteps]`
+- **MOV-6** Emplacements never move. Set-up Weapon Teams (and SetsUp vehicles) must pack up before moving.
+  `[R 4.1.2 · done]`
+- **MOV-7** Entering a hex destroys its barbed wire and sandbags if the unit is a heavy vehicle. On an assaulted hex
+  this happens only when the Assault resolves. `[R 4.1.1, 6.0 · done · Defenses.AfterEntry]`
+
+### Set up and Firing Arcs
+
+- **ARC-1** Setting up costs 1 CP and chooses a facing; packing up costs 1 CP. Changing the arc takes both (2 CP).
+  `[R 4.1.2 · done · WeaponTeams]`
+- **ARC-2** A Firing Arc is the unit's own hex, the hex in front, and a cone that widens from there along the forward
+  three directions (2k − 1 hexes at range k). `[R 4.1.3 · done · FiringArc.Contains]`
+- **ARC-3** Arc-limited units: set-up Weapon Teams, Emplacements, SetsUp vehicles, and fixed dice on heavy vehicles.
+  Turreted dice fire in every direction. `[R 4.1.3, 4.1.7 · done · Attacks.UsesFiringArc]`
+- **ARC-4** Some teams cannot set up in buildings (most mortars and AT guns). No Weapon Team can set up inside a
+  transport. `[R 4.1.2 · done · WeaponTeams.CanSetUpAt, GameState.Validate]`
+
+### Battlefield Defenses
+
+- **DEF-1** A unit with wrenches may spend 1 CP to build that many defenses in its own hex. It cannot do so inside a
+  building or on a hex with an active Assault. It can inside a transport (on the transport's hex). Building while
+  moving through an ally is not modelled. Sandbox tools still place defenses for free.
+  `[R 4.1.1 · done · Defenses.Build, BuildDefenses]`
+- **DEF-2** Barbed wire stops Infantry and the building of emplacements on that hex. A heavy vehicle that enters
+  destroys it. It does not affect light vehicles. `[R 4.1.1, Owner · done]`
+- **DEF-3** Tank traps stop all vehicles. Infantry are not affected. `[R 4.1.1, Owner · done]`
+- **DEF-4** A sandbag token gives heavy cover on two adjacent sides of its hex. Tokens can be combined to cover more
+  sides, but cover does not stack. A heavy vehicle that enters destroys them. `[R 4.1.1, Owner · done · Defenses.SandbagSides]`
+- **DEF-5** All battlefield defenses on a hex share 2 "flat" health. If 2 or more damage is assigned to anything on
+  that hex in one Damage Phase (HE misses included), they are all removed at the end of that phase (before Assaults
+  resolve). 1 damage does nothing. Any unit may target a hex with defenses directly (no XP). Damage counts once per
+  attacker per hex (an HE Splash die counts once for each hex it covers).
+  `[R 4.1.1 · done · DamagePhase.Resolve, Defenses.FlatHealth]`
+
+### Emplacements
+
+- **EMP-1** In the Supply Phase, an Infantry unit may build one emplacement per wrench on an adjacent hex. It cannot
+  in the round it spawned. `[R 4.1.2 · done · Purchasing.Spawn]`
+- **EMP-2** Emplacements cannot be built on barbed wire, water, buildings or occupied hexes, or across red lines. They
+  can be built from inside a building or a transport. `[R 4.1.2 · done]`
+- **EMP-3** Emplacements spawn packed up; those that deal damage must set up to fire. `[R 4.1.2 · done]`
+- **EMP-4** Emplacements capture flags, but one built this round captures only from the next round's capture step.
+  `[R 4.1.2 · todo]`
+
+### Transports
+
+- **TRN-1** A Transport vehicle carries one Infantry unit, and only from its owner. `[R 4.1.2, Owner · done · Transport.CanCarry]`
+- **TRN-2** Getting in is a move onto the transport's hex (1 CP of the passenger). Getting out is a move to an adjacent
+  hex (1 CP), after which it may keep moving. `[Owner · done · MovementRange.Embarks]`
+- **TRN-3** CP spent on the transport move both. Infantry may spawn inside a transport on a valid spawn hex.
+  `[R 4.1.2 · done · GameState.AddPassenger]`
+- **TRN-4** A passenger cannot be targeted; its transport can. If the transport is destroyed, so is the passenger (VP
+  for both; XP only for damaging the vehicle). `[R 4.1.2, Owner · done · Transport.Destroy]`
+- **TRN-5** A passenger fires out, and spots, as a separate unit on the transport's hex. Weapon Teams cannot set up
+  inside, so they cannot fire. `[Owner · done]`
+- **TRN-6** Passengers do not capture (unless the transport does), cannot retreat, and are not part of an Assault the
+  transport makes; they may only get out to an adjacent hex. `[R 4.1.2, 6.0 · partial (capture/retreat todo)]`
+- **TRN-7** A vehicle that loses Transport (upgrade) or is converted (OKW) drops its passenger. The passenger retreats
+  to the nearest empty hex towards a Retreat Point. The player picks the hex from those reachable within 6 legal
+  steps. `[Board, Owner · user · Purchasing.UnloadHexes]`
+
+### Machine guns and Overwatch
+
+- **MG-1** A set-up MG has Overwatch in the Maneuver Phase. Each time enemy Infantry voluntarily moves onto a hex in
+  range, sight and arc of it, that Infantry takes 1 guaranteed damage (2 if two arcs overlap). This does not pin.
+  Destroying the unit gives VP but no XP. `[R 4.1.4 · done · Overwatch, MoveUnit]`
+- **MG-2** Overwatch is not triggered by: retreating units; entering a transport; entering a building (unless it
+  assaults the MG); leaving the arc. Cover does not prevent it. The MG needs line of sight, and a spotter for
+  camouflaged units. `[R 4.1.4 · done · Overwatch, MoveUnit]`
+- **MG-3** Assaulting an MG's hex triggers its Overwatch, even inside a building. `[R 4.1.4, 6.0 · done · Overwatch, MoveUnit]`
+
+### Retreat
+
+- **RET-1** A *Retreat Point* is any hex of the team's Spawn Area, or a non-building hex adjacent to an allied unit
+  with the Retreat Point ability. `[R 4.2 · todo (the player, or the AI, picks a hex towards one)]`
+- **RET-2** Infantry may retreat at any time in its team's turn, whatever CP it has spent, and in a final retreat
+  step at the end of the Maneuver Phase. It moves up to 6 hexes towards a chosen Retreat Point for free. It may pass
+  through, but not end on, defenses that would stop it. Set-up teams pack up for free.
+  Matches with the computer have the final retreat step after the fourth turn, in turn order.
+  `[R 4.2 · user (player picks the hex) · RetreatUnit, Retreat.Destinations, Ai.MatchFlow]`
+- **RET-3** Retreating units cannot attack, neutralize, capture, build, repair, reinforce, be reinforced, use
+  abilities, spot or spend CP. They still get cover and take no Overwatch damage. `[R 4.2 · partial (spot, attack, move done)]`
+- **RET-4** The retreat status is removed at the very end of the Supply Phase once the unit is on a Retreat Point.
+  The tool removes it at End round and treats the retreat as finished. `[R 4.2, Owner · partial · Game.EndRound]`
+
+---
+
+## 5. Damage Phase
+
+- **DMG-1** Steps: (1) MGs assign damage and pins; (2) neutralize flags, assign all other damage, collect XP; (3)
+  defenders roll defense; (4) apply damage; (5) remove destroyed units, collect XP and VP, resolve Assaults. Step 2 is
+  simultaneous; for disputes, follow turn order. Failed Assaults still wait for the player (ASL-6).
+  `[R 5.0 · done · DamagePhase.Resolve, ResolveDamage]`
+- **DMG-2** Each unit assigns all its damage dice to one target in sight and range. Heavy vehicles may assign each
+  damage type to a different target. `[R 5.0.1, 5.0.2 · done · Assignment, Combat.DiceAgainst]`
+- **DMG-3** A unit needs sight of its target, its own or an ally's (*spotting*). Default sight is 2. Sight and range
+  are separate stats. `[R 5.1 · done · Visibility]`
+- **DMG-4** Camouflaged units can only be targeted if an enemy is adjacent, or if a Spots-Camo unit (up to 4 hexes)
+  or a Recon Plane sees them. `[R 5.1 · done (no planes) · Combat.IsSpotted]`
+- **DMG-5** Smoke (commanders) blocks sight through and out of the smoked hex, except to adjacent hexes.
+  `[R 5.1 · todo]`
+- **DMG-6** All damage is simultaneous: a destroyed unit still deals its damage that phase. `[R 5.0.3 · done · DamagePhase.Resolve]`
+
+### Line of sight
+
+- **LOS-1** Draw a line from hex centre to hex centre. It is blocked when it fully crosses two building lines: you can
+  see into a building but not out the other side. `[R 5.6.1, Owner · done · LineOfSight.IsBlockedByBuildings]`
+- **LOS-2** Touching a building, at a corner or along an outer edge, crosses nothing. Running along the inner edge of
+  a multi-hex building counts as inside it. Entering through a corner and leaving through the far side is blocked.
+  `[Owner · done · HexGeometry.Trace]`
+- **LOS-3** When firing out of a building, the first line of the unit's own building is ignored. `[R 5.6.1 · done]`
+- **LOS-4** Indirect attacks ignore buildings and smoke but still need spotting. A unit threatens hexes behind
+  buildings if any of its dice is indirect. `[R 5.3 · done · Attacks.InRangeFrom]`
+
+### Damage types and the die
+
+- **DIE-1** The white die has six faces: SpentSpeed and Flame (red), AI, AP, Speed (black), HE (green).
+  `[R 5.3, 5.4 · done · DamageDie]`
+- **DIE-2** HE is rolled by the attacker before defense: red = 0, black = 1, green = 2 damage. `[R 5.3 · done (data)]`
+- **DIE-3** A defense die succeeds on black or green and blocks 1 damage. An HE crit needs 2 successes.
+  `[R 5.4 · done (data)]`
+- **DIE-4** Flame is guaranteed: defense dice cannot reduce it, but it still triggers cover. Heavy vehicles are
+  immune to it. `[R 5.2 · done (matrix)]`
+
+### Defense
+
+- **DFN-1** Resistance Defense Matrix: one defense die per successful damage die of a resisted type. For HE, one per
+  hit or crit result, not per point.
+
+  | Target \ damage | AI | AP | HE | Flame |
+  |---|---|---|---|---|
+  | Infantry | – | resist | – | – |
+  | Light Vehicle | resist | – | resist | – |
+  | Heavy Vehicle | immune | Frontal Armor | resist | immune |
+  | Emplacement | resist | resist | – | – |
+  | Building | immune | immune | – | – |
+
+  `[R 5.5 · done · DefenseMatrix]`
+- **DFN-2** Static defenses roll a fixed number of dice once triggered, however much damage was assigned. All defense
+  dice, resistance and static, are rolled together and may block damage from any source except Flame.
+  HE dice are rolled first, then all defense dice together. Rolls are real (operating system randomness) and happen
+  only after both teams have committed their targets; logs store every roll as letters (S F I A P H) so a game
+  replays exactly; `Combat.Odds` gives the exact damage distribution (the combat calculator).
+  `[R 5.4, 5.6 · done · Combat.PoolAgainst, Combat.Roll, Combat.Odds]`
+- **DFN-3** Infantry benefit from only one cover source: building (3 dice; destroyed building 1), cover line or
+  sandbags (light 1, heavy 2), or a commander ability. Take the best. `[R 5.6 · done (pieces) · LineOfSight.LineCover, BuildingCoverDice]`
+- **DFN-4** A cover line triggers if at least one attack line touches it, even barely, on the target hex's own sides.
+  `[R 5.6.2 · done · LineOfSight.LineCover]`
+- **DFN-5** Building cover does not apply against an attacker in the same building, or from the same hex in an
+  Assault. Bunkers and the Cathedral give 3 dice like a standard building. `[R 10.2, Owner · done · BuildingCoverDice]`
+- **DFN-6** Frontal Armor: a heavy vehicle hit by AP from inside its frontal arc rolls 2 static dice (not more, however
+  much AP). It does not trigger from its own hex (Assault). `[R 5.7 · done · FiringArc.FrontalArmorApplies]`
+- **DFN-7** Defense upgrades and black-shield bonuses add 1 static die each Damage Phase. They stack with cover and
+  Frontal Armor. `[R 5.6, Owner · done · UnitStats.DefenseDice]`
+- **DFN-8** HE Splash hits the target hex and every adjacent hex, including friendly units, defenses and buildings.
+  It is rolled once and applied to each. It does not trigger non-building cover. Friendly splash does not trigger
+  building cover for allies. Vehicles keep their matrix resistance. A splash unit may target a unit or any hex it
+  sees in range and arc. VP only when the enemy kills: a unit destroyed only by its own side's splash scores no VP.
+  `[R 5.3.1 · done (units; damage to buildings and battlefield defenses is todo) · Combat.SplashVictims, DamagePhase]`
+- **DFN-9** Ice tiles: when damage is assigned to a unit on ice, it rolls the Ice Matrix dice for the highest-rated
+  type assigned. Any red result destroys it (the attacker gets VP, the owner gets XP). If HE Splash covers several ice
+  hexes, each unit rolls on its own. `[R 10.4 · partial (matrix only) · DefenseMatrix.IceCheckDice]`
+
+### Destruction, XP and VP
+
+- **XP-1** Each player gains 1 XP in step 2 of every Damage Phase. They gain 1 bonus XP for each different enemy unit
+  they assign relevant damage to (damage that could hurt it). Commander abilities never give XP.
+  `[R 7.5, Owner · done · DamagePhase.Resolve]`
+- **XP-2** Each destroyed enemy unit gives its destroyers' team 1 VP, unless it has Heroic Sacrifice. The owner of each
+  destroyed unit gains 1 XP (not for units lost to Overwatch). `[R 5.0.3, 7.5, Owner · done · DamagePhase.Resolve]`
+- **XP-3** XP is per player; VP are shared by the team. XP buys XP upgrades and commander tiers. `[R 7.5 · done (economy) · Economy.Experience]`
+
+---
+
+## 6. Assault
+
+- **ASL-1** A unit Assaults by making a normal move onto an adjacent hex held by an enemy. It may also Assault an
+  empty hex with built barbed wire or tank traps that stop its type, unless that hex is a flag its team holds. Only
+  one unit may assault a hex. The move ends there, and the assaulter spends no more CP that round.
+  `[R 6.0, Owner · done · Movement.CanAssault]`
+- **ASL-2** The assaulter attacks from the assaulted hex and can be targeted. It may attack something other than the
+  unit it assaulted. Units that cannot attack at range 1 (mortars, snipers) cannot attack their Assault opponent.
+  `[R 6.0 · done · Combat.DiceAgainst]`
+- **ASL-3** Assaulting Infantry get no cover from the hex. Other attacks against assaulted Infantry still trigger
+  cover. Frontal Armor and cover do not trigger between units on the same hex. A heavy vehicle may rotate as part of
+  the assault move. `[R 6.0 · partial]`
+- **ASL-4** An active Assault prevents neutralizing that flag. A hex under Assault cannot get new battlefield defenses.
+  `[R 6.0 · todo]`
+- **ASL-5** Resolution (Damage step 5):
+  - The target left or was destroyed (or the defense is gone): the assaulter takes the hex.
+  - The target is still there: the assault failed, and the assaulter retreats to the nearest empty hex towards a
+    Retreat Point. Vehicles retreat too.
+  - The assaulter was destroyed: it is removed.
+
+  `[R 6.0 · done/user · Movement.ResolveAssault]`
+- **ASL-6** The tool takes the hex automatically at End round when the target is gone. A failed Assault stays pending
+  until the player presses "Failed: retreat…" and picks the hex, because the tool cannot tell a failed Assault from an
+  unresolved one. `[Owner · user]`
+
+---
+
+## 7. Supply Phase
+
+- **SUP-1** Step 1, neutralize and capture. Any unit except Pinned or Retreating Infantry neutralizes an enemy flag it
+  stands on. Infantry (not Pinned, Retreating or carried), Emplacements, and vehicles with Capture (even when carrying
+  Infantry, or switched to capturing: FAC-9) capture flags. A unit does not need to stay on a flag to keep it. Neutralizing also happens in Damage
+  step 2. The table companion still sets flags by hand. `[R 7.1 · done · Flags.Neutralize, Flags.Capture]`
+- **SUP-2** Income for each player = 1 Manpower + 1 Fuel + 1 Munitions, plus the team's flags. VP income comes only from
+  Victory flags. `[R 2.2, 7.1 · done · Game.Income]`
+- **SUP-3** Step 2: each player adds their income to their stockpile. Stockpiles have no cap. The tool allows negative
+  stockpiles (P-1). `[R 7.2, Owner · done · Game.EndRound]`
+- **SUP-4** Step 3: check the game end (FLOW-5). `[R 7.3 · done · Game.CollectSupply]`
+- **SUP-5** Step 4: purchases. Teams alternate one purchase at a time in turn order; a team that passes buys nothing
+  more this round. Teammates buy simultaneously.
+  `[R 7.4 · done (matches with the computer; any order in the table companion) · Ai.MatchFlow, EndPurchases]`
+- **SUP-6** Units: pay the cost and place the unit on an empty Spawn Area hex. Infantry may also go into an empty own
+  transport there, or next to a spawn point (Slow for their first round). Units must be from the player's faction
+  and of an unlocked tier. At most 3 of each Tier 1/2 vehicle and 2 of each Tier 3 vehicle in play at a time;
+  Infantry and Emplacements are unlimited; some units have their own limit. `[R 7.4, Owner · done · Purchasing.VehicleLimit, Purchasing.Spawn]`
+- **SUP-7** Starting units: each player places three Tier 1 Infantry for free before round 1. Use two each when a
+  2 vs 2 is played on a map smaller than recommended. `[R 2.4, Owner · done · Economy.FreeSpawns]`
+- **SUP-8** Upgrades: pay XP or Munitions; each upgrade once per unit (twice if printed twice); units may be upgraded
+  anywhere and in the purchase step they spawn. `[R 7.4 · done · Purchasing.BuyUpgrade]`
+- **SUP-9** Tier Buildings: pay the cost; Tier 2 before Tier 3. `[R 7.4 · done · Purchasing.BuildNextTier]`
+- **SUP-10** Step 5, cleanup: remove retreat dice from units that finished retreating, then all pin dice.
+  `[R 7.6 · partial (all cleared at End round) · Game.EndRound]`
+- **SUP-11** Reinforce: damaged Infantry heal 1 for each source, and sources stack:
+  - standing in its own Spawn Area (starting locations);
+  - each adjacent allied unit with Reinforce (heal);
+  - a Reinforce transport it rides in.
+
+  A unit never reinforces itself, Retreating units are not reinforced, and nothing heals past full health.
+  `[R 7.6, Owner · done · Supply.ReinforceAndRepair]`
+- **SUP-12** Repair: each wrench repairs one adjacent allied vehicle or emplacement by 1, not the transport the
+  repairer rides in. The tool gives each wrench to the most damaged target; correct by hand if the player wants
+  otherwise. `[R 7.6, Owner · done · Supply.ReinforceAndRepair]`
+- **SUP-13** Healing never crosses a red line. `[R 4.1 · done]`
+
+---
+
+## 8. Commanders and expansions (not modelled)
+
+- **CMD-1** Each player draws 3 commanders of their faction and may pick one at any time; they cannot switch later.
+  Tournament play: draw 4, ban 1 of the opponent's. `[R 8.2 · todo]`
+- **CMD-2** Commander tiers unlock left to right by spending XP; some need a Tier Building. After tier 4, 2 XP may be
+  traded for 1 Manpower, Fuel or Munitions at any time. `[R 8.0 · todo]`
+- **CMD-3** Commander abilities affect only the player's own units, except repair, reinforce, retreat and sight.
+  Damage abilities need no vision, give no XP, and do not trigger non-building cover or Frontal Armor. The card wins
+  over the rules. Until commanders are modelled, apply their effects with the sandbox (P-1).
+  `[R 8.1 · user · Viewer "Adjust (sandbox)"]`
+- **CMD-4** Lost Brigades, variants (RTS, Purist, Sturdier Buildings, Advancing Spawn) and Terrain Packs 1–4 are not
+  modelled. `[R 9–12 · todo]`
+
+---
+
+## Confirmed rulings (owner)
+
+These settle questions the rulebook leaves open. They are folded into the rules above.
+
+1. Cover belongs to one hex side. Red lines affect both hexes.
+2. Only Infantry enter buildings, including destroyed ones.
+3. Sight is blocked by two building lines; touching a building does not block.
+4. Bunkers and the Cathedral give 3 cover dice.
+5. Multi-hex building: one building for sight and cover (no cover against an attacker inside it), separate health per hex.
+6. Footbridges are hexes with a permanent tank trap.
+7. Sandbags always cover two adjacent sides.
+8. A black shield bonus is a built-in defense die; it stacks with Frontal Armor.
+9. Transports: TRN-1 to TRN-5.
+10. Tier costs are the same for every faction.
+11. British emplacements are built next to a wrench unit. OKW converts a truck into each tier building, which is an emplacement.
+12. Command Tiger: 1 AI + 3 AP, all turreted. Centaur AA XP upgrade: +2 AI. Flak Gun: 4 Munitions each, buy as many
+    as you can pay for.
+13. Forced-out passengers: the player picks the hex.
+14. End round clears Retreating. A failed Assault waits for the player. If in doubt, let the user resolve.
+15. Map transcriptions are best-effort; the owner fixes details by hand.
+16. Across the Don starting stockpile: 6 Manpower, 6 Fuel, 6 Munitions.
+17. Supply Phase: Infantry heal in the starting locations or next to a unit with heal; vehicles heal next to a unit
+    with a wrench.
+18. XP: 1 per round, plus 1 per enemy unit fired at; losing a unit gives its owner 1 XP. Killing a unit gives 1 VP.
+19. A normal game is played to 21 VP.
+20. Vehicle limits as in the rulebook: 2 of each Tier 3 vehicle, 3 of each Tier 2 vehicle. Infantry are unlimited.
+21. Units destroyed by Overwatch give their owner no XP; units with Heroic Sacrifice give no VP.
+22. Assault matters: it stops the defender neutralizing the flag in the Damage Phase, and a won Assault takes the hex
+    (and captures it) in the same round.
+23. VP only when the enemy kills: a unit destroyed only by its own side's HE Splash gives no VP.
+
+## Open questions
+
+- None at the moment.
+
+## Glossary
+
+- **Assault**: moving onto an enemy-held hex (or a blocking defense) and contesting it until the Damage Phase.
+- **Firing Arc**: the hexes a unit with a facing can fire into (ARC-2).
+- **Relevant damage**: damage that could hurt the target, i.e. not a type it is immune to.
+- **Retreat Point**: RET-1.
+- **Set up / packed up**: a Weapon Team (or SetsUp unit) that can fire / can move; packed up is the No Fire status.
+- **Slowed**: temporary Slow for a unit's first round after spawning next to a spawn point.
+- **Spotting**: allies share sight; a unit may attack what any ally sees.
+- **Speed Die**: a free action each round, used before CP.

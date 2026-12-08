@@ -1,0 +1,528 @@
+using CohBoardGame.Ai;
+using CohBoardGame.Model;
+using CohBoardGame.Model.Content;
+using CohBoardGame.Model.Hexes;
+using CohBoardGame.Model.Log;
+using CohBoardGame.Model.Map;
+using CohBoardGame.Model.Rules;
+using CohBoardGame.Model.State;
+using CohBoardGame.Model.Units;
+
+namespace CohBoardGame.Viewer.Board;
+
+public enum Tool
+{
+    /// <summary>Select units and move them by the rules (CP, terrain, assaults, transports).</summary>
+    Select,
+    /// <summary>Place a new unit for the chosen team.</summary>
+    Add,
+    /// <summary>Move a unit anywhere for free, to copy the physical board.</summary>
+    Reposition,
+    BarbedWire,
+    TankTrap,
+    Sandbags,
+    Flag,
+    Remove,
+}
+
+public enum SightOverlay
+{
+    None,
+    Team1,
+    Team2,
+    Both,
+}
+
+/// <summary>
+/// Everything the viewer shows and does on top of the model: the game, the active tool and the derived overlays
+/// (sight, movement and attack range). The page only renders this.
+/// <para>
+/// It is a semi-sandbox: normal actions follow the rules, but units can be repositioned freely and their stats
+/// adjusted by hand, for effects the model does not know yet (e.g. commander abilities).
+/// </para>
+/// <para>
+/// Every change goes through <see cref="History"/> as a logged <see cref="GameAction"/>, so the game can be stepped
+/// back and forth, saved and replayed.
+/// </para>
+/// </summary>
+public sealed partial class BoardSession
+{
+    private TeamId _addTeam;
+
+    /// <param name="aiTeams">Teams the computer plays (none: a table companion game).</param>
+    /// <param name="operationsDeck">Against the computer: each round's turns come from the Operations Deck (else 4).</param>
+    public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true)
+        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck)
+    {
+    }
+
+    /// <param name="message">Shown first, e.g. how loading a saved game went.</param>
+    /// <param name="aiTeams">Teams the computer plays (none: a table companion game).</param>
+    /// <param name="operationsDeck">For a new match against the computer (a saved one already says).</param>
+    public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true)
+    {
+        History = history;
+        Setup = history.Setup;
+        Layout = BoardLayout.For(Setup.Map);
+        _addTeam = Setup.Team1.Team;
+        PlaceProfile = Setup.Team1.Faction.Units[0];
+        Message = message;
+        StartFlow(aiTeams, operationsDeck);
+        Refresh();
+    }
+
+    /// <summary>The game and its log. The board shown is <see cref="GameHistory.Game"/> at the log's position.</summary>
+    public GameHistory History { get; }
+    public GameSetup Setup { get; }
+    public Game Game => History.Game;
+    public GameState State => Game.State;
+
+    /// <summary>Add unit by the rules (paid, Spawn Area, unlocked tiers) or place it freely to match the table.</summary>
+    public bool BuyMode { get; set; } = true;
+
+    /// <summary>Where the unit being bought may spawn (highlighted while adding in Buy mode).</summary>
+    public IReadOnlySet<HexCoord> SpawnTargets { get; private set; } = new HashSet<HexCoord>();
+    public BoardLayout Layout { get; }
+    public Tool Tool { get; set; } = Tool.Select;
+    public SightOverlay Sight { get; set; } = SightOverlay.Both;
+
+    public TeamId Team1 => Setup.Team1.Team;
+    public TeamId Team2 => Setup.Team2.Team;
+
+    /// <summary>The team the Add tool places units for; switching team picks one of its faction's units.</summary>
+    public TeamId AddTeam
+    {
+        get => _addTeam;
+        set
+        {
+            _addTeam = value;
+            if (!Setup[value].Faction.Units.Contains(PlaceProfile))
+                PlaceProfile = Setup[value].Faction.Units[0];
+        }
+    }
+
+    /// <summary>The unit the Add tool places.</summary>
+    public UnitProfile PlaceProfile { get; set; }
+
+    public Unit? Selected { get; private set; }
+    public MovementRange? Range { get; private set; }
+    public IReadOnlySet<HexCoord> Threat { get; private set; } = new HashSet<HexCoord>();
+    public IReadOnlySet<HexCoord> SeenByTeam1 { get; private set; } = new HashSet<HexCoord>();
+    public IReadOnlySet<HexCoord> SeenByTeam2 { get; private set; } = new HashSet<HexCoord>();
+    public string? Message { get; private set; }
+
+    /// <summary>A unit that must be moved before an action completes (forced out of a vehicle, failed Assault); the player taps a hex.</summary>
+    public sealed record PendingPick(Unit Unit, IReadOnlySet<HexCoord> Hexes, Action<HexCoord> Complete);
+
+    public PendingPick? Unloading { get; private set; }
+
+    /// <summary>The last hex tapped, whose details the page shows (touch screens have no hover).</summary>
+    public HexCoord? Inspected { get; private set; }
+
+    public string TeamName(TeamId team) => Setup[team].Faction.Name;
+
+    public string Describe(Unit unit) => $"{unit.Profile.Name} ({TeamName(unit.Team)})";
+
+    public ResourceAmounts Income(TeamId team) => Game.Income(team);
+
+    public Economy EconomyOf(TeamId team) => Game.EconomyOf(team);
+
+    public void Click(HexCoord hex)
+    {
+        Message = null;
+        Inspected = hex;
+        if (Unloading is { } pending)
+        {
+            if (!State.TryGetUnit(pending.Unit.Id, out _))
+            {
+                Unloading = null; // the unit is gone; nothing to finish
+            }
+            else if (pending.Hexes.Contains(hex))
+            {
+                Unloading = null;
+                Try(() => pending.Complete(hex));
+                return;
+            }
+            else
+            {
+                Message = $"Tap a highlighted hex for the {pending.Unit.Profile.Name}, or Cancel.";
+                return;
+            }
+        }
+        if (IsHumanStep(Ai.MatchStep.Damage) && History.AtEnd && Tool == Tool.Select)
+        {
+            DamageClick(hex);
+            Refresh();
+            return;
+        }
+        switch (Tool)
+        {
+            case Tool.Select: SelectOrMove(hex); break;
+            case Tool.Add: if (BuyMode) BuyUnit(hex); else AddUnit(hex, Setup[AddTeam]); break;
+            case Tool.Reposition: RepositionOrSelect(hex); break;
+            case Tool.BarbedWire: Do(new SetBarbedWire(hex, !State.HexAt(hex).BarbedWire)); break;
+            case Tool.TankTrap: Do(new SetTankTrap(hex, !State.HexAt(hex).TankTrap)); break;
+            case Tool.Sandbags: Do(new SetSandbags(hex, NextSandbags(State.HexAt(hex).Sandbags))); break;
+            case Tool.Flag: CycleFlag(hex); break;
+            case Tool.Remove: RemoveAt(hex); break;
+        }
+        Refresh();
+    }
+
+    /// <summary>
+    /// Ends the round: both teams collect income, unplaced starting infantry are lost, and every unit gets its CP and
+    /// Speed Dice back (hand-given extra actions end). Buy at the end of a round, before pressing this.
+    /// </summary>
+    public void EndRound()
+    {
+        Unloading = null;
+        Do(new EndRound(), select: false);
+    }
+
+    /// <summary>Wipes the board (logged, so it can be stepped back).</summary>
+    public void Restart()
+    {
+        Selected = null;
+        Unloading = null;
+        Inspected = null;
+        Do(new RestartGame(), select: false);
+    }
+
+    // ------------------------------------------------------------------ the log
+
+    public IReadOnlyList<LoggedAction> Log => History.Log;
+
+    /// <summary>Shows the board after the first <paramref name="position"/> actions; a new action then discards the later ones.</summary>
+    public void Seek(int position)
+    {
+        History.Seek(position);
+        Unloading = null;
+        Message = null;
+        Refresh();
+    }
+
+    public string SaveFileName() =>
+        $"coh-{Setup.Map.Id}-{Setup.Team1.Faction.Name}-vs-{Setup.Team2.Faction.Name}-round{Game.Round}-{DateTime.Now:yyyyMMdd-HHmm}.json"
+            .ToLowerInvariant().Replace(' ', '-');
+
+    /// <summary>
+    /// Applies and logs an action; its log line becomes the message, and the unit it made or moved is selected.
+    /// Returns false (with the reason as the message) if the rules or the board do not allow it.
+    /// </summary>
+    private bool Do(GameAction action, bool select = true)
+    {
+        if (Flow is { } flow && (Human is { } human ? flow.WhyNot(action, human)
+                : MatchFlow.IsSandbox(action) ? null
+                : "The computer plays both sides; Sandbox tools change the board by hand.") is { } why)
+        {
+            Message = why;
+            Refresh();
+            return false;
+        }
+        try
+        {
+            PersonActed();
+            var outcome = History.Do(action);
+            Message = outcome.Text;
+            if (select && outcome.Unit is { } id && State.TryGetUnit(id, out var unit))
+                Selected = unit;
+            return true;
+        }
+        catch (InvalidOperationException e)
+        {
+            Message = e.Message;
+            return false;
+        }
+        finally
+        {
+            Refresh();
+        }
+    }
+
+    // ------------------------------------------------------------------ economy
+
+    public void BuildNextTier(TeamId team)
+    {
+        if (Purchasing.NextBuilding(Game, team) is { } next)
+            Build(team, next);
+    }
+
+    /// <summary>
+    /// Builds a Tier Building. OKW converts a supply truck: the selected one, or its only one.
+    /// </summary>
+    public void Build(TeamId team, TierBuilding building) => Try(() =>
+    {
+        UnitId? truck = null;
+        if (building.Emplacement is not null)
+        {
+            var trucks = State.Units.Where(u => u.Team == team && u.Hex is not null && u.Stats.Has(UnitTraits.ConvertsIntoTierBuilding)).ToList();
+            truck = Selected is { } s && trucks.Any(t => t.Id == s.Id) ? s.Id
+                : trucks.Count == 1 ? trucks[0].Id
+                : throw new InvalidOperationException(trucks.Count == 0
+                    ? $"Buy an SWS Supply Truck and drive it where the {building.Name} should stand."
+                    : $"Select the supply truck to convert into the {building.Name}.");
+        }
+        void Complete(HexCoord? unloadTo)
+        {
+            if (Do(new BuildTier(team, building.Tier, truck, unloadTo), select: false) && truck is not null)
+                Selected = null;
+        }
+
+        if (truck is { } id && State.PassengerOf(id) is { } passenger)
+            AskWhereToUnload(passenger, hex => Complete(hex));
+        else
+            Complete(null);
+    });
+
+    /// <summary>Waits for the player to tap where a forced-out passenger goes, then finishes the action.</summary>
+    private void AskWhereToUnload(Unit passenger, Action<HexCoord> complete)
+    {
+        var hexes = Purchasing.UnloadHexes(State, passenger);
+        if (hexes.Count == 0)
+            throw new InvalidOperationException($"There is no room for the {passenger.Profile.Name} to get out.");
+        Unloading = new PendingPick(passenger, hexes, complete);
+        Message = $"The {passenger.Profile.Name} must get out and retreat: tap a highlighted hex (towards a Retreat Point).";
+    }
+
+    // ------------------------------------------------------------------ assaults
+
+    /// <summary>The selected assaulter takes the hex (its target is gone).</summary>
+    public void TakeAssaultedHex()
+    {
+        if (Selected is { } unit)
+            Do(new ResolveAssault(unit.Id));
+    }
+
+    /// <summary>The selected assaulter failed: the player taps where it retreats to.</summary>
+    public void RetreatFromAssault()
+    {
+        if (Selected is not { } unit)
+            return;
+        Try(() =>
+        {
+            var hexes = Retreat.Destinations(State, unit);
+            if (hexes.Count == 0)
+                throw new InvalidOperationException($"There is no room for the {unit.Profile.Name} to retreat.");
+            Unloading = new PendingPick(unit, hexes, hex => Do(new ResolveAssault(unit.Id, hex)));
+            Message = $"The assault failed: tap where the {unit.Profile.Name} retreats to (towards a Retreat Point).";
+        });
+    }
+
+    public void CancelUnload()
+    {
+        Unloading = null;
+        Message = "Cancelled.";
+        Refresh();
+    }
+
+    public void AdjustStockpile(TeamId team, ResourceType type, int delta) => Do(new AdjustStockpile(team, type, delta), select: false);
+
+    public void AdjustExperience(TeamId team, int delta) => Do(new AdjustExperience(team, delta), select: false);
+
+    /// <summary>Sandbox: set the built tier without paying.</summary>
+    public void AdjustTier(TeamId team, int delta)
+    {
+        var tier = Math.Clamp(EconomyOf(team).Tier + delta, 1, Setup[team].Faction.Buildings.Count);
+        if (tier != EconomyOf(team).Tier)
+            Do(new SetTier(team, tier), select: false);
+    }
+
+    private void BuyUnit(HexCoord hex)
+    {
+        // An emplacement is built by the selected unit if it can; otherwise by any able neighbour.
+        var builder = PlaceProfile.Type == UnitType.Emplacement
+            ? Purchasing.BuildersFor(Game, AddTeam, PlaceProfile, hex).OrderBy(b => b.Id == Selected?.Id ? 0 : 1).FirstOrDefault()
+            : null;
+        Do(new BuyUnit(AddTeam, PlaceProfile.Name, hex, Sandbox.StartFacing(AddTeam, PlaceProfile), builder?.Id));
+    }
+
+    private void Try(Action action)
+    {
+        try
+        {
+            action();
+        }
+        catch (InvalidOperationException e)
+        {
+            Message = e.Message;
+        }
+        Refresh();
+    }
+
+    public void Select(UnitId id)
+    {
+        Selected = State.TryGetUnit(id, out var unit) ? unit : null;
+        Refresh();
+    }
+
+    /// <summary>Units on a hex, including a passenger inside a transport there.</summary>
+    public List<Unit> UnitsAt(HexCoord hex)
+    {
+        var units = new List<Unit>();
+        foreach (var unit in State.UnitsOn(hex))
+        {
+            units.Add(unit);
+            if (State.PassengerOf(unit.Id) is { } passenger)
+                units.Add(passenger);
+        }
+        return units;
+    }
+
+    // ------------------------------------------------------------------ rule-following actions
+
+    private void SelectOrMove(HexCoord hex)
+    {
+        if (Selected is { } unit && Range is not null && Range.CanReach(hex) && Range.CostTo(hex) > 0)
+        {
+            Do(new MoveUnit(unit.Id, hex));
+            return;
+        }
+        SelectNext(hex);
+    }
+
+    /// <summary>Tapping the same hex again cycles through the units there, including a passenger.</summary>
+    private void SelectNext(HexCoord hex)
+    {
+        var here = UnitsAt(hex);
+        var index = Selected is { } current ? here.FindIndex(u => u.Id == current.Id) : -1;
+        Selected = here.Count == 0 ? null : here[(index + 1) % here.Count];
+    }
+
+    /// <summary>Buys an upgrade for the selected unit, paying its team's XP or Munitions.</summary>
+    public void Purchase(int slot, int option)
+    {
+        if (Selected is not { } unit || unit.HasPurchased(slot))
+            return;
+        Try(() =>
+        {
+            void Complete(HexCoord? unloadTo) => Do(new BuyUpgrade(unit.Id, slot, option, unloadTo));
+
+            if (Purchasing.PassengerDisplacedBy(Game, unit.Id, slot, option) is { } passenger)
+                AskWhereToUnload(passenger, hex => Complete(hex));
+            else
+                Complete(null);
+        });
+    }
+
+    public void SetUp(HexDirection facing) => Act(unit => new SetUpUnit(unit.Id, facing));
+
+    /// <summary>The selected wrench unit builds a defense on its hex for 1 action (sandbags face <paramref name="facing"/>).</summary>
+    public void BuildDefense(DefenseKind kind, HexDirection? facing = null) =>
+        Act(unit => new BuildDefenses(unit.Id, [new DefensePiece(kind, facing)]));
+
+    /// <summary>The selected fire/capture vehicle (e.g. T-70) switches mode for 1 action.</summary>
+    public void ToggleCaptureMode() => Act(unit => new ToggleCaptureMode(unit.Id));
+
+    public void PackUp() => Act(unit => new PackUpUnit(unit.Id));
+
+    public void Rotate(int ticks) => Act(unit => new RotateUnit(unit.Id, ticks));
+
+    // ------------------------------------------------------------------ setting up the board
+
+    private void AddUnit(HexCoord hex, TeamSetup team) => Do(new PlaceUnit(team.Team, PlaceProfile.Name, hex));
+
+    /// <summary>
+    /// Tap a unit to pick it, then tap an empty hex (or an own empty transport, for infantry) to put it there
+    /// without spending anything. Tapping another unit picks that one instead.
+    /// </summary>
+    private void RepositionOrSelect(HexCoord hex)
+    {
+        if (Selected is not { } unit || State.LocationOf(unit) == hex)
+        {
+            SelectNext(hex);
+            return;
+        }
+        var intoTransport = unit.Type == UnitType.Infantry && Sandbox.OwnEmptyTransport(State, hex, unit.Owner) is not null;
+        if (!intoTransport && State.UnitsOn(hex).Any())
+        {
+            SelectNext(hex);
+            return;
+        }
+        Do(new RepositionUnit(unit.Id, hex));
+    }
+
+    private void CycleFlag(HexCoord hex)
+    {
+        var current = State.FlagAt(hex);
+        Do(new SetFlag(hex, current == Team1 ? Team2 : current == Team2 ? null : Team1), select: false);
+    }
+
+    private void RemoveAt(HexCoord hex)
+    {
+        var units = UnitsAt(hex); // a passenger is listed last, so it is removed before its transport
+        if (units.Count > 0)
+            Do(new RemoveUnit(units[^1].Id), select: false);
+        else if (State.HexAt(hex).HasBattlefieldDefenses)
+            Do(new ClearDefenses(hex), select: false);
+        else
+            Message = "Nothing to remove there.";
+    }
+
+    /// <summary>Each tap turns the sandbag token one side further; after all six orientations it is removed.</summary>
+    private static HexDirection? NextSandbags(HexDirectionSet current)
+    {
+        if (current == HexDirectionSet.None)
+            return HexDirection.East;
+        foreach (var side in HexDirections.All)
+        {
+            if (current == Defenses.SandbagSides(side))
+                return side == HexDirection.SouthEast ? null : side.Rotate(1);
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------ sandbox adjustments
+
+    /// <summary>Damage or heal the selected unit. Healing past full health raises its maximum.</summary>
+    public void AdjustHealth(int delta) => Act(u => new AdjustHealth(u.Id, delta));
+
+    /// <summary>Give or take actions this round (e.g. a commander's extra movement). Resets at End round.</summary>
+    public void AdjustActions(int delta)
+    {
+        if (Selected is { } u && (delta > 0 || CommandPoints.Available(u) > 0))
+            Do(new AdjustActions(u.Id, delta));
+    }
+
+    public void AdjustSight(int delta) => Act(u => new AdjustSight(u.Id, delta));
+
+    public void AdjustRange(int delta) => Act(u => new AdjustRange(u.Id, delta));
+
+    public void AddAttack(DamageType type) => Act(u => new AddAttack(u.Id, type));
+
+    public void RemoveAttack() => Act(u => new RemoveAttack(u.Id));
+
+    public void ToggleStatus(UnitStatus status) => Act(u => new SetStatus(u.Id, status, !u.Has(status)));
+
+    /// <summary>Back to the stats its Building Board and bought upgrades give.</summary>
+    public void ResetStats() => Act(u => new ResetStats(u.Id));
+
+    /// <summary>An action for the selected unit.</summary>
+    private void Act(Func<Unit, GameAction> action)
+    {
+        if (Selected is { } unit)
+            Do(action(unit));
+    }
+
+    /// <summary>Recomputes overlays after the page changed a setting (tool, team, unit to place).</summary>
+    public void Refresh()
+    {
+        Selected = Selected is { } s && State.TryGetUnit(s.Id, out var current) ? current : null;
+        Range = Selected is { } unit ? Movement.RangeOf(State, unit) : null;
+        Threat = Range is not null ? Attacks.ThreatRange(State, Range) : new HashSet<HexCoord>();
+        SeenByTeam1 = Visibility.SeenByTeam(State, Team1);
+        SeenByTeam2 = Visibility.SeenByTeam(State, Team2);
+        SpawnTargets = Tool == Tool.Add && BuyMode
+            ? Purchasing.SpawnHexes(Game, AddTeam, PlaceProfile)
+            : new HashSet<HexCoord>();
+        if (Flow is not null)
+        {
+            if (!IsHumanStep(Ai.MatchStep.Damage) || !History.AtEnd)
+            {
+                Aiming = null;
+                AimTargets = new HashSet<HexCoord>();
+            }
+            if (History.AtEnd)
+                FollowMatch();
+        }
+    }
+}

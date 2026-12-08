@@ -1,0 +1,612 @@
+namespace CohBoardGame.Ai;
+
+/// <summary>
+/// Where in the round a decision is made. <see cref="OurTurnsLeft"/> and <see cref="EnemyTurnsLeft"/> count the Maneuver
+/// turns still to come after the current moment: an enemy with no turns left cannot dodge, flank or move into range
+/// before the Damage Phase. With the Operations Deck the team that did not pick the Operation does not know how many
+/// turns there are: then the counts are what is left if there are more turns at all, and <see cref="OurMoreChance"/>
+/// and <see cref="EnemyMoreChance"/> how likely that is (1 when known).
+/// </summary>
+public readonly record struct TurnContext(int Turn, int OurTurnsLeft, int EnemyTurnsLeft, double OurMoreChance = 1, double EnemyMoreChance = 1)
+{
+    /// <summary>After the Maneuver Phase (final retreats, the Damage Phase): nobody moves any more.</summary>
+    public static TurnContext Settled { get; } = new(0, 0, 0);
+
+    /// <summary>Our turn <paramref name="turn"/> of <paramref name="turns"/>; the team going first plays each turn before the other.</summary>
+    public static TurnContext For(int turn, int turns, bool weGoFirst) =>
+        new(turn, turns - turn, weGoFirst ? turns - turn + 1 : turns - turn);
+
+    /// <summary>
+    /// Our turn <paramref name="turn"/> when the round has one of <paramref name="possible"/> turns, each listed number as
+    /// likely as the next (a number can be listed more than once); those below <paramref name="turn"/> are ruled out.
+    /// </summary>
+    public static TurnContext Guess(int turn, IReadOnlyList<int> possible, bool weGoFirst)
+    {
+        var left = possible.Where(t => t >= turn).Select(t => t - turn).ToList();
+        if (left.Count == 0)
+            return For(turn, turn, weGoFirst);
+        if (left.Distinct().Count() == 1)
+            return For(turn, turn + left[0], weGoFirst);
+        var ours = left.Where(l => l > 0).ToList();
+        var theirs = weGoFirst ? left.Select(l => l + 1).ToList() : ours;
+        return new(turn,
+            ours.Count == 0 ? 0 : (int)Math.Round(ours.Average(), MidpointRounding.AwayFromZero),
+            theirs.Count == 0 ? 0 : (int)Math.Round(theirs.Average(), MidpointRounding.AwayFromZero),
+            ours.Count / (double)left.Count,
+            theirs.Count / (double)left.Count);
+    }
+
+    /// <summary>
+    /// Our turn <paramref name="turn"/> this round, as far as <paramref name="team"/> knows the number of turns
+    /// (<see cref="Operations.TurnsKnownTo"/>: exactly if it picked the Operation, else the odds from the cards it has not seen).
+    /// </summary>
+    public static TurnContext Known(Game game, TeamId team, int turn)
+    {
+        var weGoFirst = team == game.FirstThisRound;
+        var possible = Operations.TurnsKnownTo(game, team);
+        return possible.Count == 0 ? For(turn, Operations.FirstGameTurns, weGoFirst) : Guess(turn, possible, weGoFirst);
+    }
+
+    /// <summary>Whether we may still get another turn after this one.</summary>
+    public bool OurMore => OurTurnsLeft > 0 && OurMoreChance > 0;
+}
+
+/// <summary>
+/// Where the enemy could place damage before the next Damage Phase: from where its units stand, and (if it has turns
+/// left) after moving. Enemy units do not move during our turn, so this is worked out once per turn. A team spends only
+/// 3 CP a turn, so only a few of the units that would have to move to reach a hex can actually come: the strongest
+/// <c>movers</c> per remaining turn count.
+/// </summary>
+public sealed class ThreatMap
+{
+    /// <summary>One enemy unit that can hit a hex: its expected damage against each unit type, and whether it must move first.</summary>
+    private sealed record Threat(double[] ByType, bool Here);
+
+    private static readonly int TypeCount = Enum.GetValues<UnitType>().Length;
+
+    private readonly Dictionary<HexCoord, List<Threat>> _threats = [];
+    private readonly HashSet<HexCoord> _spotted = [];
+    private double _afterMoving = 1;
+    private int _movers;
+
+    private ThreatMap()
+    {
+    }
+
+    public static ThreatMap Empty { get; } = new();
+
+    /// <summary>
+    /// The threat to <paramref name="team"/>'s units from every enemy unit. Hexes an enemy can hit only after moving
+    /// count <paramref name="afterMoving"/> as much as hexes it can hit from where it stands (it may not come); with no
+    /// turns left it cannot move at all, and each turn lets it spend at most 3 CP, which moves about
+    /// <paramref name="moversPerTurn"/> units into range. A passenger fires from wherever its transport drives.
+    /// Camouflaged units are only in danger where an enemy can get next to them or a Spots-Camo unit can see them.
+    /// </summary>
+    public static ThreatMap Against(GameState state, TeamId team, double afterMoving = 1, int enemyTurnsLeft = 4, double moversPerTurn = 1)
+    {
+        var map = new ThreatMap
+        {
+            _afterMoving = afterMoving,
+            _movers = (int)Math.Ceiling(Math.Max(0, moversPerTurn) * enemyTurnsLeft - 1e-9),
+        };
+        foreach (var enemy in state.Units.Where(u => u.Team != team && !u.Has(UnitStatus.Retreating)))
+        {
+            var moves = enemyTurnsLeft > 0 && enemy.Type.CanMove() ? Movement.RangeOf(state, Capped(enemy, enemyTurnsLeft)) : null;
+            var at = state.LocationOf(enemy);
+            map.MarkSpotting(enemy, at, moves);
+            if (enemy.Stats.Attacks.IsEmpty)
+                continue;
+            var here = Combat.CanAttack(enemy)
+                ? Attacks.InRangeFrom(state, enemy, at, Combat.ArcFacing(enemy)).ToHashSet()
+                : [];
+            var reach = moves is not null ? new HashSet<HexCoord>(Attacks.ThreatRange(state, moves)) : [];
+            if (enemyTurnsLeft > 0 && enemy.CarriedBy is { } carrier && Combat.CanAttack(enemy))
+            {
+                // Riding along: the transport's moves carry the passenger, which fires out from where it stops.
+                var drive = Movement.RangeOf(state, Capped(state[carrier], enemyTurnsLeft));
+                foreach (var stop in drive.Destinations.Keys)
+                    reach.UnionWith(Attacks.InRangeFrom(state, enemy, stop));
+            }
+            var byType = new double[TypeCount];
+            for (var t = 0; t < TypeCount; t++)
+                byType[t] = enemy.Stats.Attacks.Sum(d => UnitValues.DieAgainst(d.Type, (UnitType)t));
+            Threat? now = null, later = null;
+            foreach (var hex in reach.Concat(here).Distinct())
+            {
+                if (!map._threats.TryGetValue(hex, out var list))
+                    map._threats[hex] = list = [];
+                list.Add(here.Contains(hex) ? now ??= new Threat(byType, true) : later ??= new Threat(byType, false));
+            }
+        }
+        return map;
+    }
+
+    /// <summary>Hexes where the enemy could spot a camouflaged unit: next to where it can stand, or in a spotter's sight.</summary>
+    private void MarkSpotting(Unit enemy, HexCoord at, MovementRange? moves)
+    {
+        var stands = moves is null ? [at] : moves.Destinations.Keys.Append(at);
+        if (enemy.Stats.Has(UnitTraits.SpotsCamo))
+        {
+            var reach = enemy.Stats.Sight + (moves is null ? 0 : stands.Max(h => h.DistanceTo(at)));
+            _spotted.UnionWith(at.Within(reach));
+            return;
+        }
+        foreach (var hex in stands)
+        {
+            _spotted.Add(hex);
+            foreach (var d in HexDirections.All)
+                _spotted.Add(hex.Neighbor(d));
+        }
+    }
+
+    /// <summary>The unit with at most 3 CP per remaining turn (Speed Dice stay free).</summary>
+    private static Unit Capped(Unit unit, int turns) =>
+        unit with { CpSpent = Math.Max(unit.CpSpent, CommandPoints.Limit(unit) - ManeuverPlanner.CpPerTurn * turns) };
+
+    /// <summary>
+    /// Expected unprotected damage the enemy could put on this unit where it stands (none on a passenger, which cannot be
+    /// targeted, nor on a camouflaged unit no enemy can spot there): every unit already in range, plus the strongest of
+    /// those that would have to move, as many as the enemy's remaining CP can bring.
+    /// </summary>
+    public double DangerTo(GameState state, Unit unit)
+    {
+        if (unit.Hex is not { } hex || !_threats.TryGetValue(hex, out var list)
+            || (unit.Stats.Has(UnitTraits.Camouflage) && !_spotted.Contains(hex)))
+        {
+            return 0;
+        }
+        var type = (int)unit.Type;
+        var danger = 0.0;
+        List<double>? movers = null;
+        foreach (var threat in list)
+        {
+            if (threat.Here)
+                danger += threat.ByType[type];
+            else if (_movers > 0)
+                (movers ??= []).Add(threat.ByType[type]);
+        }
+        if (movers is not null)
+        {
+            movers.Sort();
+            for (var i = movers.Count - 1; i >= 0 && i >= movers.Count - _movers; i--)
+                danger += _afterMoving * movers[i];
+        }
+        return danger;
+    }
+}
+
+/// <summary>
+/// What the evaluator knows about the moment it judges: where the enemy can still hit, who still moves this round,
+/// and the enemy's sight (its units do not move during our turn).
+/// </summary>
+public sealed class EvalContext
+{
+    public EvalContext(Game game, TeamId me, TurnContext turn, AiWeights? w = null)
+    {
+        Turn = turn;
+        Threat = ThreatMap.Against(game.State, me, afterMoving: turn.EnemyTurnsLeft > 0 ? turn.EnemyMoreChance : 1,
+            enemyTurnsLeft: turn.EnemyTurnsLeft, moversPerTurn: (w ?? AiWeights.Default).ThreatMovers);
+        EnemySight = Visibility.SeenByTeam(game.State, game.Other(me));
+    }
+
+    public TurnContext Turn { get; }
+    public ThreatMap Threat { get; }
+    public IReadOnlySet<HexCoord> EnemySight { get; }
+}
+
+/// <summary>
+/// Scores a position for one team (higher is better), in resource points:
+/// <list type="bullet">
+/// <item>VP, unit value on the board (less once the game is about to end), unspent resources;</item>
+/// <item>the Damage Phase if it came now: machine guns pin first, then everything else; damage on enemy units that can
+/// still move away this round counts less (they may not stay to be shot);</item>
+/// <item>who holds each flag after this round's Supply Phase (neutralized unless assaulted or pinned, captured by
+/// survivors, taken by winning assaulters), the pull of other flags, wire and tank traps on our flags, machine guns
+/// covering flags;</item>
+/// <item>exposure of our units to what the enemy can still reach, cover, and actions we can still use this round.</item>
+/// </list>
+/// Every factor is weighted by <see cref="AiWeights"/>.
+/// </summary>
+public static class Evaluator
+{
+    /// <param name="breakdown">If given, receives each term of the score by name (for explaining a choice).</param>
+    public static double Score(Game game, TeamId me, AiWeights w, EvalContext? context = null, IDictionary<string, double>? breakdown = null)
+    {
+        w = w.ForGame(game);
+        var phase = w.Phase ?? GamePhase.Early;
+        var state = game.State;
+        var opp = game.Other(me);
+        var knowledge = MapKnowledge.For(state.Map);
+        var turn = context?.Turn ?? TurnContext.Settled;
+        var score = 0.0;
+        void Add(string term, double value)
+        {
+            score += value;
+            if (breakdown is not null)
+                breakdown[term] = breakdown.TryGetValue(term, out var sum) ? sum + value : value;
+        }
+
+        // Score and stockpiles; near the end resources lose their value and units count less (see AiWeights.AtPhase).
+        var material = w.Material;
+        Add("vp", w.VictoryPoint * (game.VictoryPoints(me) - game.VictoryPoints(opp)));
+        Add("stockpile", material * w.Stockpile * (StockValue(game.EconomyOf(me)) - StockValue(game.EconomyOf(opp))));
+        foreach (var unit in state.Units)
+        {
+            var value = material * UnitValues.Alive(unit, w.HealthShare);
+            Add("material", unit.Team == me ? value : -value);
+        }
+
+        // The Damage Phase, if it came now: machine guns pin first; pinned Infantry neither fire nor take flags.
+        var seenMe = Visibility.SeenByTeam(state, me);
+        var seenOpp = context?.EnemySight ?? Visibility.SeenByTeam(state, opp);
+        var mgMine = Targeting.Plan(state, me, w, seenMe, DamagePhase.IsPinningMachineGun, machineGunsPin: true);
+        var mgTheirs = Targeting.Plan(state, opp, w, seenOpp, DamagePhase.IsPinningMachineGun, machineGunsPin: true);
+        var pinned = DamagePhase.Pins(state, mgMine.Assignments.Concat(mgTheirs.Assignments));
+        bool Fires(Unit u) => !DamagePhase.IsPinningMachineGun(u) && !pinned.Contains(u.Id);
+        double EnemyStays(Unit u) =>
+            (CanStillMove(u, turn.EnemyTurnsLeft) ? 1 - w.Evasion * turn.EnemyMoreChance : 1)
+            * (u.Type == UnitType.Infantry && u.Hex is not null && !u.Has(UnitStatus.Assaulting) ? 1 - w.RetreatEvasion : 1);
+        double WeStay(Unit u) => CanStillMove(u, turn.OurTurnsLeft) ? 1 - w.OwnEvasion * turn.OurMoreChance : 1;
+        var mine = Targeting.Plan(state, me, w, seenMe, Fires, stays: EnemyStays);
+        var theirs = Targeting.Plan(state, opp, w, seenOpp, Fires, stays: WeStay);
+        Add("fire", w.ExpectedExchange * (mgMine.ExpectedValue + mine.ExpectedValue));
+        Add("fired at", -w.ExpectedExchange * w.LossAversion * (mgTheirs.ExpectedValue + theirs.ExpectedValue));
+
+        // Flags: what each is worth to each team (by its need), who holds them after this round, the Victory flag bonus
+        // as the end nears, the pull of flags still to take, and defenses on our flags.
+        var needMine = ResourceNeeds.Of(game, me, w);
+        var needTheirs = ResourceNeeds.Of(game, opp, w);
+        var kills = Combine(mgMine.KillChance, mine.KillChance, mgTheirs.KillChance, theirs.KillChance);
+        var (flags, victoryFlags) = ProjectedFlags(game, me, w, kills, pinned, needMine, needTheirs);
+        Add("flags", flags);
+        if (phase.Endgame > 0 && w.FlagMajority > 0)
+            Add("majority", w.FlagMajority * phase.Endgame * Game.VictoryFlagBonus * w.VictoryPoint * Math.Clamp(victoryFlags, -1, 1));
+        Add("pressure", w.FlagPressure * (Pressure(game, me, knowledge, w, needMine, needTheirs) - Pressure(game, opp, knowledge, w, needTheirs, needMine)));
+        Add("fortification", Fortification(game, me, knowledge, w, needMine) - Fortification(game, opp, knowledge, w, needTheirs));
+        Add("weapon cover", WeaponCover(game, me, w) - WeaponCover(game, opp, w));
+        if (w.Presence > 0)
+            Add("presence", w.Presence * Presence(game, me, knowledge, w, needMine, needTheirs));
+        if (w.Engagement > 0)
+            Add("engagement", w.Engagement * (Engagement(state, me, w) - Engagement(state, opp, w)));
+
+        // Our units: exposure, weapons covering the enemy, cover, and actions still to use this round.
+        var enemyHexes = state.Units.Where(u => u.Team == opp && u.Hex is not null).Select(u => u.Hex!.Value).ToList();
+        var spareActions = 0;
+        foreach (var unit in state.Units)
+        {
+            if (unit.Team != me)
+                continue;
+            if (CanStillMove(unit, turn.OurTurnsLeft))
+                spareActions += Math.Min(3, CommandPoints.Available(unit));
+            if (unit.Hex is not { } hex)
+            {
+                // A passenger cannot be targeted at all (better than any cover) while its transport lives; the
+                // transport's exposure counts it.
+                var from = state.LocationOf(unit);
+                if (unit.Type.BenefitsFromCover() && enemyHexes.Any(e => e.DistanceTo(from) <= 6))
+                    Add("cover", w.Cover * w.PassengerCover);
+                continue;
+            }
+            if (context is not null && unit.Health > 0)
+            {
+                var danger = context.Threat.DangerTo(state, unit);
+                if (danger > 0)
+                {
+                    // In the endgame a lost unit is above all a VP for the enemy.
+                    var stake = material * AtStake(state, unit, w) + w.ExposureKillVp * phase.Endgame * KillVp(state, unit, w);
+                    Add("exposure", -w.Exposure * stake * Math.Min(1, danger / unit.Health));
+                }
+            }
+            if (unit.IsSetUp)
+                Add("arc", w.ArcCoverage * ArcTargets(state, unit, opp));
+            if (unit.Type.BenefitsFromCover() && enemyHexes.Count > 0)
+            {
+                var enemy = enemyHexes.MinBy(e => e.DistanceTo(hex));
+                if (enemy.DistanceTo(hex) <= 6)
+                    Add("cover", w.Cover * Combat.CoverDice(state, hex, enemy));
+            }
+        }
+        Add("flexibility", w.Flexibility * turn.OurMoreChance * Math.Min(spareActions, ManeuverPlanner.CpPerTurn * turn.OurTurnsLeft));
+        return score;
+    }
+
+    /// <summary>What losing the unit costs: its value, and for a loaded transport its passenger's too (both die).</summary>
+    public static double AtStake(GameState state, Unit unit, AiWeights w) =>
+        UnitValues.Alive(unit, w.HealthShare)
+        + (unit.Stats.Has(UnitTraits.Transport) && state.PassengerOf(unit.Id) is { } passenger
+            ? UnitValues.Alive(passenger, w.HealthShare)
+            : 0);
+
+    /// <summary>VP the enemy scores for destroying the unit (and its passenger, who dies with it), at the weights' value.</summary>
+    public static double KillVp(GameState state, Unit unit, AiWeights w)
+    {
+        var kills = unit.Stats.Has(UnitTraits.HeroicSacrifice) ? 0 : 1;
+        if (unit.Stats.Has(UnitTraits.Transport) && state.PassengerOf(unit.Id) is { } passenger && !passenger.Stats.Has(UnitTraits.HeroicSacrifice))
+            kills++;
+        return kills * w.VictoryPoint * w.KillBonus;
+    }
+
+    /// <summary>A unit that can still get out of the way this round: its side has turns left and it has an action to move.</summary>
+    private static bool CanStillMove(Unit unit, int turnsLeft) =>
+        turnsLeft > 0 && unit.Type.CanMove() && !unit.Has(UnitStatus.Assaulting) && !unit.Has(UnitStatus.Retreating)
+        && CommandPoints.Available(unit) >= (unit.IsSetUp ? 2 : 1);
+
+    public static double IncomeValue(ResourceAmounts income, AiWeights w) =>
+        w.VictoryIncome * income.Victory + w.ManpowerIncome * income.Manpower
+        + w.FuelIncome * income.Fuel + w.MunitionsIncome * income.Munitions;
+
+    private static double StockValue(Economy economy) =>
+        UnitValues.Of(economy.Stockpile with { Victory = 0 }) + UnitValues.ExperienceWorth * economy.Experience;
+
+    /// <summary>Chance each unit is destroyed, combining independent plans.</summary>
+    private static Dictionary<UnitId, double> Combine(params IReadOnlyDictionary<UnitId, double>[] plans)
+    {
+        var survive = new Dictionary<UnitId, double>();
+        foreach (var plan in plans)
+        {
+            foreach (var (id, kill) in plan)
+                survive[id] = survive.GetValueOrDefault(id, 1) * (1 - kill);
+        }
+        return survive.ToDictionary(p => p.Key, p => 1 - p.Value);
+    }
+
+    /// <summary>
+    /// Expected income value of the flags after this round's Supply Phase, ours minus theirs (each valued by its holder's
+    /// needs, so taking a flag the enemy needs hurts it more), and the expected Victory flags we hold more than them. A
+    /// unit on an enemy flag neutralizes it in the Damage Phase (even if it then dies) unless the hex is being assaulted
+    /// or the unit is pinned, and captures it if it survives. An assaulter that destroys the defender and survives takes
+    /// the hex and captures.
+    /// </summary>
+    private static (double Value, double VictoryFlags) ProjectedFlags(Game game, TeamId me, AiWeights w, IReadOnlyDictionary<UnitId, double> kills,
+        IReadOnlySet<UnitId> pinned, ResourceNeeds mine, ResourceNeeds theirs)
+    {
+        var state = game.State;
+        double Dies(Unit u) => kills.GetValueOrDefault(u.Id);
+        bool Captures(Unit u) => Flags.CanCapture(u, game.Round) && !pinned.Contains(u.Id);
+        bool Neutralizes(Unit u) => Flags.CanNeutralize(u) && !pinned.Contains(u.Id);
+        var total = 0.0;
+        var victoryFlags = 0.0;
+        foreach (var tile in state.Map.ControlPoints)
+        {
+            var hex = tile.Coord;
+            var income = tile.ControlPoint!.Income;
+            var owner = state.FlagAt(hex);
+            double pMe, pThem;
+            if (state.HolderAt(hex) is not { } holder)
+            {
+                (pMe, pThem) = Owner(owner);
+            }
+            else if (state.AssaulterAt(hex) is { } assaulter)
+            {
+                // No neutralization; the defender keeps the hex unless destroyed while the assaulter survives.
+                var taken = Dies(holder) * (1 - Dies(assaulter));
+                var (keepMe, keepThem) = Captures(holder) ? Owner(holder.Team) : Owner(owner);
+                var (takeMe, takeThem) = Captures(assaulter) ? Owner(assaulter.Team) : Owner(owner);
+                var (restMe, restThem) = Owner(owner);
+                var held = 1 - Dies(holder);
+                pMe = held * keepMe + taken * takeMe + (1 - held - taken) * restMe;
+                pThem = held * keepThem + taken * takeThem + (1 - held - taken) * restThem;
+            }
+            else
+            {
+                var afterNeutralize = owner is { } o && o != holder.Team && Neutralizes(holder) ? null : owner;
+                var survives = 1 - Dies(holder);
+                var (capMe, capThem) = Captures(holder) ? Owner(holder.Team) : Owner(afterNeutralize);
+                var (restMe, restThem) = Owner(afterNeutralize);
+                pMe = survives * capMe + (1 - survives) * restMe;
+                pThem = survives * capThem + (1 - survives) * restThem;
+            }
+            total += mine.ValueOf(income, w) * pMe - theirs.ValueOf(income, w) * pThem;
+            if (income.Victory > 0)
+                victoryFlags += pMe - pThem;
+        }
+        return (total, victoryFlags);
+
+        (double Me, double Them) Owner(TeamId? team) => team is null ? (0, 0) : team == me ? (1, 0) : (0, 1);
+    }
+
+    /// <summary>
+    /// For each flag the team does not hold and has no unit on: its value times how close the team's nearest capturing
+    /// unit is (1/2 one step away, 1/3 two steps, ...), where fast units are closer (<see cref="Slowness"/>). A flag the
+    /// enemy holds is worth its value to us plus what losing it costs the enemy. Passengers count: they get out next to
+    /// the flag. Units on flags count in <see cref="ProjectedFlags"/>.
+    /// </summary>
+    private static double Pressure(Game game, TeamId team, MapKnowledge knowledge, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
+    {
+        var state = game.State;
+        var capturers = state.Units
+            .Where(u => u.Team == team && CouldCapture(u, game.Round))
+            .Select(u => (Hex: state.LocationOf(u), Weight: u.Profile.IsWeaponTeam ? w.WeaponTeamCapture : 1.0, Slowness: Slowness(state, u, w)))
+            .ToList();
+        if (capturers.Count == 0)
+            return 0;
+        var pressure = 0.0;
+        foreach (var flag in knowledge.Flags)
+        {
+            var owner = state.FlagAt(flag);
+            if (owner == team || state.HolderAt(flag)?.Team == team)
+                continue;
+            var pull = capturers.Max(c => c.Weight / (1 + c.Slowness * knowledge.DistanceToFlag(flag, c.Hex)));
+            var income = state.Map[flag].ControlPoint!.Income;
+            var value = mine.ValueOf(income, w) + (owner is not null ? w.PressureDenial * theirs.ValueOf(income, w) : 0);
+            pressure += value * pull;
+        }
+        return pressure;
+    }
+
+    /// <summary>
+    /// For each flag, our share of the firepower both teams could bring onto it next round, from -1 (all theirs) to 1 (all
+    /// ours), times what the flag is worth to both (to us to hold, to them to lose). Units count by their value: fully if
+    /// they can fire on the flag after a round's move (or already can), else by 1/rounds² for the rounds they need (an
+    /// emplacement only where it stands). Contested flags draw the army in, and a unit left far behind, like a tank
+    /// idling at its spawn, adds little until it moves up.
+    /// </summary>
+    private static double Presence(Game game, TeamId me, MapKnowledge knowledge, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
+    {
+        var state = game.State;
+        var fighters = state.Units
+            .Where(u => !u.Stats.Attacks.IsEmpty && !u.Has(UnitStatus.Retreating))
+            .Select(u => (Mine: u.Team == me, At: state.LocationOf(u), u.Stats.Range, Pace: Pace(state, u), Value: UnitValues.Alive(u, w.HealthShare)))
+            .ToList();
+        var total = 0.0;
+        foreach (var tile in state.Map.ControlPoints)
+        {
+            double ours = 0, enemy = 0;
+            foreach (var f in fighters)
+            {
+                var steps = knowledge.DistanceToFlag(tile.Coord, f.At) - f.Range;
+                if (steps > 0 && f.Pace <= 0)
+                    continue;
+                var rounds = steps <= 0 ? 0 : steps / (double)f.Pace;
+                var reach = rounds <= 1 ? 1 : 1 / (rounds * rounds);
+                if (f.Mine)
+                    ours += f.Value * reach;
+                else
+                    enemy += f.Value * reach;
+            }
+            if (ours + enemy <= 0)
+                continue;
+            var income = tile.ControlPoint!.Income;
+            total += (mine.ValueOf(income, w) + theirs.ValueOf(income, w)) * (ours - enemy) / (ours + enemy);
+        }
+        return total;
+    }
+
+    /// <summary>
+    /// A unit that can take flags, or could once it gets out: Infantry riding in a transport count (they cannot capture
+    /// from inside). Emplacements never move, so they pull towards nothing.
+    /// </summary>
+    public static bool CouldCapture(Unit unit, int round) =>
+        unit.Type != UnitType.Emplacement
+        && (Flags.CanCapture(unit, round) || (unit.CarriedBy is not null && unit.Type == UnitType.Infantry && Flags.CanNeutralize(unit)));
+
+    /// <summary>
+    /// Hexes the unit covers in a round: its CP (at most 3) and Speed Dice; a passenger rides its transport's moves and
+    /// then walks its own.
+    /// </summary>
+    public static int Pace(GameState state, Unit unit)
+    {
+        var moves = BoardRead.Moves(unit);
+        if (unit.CarriedBy is { } carrier && state.TryGetUnit(carrier, out var transport))
+            moves += BoardRead.Moves(transport);
+        return moves;
+    }
+
+    /// <summary>How much longer than for Infantry (3 moves a round) each step to a flag takes this unit: (3 / pace) to the <see cref="AiWeights.SpeedPressure"/>.</summary>
+    internal static double Slowness(GameState state, Unit unit, AiWeights w) =>
+        w.SpeedPressure == 0 ? 1 : Math.Pow(UnitStats.MaxCpPerRound / (double)Math.Max(1, Pace(state, unit)), w.SpeedPressure);
+
+    /// <summary>
+    /// Wire (against Infantry) and tank traps (against vehicles) on the team's flags: the enemy must assault and put 2
+    /// damage on the hex to take them. Weighted by how much of the enemy's army each one stops: by the share of its
+    /// army, or (<see cref="AiWeights.FortifyReach"/>) by the enemy units that could come for that flag soon, each by how
+    /// many rounds it needs to get there.
+    /// </summary>
+    private static double Fortification(Game game, TeamId team, MapKnowledge knowledge, AiWeights w, ResourceNeeds needs)
+    {
+        var state = game.State;
+        var enemies = state.Units.Where(u => u.Team != team && u.Type.CanMove() && !u.Has(UnitStatus.Retreating)).ToList();
+        if (enemies.Count == 0)
+            return 0;
+        var infantry = enemies.Count(u => u.Type == UnitType.Infantry) / (double)enemies.Count;
+        var vehicles = 1 - infantry;
+        var reachShare = Math.Clamp(w.FortifyReach, 0, 1);
+        var total = 0.0;
+        foreach (var tile in state.Map.ControlPoints)
+        {
+            if (state.FlagAt(tile.Coord) != team)
+                continue;
+            var defenses = state.HexAt(tile.Coord);
+            if (!defenses.BarbedWire && !defenses.TankTrap)
+                continue;
+            var stopped = (defenses.BarbedWire ? infantry : 0) + (defenses.TankTrap ? vehicles : 0);
+            if (reachShare > 0)
+            {
+                double coming = 0, held = 0;
+                foreach (var enemy in enemies)
+                {
+                    var rounds = knowledge.DistanceToFlag(tile.Coord, state.LocationOf(enemy)) / (double)Math.Max(1, Pace(state, enemy));
+                    var soon = rounds <= 1 ? 1 : 1 / (rounds * rounds);
+                    coming += soon;
+                    if (Model.Rules.Defenses.Restricts(defenses, enemy.Type))
+                        held += soon;
+                }
+                stopped = (1 - reachShare) * stopped + reachShare * held / Math.Max(1, coming);
+            }
+            total += w.Fortify * stopped * needs.ValueOf(tile.ControlPoint!.Income, w);
+        }
+        return total;
+    }
+
+    /// <summary>
+    /// Flags and ground the team's set-up weapons cover. Machine guns deny it (enemy Infantry moving there take Overwatch
+    /// damage, and pinned Infantry cannot take flags); mortars, AT guns and emplacements set up over the flags are ready
+    /// for whatever comes to fight for them.
+    /// </summary>
+    private static double WeaponCover(Game game, TeamId team, AiWeights w)
+    {
+        var state = game.State;
+        var total = 0.0;
+        foreach (var weapon in state.Units)
+        {
+            if (weapon.Team != team || !weapon.IsSetUp || !Combat.CanAttack(weapon) || weapon.Hex is not { } at || weapon.Facing is not { } facing)
+                continue;
+            var machineGun = weapon.Stats.Has(UnitTraits.MachineGun);
+            var covered = Attacks.InRangeFrom(state, weapon, at, facing).ToList();
+            if (machineGun)
+                total += w.MachineGunArea * covered.Count;
+            foreach (var hex in covered)
+            {
+                if (state.Map[hex].ControlPoint is { } flag && state.FlagAt(hex) != game.Other(team))
+                    total += (machineGun ? w.MachineGunDenial : w.WeaponFlagCover) * IncomeValue(flag.Income, w);
+            }
+        }
+        return total;
+    }
+
+    /// <summary>
+    /// What the team's units could hit next round: for each unit and enemy, the enemy's value times the share of its
+    /// health the unit's dice take, by how sure they are to meet (in range after the unit's own move, or only if both
+    /// move). A passenger moves with its transport and cannot be hit, so a loaded transport driving up adds its
+    /// passenger's guns without offering it as a target.
+    /// </summary>
+    private static double Engagement(GameState state, TeamId team, AiWeights w)
+    {
+        var total = 0.0;
+        var targets = state.Units.Where(u => u.Team != team && u.Hex is not null).ToList();
+        if (targets.Count == 0)
+            return 0;
+        foreach (var unit in state.Units)
+        {
+            if (unit.Team != team || unit.Stats.Attacks.IsEmpty || unit.Has(UnitStatus.Retreating))
+                continue;
+            var at = state.LocationOf(unit);
+            var moves = BoardRead.Moves(unit);
+            if (unit.CarriedBy is { } carrier && state.TryGetUnit(carrier, out var transport))
+                moves = Math.Max(moves, BoardRead.Moves(transport));
+            foreach (var target in targets)
+            {
+                var distance = target.Hex!.Value.DistanceTo(at);
+                var reach = distance <= unit.Stats.Range + moves ? 1
+                    : distance <= unit.Stats.Range + moves + BoardRead.Moves(target) ? w.ReachBothMove / Math.Max(0.05, w.ReachOneMove)
+                    : 0;
+                if (reach > 0)
+                    total += reach * UnitValues.Of(target) * Math.Min(1, BoardRead.Capacity(unit.Stats.Attacks, target.Type) / Math.Max(1, target.Health));
+            }
+        }
+        return total;
+    }
+
+    /// <summary>Enemy value inside a set-up unit's arc and range (whether or not it can fire at it right now).</summary>
+    private static double ArcTargets(GameState state, Unit unit, TeamId enemy)
+    {
+        if (unit.Hex is not { } hex || unit.Facing is not { } facing)
+            return 0;
+        var indirect = unit.Stats.Attacks.Any(a => a.Indirect);
+        return state.Units
+            .Where(e => e.Team == enemy && e.Hex is { } at && at.DistanceTo(hex) <= unit.Stats.Range + 1
+                && at.DistanceTo(hex) >= unit.Stats.MinRange && FiringArc.Contains(hex, facing, at)
+                && (indirect || !LineOfSight.IsBlockedByBuildings(state, hex, at)))
+            .Sum(e => UnitValues.Of(e) * unit.Stats.Attacks.Sum(a => UnitValues.DieAgainst(a.Type, e.Type)));
+    }
+}

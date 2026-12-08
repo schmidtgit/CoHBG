@@ -1,0 +1,3181 @@
+{
+  "format": "coh-board-game-log",
+  "version": 1,
+  "map": "across-the-don",
+  "team1": "Soviet",
+  "team2": "Soviet",
+  "actions": [
+    {
+      "round": 1,
+      "text": "Match to 21 VP: Soviet goes first in round 1.",
+      "action": {
+        "type": "startMatch",
+        "firstTeam": 2,
+        "victoryPoints": 21
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,7) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,9) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,1) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (12,3) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (12,1) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (12,9) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (12,3) → (8,4) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "8,4"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (12,9) → (11,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "11,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (12,1) → (11,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "11,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (0,7) → (4,7) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (0,1) → (1,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (11,9) → (9,9) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts built sandbags facing NorthWest at (9,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (1,1) → (3,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (0,9) → (2,9) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "2,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (11,1) → (9,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts built sandbags facing NorthWest at (9,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (2,9) → (3,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (3,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Damage phase: no attacks. XP Soviet +1, Soviet +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [],
+        "dice": ""
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet captured (3,1), Soviet captured (9,1), Soviet captured (9,9); Soviet income 1 Manpower, 1 Fuel, 3 Munitions; Soviet income 3 Manpower, 1 Fuel, 3 Munitions. VP Soviet 0 – Soviet 0.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Support Kampaneye (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Support Kampaneye (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Armor Kampaneye (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Armor Kampaneye (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet bought M3A1 Scout Car at (12,3) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M3A1 Scout Car",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet bought Conscripts at (0,9) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet bought Conscripts at (12,3) in the M3A1 Scout Car for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Round 1 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (3,1) → (5,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (4,7) → (4,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (3,10) → (4,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (9,9) → (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (8,4) → (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built barbed wire at (9,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing NorthEast at (7,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (4,10) → (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (0,9) → (3,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (9,1) → (6,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (3,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing NorthEast at (5,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing East at (5,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet M3A1 Scout Car moved (12,3) → (9,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts got out at (7,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (7,2) → (6,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: Soviet Conscripts at (5,3) −0 from Conscripts, 1 of 2 defense blocked; Soviet Conscripts at (6,3) −1 from Conscripts. XP Soviet +2, Soviet +2.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 3,
+            "target": 9
+          },
+          {
+            "attacker": 9,
+            "target": 3
+          }
+        ],
+        "dice": "PH"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Soviet captured (6,0), Soviet captured (5,3), Soviet captured (9,3), Soviet captured (4,5), Soviet captured (8,5), Soviet captured (7,7), Soviet captured (3,9), Soviet captured (5,10); Soviet income 4 Manpower, 2 Fuel, 4 Munitions, 3 Victory; Soviet income 4 Manpower, 4 Fuel, 4 Munitions, 3 Victory. VP Soviet 3 – Soviet 3.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought Conscripts at (0,7) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought SU-76 Assault Gun at (0,9) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-76 Assault Gun",
+        "hex": "0,9",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought Conscripts at (12,3) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet SU-76 Assault Gun: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought SU-76 Assault Gun at (12,9) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SU-76 Assault Gun",
+        "hex": "12,9",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Round 2 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts assaults (5,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts assaults (5,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built barbed wire at (6,0).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet M3A1 Scout Car moved (9,3) → (11,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (5,10) → (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (0,7) → (1,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built barbed wire at (3,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet SU-76 Assault Gun moved (12,9) → (9,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts assaults (6,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (4,5) → (3,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts assaults (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (12,3) → (11,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (3,9) → (6,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (6,0) → (9,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "9,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (3,7) → (5,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts retreats (6,9) → (1,9).",
+      "action": {
+        "type": "retreat",
+        "unit": 8,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: Soviet Conscripts at (5,7) −1 from Conscripts; Soviet Conscripts at (7,7) −0 from SU-76 Assault Gun, HE rolled 0; Soviet Conscripts at (7,7) −2 from Conscripts, Conscripts. XP Soviet +2, Soviet +3. Defenses destroyed at (6,0), (7,7). Soviet Conscripts took (6,0). Soviet Conscripts took (5,10). Soviet Conscripts took (5,3).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 3,
+            "hex": "6,0"
+          },
+          {
+            "attacker": 1,
+            "target": 4
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 13,
+            "target": 2
+          },
+          {
+            "attacker": 4,
+            "target": 1
+          }
+        ],
+        "dice": "F"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts's assault failed: retreated to (8,7).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 4,
+        "retreatTo": "8,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet captured (6,0), Soviet captured (5,3), Soviet captured (7,7), Soviet captured (5,10); Soviet income 4 Manpower, 2 Fuel, 4 Munitions, 3 Victory; Soviet income 4 Manpower, 4 Fuel, 4 Munitions, 3 Victory. VP Soviet 6 – Soviet 6.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet SU-76 Assault Gun: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet bought Conscripts at (12,9) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet SU-76 Assault Gun: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet bought Conscripts at (0,7) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (7,7) → (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built barbed wire at (6,0).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (6,0) → (5,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing East at (1,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing East at (5,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (0,7) → (0,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (5,3) → (4,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built barbed wire at (5,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (8,7) → (7,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet SU-76 Assault Gun moved (9,9) → (8,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing NorthEast at (12,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 14,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts assaults (7,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (5,0) → (5,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (7,7) → (6,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "6,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing NorthEast at (6,8).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing West at (12,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 14,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (1,5) → (4,3) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (5,10) → (8,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet SU-76 Assault Gun moved (0,9) → (1,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "1,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (9,0) → (7,0) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "7,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing West at (7,0).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: Soviet Conscripts at (7,7) −2 from SU-76 Assault Gun, Conscripts, HE rolled 1; Soviet Conscripts at (6,8) −0 from Conscripts, 1 of 2 defense blocked; Soviet Conscripts at (4,5) −0 from SU-76 Assault Gun, Conscripts, HE rolled 1, 2 of 3 defense blocked; Soviet Conscripts at (4,3) −1 from Conscripts, 1 of 2 defense blocked. Neutralized (4,5), (8,5). XP Soviet +3, Soviet +3. Soviet Conscripts took (7,7).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 11,
+            "target": 9
+          },
+          {
+            "attacker": 10,
+            "target": 9
+          },
+          {
+            "attacker": 1,
+            "target": 4
+          },
+          {
+            "attacker": 13,
+            "target": 1
+          },
+          {
+            "attacker": 5,
+            "hex": "6,0"
+          },
+          {
+            "attacker": 4,
+            "target": 1
+          },
+          {
+            "attacker": 9,
+            "target": 10
+          }
+        ],
+        "dice": "AHIIIFPFI"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Soviet captured (4,5), Soviet captured (8,5); Soviet income 4 Manpower, 2 Fuel, 4 Munitions, 3 Victory; Soviet income 4 Manpower, 4 Fuel, 4 Munitions, 3 Victory. VP Soviet 9 – Soviet 9.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet bought Conscripts at (0,7) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet bought Conscripts at (12,5) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts assaults (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (4,5) → (3,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts built sandbags facing NorthWest at (12,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 17,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (7,7) → (4,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (4,3) → (5,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet SU-76 Assault Gun turned right to face East.",
+      "action": {
+        "type": "rotate",
+        "unit": 11,
+        "ticks": -1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (0,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 16,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (5,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (1,9) → (2,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "2,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts assaults (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (3,7) → (4,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (8,5) → (9,9) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet SU-76 Assault Gun assaults (9,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (6,8) → (8,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (12,5) → (11,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (2,9) → (4,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (7,0) → (5,4) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (5,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 10,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (0,8) → (3,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts retreats (5,4) → (10,3).",
+      "action": {
+        "type": "retreat",
+        "unit": 5,
+        "to": "10,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts retreats (4,7) → (9,5).",
+      "action": {
+        "type": "retreat",
+        "unit": 9,
+        "to": "9,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts retreats (9,9) → (4,7).",
+      "action": {
+        "type": "retreat",
+        "unit": 2,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: no attacks. Neutralized (5,3), (4,5). XP Soviet +1, Soviet +1. Soviet Conscripts took (7,7). Soviet Conscripts took (8,5). Soviet SU-76 Assault Gun took (9,9).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 8,
+            "hex": "5,10"
+          }
+        ],
+        "dice": ""
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet captured (5,3), Soviet captured (4,5), Soviet captured (8,5), Soviet captured (3,7), Soviet captured (7,7); Soviet income 4 Manpower, 4 Fuel, 4 Munitions, 3 Victory; Soviet income 4 Manpower, 4 Fuel, 4 Munitions, 3 Victory. VP Soviet 12 – Soviet 12.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet SU-76 Assault Gun: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet bought Conscripts at (12,1) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet bought Conscripts at (0,9) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts assaults (7,7) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built barbed wire at (5,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 10,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (5,1) → (4,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts assaults (4,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (9,5) → (10,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "10,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built sandbags facing NorthWest at (8,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (10,3) → (10,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (4,5) → (1,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (4,0) → (3,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (0,9) → (1,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts assaults (5,3) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (5,3) → (5,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (10,2) → (9,0) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "9,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built sandbags facing West at (10,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 9,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (4,7) → (2,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built sandbags facing SouthWest at (3,0).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (12,1) → (12,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "12,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: Soviet Conscripts at (8,7) −0 from Conscripts, 1 of 2 defense blocked; Soviet Conscripts at (4,5) −3 from SU-76 Assault Gun, Conscripts, HE rolled 1; Soviet Conscripts at (7,7) −1 from SU-76 Assault Gun, Conscripts, HE rolled 0. XP Soviet +3, Soviet +2. Defenses destroyed at (5,3), (5,10). Soviet Conscripts took (4,5). Soviet Conscripts took (5,3). Soviet Conscripts took (7,7).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 11,
+            "target": 6
+          },
+          {
+            "attacker": 8,
+            "hex": "5,10"
+          },
+          {
+            "attacker": 2,
+            "target": 6
+          },
+          {
+            "attacker": 15,
+            "target": 4
+          },
+          {
+            "attacker": 6,
+            "hex": "5,3"
+          },
+          {
+            "attacker": 13,
+            "target": 15
+          },
+          {
+            "attacker": 4,
+            "target": 15
+          }
+        ],
+        "dice": "PSAS"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Soviet captured (5,3), Soviet captured (4,5), Soviet captured (7,7); Soviet income 4 Manpower, 3 Fuel, 4 Munitions, 2 Victory; Soviet income 4 Manpower, 5 Fuel, 4 Munitions, 4 Victory. VP Soviet 14 – Soviet 16.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought Conscripts at (0,5) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought Conscripts at (12,1) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Conscripts",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (5,3) → (3,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts assaults (7,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (4,5) → (5,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (0,5) → (4,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (4,10) → (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (5,0) → (5,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (7,7) → (8,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-76 Assault Gun assaults (5,10) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (5,1) → (5,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-76 Assault Gun moved (1,6) → (2,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts assaults (3,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (5,6) → (4,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "4,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (3,1) → (3,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "3,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (8,7) → (7,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "7,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (2,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (9,0) → (7,0) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "7,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (12,5) → (9,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "9,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (1,9) → (3,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-76 Assault Gun moved (2,4) → (3,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts retreats (4,8) → (9,8).",
+      "action": {
+        "type": "retreat",
+        "unit": 6,
+        "to": "9,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts retreats (3,0) → (9,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 12,
+        "to": "9,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: Soviet Conscripts at (7,7) −2 from Conscripts, DESTROYED; Soviet Conscripts at (5,10) −1 from SU-76 Assault Gun, HE rolled 1; Soviet Conscripts at (7,9) −0 from Conscripts, 1 of 2 defense blocked. Neutralized (5,3), (4,5). XP Soviet +2, Soviet +4. VP Soviet +1. Defenses destroyed at (6,0). Soviet Conscripts took (3,1).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 15,
+            "target": 4
+          },
+          {
+            "attacker": 13,
+            "target": 8
+          },
+          {
+            "attacker": 5,
+            "hex": "6,0"
+          },
+          {
+            "attacker": 4,
+            "target": 15
+          }
+        ],
+        "dice": "API"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-76 Assault Gun's assault failed: retreated to (6,10).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 13,
+        "retreatTo": "6,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet captured (5,3), Soviet captured (4,5), Soviet captured (5,10); Soviet income 5 Manpower, 4 Fuel, 5 Munitions, 5 Victory; Soviet income 3 Manpower, 4 Fuel, 3 Munitions, 1 Victory. VP Soviet 20 – Soviet 17.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet bought SU-76 Assault Gun at (12,7) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SU-76 Assault Gun",
+        "hex": "12,7",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet bought M3A1 Scout Car at (12,5) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M3A1 Scout Car",
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet bought Conscripts at (0,5) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet bought SU-76 Assault Gun at (0,9) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-76 Assault Gun",
+        "hex": "0,9",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-76 Assault Gun: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Round 7 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 8,
+      "text": "— Round 8, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts moved (5,3) → (8,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts built barbed wire at (5,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts built barbed wire at (3,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts built sandbags facing West at (7,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 15,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts built sandbags facing East at (3,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 19,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "text": "— Round 8, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts moved (9,8) → (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts moved (7,0) → (6,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet SU-76 Assault Gun moved (6,10) → (4,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts built sandbags facing SouthWest at (12,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 21,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "text": "— Round 8, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts assaults (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts moved (4,5) → (3,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "3,4"
+      }
+    },
+    {
+      "round": 8,
+      "text": "— Round 8, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts assaults (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet SU-76 Assault Gun moved (4,10) → (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 8,
+      "text": "— Round 8, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts assaults (5,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts moved (0,7) → (0,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts built a tank trap at (3,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "text": "— Round 8, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts moved (7,7) → (6,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet SU-76 Assault Gun moved (12,7) → (10,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 8,
+      "text": "— Round 8, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts moved (7,9) → (8,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 8,
+      "text": "— Round 8, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet M3A1 Scout Car moved (11,3) → (7,3) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "7,3"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts retreats (8,5) → (3,5).",
+      "action": {
+        "type": "retreat",
+        "unit": 10,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts retreats (8,7) → (2,7).",
+      "action": {
+        "type": "retreat",
+        "unit": 15,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Damage phase: Soviet Conscripts at (6,7) −2 from Conscripts, DESTROYED; Soviet Conscripts at (7,7) −2 from Conscripts, DESTROYED; Soviet Conscripts at (5,10) −1 from SU-76 Assault Gun, HE rolled 1. Neutralized (6,0). XP Soviet +3, Soviet +4. VP Soviet +1, Soviet +1. Soviet Conscripts took (8,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 8,
+            "target": 6
+          },
+          {
+            "attacker": 6,
+            "target": 8
+          },
+          {
+            "attacker": 13,
+            "target": 19
+          }
+        ],
+        "dice": "I"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Soviet Conscripts's assault failed: retreated to (4,10).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 19,
+        "retreatTo": "4,10"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Supply: Soviet captured (6,0), (5,10) neutralized; Soviet income 3 Manpower, 4 Fuel, 5 Munitions, 3 Victory; Soviet income 4 Manpower, 4 Fuel, 3 Munitions, 2 Victory. VP Soviet 27 – Soviet 20. GAME OVER (+3 VP to Soviet for the most Victory flags): Soviet wins.",
+      "action": {
+        "type": "supplyPhase"
+      }
+    }
+  ]
+}

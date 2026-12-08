@@ -1,0 +1,988 @@
+Basic concepts
+In this section, basic game concepts are explored.
+Setup
+There are games that are won or lost at setup. Luckily, this isn’t one of them. While the setup
+is a part of the overall game and important for your starting position, it’s not overwhelming. So,
+what do we need to keep in mind?
+Spawn Zone
+The Spawn Zone is different on each map, so consult the Map Book to make sure you get it
+right. I strongly advise to mark it out on your actual playing board, for example by using leftover
+cubes of a color no faction is using. The size of the Spawn Zone determines where you can
+put your starting units and your initial strategy; for more information, check out the map section
+later in this guide.
+Starting resources
+You start with a certain amount of resources, depending on the map in question. Keep in mind
+at this juncture that every map has different starting values, so there is no one “best strategy”
+for the early game and setup that works every time. It’s highly map-dependent, so make sure
+to familiarize yourself with the maps. Again; see the map section later in the guide for more
+details.
+Starting initiative
+The most important dynamic during setup is the first round initiative: the second player places
+their starting units FIRST, so if you’re first player, wait for the second player to make their
+choices before you do your own. You will be able to see which parts of the map are harder
+contested than others (in case the map layout presents you with a choice) and where weapon
+teams are placed. Therefore, if you’re second in the first round, you have a nice advantage
+since during the second round you have advantage getting first into critical centralized
+positions - buildings, in most cases.
+Starting initiative matters for more than that, though: it determines the winner in case of a tie.
+To recap: at the end of the game, three bonus VPs are awarded to the player who holds the
+most VP points ON THE MAP. If they’re equally split (which can happen if points are neutral,
+too!), no one gets the bonus. If both sides are still tied, the first player to go in the first round
+wins.
+Starting units
+You choose three starting units. These can only be infantry, so only two different ones are
+available to each faction. Except for OKW, this boils down to the choice of “do I want a weapon
+team or not”; it’s the rare map that it makes sense to start on with two weapon teams. Start
+the weapon team where it is in a good position to set up the next round, if able (towards a
+point from which the next doesn’t require 3CP to reach).
+
+Wehrmacht - You can choose between Grenadiers and MG teams. As a generic choice, two
+Grenadiers and one MG make a lot of sense.
+OKW - You choose between Volksgrenadiers and Sturmpioneers. The choice boils down to
+whether or not you expect long-distance fights and want to capitalize on on-board cover
+(Volksgrenadiers) or whether you expect little or close-quarter fighting and/or the need for field
+defenses and the very powerful flak emplacement (Sturmpioneers). As a generic choice, any
+2:1 combination makes sense, although personally I prefer Sturmpioneers.
+US Army - You can choose between Riflemen and Mortar teams. The choice is basically
+between two Riflemen and one Mortar team or three Riflemen. Both combinations make
+sense, but as with all Mortar teams, you’d want it to set up in round 2 in a spot where it can
+stay for a while and that ideally is situated towards the middle of the map. If no such spot
+exists, start with three Riflemen instead and play more aggressively instead.
+British Forces - You can start with either Infantry Sections or Machine gun teams. As a
+generic choice, two Infantry Sections and one MG make a lot of sense.
+Soviets - You can choose between Conscripts and Mortar teams. The choice is basically
+between two Conscripts and one Mortar team or three Conscripts. Both combinations make
+sense, but as with all Mortar teams, you’d want it to set up in round 2 in a spot where it can
+stay for a while and that ideally is situated towards the middle of the map. If no such spot
+exists, start with three Conscripts instead and play more aggressively instead. Since
+Conscripts have a natural Speed die, you need to consider the map layout more for your
+decision because you might be able to reach points that the other factions cannot in round 1.
+Your starting units should also depend on your plan for round 2. Putting a weapon team where
+it would need to spend 3CP to reach the next location doesn’t make sense, as then you
+wouldn’t be able to set it up in round 2 and are likely better served with a squad that can fire
+no matter what. Since a standard purchase for round 2 includes a transport, you should be
+able to transport a weapon team to the front in round 2 - or an additional infantry squad,
+depending on your plan.
+Designer Note by Bryan - As you familiarize yourself with the game, when you are placing
+your starting Infantry, look at your starting stockpiles and plan your first round resource
+captures (see the map section of this guide for the totals), total up what you'll have and plan
+your first round purchases. Starting stockpiles vary for each map. There usually is no combat
+in the first round, so you can fully plan out what guaranteed resources you'll have to spend.
+The Maneuver Phase
+
+Initiative
+Whether or not you have initiative is something you have no control over: it’s decided randomly
+at the start of the game and then alternates between rounds. However, initiative is a hugely
+important part of the game, and understanding its vagaries is important. Your whole planning
+
+needs to rest on the fact whether or not you’re holding it, not only in the current round, but also
+in the following one - and, if you’re a real pro, even the ones after that. It’s a bit like chess in
+that regard.
+There’s a total of 14 cards in the deck, which means you won’t draw all of them in any given
+game and retain an element of uncertainty about the likelihoods. The deck consists of:
+Turns (3-5/2-4) Number of cards Draw chance
+5-4 2 14%
+5-3 2 14%
+5-2 1 7%
+3-4 3 21%
+4-3 3 21%
+4-2 2 14%
+3-2 1 7%
+Since the discard pile is public information, you can always roughly calculate the odds of a
+certain number of rounds being chosen. Note: this table does not account for the fact that
+other cards might have been played as well - it’s a very rough estimate.
+Number of
+turns/Cards of
+that number
+played
+
+2
+4 cards in deck
+3
+9 cards in deck
+4
+10 cards in deck
+5
+5 cards in deck
+
+0 29% 64% 71% 36%
+1 21% 57% 64% 29%
+2 14% 50% 57% 21%
+3 7% 43% 50% 14%
+4 0% 26% 43% 7%
+5 0% 21% 36% 0%
+What does this tell us? The initiative deck is not equally distributed; it has a slant towards 3
+and 4 turns. There is a slightly higher probability of getting 5 turns than 2 turns. You should
+therefore not base your strategy on the hope that you will draw the right card or that your
+opponent has drawn exactly the one you wanted; the chances are that you will have 3 or 4
+turns, so assuming that is a solid baseline. You can then extend your calculations and
+gamblings from there, depending on what was weeded out of the deck already.
+The number of activations that are preferable to you are highly dependent on the board state.
+Don’t just ask yourself what you want to achieve in any given round, but what your opponent
+
+wants and can achieve as well. Sometimes it might be preferable to choose fewer activations
+because you lose less by activating fewer units than your opponent. This can be the case if
+they produced more new units or retreated some, for example, as they need many CP bringing
+them to the frontlines. If your units are positioned relatively closer to where you need them
+and you’re not pressed to take points, cut the round short.
+Having initiative comes with several drawbacks and two advantages. Let’s have a look at the
+drawbacks first.
+- Risk of outflanking. Since our opponent will have three activations (plus any unspent
+Speed dice) left after you took your last action, they will be able to outflank you, evading
+firing arcs and/or avoiding frontal cover on your heavy vehicles. There is often no way
+of positioning yourself in a way that this is impossible, so you need to make it as
+expensive and unappealing as possible, for example by creating overlapping fields of
+fire, building field defenses like barbed wire and tank traps or by falling back so their
+available actions are not sufficient - while you’re risking being out of range in the
+process.
+- Signaling your moves. Since you’re first, your opponent can react to your actions. If
+there’s an MG, they can always train it on the most important target, for example. In
+most cases, this is a big disadvantage you need to cope with.
+- Overstretching yourself. The earlier in the game round you find yourself, the likelier
+it is that you overstretch your forces because you failed to anticipate just how many
+enemy units will be able to assign damage to you. This forces you to be more cautious
+than your opponent.
+- No easy pickings. If you’re second, you can easily reach positions without your enemy
+being able to react. You can snipe units, sneak ressource or victory points or simply
+occupy a position from which you can strike next round with your first action. Having
+initiative, all these possibilities are denied to you.
+However, there are three advantages that come with having initiative, and they’re not fully to
+be discounted, even if it’s usually (as a guideline) superior to be second player. You will need
+to put as much pressure as you can on your opponent, so they cannot react perfectly. If you
+can guess at their plans, you also want to disrupt those as much as possible without giving up
+your board state.
+- Occupying important points. Especially when there’s no expectation of heavy
+casualties, getting to a position first can be hugely advantageous. If your opponent and
+you are both in range of a point, but either has only one unit with only one AI damage,
+occupying the point will guarantee you holding it because there’s no possibility that an
+assault would deal enough damage to capture the point. This is a concern for the early
+game especially, but can come up throughout the game. It also allows you to construct
+battlefield defenses, which may force your opponent to dedicate damage to the hex
+even if you leave later or retreat.
+- Knowing how many turns there are. Only you know how many turns there will be
+exactly. It is difficult to really capitalize on the secrecy aspect of this - usually, setting
+up weapon teams and the like widely telegraphs that it’s your last turn - but being able
+to decide in of itself can be a big advantage. Let’s discuss this in detail below.
+- Winning ties. If you and your opponent have the same number of VP at the end of the
+game, you will win the tie. This isn’t a terribly likely scenario, but its real value is in
+forcing your opponent to be more proactive. If it’s feasible that this outcome will be
+reached, they need to prevent it, while you’re satisfied just letting it happen.
+
+Activations
+“Company of Heroes” is played in rounds that are divided into turns of three actions each.
+Knowing how to utilize these is an important part of the game. How many turns are being
+played determines how much the board state can actually change. Two turns allow for only
+six activations, leaving most units where they are (not considering Speed dice). Five turns
+allow for fifteen activations, allowing you to activate most units that want activating and even
+having room over for constructing battlefield defenses. This means that if you’re ahead, it can
+be hugely beneficial to cut the round short, reducing the number of exposed points (and if you
+are ahead, you’re bound to have exposed points). Conversely, if you’re behind, you’ll want to
+have more activations most of the time.
+Movement
+It’s a common mistake for beginners to spend all activations on one unit, since this is a mode
+often used in games like this. However, it’s often more beneficial to split them up, moving units
+to places where they leave their options open. So instead of moving the first unit to its intended
+target, consider only moving it one hex and doing the same to two other units.
+Be always mindful of the fact that you can move through enemy units. Unlike in other games
+like this (and previous versions of this one!), enemy units do not block movement. The only
+way to block enemy movement is by building field defenses: barbed wire prevents infantry
+from moving into the hex, while tank traps do the same for vehicles. Staggered field defenses
+therefore can make approaching points impossible (although you’ll seldom have the CP to
+actually build that many).
+A special case of movement is being transported. Infantry units can be transported, which
+greatly enhances their threat range. Ideally, they spawn into a transport, but even if they don’t,
+entering a transport does not cost extra CP, nor does leaving it. Assuming a transport with a
+Speed die, you can move a total of seven hexes - nothing to be sneezed at!
+Speaking of Speed dice, these are an incredibly valuable resource and cannot be cherished
+enough. They allow for small moves without taxing your CP limit, breaking the “three
+activations per turn”-limit in process. Speed dice make you much more mobile than you’d
+otherwise be.
+Slow dice, on the other hand, greatly reduce your mobility. It’s obvious in that it only allows
+you to move two hexes, but it goes further than that, forcing you to signal your intentions much
+earlier than you’d like. A tank without a Slow die and two activations can still move a hex,
+reacting to developments as they come up.
+Designers Note from Bryan - Using transports is a vital part of the game. Each faction has a
+Tier 1 transport for a reason.
+Setting up
+All weapon teams and emplacements require being set up to fire (else, they have to display
+the No Fire die, toggling No Fire mode). This means that their threat range is limited. A set up
+
+weapon can only move one hex (barring a Speed die, of course) and set up again, which is
+why weapon teams are so slow. Changing direction of the firing arc requires two activations:
+one to pack up, one to set up again. This makes them very CP-hungry if you do not place
+them properly or if your opponent manages to outflank them.
+Commander Abilities
+Some commander abilities, such as off-map strikes, require you to spend CP as well. Usually,
+these are spent “at the start of your Maneuver Phase” and therefore need to be the first CP
+you spent, severely curtailing your options. Be aware of this, since it puts a hefty premium on
+the use of these abilities. We will discuss them further in the Commander section of this guide.
+Construction
+The last option to spend CP on is the construction of battlefield defenses. You can build three
+distinct defenses for 1CP each. Most standard infantry (with the notable exception of OKW
+Volksgrenadiers) can construct battlefield defenses; the OKW Sturmpioneers can even
+construct two of them with only 1CP.
+Sandbags
+Sandbags are pretty straightforward: they provide two Defense dice for your infantry in the
+hex, provided the enemy Line of Sight is traced through them. Note here that unlike many
+other games of this kind, you even profit from cover when Line of Sight is traced on the edge
+of the hex (view the rulebook for a diagram of this).
+If you expect to get shot at, the CP for sandbags is almost always worth it. However, don’t
+expect them to last long: getting shot at usually means suffering two or more damage, which
+destroys the sandbags.
+Never forget, though, that sandbags - like all cover - lose their Defense dice if you are
+assaulted, so you’re not protected from a single squad assaulting you. Their directional nature
+also makes you vulnerable to flanking unless you spend several CP to cover multiple
+directions.
+Barbed Wire and Tank Traps
+Barbed Wire and Tank Traps work the same way: Barbed Wire prevents infantry from entering
+the hex, Tank Traps do the same for vehicles. Barbed Wire also prevents Emplacements from
+being built, which can be relevant in some edge cases. Entering heavy vehicles automatically
+destroy the Barbed Wire. Setting up Barbed Wire and Tank Traps on points is a good way of
+protecting them even after your unit left them. This forces your opponents to conduct an
+assault on the hex in question, which precludes the option to retreat later or to spend additional
+CP on the unit. If the Barbed Wire or Tank Trap is not destroyed in the Damage Phase - by
+assigning at least two damage to the unit or the hex itself - the assault fails.
+This means that if you want to assault a hex with Barbed Wire or a Tank Trap, you need to be
+able to assign two damage (of any kind) that cannot go on any other unit, weakening your
+offensive capabilities. The worth of battlefield defenses is not to be discounted! Never forget
+to assign damage to hexes with battlefield defenses if your units have nothing else to shoot
+
+at. You won’t get XP from it, but it might make your job easier later on. Just remember that
+dealing one damage does nothing; health is not tracked. You either assign two or more
+damage, or your damage has no effect. This might be relevant in the edge case in which you
+place an Emplacement on a tank trap (which you can) and it’s dealt one damage. If you later
+assault it with a vehicle, you need to assign two damage to its hex, otherwise the assault fails
+even if the Emplacement is destroyed.
+While we’re on the subject of tank traps: the Moro River maps (see the map section below)
+have permanent tank traps printed on them. These cannot be destroyed under any
+circumstances and permanently block any vehicle from moving through. You can move IN
+using an assault, though, which in some cases may be useful (such as extending range). Keep
+that in mind.
+Retreat
+During your own turns and at the very end of the Maneuver Phase, you have the option to
+retreat infantry units. Such units will pack up (if they need to) and then move six hexes towards
+a hex inside a spawn zone of their choice (which means that every move must get them one
+hex closer to the spawn zone; if multiple hexes are available, you choose, and, most
+importantly, if you are in the spawn zone you can still move within it). Retreating units ignore
+field defenses; it’s not possible to trap an enemy unit in barbed wire and prevent it from
+retreating. Retreats cannot end in buildings unless the unit retains their Retreat die. If they
+don’t reach the spawn zone, they retain their Retreat die and will finish their retreat at the end
+of the next round.
+Be advised that retreats that take longer than six hexes are usually a very undesirable option
+since the unit is unlikely to have an impact on the game again. So, why do we retreat?
+Oftentimes, you can force a commitment by your opponent by occupying a hex important to
+them with an infantry unit, forcing them to move troops there with sufficient damage to kill you,
+and then retreat at the end of the round. This is a powerful move if you come ahead on CP
+spent on this.
+Of course, a retreat usually also saves your units. Since units being destroyed grants your
+opponent a VP, oftentimes it’s advantageous to retreat a unit even if you don’t plan on ever
+using it again, especially in the last round (where you really want to retreat if your unit doesn’t
+achieve anything by dying, as no unit will be used ever again anyway).
+Retreated units often can’t be used again because usually, you will only be able to heal one
+HP per round. Since the game only takes 6-7 rounds most of the time, healing an infantry
+squad requires two to three rounds, after which you’d need to get it back to the frontline again.
+The CP investment in getting a retreated unit back to the frontlines is also considerable; it’s
+the main reason your retreat might not be worth it.
+So use your retreats carefully: if you are forced to retreat units that could easily still fulfill a
+function, this hurts your board presence a lot. Avoid overextending your forces and conversely
+try to force retreats on your opponents.
+
+Retreats become much more powerful with forward retreat points, such as the US Major. In
+that case, you can usually stay within striking distance, and you have a lot of potential hexes
+to retreat to. Since you can choose freely which retreat point you aim your retreat at, you can
+use these to “forward retreat”: if your unit is farther from the spawn zone than from the Major,
+you can retreat it towards him at the end of the Maneuver Phase. This can be useful if you
+have a unit that won’t attack anything this turn anyway, saving you a lot of CP in the process.
+Also know when not to retreat. Sometimes, losing a unit can be worth it. An infantry on a VP
+will neutralize said VP, so even if your opponent kills it, he comes out neutral in VP (losing one
+from the VP point and gaining one for destroying your unit), while you gain a XP and they need
+to spend CP next turn recapturing the point - which you might be able to prevent. You need to
+judge this on a case-to-case basis, but as a rule-of-thumb, neutralizing a VP is worth the unit
+lost.
+An edge case is a forced retreat of one hex, such as when a unit is in a building that gets
+destroyed during the damage phase. Remember that in this case, the unit still gets assigned
+a retreat die for the remainder of the round. Since damage is allocated simultaneously, you
+won’t “lose out” on the damage, but if the retreat hex is a point, you can neither neutralize nor
+capture it since you have a retreat die on the unit. This will most likely not matter, but I’d be
+remiss not to mention it.
+Designer Note from Bryan - I recommend not to retreat until you are experienced with the
+game, as it is very difficult to know when to do, and beginner players have a tendency to retreat
+too much. No retreats, no regrets!
+The Damage Phase
+Firing arcs
+Weapon teams such as AT guns, mortars and MGs, most emplacements and many tanks
+have firing arcs. On tanks, these are denoted by a straight arrow over the damage dice
+(opposed to a reversing arrow for turrets denoting a 360° firing arc). While the firing arc is
+relatively generous, it’s still easy to flank it. Therefore, setting up late or having CP left over to
+change firing arcs is incredibly important when positioning your units.
+You can use firing arcs to deny areas. This is especially the case with MGs, which practically
+prevent moving through their firing arc with their “Overwatch” ability that assigns one instant
+damage to infantry per hex moved. Oftentimes, you might not be able to actually shoot
+something with set up weapons or emplacements because your opponent stayed out of their
+firing arc, but you locked down parts of the map. Do not easily discount these opportunity costs
+you tax your opponent with!
+You should also try to create overlapping fields of fire so your opponent cannot easily outflank
+you. Try to make outflanking your arced units as unappealing as possible.
+
+One last thing to understand about firing arcs is that they always include their own hex. This
+is relevant if a weapon team is assaulted - and makes this a very unappealing prospect. Since
+weapon teams usually deal higher damage on average than comparable units (to make up for
+their restricted arcs), assaulting them exposes you to the full brunt of their fire. This is
+especially grating if you assault an MG with infantry, since - even if it’s in a building - the MG
+will be able to pin you in the bargain. Never assault MGs.
+Sight and Range
+Another very important mechanism in “Company of Heroes” is the combination of sight and
+range. You can only shoot at what you see and what you can reach. Many units can shoot
+farther than they can see, and some see farther than they can shoot.
+Line of Sight (LOS)
+Unlike many other games of this type, Line of Sight is pretty simple in “Company of Heroes”.
+Draw a line from hex center to hex center. If you don’t cross more than one gray (building)
+hex, you’re fine and able to shoot. Managing LOS is important for avoiding damage even
+though you’re in range. Usually, you’ll accomplish this by hiding behind a building. Since you
+are blocking your own LOS as well, “behind a building” is the ideal spot for all artillery weapons
+with a parabolic firing arc (such as mortars), since as long as their target is spotted, they can
+ignore LOS.
+This rule has some weird ramifications when it comes to destructible multi-hex buildings.
+Where usually you can trace LOS through them in a straight line, once one or both are
+destroyed, they block LOS because there are no multi-hex ruins (and, therefore, LOS traces
+through several gray hex borders). You can use this to your advantage by destroying the
+“front” part of a building that your opponent uses to hide in with long-range weapons such as
+MGs.
+Sight range
+All units have a default sight range of two hexes. If they can see farther than that, they gain a
+blue die on the “+1 sight” side (this may already be printed on the building board, so beware!).
+You can only shoot things your units can see. This also includes splash damage: if you can’t
+see the units, they don’t suffer splash damage, even if they are adjacent. There is no logical
+reason for this; it’s a vital question of balancing you just have to be aware of.
+Firing range
+The firing range of units is depicted on its building board or commander card. As a guideline,
+standard infantry and about half of the vehicles fire two hexes, Volksgrenadiers, snipers and
+the other half of vehicles fire three hexes, AT guns and specialized AT vehicles fire four hexes
+and mortars and artillery fire five hexes. There's a lot of variety where it comes to special
+infantry units. For more on this, refer to the unit and commander sections of this guide.
+You always need to consider that enemy units need to be in sight as well as firing range for
+you to be able to assign damage dice to the target. Scouting and spotting therefore are vital:
+the unit does not need to see the target itself; it can actually fire at targets “spotted” by other
+units. Also keep in mind that some units (like mortars) fire ballistically: they can shoot over
+
+buildings, even if LOS would be obstructed, which most units cannot. This is denoted by a
+curved arrow over the damage dice.
+We will go into more detail which units can act as spotters when we get to the factions
+themselves; for now, we’ll remain with the basic mechanisms. If you realize that you are in
+range of multiple enemy units, it might be wise to withdraw a hex. Oftentimes, one hex can
+make the difference between being killed or not being shot at at all. The same is true for your
+opponent: if you spend all your CP to get in firing range while your opponent hasn’t spent any
+CP on their units at all, it’s very unlikely they’ll stay in place for you to get shot at.
+Some units like mortars and snipers also have minimum ranges which prevent them from
+shooting adjacent targets. If such a unit spent all its CP already, it can be devastating to move
+a hex, since it won’t be able to get into firing distance again. This is a very potent measure
+against snipers especially and can force a painful retreat. Snipers are not easy to use because
+of that: they have a range of exactly 3, which makes dodging them fairly easy.
+Cover
+There are several types of cover: light cover (yellow lines around hexes), heavy cover (green
+lines) and buildings. They provide one, two or three Defense dice, respectively. Since every
+cover die you roll has a 2⁄3 chance to block the incoming damage, cover is hugely important. If
+you assign damage, always assume that a single cover die will work when calculating your
+damage and that heavy cover and buildings will come up with two successes. Of course,
+sometimes your opponent’s roll will fluke, but I’d not bet on it. Beware that all types of cover
+benefit only infantry.
+The most important cover you can get is that from buildings. Not only do you get a full three
+Defense dice, you’re also immune to Overwatch damage and pinning from MGs (which is
+something to keep in mind when placing machine guns, by the way). Buildings are a great
+spot for MGs, because even if they’re assaulted, they’ll still pin the assaulting unit. Reference
+this matrix to see which rule applies to which building. I will explain them in greater detail
+further below:
+Standard Defense
+Dice
+
+Health Bonus Multi-hex
+
+House x 3 2
+Ruin x 1 Indestructible
+Multi-hex
+house
+
+x 3 (not
+against
+other
+infantry in
+the same
+building)
+
+2 per hex x
+
+Bunker 3 4 1AP
+
+Cathedral 3 (not
+against
+other
+infantry in
+the same
+building)
+
+Indestructible x
+
+Lookout Tower 3 2 +4 Sight, sees
+behind
+buildings
+If destroyed:
+neutralize
+resources
+
+Multi-Hex
+bunker
+
+3 (not
+against
+other
+infantry in
+the same
+building)
+
+4 per hex 1AP (not on
+other bunker
+hexes)
+
+x
+
+Some rules refer to “standard buildings”. This comes up most often with Commander abilities
+(see in the Commander section of this guide). Only the houses and ruins count as standard
+buildings (and yes, that means if you destroy a bunker, it becomes a standard building).
+Some buildings can be destroyed. If that happens, the unit inside them retreats one hex, which
+usually isn’t a big deal. But destroying buildings on purpose, denying them to your opponent,
+is something to keep in mind when you have units with HE damage that have no valid targets.
+Many maps feature multiple-hex buildings. This is a deliberate design choice to make it easier
+clearing them; units shooting each other in multiple-hex-buildings do not get any Defense dice
+and are therefore more vulnerable than units in single-hex buildings. Also make sure that your
+LOS isn’t obstructed; if it crosses two building hex lines, you can’t see your target or shoot at
+it, which is mostly an issue with the cathedral and the multi-hex bunker. It also happens (as
+described in the section about LOS) when a part of the multi-hex building is destroyed and
+becomes a ruin.
+The cathedral and bunkers are special types of buildings. The cathedral has a lookout tower
+that serves as an additional, elevated hex (counts as a special hex for moving and range!).
+Only said lookout tower can be destroyed; all other cathedral hexes are indestructible. It’s not
+too difficult to have multiple units inside the cathedral so that you can fight infantry inside more
+easily than in other buildings. The most important feature of the cathedral is the lookout tower,
+though, since it grants a whopping four additional sight to the unit inside, allowing it to spot a
+large part of the map. This LOS isn’t blocked by buildings, either, so you can spot weapons
+
+with a ballistic firing arc. Snipers are especially good here since they can capitalize on their
+range and still contribute to the fighting while being difficult to be shot at in return (since they’re
+camouflaged).
+Bunkers, on the other hand, not only have four health, making them much harder to destroy;
+they also grant infantry inside an AP die against targets outside the bunker (that restriction is
+important when fighting in multi-hex bunkers and during assaults). This makes the area around
+a bunker perilous for light vehicles especially, which often only have two or three health and
+are only one unlucky die roll from being destroyed by the unit inside the bunker.
+The second most important cover comes from sandbags, because they can be constructed
+anywhere on the map, provided your infantry has the wrench icon and you have the CP for it.
+As a rule, if you expect to be shot at, try to build sandbags. Conversely, if you can, clear enemy
+sandbags by assigning enough damage not otherwise needed or by driving heavy vehicles
+into the hex.
+I consider the cover printed on the map to be circumstantial. Be on the lookout where it's
+situated and make use of it as much as you can. On many maps, ressource and VP points
+don’t provide natural cover, so sandbags often are the only way to get cover on these hexes.
+Assault
+Assault is a very important game mechanic that’s new to 2nd edition. It’s the only instance
+aside from units being transported in which two units can share the same hex. You start an
+assault by spending CP to move onto the hex, after which you cannot spend any more CP.
+This is relevant because you’d like to build battlefield defenses, such as sandbags, or even
+reach additional hexes. Furthermore, you cannot retreat when you’re assaulting, so if you
+misjudge the situation and face more damage than you calculated before, you can’t get out.
+This mostly doesn’t apply to your opponent: they can still retreat or move out of the hex; the
+only thing they can’t do is build battlefield defenses. All of these factors are disadvantages of
+assaulting. So, why would you assault?
+Advantage number one is that you are able to contest a hex that is already occupied. In 1st
+edition, occupying a hex guaranteed that you kept it, since they’d change hands only in the
+Supply Phase, so even if you destroyed the unit occupying it in the Damage Phase, you
+wouldn’t profit unless you had a unit assaulting that then occupied the hex. This assumes you
+survive the assault, of course. If you cannot guarantee that, think hard before conducting one.
+Advantage number two is that your opponent does not get Defense dice from cover, provided
+you do not assign damage from other sources as well. This is important to understand: if you
+assault a building, no one gets Defense dice, but if you also assign damage from another
+course - say, a mortar - the building provides three Defense dice for the assaulted unit. Since
+damage is totalled before Defense dice are rolled, this could lead to the outcome that assigning
+more damage dice actually deals less damage. Be aware of that fact.
+Advantage number three is that ongoing assaults prevent neutralization. This is the defensive
+use of assaults: if your opponent occupies a hex (say, because they had initiative) before you
+
+can make your defensive move, you might want to assault them. That way, they do not gain
+control until the Supply Phase, which is a result you hopefully prevent by destroying the unit
+in question in the Damage Phase.
+However, be advised that while the assaulted unit might gain Defense dice if you add damage
+from another source, you yourself will never get any, even if other units assist the defender.
+Defense dice from upgrades also still apply to both sides (which is the only way to gain
+Defense dice as the assaulting unit).
+Beware that when you conduct assaults with heavy vehicles, you do not get any Defense dice
+from frontal armor - unless you’re the assaulted unit and receive damage from another source
+in your frontal firing arc.
+Assaulting is very dangerous, so be sure to check beforehand which units can attack you when
+you’re conducting your assault.
+Damage types
+There are four different damage types in “Company of Heroes” whose effects on units are
+detailed in the Damage Matrix.
+Anti-Infantry (AI) and Armour-Penetration (AP) damage
+These two damage types work the same: some unit types are especially vulnerable and do
+not get Defense dice against it, while others roll for each damage die suffered, thereby
+reducing incoming damage by 2⁄3 on average. AI damage only deals deterministic damage to
+infantry, whereas AP damage deals deterministic damage to light vehicles and flanked heavy
+vehicles.
+Shooting infantry with AP damage, therefore, is highly inefficient. You can luck out, but it’s not
+
+something you should ever count on. I’d make the same calculation as with cover as a rule-
+of-thumb: three dice are expected to provide one fluke, so assigning one or two AP to an
+
+infantry unit USUALLY doesn’t do anything. The same is true of AI damage against light
+vehicles and emplacements. In this case, I find it often a bit more effective due to the low
+health counts involved, but it’s still a very uncertain proposition.
+High Explosive (HE) damage
+HE damage is the only non-deterministic type of damage. Every die assigned only has a 2⁄3
+chance to actually deal damage; on the other hand, you can luck out and roll a double damage
+(1⁄6 chance) that only grants one defense die, which leads to occasional damage spikes.
+HE damage is best against infantry and emplacements, but it can still contribute to fighting
+vehicles; nothing is immune against it. In the case of heavy vehicles, they also don’t profit from
+their frontal armor; every dice assigned grants them a maximum of one Defense die.
+It also has the added bonus of damaging buildings: even if the Defense dice protect the unit
+inside, the building takes full damage. Since houses only have two health, multi-dice sources
+of HE damage can quickly wear them down. Since emplacements are vulnerable against HE
+damage, it’s your damage type of choice when facing an opponent playing SimCity.
+
+Some units deal splash damage in addition to their normal HE values. This is an incredibly
+valuable upgrade, since it forces the enemy to spread out their forces, denying them many
+positioning advances and putting a burden on their CP economy. It can also increase the
+actual range of units by one since it’s sufficient to shoot the hex in front of the intended target,
+provided you have sight on it. As a last advantage, splash damage awards you XP for every
+
+affected unit; see “Experience” later in this guide. Splash damage, however, can be a double-
+edged sword: your own units also suffer the full extent of it. Be mindful of two quirks of the
+
+splash damage rules: one, splash damage ignores all non-building cover. So light and heavy
+cover inherent to some hexes and sandbags don’t provide any protection against it. Two, your
+own units do not even profit from building cover - be mindful where you splash! To close this
+off with another edge case: if the unit splashing is smoked, its sight is reduced to one.
+Therefore, it cannot splash any opposing unit that’s not adjacent to it, while no such restriction
+applies to your own units possibly affected by the splash!
+Designer Note by Bryan: HE Splash is great for gaining experience, even if it misses. Keep
+this in mind as you read the next section about gaining experience.
+Flame damage
+Flame damage is the best damage type in the game because it completely ignores cover.
+Unfortunately, heavy vehicles are immune against it, but everyone else just loses health
+against it, no matter how much cover there is. It also damages buildings in the same way HE
+damage does. Flame damage is a highly priced commodity.
+Experience
+You gain one experience per round, plus one per enemy unit you assigned damage to (note
+that off-map strikes from commander abilities do not provide XP). Experience can be spent in
+three ways which will be discussed below. Generally, you will have to compromise between
+dealing a lot of damage to a single target (weakening or even destroying it) and spreading the
+damage around (gaining more XP in the process). This mechanic makes tanks especially
+valuable, since they will often be able to split their AI and AP damage between two different
+targets, farming XP that way.
+Since AI is useless when shooting tanks anyway, you want to assign that to a different target.
+Unfortunately, it’s not possible to assign damage to targets where you can’t deal any damage
+(because the unit is invulnerable, like AI against heavy tanks) just to get the experience. Lastly,
+you will also get experience when your units die. While this is a bit of a consolation prize, it
+can be very valuable in unlocking commander tiers that spawn free units, making it a more
+equitable exchange.
+Upgrades
+All units on your building board have two upgrade options: XP upgrades and ammo upgrades.
+Which abilities you can buy for your units depends on the unit in question, but the advantage
+of XP upgrades is that you don’t need to spend resources for them. Since XP are on average
+more valuable than ammo on a point-to-point basis, be extra careful which units you upgrade.
+
+The available types of upgrades will be discussed in more detail in the section for the Supply
+Phase.
+Commander abilities
+The other option to spend XP early on are commander abilities. With these, you progress
+through your commander tiers until you reach the fourth ability. You need to use your own
+discretion of whether a new ability is useful. Watch out especially for abilities that spawn free
+units - they can really make a difference, provided you have the CP to actually activate them.
+Oftentimes, they’ll allow you to get a lot of units out, so it might make sense to unlock
+commander abilities even if you don’t plan to use them just to get the free unit.
+Whether you want to invest in unit upgrades or commander abilities is a question that can’t be
+answered in a vacuum and is heavily contingent on the game situation. As a guideline, only
+ever spend XP if you can use the ability you buy in the coming round. XP don’t spoil; if you
+don’t have something appealing to spend them on, just keep them in your pool.
+Resources
+When your commander is fully unlocked, you gain the option of exchanging 2XP for 1 resource
+of your choice. This is not a good exchange rate, but it often makes all the difference in buying
+a unit you lack the resource for and can make up for mistakes in resource management (or by
+leaning in a slanted strategy, if you prefer that framing). Having this option is always great,
+which is why unlocking your commander tiers can be beneficial even if you do not yet make
+use of the last ability.
+Designer Note by Bryan - Second Edition experience gain was designed with this in mind.
+Completing a Commander does afford you this flexibility which cannot be overstated, but the
+biggest takeaway should be that getting experience is very important. Commanders give free
+units, and this 2 for 1 when completed can let you replace a unit you just lost with one that you
+may need more now. With this in mind, and as I mentioned in the Retreat section above,
+sacrificing a unit to get that extra experience can be that one extra experience you need. As
+you get more experienced (yes, I just did that), go into each round with a target XP that you
+really want to hit, whether that is for a key unit upgrade, key commander upgrade or free
+commander unit.
+Neutralizing points
+While control of points changes only during the Supply Phase, you are able to neutralize points
+during the Damage Phase. For this to happen, three variables need to be in place:
+1) A unit is occupying the hex.
+2) There is no ongoing assault on the hex.
+3) The unit does not have the “Pinned” condition.
+If this is true, it doesn’t even matter whether or not your unit survives the Damage Phase: the
+point will be neutralized after MGs assign pins and damage.
+You can exploit this timing window to neutralize a point despite losing the unit; as mentioned
+before, you will essentially come out neutral in terms of VP. However, losing a unit isn’t
+something that’s to be taken lightly, and especially if your unit is valuable in terms of upgrades
+
+and still healthy, it’s a sacrifice that needs to be considered very carefully. On the other hand,
+if you’re having an unupgraded, one-health standard infantry squad standing around, the loss
+usually doesn’t bite that hard. It’s not worth upgrading anyway, one AI doesn’t do a whole lot
+and the neutralization even happens with such a low-health unit.
+The calculation becomes more tenuous when you want to neutralize resource points, since
+you’re losing more resources than you are denying. This makes sense only if you want to
+starve your opponent of a particular resource you know they’ll need, either to produce an
+especially fearsome unit (say, they need all their fuel to get a heavy tank on the field), thus
+delaying their tech by a round. This can be very beneficial and be worth the sacrifice, but it
+requires a close reading of your opponent’s options and their resource management. I find
+that denying manpower is the most valuable of these options, since getting new infantry late
+in the game can be surprisingly difficult.
+The Supply Phase
+Controlling points and game tempo
+While all units can neutralize points, only infantry, some light vehicles and emplacements can
+capture them. Consider this fact before you overemphasize building tanks; you don’t want to
+destroy your opponent’s army and then lose the game because you can’t take points.
+Control of points is only checked in the Supply Phase. While you are able to neutralize points
+in the Damage Phase (as discussed before), you’re only capturing them in the Supply Phase.
+I want to differentiate between separate phases of capturing points.
+The Early Game
+The first two rounds form the early game. There are only a few units on the board, weapon
+teams aren’t set up in ways that allow for their full potential, damage outputs are low. In this
+phase, capturing points isn’t very risky. It’s more a question of who gets there first (see
+“Initiative”), since no unit will have the potential to destroy an opposing unit yet. Be deliberate
+in planning which units take which points. While all infantry and some light vehicles can capture
+points, you’ll want your weapon teams where they're supposed to be in later rounds. After
+setting up, they’re bad units to capture additional points since they need to pack up for 1CP
+and don’t deal any damage when assaulting.
+The Midgame
+The Midgame usually consists of rounds 3-5. All points are now captured, so in this phase,
+you will concentrate on taking points away from your opponent or at least neutralize them. You
+might still be able to sneak points since your opponent usually won’t be able to concentrate
+enough fire on all his points. Often, the middle of the board (or wherever the points are
+concentrated) will be locked down by both sides, but some outliers might be in range.
+Transport is especially helpful here since their huge threat range makes calculating their
+options difficult for the opponent. Capturing these points can be costly, though (especially
+when using transports; think of the VP awarded to your opponent when they destroy them!),
+
+and you shouldn’t count on holding them long. Forcing your opponent to commit forces to
+recapturing them is often worth it, however.
+The Late Game
+Rounds 6 onward, tech is usually fully developed and many units have been upgraded. In this
+phase, capturing points requires huge effort and most VP upsets are scored from destroying
+units, not from capturing points. Since newly built units won’t be able to reach the frontlines in
+time to contribute meaningfully to the game, the value of additional resources rapidly
+decreases, forcing a concentration on VP.
+Designer Note by Bryan - The key thing to do late game is start looking at trying to afford a
+transport with Infantry combination to try to focus on reaching the frontlines, especially where
+the opponent is not defending well or not expecting you.
+Resource management
+When capturing points, you have to make decisions about which resources you want. Usually,
+the map layout gives you more points to capture than you have starting units (three), and
+where you send them determines your options for round 2. The options available are:
+Victory Points
+Going for VP early gives you an edge that, all else being equal, wins you the game. In most
+games, all else won’t be equal, but you will put the pressure on your opponent by getting a
+headstart on VP, not to mention being able to build defenses there. The downside is that your
+opponent will be able to outspend you, having more and/or better units to put that pressure on
+you.
+Manpower
+Manpower is the most important resource to produce units. Aside from some emplacements,
+no unit can be built without it. Prioritizing manpower allows you to build more units than your
+opponent. This is especially important if you lose your initial squads, since infantry is very
+expensive in terms of manpower. If you’re fuel rich, you can often afford being light on
+manpower since tanks do not cost much compared to what they bring to the table.
+Manpower is scarce on most maps, which means many units that cost only manpower are a
+relatively more expensive purchase than they initially seem, since tanks offer a very good ratio
+in terms of usability to manpower (at the additional cost of fuel, but that’s discussed below).
+Munitions
+Munitions are the primary resource for upgrades. Whereas manpower allows you to build more
+units, munition allows you to improve existing ones and make them much more powerful. Don’t
+underestimate the worth of upgrades! Since you never have enough CP to do everything you’d
+like, making an impact where you spent CP can be worth a lot.
+Fuel
+Fuel only has two uses: unlocking your tech (stage 2 and stage 3 of your buildings) and
+building vehicles (and British mortar emplacements). It never allows you to purchase
+
+upgrades, and it doesn’t help you build infantry, which is vital to capturing points. That means
+that fuel is maybe the least versatile of the three resources, since manpower is required for
+every unit and constantly in short supply, whereas the potential uses for munitions are usually
+greater than your stockpile. Fuel is only needed for vehicles (and British emplacements), so
+the late game often sees infantry as being less affordable than even heavy tanks.
+Buying units
+When buying units, you need to consider not only your current needs but whatever will come
+up in the following rounds. It’s hard to plan ahead in a vacuum; you need to react to the
+gamestate as it develops. But suppose you are behind in fuel, then it might make sense to
+invest in an AT gun since it’s very likely you’ll face tanks before you can bring out your own. If
+you want to defend points, MGs might make sense, etc.
+Please also keep in mind that vehicles have a component limit. Tier 2 vehicles are limited to
+three on the board at the same time, while tier 3 vehicles are limited to two. This is relevant
+for some factions more than for others. The US, for example, are more likely to want to get
+out three Shermans or M10s, as are the Soviets for their tanks, whereas the Wehrmacht and
+OKW usually are good with their options.
+I want to make special mention of emplacements. They are also built in the Supply Phase,
+don’t require CP like field defenses, can’t be built on barbed wire (but on tank traps and
+sandbags!) and they can often be purchased for munitions alone. After setting up, they also
+don’t require any more CP, which makes them a great purchase for players strapped on
+manpower and CP. However, they eat into your upgrade budget and block hexes, so proceed
+with care. I want to stress this point: emplacements can really hurt you by restricting your
+movement options.
+Upgrading buildings
+Upgrading buildings is a necessary precondition to building more advanced units; other than
+that, it offers no benefits (the OKW is the exception to that rule; more on that in the relevant
+section). Since you can build new units in the same turn you upgraded your building (again,
+barring OKW), you are flexible when you upgrade.
+Usually, you’ll want to get the stage 2 building early on for some more unit options (see the
+“Factions” section of this document), but stage 3 really depends on your fuel income. If you
+have the advantage here, rushing heavy tanks can be quite beneficial, as it forces your
+opponent to invest in AT guns to counter you or to risk facing units they can’t damage.
+Upgrading units
+Upgrading units is a difficult dance. On the one hand, making units more valuable is good for
+you, as the upgrades give them more options. On the other hand, you almost never have
+enough income for all upgrades, so you need to pick and choose, and units you invest too
+much in will become such attractive targets that your opponent might consider going out of
+their way to destroy them, taking the heavy investment with them.
+
+Just as an example, consider the M10 of the US Army. It costs 3 manpower and 4 fuel, but
+you can upgrade it with extra AP damage for 3XP and another Speed die for 3 munitions. This
+almost doubles the investment in the vehicle - a vehicle that has only three health, mind you.
+XP upgrades come in three ranges: they’re either 1XP, 2XP or 3XP. I’ll consider most 1XP
+upgrades cheap, whereas the 2XP price tag is often rather expensive. The 3XP upgrades are
+very expensive, requiring a lot of consideration. Munitions upgrades come in ranges from 2
+munitions (cheap) to 4 munitions (expensive), with most munitions upgrades clocking in at 3
+munitions.
+Spawning units and upgrades
+The game offers you two options to play regarding purchases: either you take turns buying
+units and upgrades, or you purchase everything simultaneously. The latter option is clearly
+intended for more casual play and suffers from very unclear timing windows: if I see my
+opponent building a certain unit, I can react. The same is true for the question of where they
+place it. Unless you have a good accord with your opponent, I’d recommend the “tournament
+rule” of alternating purchases, even though they have the big disadvantage of slowing the
+game down considerably.
+In that mode, it’s important what you purchase first. Inconspicuous upgrades and purchases
+should always be first. Stuff like additional damage, building tiers, Speed die and the like
+usually don’t telegraph your intentions and don’t require a reaction by your opponent, so you
+don’t give too much away. This is true to a lesser extent for commander abilities. The most
+important purchases, however, usually are units. When you buy these, you also need to decide
+where they are spawned.
+Usually, you can spawn new units only in the designated part of the last hex row (unless you
+play with the “forward spawn” option in the rulebook, which changes the game considerably
+as well). Where you put them within that range determines where they will be able to go next
+round, and where your opponent places their own purchases. This phase of the game is one
+in which the second player is clearly advantaged.
+Another thing to consider are transports. If a transport is in the spawn zone, you can spawn
+newly built units directly into it, saving a CP. In the same vein, if you build a transport and an
+infantry unit, always build the transport first so you have the option of spawning your infantry
+into it - you cannot do it the other way around.
+Units
+This section is intended to discuss general characteristics of units.
+Infantry
+Infantry units have green health. They gain Defense dice against AP damage, but not against
+HE and AI damage. This makes them the most vulnerable units on the field. Their main
+
+advantage is their ability to take points, which is also their primary battlefield role (although
+depending on the unit, they may have differing tasks). Standard infantry units can construct
+field defenses (with the exception of the OKW Volksgrenadiers).
+Infantry can still perform all their roles even at low HP. Some factions allow upgrading the
+number of soldiers in each squad, giving you a “heal” of sorts on the battlefield. Unupgraded
+infantry only deals one AI damage, so especially in the beginning of the game, they usually
+cannot destroy each other. While a more detailed discussion of the individual forces can be
+found under “Factions” later in this document, a small overview will be provided here.
+
+Wehrmacht
+The Wehrmacht’s standard infantry is the Grenadier squad. In their second tier building, they
+gain access to the powerful but expensive Panzer Grenadiers, the only higher level infantry
+that can build field defenses, with a high health count and attractive if expensive upgrade
+options.
+OKW
+The OKW has two standard infantry units: the Volksgrenadiers, which notably lack the ability
+to construct field defenses but make up for it with a native Defense die, and the Sturmpioneers,
+who deal two damage at close range and are the only standard unit in the game that has two
+wrench icons. In the third tier building, the OKW gains access to the Obersoldaten, a very
+strong AI squad.
+Red Army
+The Red Army’s standard infantry is the Conscripts, who have a Speed die for added mobility.
+In their second tier building, they gain access to the Sniper, a fragile but powerful AI unit that
+can also serve as a spotter.
+US Army
+The US Army only has access to their standard GIs, which are versatile in their upgrade
+options and can go either for AI or AP damage or a mix of both.
+British Army
+The British infantry sections are the only infantry unit the British have access to. Their relative
+lack of damage potential is offset by their durability.
+Weapon teams
+Like infantry squads (although in rule terms they also count as infantry), weapon teams have
+green health, which makes them vulnerable to AI and HE damage.
+There are three kinds of weapon teams: mortars, MGs and AT guns. They all function similarly,
+but not every faction has access to all of them. All weapon teams start with a No Fire die and
+need to spend 1CP to set up. When setting up, they need to commit to a firing arc. This
+limitation is their biggest disadvantage.
+
+On the one hand, it requires careful planning and anticipation of enemy movements and
+makes them vulnerable to flanking. Conversely, this is how you counter weapon teams: you
+try to outflank them. Their low health also necessitates being careful with them, as they cannot
+withstand a lot of enemy fire, and it’s usually difficult to prepare sandbags for them (since
+infantry can only construct field defenses in their own hex), and it’s almost impossible to
+replace them once they have been destroyed. This is what makes buildings so valuable for
+MGs and hiding behind them important for mortars (no LOS means no one attacking you) and
+staying out of range with AT guns vital.
+MGs
+MGs perform a very important role, being the only units (aside from bunker emplacements)
+that offer the Overwatch and Pinning abilities. They lock down the area of their firing arc for
+any enemy infantry movement, since moving through it is punishing in terms of health loss
+(one HP per hex moved). They are very also hard to dislodge: if you assault them, you will get
+pinned (since MGs are always in arc of their own hex). Buildings are therefore natural spots
+for MGs.
+The Pinning ability is vital in defending points as well: a pinned unit, aside from being unable
+to assign damage, also cannot neutralize or capture points. So unless your MG is destroyed
+in the Damage Phase (and the Pinned condition thereby removed from its target), they can
+hold a point without occupying it. It’s in this situation that vehicles, especially transports with
+their capture ability, become very relevant since they’re not subject to pinning.
+Mortars
+Mortars have a very high range of five hexes that comes with the disadvantage of one hex
+minimum range, making them very vulnerable to flanking attacks - in this case, you can even
+“flank” them head-on. Their HE damage is not very reliable, which is a disadvantage of
+mortars. Relocating mortars is key, as they need to react to changing target environments and
+threats.
+AT guns
+The big advantage of all AT guns is their natural range of four hexes and high AP output. At
+low prices, they are a hard counter against all vehicles. However, they are very slow: once set
+up, they can only move one hex while still being able to shoot (packing up, moving, setting up
+again), which makes it easy to outflank them and requires good CP management and careful
+planning.
+Emplacements
+Emplacements have purple health and cannot move. They are vulnerable to HE and Flame
+damage whereas they get defense dice against AI and AP damage. Like weapon teams, they
+need to set up.
+They can only be built adjacent to infantry with wrench icons, which requires setting up the
+purchase during the Maneuver Phase and severely restricting where you can build them.
+Every infantry unit can build only one emplacement per wrench, although that limit usually isn’t
+an issue.
+
+Placement is key when purchasing emplacements. Often you will realize that they block your
+own unit’s movement paths if you’re not careful. While you can move through them, this
+requires at least 2CP, which in some situations - and especially involving units with a Slow die
+- can be a tough ask.
+These disadvantages are made up for by two distinct advantages.
+First off, many emplacements are either very light on manpower and fuel costs (commander
+ability emplacements, such as bunkers, usually only cost munitions), allowing you to bolster
+your board presence without compromising your unit purchases.
+Second, since emplacements are built by infantry having wrench icons directly on the
+battlefield, potentially on the frontlines, the need to move them to the front lines is negated.
+Aside from the 1CP you need to set them up, they are not taxing your CP economy, which in
+addition to their low manpower cost really helps you bolster your army.
+However, emplacements are easily flanked, and if they face HE or flame damage, their low
+health counts do not provide them much protection and they’re easily destroyed. In that case,
+they award your opponent 1VP, so don’t be over-eager in putting emplacements out just
+because you can afford them; you do not want to provide easy pickings.
+Designer Note by Bryan - With the 2E change giving AP resistance to Emplacements, they
+can force your opponent to have to choose HE over AP (which counters your tanks), however
+this is only if they are placed well. If not in a key spot or on a VP control point, opponents can
+often just ignore them and simply capture VP capture points to win the game!
+Light vehicles
+Light Vehicles have yellow health, which offers no defense against AP and Flame damage,
+and is potentially vulnerable to AI fire. Since many light vehicles only have 2 or 3 health, you
+need to be really careful where you put them because they can be destroyed easily.
+Luckily, most light vehicles have one or even two Speed dice, and many also have three range,
+which allows them to harry enemy units from a distance and skirt enemy fire. Light vehicles
+can be very powerful in that way, but they’re also unforgiving: unlike tanks, even slight
+mistakes in placement often mean the end of the unit.
+Light vehicles are also the only category in which transports exist. Transports, as described
+earlier, more than double the threat range of the units they're transporting, and those units can
+even shoot out of the transport (if they’re not weapon teams, of course). However, if the
+transport gets killed, the unit transported also dies.
+A few light vehicles are also able to capture points. These are the squishiest (usually 2 health),
+but especially in the early game, when there’s little AP damage on the field, it can be really
+powerful to occupy points with light vehicles.
+
+Light vehicles have the advantage of moving like infantry: they don’t care about facing, having
+360° degree firing arcs. This comes with the disadvantage of not being able to split their
+damage. Units like the SdKfz222 for example, which has 1AI and 1AP damage, cannot split
+their damage and will therefore always have one suboptimal or even useless damage type in
+their attack.
+Tanks
+Tanks are the rulers of the battlefield. They have red health, making them invulnerable to
+Flame and AI damage, granting Defense dice against HE and, provided the enemy unit is in
+their front arc, even afford two Defense dice against AP damage. It takes a lot of effort to
+destroy tanks. That doesn’t mean they’re invulnerable, of course, but they can take more
+punishment than any other unit, and if your opponent didn’t bring enough AP, they can
+imperiously drive into enemy formations and wreak havoc.
+Tanks come in two varieties: turreted and non-turreted. This matters for two reasons.
+The first is that tanks, unlike light vehicles, can split their damage: AI damage can be assigned
+to different targets than AP or HE (or, in rare cases, Flame) damage. Tanks therefore have
+the unique ability to generate two XP per Damage Phase, targeting different units, and
+threatening multiple unit categories at the same time.
+The second reason that this matters is that tanks actually care about facing. They’re like
+weapon teams in that way: if they’re non-turreted, they can only shoot targets in their firing
+arc, and their two Defense dice against AP damage only apply if the enemy shooting them is
+in their front arc as well; else, they just have to take the damage like they were a light vehicle.
+Be aware that frontal armor is not triggered when they assault or are being assaulted.
+Even worse, tanks also need to think about their facing for their movement: they only can
+change their facing one “click” (one hex side) per CP spent, even before or after their
+movement, which makes turning incredibly painful. Never discount the ability to reverse and
+simply move towards your target back first: you will not get Defense dice against it, but that’s
+preferable to not being able to do anything at all in many cases.
+Note that the frontal cover of heavy vehicles does not trigger during an assault (for either
+assaulted or assaulting vehicle). You can even assault a hex driving backwards, and against
+targets on the same hex, your facing doesn’t matter. However, as soon as someone from
+outside the assaulted hex fires at you, facing does become important again. Since you can’t
+spend additional CP during an assault to change your facing, you’re liable to being outflanked
+here.
+
+Factions
+This section is intended to go into more detail for the different factions.
+
+Wehrmacht
+The Wehrmacht in general relies on upgraded units. Most of their units are mediocre when
+bought and only get to their potential with upgrades, but this makes losing them even more
+painful than with many other factions. The units are also jack-of-all-trades, which is inefficient.
+One of their main problems is that since they’re buying fewer, but highly upgraded units, they
+can get stalled out in the purchasing phase, allowing their opponent to react to their purchases
+without knowing what you actually need to purchase yourself. Since your units are locking you
+into certain tactics and upgrade paths, this can be very damaging.
+Some of their upgrades, however, allow them to react to changing battlefield situations. The
+great speed of their light vehicles stand in stark contrast to the lacking speed of their infantry,
+and their weapon teams allow them a wide berth for combined arms tactics.
+
+US Forces
+No faction has more weapon teams than the US Forces. Their units are specialized to counter
+what their opponent is doing and generally on the cheaper side. Much of their strategy revolves
+around the major, who can forward-spawn weapon teams. The US Forces suffer from a lack
+of units that are good at capturing well defended points, so it can be difficult to reclaim lost
+territory.
+A general theme of the faction is mobility: many units have Speed dice and can reposition
+quickly. Together with forward spawning and two units with healing, the US can really
+capitalize on combined arms. Their units are fragile, though, and need to be protected from
+concentrated enemy fire.
+A long game is not the US’s friend: other factions will be able to get out their heavy tanks,
+which outclass yours 1:1, so if the game drags on long enough, you’ll face more dice and
+health than you can manage.
+
+British Forces
+The British Forces are the most durable faction in the game. Their units have the highest
+amounts of health, allowing them to really dig in and keep positions, but this comes at the
+price of a relative lack of mobility and firepower. Their emplacements fit this theme: the British
+Forces are the only faction with natural access to them.
+British Forces players need to be careful not to overcommit resources on areas of the map
+that can be ignored by their opponent, because their emplacements can’t move.
+However, the weapon teams can upgrade with a Speed die, making them very flexible, and
+their two main battle tanks can effectively counter most threats. This flexibility is sorely needed,
+as British units tend to deal less damage on average than other factions and need to combine
+their fire.
+
+Soviets
+The Soviets are a highly mobile and aggressive faction. No one is able to pressure as many
+areas on the map at the same time as they are, allowing them to exploit all enemy weaknesses
+as they arise.
+This comes with the disadvantage of not having access to retreat points or healing on the
+battlefield. The moment of the transition to tier 3 is therefore critical for the Soviets, as their
+damaged tier 1 units are either on the retreat or otherwise incapable of contributing to the fight,
+and their opponent can hit them in this phase of vulnerability. Generally, a long game of
+attrition is not the Soviets’ friend.
+The Soviets have access to very specialized units that deal a lot of damage, being able to
+counter specific threats at the risk of being threatened by units they’re bad against. Their lack
+of an MG also hurts them a lot.

@@ -1,0 +1,572 @@
+namespace CohBoardGame.Ai;
+
+/// <summary>
+/// Picks one purchase at a time in the Supply Phase (the match alternates purchases between the teams, so each pick
+/// sees the enemy's latest one). Everything is judged against the board as it is now:
+/// <list type="bullet">
+/// <item>Units: how much they add to our ability to deal with the enemy units on the board (diminishing once a
+/// target is already well covered), how long they would last against the enemy's dice, and whether we need more units
+/// to take flags. Vehicles the enemy could field soon count a little, so anti-tank is not worthless before tanks show.</item>
+/// <item>Upgrades: only what helps this unit next round: new dice against enemies by how sure they are to meet
+/// (in range now, after its move, only if both move, further; less if we already bring plenty against them), health,
+/// defense or camouflage where the enemy can hit it (enemies that must move first count less), speed when it is far
+/// from the action, splash against clustered enemies.</item>
+/// <item>The next Tier Building: when its units would be better buys than what is unlocked now.</item>
+/// <item>Emplacements (British): built next to a wrench unit, on the hex that covers the most enemy value, best on a
+/// flag (it captures it), away from enemy fire.</item>
+/// </list>
+/// Order follows the strategy guide: inconspicuous purchases first (upgrades, tiers), units last so their type and
+/// spawn hex react to the enemy's; a transport before the Infantry that can ride in it. Machine guns are valued for
+/// denying ground to enemy Infantry, the three starting Infantry get at most one weapon team, and late in the game fast
+/// units and flag takers count more. It never spends into negative stockpiles and saves when nothing scores above the
+/// threshold.
+/// </summary>
+public sealed class PurchasePlanner(AiWeights weights, Random random)
+{
+    private readonly AiWeights _weights = weights;
+
+    /// <summary>The weights for the game being decided (adjusted for how near its end is).</summary>
+    private AiWeights w = weights;
+
+    /// <summary>The best purchase now, or null to stop buying this round.</summary>
+    public GameAction? Next(Game game, TeamId team, bool freeOnly = false)
+    {
+        w = _weights.ForGame(game);
+        var board = new BoardRead(game, team, w);
+        var options = Options(board, freeOnly).Where(o => o.Action is not null).OrderByDescending(o => o.Score).ToList();
+        if (freeOnly)
+            return options.FirstOrDefault().Action;
+        var worth = options.Where(o => o.Score >= w.PurchaseThreshold).ToList();
+        if (worth.Count == 0)
+            return null;
+        var bestUnit = worth.FirstOrDefault(o => o.Action is BuyUnit);
+
+        // Inconspicuous first: upgrades never compete with units for resources; a tier only if the best unit stays affordable.
+        var quiet = worth.FirstOrDefault(o => o.Action is BuyUpgrade
+            || (o.Action is BuildTier tier && (bestUnit.Action is null || o.Score >= bestUnit.Score
+                || StillAffordable(board, game.Setup[team].Faction.Building(tier.Tier).Cost, (BuyUnit)bestUnit.Action!))));
+        if (quiet.Action is not null)
+            return quiet.Action;
+        if (bestUnit.Action is not BuyUnit unit)
+            return worth[0].Action;
+
+        // A transport before the Infantry that could spawn into it (and ride to the front).
+        var faction = game.Setup[team].Faction;
+        var profile = faction.Units.First(p => p.Name == unit.Unit);
+        if (profile.Type == UnitType.Infantry && !board.HasEmptyTransportInSpawn
+            && worth.FirstOrDefault(o => o.Action is BuyUnit t && faction.Units.First(p => p.Name == t.Unit).BaseStats.Has(UnitTraits.Transport)) is { Action: { } transport }
+            && StillAffordable(board, faction.Units.First(p => p.Name == ((BuyUnit)transport).Unit).Cost, unit))
+        {
+            return transport;
+        }
+        return unit;
+    }
+
+    /// <summary>Whether the unit is still affordable after first paying <paramref name="cost"/>.</summary>
+    private static bool StillAffordable(BoardRead board, ResourceAmounts cost, BuyUnit unit)
+    {
+        var faction = board.Game.Setup[board.Team].Faction;
+        var price = Purchasing.PriceOf(board.Game, board.Team, faction.Units.First(p => p.Name == unit.Unit), unit.Hex);
+        return Affordable(board.Game.EconomyOf(board.Team).Stockpile - cost, price);
+    }
+
+    /// <summary>Every affordable purchase with its score (for tests and for explaining choices).</summary>
+    public IReadOnlyList<(double Score, GameAction Action)> Scores(Game game, TeamId team)
+    {
+        w = _weights.ForGame(game);
+        return Options(new BoardRead(game, team, w), freeOnly: false).Where(o => o.Action is not null).Select(o => (o.Score, o.Action!)).ToList();
+    }
+
+    private IEnumerable<(double Score, GameAction? Action)> Options(BoardRead board, bool freeOnly)
+    {
+        var game = board.Game;
+        var team = board.Team;
+        var faction = game.Setup[team].Faction;
+        var economy = game.EconomyOf(team);
+
+        foreach (var profile in faction.Units)
+        {
+            if (!Purchasing.IsUnlocked(game, team, profile) || !Purchasing.WithinLimits(game, team, profile)
+                || (profile.Type == UnitType.Emplacement && (freeOnly || profile.RequiredBuilder != UnitTraits.None)))
+            {
+                continue;
+            }
+            var free = Purchasing.IsFreeStartingUnit(game, team, profile);
+            if (freeOnly ? !free : !free && !Affordable(economy.Stockpile, profile.Cost))
+                continue;
+            var hexes = Purchasing.SpawnHexes(game, team, profile);
+            if (hexes.Count == 0)
+                continue;
+            if (profile.Type == UnitType.Emplacement)
+            {
+                var (hex, score) = hexes.Select(h => (Hex: h, Score: UnitScore(board, profile, free, h))).MaxBy(x => x.Score);
+                var builder = Purchasing.BuildersFor(game, team, profile, hex).FirstOrDefault();
+                if (builder is not null)
+                    yield return (score, new BuyUnit(team, profile.Name, hex, null, builder.Id));
+                continue;
+            }
+            yield return (UnitScore(board, profile, free), new BuyUnit(team, profile.Name, SpawnHex(board, profile, hexes), Sandbox.StartFacing(team, profile)));
+        }
+        if (freeOnly)
+            yield break;
+
+        if (Purchasing.NextBuilding(game, team) is { Emplacement: null } next && Affordable(economy.Stockpile, next.Cost))
+            yield return (TierScore(board, next.Tier, next.Cost), new BuildTier(team, next.Tier));
+
+        foreach (var unit in board.Own)
+        {
+            for (var slot = 0; slot < unit.Profile.Upgrades.Length; slot++)
+            {
+                if (unit.HasPurchased(slot))
+                    continue;
+                var upgrade = unit.Profile.Upgrades[slot];
+                var xp = upgrade.Kind == UpgradeKind.Experience;
+                if ((xp ? economy.Experience : economy.Stockpile.Munitions) < upgrade.Cost)
+                    continue;
+                for (var option = 0; option < upgrade.Options.Length; option++)
+                {
+                    if (Purchasing.PassengerDisplacedBy(game, unit.Id, slot, option) is not null)
+                        continue;
+                    var gain = UpgradeGain(board, unit, upgrade.Options[option]);
+                    var cost = upgrade.Cost * (xp ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth);
+                    yield return (w.UpgradePerCost * gain / Math.Max(0.5, cost), new BuyUpgrade(unit.Id, slot, option));
+                }
+            }
+        }
+    }
+
+    private static bool Affordable(ResourceAmounts stock, ResourceAmounts cost) =>
+        stock.Manpower >= cost.Manpower && stock.Fuel >= cost.Fuel && stock.Munitions >= cost.Munitions;
+
+    // ------------------------------------------------------------------------------------------------ units
+
+    /// <param name="at">For an emplacement: the hex it would be built on (it never moves).</param>
+    private double UnitScore(BoardRead board, UnitProfile profile, bool free, HexCoord? at = null)
+    {
+        var stats = profile.BaseStats;
+        var power = (profile.IsWeaponTeam ? w.WeaponTeamPower : 1) * (1 + w.RangeValue * (stats.Range - 2));
+        var gain = board.OffenseGain(t => (at is { } hex ? board.ReachFrom(hex, profile, t) : board.ReachFromSpawn(profile, t))
+            * power * BoardRead.Capacity(stats.Attacks, t.Type), includeLikely: true);
+
+        // How long it would last against what the enemy shoots with.
+        var incoming = board.EnemyDice.Count == 0 ? 0.8 : board.EnemyDice.Average(d => UnitValues.DieAgainst(d.Type, profile.Type));
+        var lifetime = Math.Clamp(stats.MaxHealth * (1 + 0.4 * stats.DefenseDice) * (1.4 - incoming) / 4, 0.3, 2);
+        if (stats.Has(UnitTraits.Camouflage))
+            lifetime *= 1 + w.CamouflageLife * (1 - board.EnemySpotterShare);
+        var rider = profile.Type == UnitType.Infantry && !profile.IsWeaponTeam;
+        if (rider && board.HasEmptyTransportInSpawn)
+            lifetime *= 1 + w.PassengerLife;
+
+        // An emplacement never moves: count what can hit it next round, and half of what can get there the round after.
+        // A likely loss shortens its useful life and hands the enemy a VP.
+        var risk = at is { } built
+            ? Math.Min(1, (board.DangerAt(built, profile.Type) + 0.5 * board.LaterDangerAt(built, profile.Type)) / Math.Max(1, stats.MaxHealth))
+            : 0;
+        lifetime *= 1 - Math.Min(1, w.EmplacementFragility) * risk;
+
+        var cost = free ? 1.5 : UnitValues.Of(profile);
+        var score = w.PowerPerCost * gain * lifetime / cost + 0.15 * stats.SpeedDice;
+        // Flag takers when we need them; fast ones (Kubelwagen, Jeep) get to the flags sooner.
+        var capturer = IsCapturer(profile);
+        if (capturer)
+            score += w.Capturers * board.CaptureNeed * Math.Pow(Math.Max(1, BoardRead.Moves(profile)) / (double)UnitStats.MaxCpPerRound, w.CapturerSpeed);
+
+        // A transport protects an Infantry unit and makes it a fast firing platform (a sniper in a half-track): worth
+        // more for each rider without a seat, ranged ones most.
+        if (stats.Has(UnitTraits.Transport))
+        {
+            var seats = board.Own.Count(u => u.Stats.Has(UnitTraits.Transport) && board.Game.State.PassengerOf(u.Id) is null);
+            var riders = board.Own
+                .Where(u => u.Type == UnitType.Infantry && !u.Profile.IsWeaponTeam && u.CarriedBy is null && !u.Has(UnitStatus.Retreating))
+                .Select(u => 1 + w.RangeValue * 4 * Math.Max(0, u.Stats.Range - 2) + (u.Stats.Has(UnitTraits.Camouflage) ? 0.5 : 0))
+                .OrderByDescending(v => v)
+                .Skip(seats)
+                .Take(2)
+                .Sum();
+            score += w.TransportValue * riders;
+        }
+
+        // Machine guns deny ground to enemy Infantry (Overwatch, pins): worth more the more Infantry the enemy has.
+        if (stats.Has(UnitTraits.MachineGun))
+            score += w.MachineGunValue * board.EnemyInfantryShare * Math.Pow(0.5, board.Own.Count(u => u.Stats.Has(UnitTraits.MachineGun)));
+
+        // An emplacement on a flag captures it; one the enemy can hit is an easy VP for them.
+        if (at is { } site)
+        {
+            if (board.Game.State.Map[site].ControlPoint is { } flag && board.Game.State.FlagAt(site) != board.Team)
+                score += w.EmplacementOnFlag * Evaluator.IncomeValue(flag.Income, w) / 3;
+            score -= w.EmplacementRisk * risk * (UnitValues.Of(profile) + w.VictoryPoint * w.KillBonus) / UnitValues.Of(profile);
+        }
+
+        // Starting Infantry: one weapon team is usually right, two rarely.
+        if (free && profile.IsWeaponTeam && board.Own.Any(u => u.Profile.IsWeaponTeam))
+            score *= w.StartingWeaponTeams;
+
+        // Late in the game only what reaches the flags in time matters.
+        var progress = board.GameProgress;
+        if (progress > 0)
+        {
+            var quick = BoardRead.Moves(profile) >= 4 || stats.Has(UnitTraits.Transport) || capturer;
+            score *= 1 + w.LateGameMobility * progress * (quick ? 1 : -1);
+        }
+
+        var same = board.Own.Count(u => u.Profile == profile);
+        return score * Math.Pow(w.Variety, same) * (1 + 0.05 * random.NextDouble());
+    }
+
+    /// <summary>Infantry (not weapon teams) and vehicles that capture: the units that take flags.</summary>
+    private static bool IsCapturer(UnitProfile profile) =>
+        (profile.Type == UnitType.Infantry && !profile.IsWeaponTeam)
+        || profile.BaseStats.Has(UnitTraits.Capture) || profile.BaseStats.Has(UnitTraits.FireCaptureToggle);
+
+    /// <summary>
+    /// Worth building when the next tier's best unit beats what we can already buy, and less the more rounds of income it
+    /// would take to afford that unit once the building is paid for (a Tier 3 with no fuel coming in waits for nothing).
+    /// </summary>
+    private double TierScore(BoardRead board, int tier, ResourceAmounts buildingCost)
+    {
+        var game = board.Game;
+        var faction = game.Setup[board.Team].Faction;
+        var scored = faction.Units.Where(p => p.Type != UnitType.Emplacement && p.Tier <= tier)
+            .Select(p => (Profile: p, Score: UnitScore(board, p, free: false))).ToList();
+        var now = scored.Where(s => s.Profile.Tier < tier).Select(s => s.Score).DefaultIfEmpty(0).Max();
+        var best = scored.Where(s => s.Profile.Tier == tier).DefaultIfEmpty().MaxBy(s => s.Score);
+        var score = w.NextTier * Math.Clamp(best.Score / Math.Max(0.5, now), 0.5, 2);
+        if (best.Profile is { } unit && w.TierWait > 0)
+        {
+            var left = game.EconomyOf(board.Team).Stockpile - buildingCost;
+            var income = game.Income(board.Team);
+            static double Rounds(int need, int have, int perRound) => Math.Max(0, need - have) / Math.Max(0.5, perRound);
+            var rounds = Math.Max(Rounds(unit.Cost.Manpower, left.Manpower, income.Manpower),
+                Math.Max(Rounds(unit.Cost.Fuel, left.Fuel, income.Fuel), Rounds(unit.Cost.Munitions, left.Munitions, income.Munitions)));
+            score /= 1 + w.TierWait * rounds;
+        }
+        return score;
+    }
+
+    /// <summary>
+    /// The spawn hex closest to a flag we do not hold, avoiding hexes the enemy can reach; Infantry prefer an empty
+    /// transport of ours (it saves getting in). A flag taker heads for valuable flags (a flag worth less counts as
+    /// further away) and prefers the hex from which the most valuable flag is within its next round's moves (a
+    /// Kubelwagen, or Infantry spawning into a transport, reaches far).
+    /// </summary>
+    private HexCoord SpawnHex(BoardRead board, UnitProfile profile, IReadOnlySet<HexCoord> hexes)
+    {
+        var state = board.Game.State;
+        var knowledge = MapKnowledge.For(state.Map);
+        var targets = knowledge.Flags.Where(f => state.FlagAt(f) != board.Team).ToList();
+        if (targets.Count == 0)
+            targets = knowledge.Flags.ToList();
+        var player = board.Game.Setup[board.Team].Player;
+        var worth = targets.ToDictionary(f => f, board.FlagWorth);
+        var best = worth.Values.DefaultIfEmpty(0).Max();
+        var reaches = IsCapturer(profile) && best > 0 && w.SpawnReach != 0;
+        double Reach(HexCoord hex, Unit? transport)
+        {
+            if (!reaches)
+                return 0;
+            var pace = BoardRead.Moves(profile) + (transport is null ? 0 : BoardRead.Moves(transport));
+            return targets.Max(f =>
+            {
+                var steps = knowledge.DistanceToFlag(f, hex);
+                return worth[f] * (steps <= pace ? 1 : Math.Pow(pace / (double)steps, 2));
+            }) / best;
+        }
+        // Steps to the nearest flag worth taking; for a flag taker a flag worth a quarter as much counts as twice as far.
+        double Steps(HexCoord hex) => reaches
+            ? targets.Where(f => worth[f] > 0).Min(f => knowledge.DistanceToFlag(f, hex) * Math.Sqrt(best / worth[f]))
+            : targets.Min(f => knowledge.DistanceToFlag(f, hex));
+        return hexes
+            .Select(h => (Hex: h, Transport: profile.Type == UnitType.Infantry ? Sandbox.OwnEmptyTransport(state, h, player) : null))
+            .OrderBy(x => Steps(x.Hex) + 0.5 * board.DangerAt(x.Hex) + random.NextDouble() * 0.5
+                - (x.Transport is not null ? 3 : 0) - w.SpawnReach * Reach(x.Hex, x.Transport))
+            .First().Hex;
+    }
+
+    // ------------------------------------------------------------------------------------------------ upgrades
+
+    /// <summary>What an upgrade is worth to this unit next round, in resource points.</summary>
+    private double UpgradeGain(BoardRead board, Unit unit, UpgradeEffect effect)
+    {
+        var state = board.Game.State;
+        var value = UnitValues.Of(unit);
+        var stats = unit.Stats;
+        var hex = state.LocationOf(unit);
+        var danger = board.DangerAt(hex, unit.Type);
+        var risk = Math.Min(1, danger / Math.Max(1, unit.Health));
+        var gain = 0.0;
+        var protection = 0.0;
+
+        // New dice: only against enemies that can meet it next round (it moves, they move, then it fires), and less
+        // where we already bring plenty against them.
+        if (!effect.AddAttacks.IsEmpty)
+            gain += board.OffenseGain(t => board.ReachOf(unit, t) * BoardRead.Capacity(effect.AddAttacks, t.Type), includeLikely: false);
+
+        // Toughness where the enemy can hit it.
+        if (effect.AddHealth > 0)
+            protection += value * (risk - Math.Min(1, danger / (unit.Health + effect.AddHealth)));
+        if (effect.AddDefenseDice > 0)
+            protection += value * (risk - Math.Min(1, Math.Max(0, danger - Combat.BlockChance * effect.AddDefenseDice) / Math.Max(1, unit.Health)));
+        if (Gains(effect, stats, UnitTraits.Camouflage) && !board.EnemySpotsCamoNear(hex))
+            protection += 0.8 * value * risk;
+
+        // Mobility when it is far from the fighting; range when targets sit just out of reach.
+        var mobility = effect.AddSpeedDice - effect.AddSlow;
+        if (mobility > 0)
+        {
+            gain += 0.12 * value * mobility * Math.Clamp((board.DistanceToAction(hex) - stats.Range) / 4.0, 0, 1);
+            if (w.CapturerSpeed > 0)
+                gain += w.CapturerSpeed * 0.15 * board.NewlyInReach(unit, mobility);
+        }
+        if (effect.AddRange > 0)
+        {
+            gain += 0.25 * board.Enemies
+                .Where(e => e.Hex is { } at && at.DistanceTo(hex) > stats.Range && at.DistanceTo(hex) <= stats.Range + effect.AddRange + 1)
+                .Sum(UnitValues.Of) / 4;
+        }
+        if (effect.AddSight > 0 && stats.Range > stats.Sight)
+            gain += 0.05 * value * effect.AddSight;
+        if (Gains(effect, stats, UnitTraits.SpotsCamo))
+            gain += 0.4 * board.Enemies.Where(e => e.Stats.Has(UnitTraits.Camouflage)).Sum(UnitValues.Of) / 4;
+
+        // Support abilities.
+        if (Gains(effect, stats, UnitTraits.Reinforce))
+        {
+            gain += 0.3 + 0.5 * board.Own
+                .Where(u => u.Type == UnitType.Infantry && u.Id != unit.Id && state.LocationOf(u).DistanceTo(hex) <= 2)
+                .Sum(u => (u.Stats.MaxHealth - u.Health) * UnitValues.Of(u) / Math.Max(1, u.Stats.MaxHealth));
+        }
+        if (Gains(effect, stats, UnitTraits.HeSplash))
+        {
+            var he = stats.Attacks.Count(a => a.Type == DamageType.HighExplosive);
+            var clustered = board.Enemies.Count(e => e.Hex is { } at && at.DistanceTo(hex) <= stats.Range + 2
+                && board.Enemies.Any(o => o.Id != e.Id && o.Hex is { } other && other.DistanceTo(at) == 1));
+            gain += 0.5 * he * clustered;
+        }
+        if (Gains(effect, stats, UnitTraits.SpawnPoint))
+            gain += MapKnowledge.For(state.Map).DistanceToSpawn(unit.Team, hex) >= 4 ? 1.5 : 0.3;
+        if (Gains(effect, stats, UnitTraits.RetreatPoint))
+            gain += 0.3;
+
+        // A badly hurt unit may not live to use it, less still where the enemy can reach it: what the upgrade adds (not
+        // what protects it) counts by the unit's chance to last.
+        var lasts = 1 - Math.Clamp(w.UpgradeRisk, 0, 1) * risk;
+        return (gain * lasts + protection) * (0.4 + 0.6 * unit.Health / Math.Max(1.0, stats.MaxHealth));
+    }
+
+    private static bool Gains(UpgradeEffect effect, UnitStats stats, UnitTraits trait) =>
+        (effect.AddTraits & trait) != 0 && !stats.Has(trait);
+}
+
+/// <summary>What the purchase planner reads off the board for one team, once per decision.</summary>
+internal sealed class BoardRead
+{
+    /// <summary>A unit to deal with: an enemy on the board, or a vehicle the enemy could field soon (no hex).</summary>
+    public sealed record Target(UnitType Type, double Value, int Health, HexCoord? Hex, int Moves);
+
+    /// <summary>
+    /// Hexes a unit can move in a round: its CP limit (less Slow) plus Speed Dice; weapon teams lose one to setting up,
+    /// emplacements never move.
+    /// </summary>
+    public static int Moves(UnitType type, UnitStats stats, bool setsUp) =>
+        type == UnitType.Emplacement ? 0 : Math.Max(0, stats.CpLimit + stats.SpeedDice - (setsUp ? 1 : 0));
+
+    public static int Moves(Unit unit) => Moves(unit.Type, unit.Stats, unit.RequiresSetUp);
+
+    public static int Moves(UnitProfile profile) => Moves(profile.Type, profile.BaseStats, profile.RequiresSetUp);
+
+    /// <summary>
+    /// How sure a unit is to fire at a target next round: already in range (neither has to move), in range after its
+    /// own move, only if both move towards each other, or further. Each counts by its weight.
+    /// </summary>
+    public double ReachFactor(int distance, int range, int ownMoves, int targetMoves) =>
+        distance <= range ? _w.ReachNow
+        : distance <= range + ownMoves ? _w.ReachOneMove
+        : distance <= range + ownMoves + targetMoves ? _w.ReachBothMove
+        : _w.ReachLater;
+
+    private static readonly Dictionary<UnitType, UnitProfile> Probes = Enum.GetValues<UnitType>()
+        .ToDictionary(t => t, t => new UnitProfile { Name = "probe", Type = t, BaseStats = new UnitStats { MaxHealth = 1, Range = 0 } });
+
+    private readonly AiWeights _w;
+    private readonly ResourceNeeds _needMine;
+    private readonly ResourceNeeds _needTheirs;
+    private readonly ThreatMap _danger;
+    private readonly GameState _fresh;
+    private readonly Dictionary<Target, double> _coverage = [];
+    private readonly List<HexCoord> _spawns;
+
+    public BoardRead(Game game, TeamId team, AiWeights w)
+    {
+        Game = game;
+        Team = team;
+        _w = w;
+        var state = game.State;
+        Own = state.Units.Where(u => u.Team == team).ToList();
+        _spawns = state.Map.SpawnArea(team).ToList();
+        Enemies = state.Units.Where(u => u.Team != team).ToList();
+        EnemyDice = Enemies.SelectMany(e => e.Stats.Attacks).ToList();
+
+        // Where the enemy can hit next round: its units with their CP back. Hexes it can hit only after moving count less.
+        _fresh = state.Clone();
+        foreach (var enemy in Enemies)
+            _fresh.Put(CommandPoints.Refresh(enemy).With(UnitStatus.Pinned, false));
+        _danger = ThreatMap.Against(_fresh, team, afterMoving: w.ReachOneMove, moversPerTurn: w.ThreatMovers);
+
+        Targets = Enemies.Where(e => e.Hex is not null)
+            .Select(e => new Target(e.Type, UnitValues.Alive(e, w.HealthShare), Math.Max(1, e.Health), e.Hex, Moves(e)))
+            .ToList();
+        Likely = LikelyArrivals(game, game.Other(team), w).ToList();
+        foreach (var target in Targets.Concat(Likely))
+            _coverage[target] = Own.Where(u => !u.Has(UnitStatus.Retreating)).Sum(u => ReachOf(u, target) * Capacity(u.Stats.Attacks, target.Type));
+
+        var flags = MapKnowledge.For(state.Map).Flags;
+        var capturers = Own.Count(u => !u.Profile.IsWeaponTeam && Evaluator.CouldCapture(u, game.Round));
+        _needMine = ResourceNeeds.Of(game, team, w);
+        _needTheirs = ResourceNeeds.Of(game, game.Other(team), w);
+        var notHeld = flags.Count(f => state.FlagAt(f) != team);
+        CaptureNeed = Math.Clamp((double)notHeld / (capturers + 1) / 2, 0, 1);
+
+        var mobile = Enemies.Where(e => e.Type.CanMove()).ToList();
+        EnemyInfantryShare = mobile.Count == 0 ? 0.75 : mobile.Count(e => e.Type == UnitType.Infantry) / (double)mobile.Count;
+        var leader = game.Setup.Teams.Max(t => game.VictoryPoints(t.Team));
+        GameProgress = Math.Clamp((leader - game.VictoryTarget / 2.0) / (game.VictoryTarget / 2.0), 0, 1);
+        var player = game.Setup[team].Player;
+        HasEmptyTransportInSpawn = _spawns.Any(h => Sandbox.OwnEmptyTransport(state, h, player) is not null);
+    }
+
+    public Game Game { get; }
+    public TeamId Team { get; }
+    public List<Unit> Own { get; }
+    public List<Unit> Enemies { get; }
+    public List<AttackDie> EnemyDice { get; }
+    public List<Target> Targets { get; }
+
+    /// <summary>Vehicles the enemy has unlocked (or nearly) but not fielded, weighted down because they are not here yet.</summary>
+    public List<Target> Likely { get; }
+
+    /// <summary>0..1: how much the team needs more units to take flags.</summary>
+    public double CaptureNeed { get; }
+
+    /// <summary>Share of the enemy's mobile units that are Infantry (what machine guns and wire stop).</summary>
+    public double EnemyInfantryShare { get; }
+
+    /// <summary>0 early on, rising to 1 as a team nears the VP target.</summary>
+    public double GameProgress { get; }
+
+    /// <summary>One of our transports in the Spawn Area is empty (new Infantry can spawn into it).</summary>
+    public bool HasEmptyTransportInSpawn { get; }
+
+    /// <summary>Unprotected damage the enemy could put on a unit of this type standing on this hex next round.</summary>
+    public double DangerAt(HexCoord hex, UnitType type = UnitType.Infantry) =>
+        _danger.DangerTo(_fresh, new Unit { Id = new UnitId(-1), Owner = default, Team = Team, Profile = Probes[type], Stats = Probes[type].BaseStats, Health = 1, Hex = hex });
+
+    /// <summary>
+    /// Unprotected damage enemy units could put on a unit of this type on this hex within two rounds (two rounds of
+    /// moving, then their range), for things that can never move away.
+    /// </summary>
+    public double LaterDangerAt(HexCoord hex, UnitType type) =>
+        Enemies.Where(e => e.Hex is { } at && at.DistanceTo(hex) <= e.Stats.Range + 2 * Moves(e) && Combat.CanAttack(e) | e.RequiresSetUp)
+            .Sum(e => Capacity(e.Stats.Attacks, type));
+
+    /// <summary>Expected damage of these dice against an unprotected target of this type.</summary>
+    public static double Capacity(IEnumerable<AttackDie> dice, UnitType target) => dice.Sum(d => UnitValues.DieAgainst(d.Type, target));
+
+    /// <summary>How much this unit's dice count against the target, by how soon they can meet.</summary>
+    public double ReachOf(Unit unit, Target target) =>
+        target.Hex is { } at
+            ? ReachFactor(Game.State.LocationOf(unit).DistanceTo(at), unit.Stats.Range, Moves(unit), target.Moves)
+            : _w.ReachBothMove;
+
+    /// <summary>The same for an emplacement built on <paramref name="hex"/> (it never moves).</summary>
+    public double ReachFrom(HexCoord hex, UnitProfile profile, Target target) =>
+        target.Hex is { } at ? ReachFactor(hex.DistanceTo(at), profile.BaseStats.Range, 0, target.Moves) : _w.ReachBothMove;
+
+    /// <summary>The same for a unit we could buy, measured from our nearest spawn hex.</summary>
+    public double ReachFromSpawn(UnitProfile profile, Target target)
+    {
+        if (target.Hex is not { } at || _spawns.Count == 0)
+            return _w.ReachBothMove;
+        return ReachFactor(_spawns.Min(h => h.DistanceTo(at)), profile.BaseStats.Range, Moves(profile), target.Moves);
+    }
+
+    /// <summary>
+    /// Extra enemy value we could deal with if we had these dice: each target counts with diminishing returns on the
+    /// damage we can already bring against it (1 - e^(-damage/health)).
+    /// </summary>
+    public double OffenseGain(Func<Target, double> added, bool includeLikely)
+    {
+        var gain = 0.0;
+        foreach (var target in includeLikely ? Targets.Concat(Likely) : Targets)
+        {
+            var extra = added(target);
+            if (extra <= 0)
+                continue;
+            var have = _coverage[target];
+            gain += target.Value * (Math.Exp(-have / target.Health) - Math.Exp(-(have + extra) / target.Health));
+        }
+        return gain;
+    }
+
+    /// <summary>What taking the flag is worth to us: its income at our needs, and for an enemy flag what losing it costs them.</summary>
+    public double FlagWorth(HexCoord flag)
+    {
+        var income = Game.State.Map[flag].ControlPoint!.Income;
+        return _needMine.ValueOf(income, _w)
+            + (Game.State.FlagAt(flag) is { } owner && owner != Team ? _w.PressureDenial * _needTheirs.ValueOf(income, _w) : 0);
+    }
+
+    /// <summary>
+    /// The most valuable flag we do not hold that <paramref name="extra"/> more moves a round would bring within one
+    /// round's reach of this unit (or of the flag taker riding in it); 0 if it takes no flags.
+    /// </summary>
+    public double NewlyInReach(Unit unit, int extra)
+    {
+        var state = Game.State;
+        var taker = Evaluator.CouldCapture(unit, Game.Round) ? unit
+            : unit.Stats.Has(UnitTraits.Transport) && state.PassengerOf(unit.Id) is { } passenger && Evaluator.CouldCapture(passenger, Game.Round) ? passenger
+            : null;
+        if (taker is null || extra <= 0)
+            return 0;
+        var knowledge = MapKnowledge.For(state.Map);
+        var at = state.LocationOf(unit);
+        var pace = Evaluator.Pace(state, taker);
+        return knowledge.Flags
+            .Where(f => state.FlagAt(f) != Team && knowledge.DistanceToFlag(f, at) is var steps && steps > pace && steps <= pace + extra)
+            .Select(FlagWorth)
+            .DefaultIfEmpty(0)
+            .Max();
+    }
+
+    /// <summary>0..1: how much of the enemy army can spot camouflage (each Spots-Camo unit counts a third).</summary>
+    public double EnemySpotterShare => Math.Min(1, Enemies.Count(e => e.Stats.Has(UnitTraits.SpotsCamo)) / 3.0);
+
+    public bool EnemySpotsCamoNear(HexCoord hex) =>
+        Enemies.Any(e => e.Stats.Has(UnitTraits.SpotsCamo) && Game.State.LocationOf(e).DistanceTo(hex) <= 5);
+
+    /// <summary>Steps to the nearest enemy or flag we do not hold.</summary>
+    public double DistanceToAction(HexCoord hex)
+    {
+        var points = Enemies.Where(e => e.Hex is not null).Select(e => e.Hex!.Value)
+            .Concat(MapKnowledge.For(Game.State.Map).Flags.Where(f => Game.State.FlagAt(f) != Team));
+        return points.Select(p => p.DistanceTo(hex)).DefaultIfEmpty(0).Min();
+    }
+
+    private static IEnumerable<Target> LikelyArrivals(Game game, TeamId enemy, AiWeights w)
+    {
+        var economy = game.EconomyOf(enemy);
+        var faction = game.Setup[enemy].Faction;
+        foreach (var type in new[] { UnitType.LightVehicle, UnitType.HeavyVehicle })
+        {
+            if (game.State.Units.Any(u => u.Team == enemy && u.Type == type))
+                continue; // already on the board, counted for real
+            // Within reach: unlocked, or one tier away with the fuel for the building and the vehicle.
+            var soon = faction.Units.Where(p => p.Type == type
+                && (p.Tier <= economy.Tier || (p.Tier == economy.Tier + 1 && economy.Stockpile.Fuel >= p.Cost.Fuel + 2))).ToList();
+            if (soon.Count == 0)
+                continue;
+            var typical = soon.MinBy(p => p.Tier)!;
+            yield return new Target(type, w.FutureThreat * UnitValues.Of(typical), typical.BaseStats.MaxHealth, null, Moves(typical));
+        }
+    }
+}

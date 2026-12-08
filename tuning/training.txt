@@ -1,0 +1,1650 @@
+2026-12-08 03:37: training US, Wehrmacht, Soviet, British: 25 generations, 2 games per side per opponent, margin 2
+gen   1 US         candidate   10/12 vs incumbent    6/12, mirror 2/4: edge     4  NEW BEST  (spread 0.31)
+gen   1 Wehrmacht  candidate    7/12 vs incumbent    5/12, mirror 2/4: edge     2  NEW BEST  (spread 0.31)
+gen   1 Soviet     candidate    6/12 vs incumbent    6/12, mirror 1/4: edge    -1  (spread 0.23)
+gen   1 British    candidate    3/12 vs incumbent    5/12, mirror 0/4: edge    -4  (spread 0.23)
+gen   1 done in 15s, 112 games
+gen   2 US         candidate    9/12 vs incumbent   10/12, mirror 4/4: edge     1  (spread 0.29)
+gen   2 Wehrmacht  candidate    4/12 vs incumbent    7/12, mirror 1/4: edge    -4  (spread 0.29)
+gen   2 Soviet     candidate    5/12 vs incumbent    5/12, mirror 2/4: edge     0  (spread 0.22)
+gen   2 British    candidate    9/12 vs incumbent    3/12, mirror 3/4: edge     7  NEW BEST  (spread 0.29)
+gen   2 done in 9s, 112 games
+gen   3 US         candidate    9/12 vs incumbent    7/12, mirror 4/4: edge     4  NEW BEST  (spread 0.36)
+gen   3 Wehrmacht  candidate    6/12 vs incumbent    7/12, mirror 1/4: edge    -2  (spread 0.27)
+gen   3 Soviet     candidate    6/12 vs incumbent    1/12, mirror 2/4: edge     5  NEW BEST  (spread 0.27)
+gen   3 British    candidate    5/12 vs incumbent    9/12, mirror 1/4: edge    -5  (spread 0.27)
+gen   3 done in 10s, 112 games
+gen   4 US         candidate    8/12 vs incumbent    7/12, mirror 2/4: edge     1  (spread 0.34)
+gen   4 Wehrmacht  candidate    6/12 vs incumbent    7/12, mirror 1/4: edge    -2  (spread 0.25)
+gen   4 Soviet     candidate    4/12 vs incumbent    4/12, mirror 2/4: edge     0  (spread 0.25)
+gen   4 British    candidate    7/12 vs incumbent    6/12, mirror 1/4: edge     0  (spread 0.25)
+gen   4 done in 10s, 112 games
+gen   5 US         candidate    5/12 vs incumbent   12/12, mirror 4/4: edge    -5  (spread 0.31)
+gen   5 Wehrmacht  candidate    2/12 vs incumbent    5/12, mirror 2/4: edge    -3  (spread 0.23)
+gen   5 Soviet     candidate    3/12 vs incumbent    3/12, mirror 2/4: edge     0  (spread 0.23)
+gen   5 British    candidate    9/12 vs incumbent    9/12, mirror 0/4: edge    -2  (spread 0.23)
+gen   5 done in 10s, 112 games
+gen   6 US         candidate    6/12 vs incumbent    8/12, mirror 1/4: edge    -3  (spread 0.29)
+gen   6 Wehrmacht  candidate    3/12 vs incumbent    5/12, mirror 1/4: edge    -3  (spread 0.22)
+gen   6 Soviet     candidate    2/12 vs incumbent    4/12, mirror 2/4: edge    -2  (spread 0.22)
+gen   6 British    candidate    8/12 vs incumbent    9/12, mirror 3/4: edge     0  (spread 0.22)
+gen   6 done in 15s, 112 games
+gen   7 US         candidate    3/12 vs incumbent    8/12, mirror 1/4: edge    -6  (spread 0.27)
+gen   7 Wehrmacht  candidate    2/12 vs incumbent    7/12, mirror 2/4: edge    -5  (spread 0.20)
+gen   7 Soviet     candidate    4/12 vs incumbent    2/12, mirror 1/4: edge     1  (spread 0.20)
+gen   7 British    candidate    6/12 vs incumbent    6/12, mirror 0/4: edge    -2  (spread 0.20)
+gen   7 done in 10s, 112 games
+gen   8 US         candidate    9/12 vs incumbent    5/12, mirror 2/4: edge     4  NEW BEST  (spread 0.34)
+gen   8 Wehrmacht  candidate    9/12 vs incumbent    4/12, mirror 4/4: edge     7  NEW BEST  (spread 0.25)
+gen   8 Soviet     candidate    3/12 vs incumbent    5/12, mirror 2/4: edge    -2  (spread 0.19)
+gen   8 British    candidate    5/12 vs incumbent    6/12, mirror 2/4: edge    -1  (spread 0.19)
+gen   8 done in 10s, 112 games
+gen   9 US         candidate    8/12 vs incumbent    7/12, mirror 3/4: edge     2  NEW BEST  (spread 0.42)
+gen   9 Wehrmacht  candidate    5/12 vs incumbent    6/12, mirror 2/4: edge    -1  (spread 0.24)
+gen   9 Soviet     candidate    3/12 vs incumbent    5/12, mirror 2/4: edge    -2  (spread 0.17)
+gen   9 British    candidate    9/12 vs incumbent    9/12, mirror 3/4: edge     1  (spread 0.17)
+gen   9 done in 10s, 112 games
+gen  10 US         candidate    8/12 vs incumbent    8/12, mirror 1/4: edge    -1  (spread 0.39)
+gen  10 Wehrmacht  candidate    7/12 vs incumbent    5/12, mirror 1/4: edge     1  (spread 0.22)
+gen  10 Soviet     candidate    5/12 vs incumbent    6/12, mirror 3/4: edge     0  (spread 0.16)
+gen  10 British    candidate    8/12 vs incumbent    5/12, mirror 4/4: edge     5  NEW BEST  (spread 0.22)
+gen  10 done in 10s, 112 games
+gen  11 US         candidate    4/12 vs incumbent    5/12, mirror 1/4: edge    -2  (spread 0.37)
+gen  11 Wehrmacht  candidate    5/12 vs incumbent    5/12, mirror 0/4: edge    -2  (spread 0.20)
+gen  11 Soviet     candidate    2/12 vs incumbent    4/12, mirror 2/4: edge    -2  (spread 0.15)
+gen  11 British    candidate    8/12 vs incumbent    9/12, mirror 1/4: edge    -2  (spread 0.20)
+gen  11 done in 10s, 112 games
+gen  12 US         candidate    6/12 vs incumbent    4/12, mirror 2/4: edge     2  NEW BEST  (spread 0.46)
+gen  12 Wehrmacht  candidate    4/12 vs incumbent    8/12, mirror 1/4: edge    -5  (spread 0.19)
+gen  12 Soviet     candidate    2/12 vs incumbent    2/12, mirror 2/4: edge     0  (spread 0.14)
+gen  12 British    candidate   10/12 vs incumbent    7/12, mirror 1/4: edge     2  NEW BEST  (spread 0.25)
+gen  12 done in 14s, 112 games
+gen  13 US         candidate    5/12 vs incumbent    8/12, mirror 2/4: edge    -3  (spread 0.43)
+gen  13 Wehrmacht  candidate    6/12 vs incumbent    5/12, mirror 2/4: edge     1  (spread 0.18)
+gen  13 Soviet     candidate    5/12 vs incumbent    6/12, mirror 2/4: edge    -1  (spread 0.13)
+gen  13 British    candidate    5/12 vs incumbent    8/12, mirror 0/4: edge    -5  (spread 0.24)
+gen  13 done in 10s, 112 games
+gen  14 US         candidate    6/12 vs incumbent    5/12, mirror 1/4: edge     0  (spread 0.40)
+gen  14 Wehrmacht  candidate    4/12 vs incumbent    3/12, mirror 3/4: edge     2  NEW BEST  (spread 0.22)
+gen  14 Soviet     candidate    2/12 vs incumbent    4/12, mirror 2/4: edge    -2  (spread 0.12)
+gen  14 British    candidate    9/12 vs incumbent    9/12, mirror 0/4: edge    -2  (spread 0.22)
+gen  14 done in 12s, 112 games
+gen  15 US         candidate    6/12 vs incumbent    3/12, mirror 2/4: edge     3  NEW BEST  (spread 0.50)
+gen  15 Wehrmacht  candidate    4/12 vs incumbent    4/12, mirror 1/4: edge    -1  (spread 0.20)
+gen  15 Soviet     candidate    3/12 vs incumbent    2/12, mirror 0/4: edge    -1  (spread 0.11)
+gen  15 British    candidate    9/12 vs incumbent   12/12, mirror 2/4: edge    -3  (spread 0.20)
+gen  15 done in 11s, 112 games
+gen  16 US         candidate    6/12 vs incumbent    9/12, mirror 1/4: edge    -4  (spread 0.46)
+gen  16 Wehrmacht  candidate    7/12 vs incumbent    8/12, mirror 3/4: edge     0  (spread 0.19)
+gen  16 Soviet     candidate    7/12 vs incumbent    5/12, mirror 1/4: edge     1  (spread 0.11)
+gen  16 British    candidate    9/12 vs incumbent    9/12, mirror 3/4: edge     1  (spread 0.19)
+gen  16 done in 11s, 112 games
+gen  17 US         candidate    5/12 vs incumbent    4/12, mirror 3/4: edge     2  NEW BEST  (spread 0.58)
+gen  17 Wehrmacht  candidate    7/12 vs incumbent    5/12, mirror 1/4: edge     1  (spread 0.18)
+gen  17 Soviet     candidate    2/12 vs incumbent    3/12, mirror 1/4: edge    -2  (spread 0.10)
+gen  17 British    candidate    5/12 vs incumbent   10/12, mirror 2/4: edge    -5  (spread 0.18)
+gen  17 done in 11s, 112 games
+gen  18 US         candidate    7/12 vs incumbent    5/12, mirror 4/4: edge     4  NEW BEST  (spread 0.60)
+gen  18 Wehrmacht  candidate    5/12 vs incumbent    7/12, mirror 4/4: edge     0  (spread 0.16)
+gen  18 Soviet     candidate    9/12 vs incumbent    7/12, mirror 2/4: edge     2  NEW BEST  (spread 0.12)
+gen  18 British    candidate    7/12 vs incumbent   10/12, mirror 3/4: edge    -2  (spread 0.16)
+gen  18 done in 11s, 112 games
+gen  19 US         candidate    7/12 vs incumbent    6/12, mirror 2/4: edge     1  (spread 0.56)
+gen  19 Wehrmacht  candidate    6/12 vs incumbent    7/12, mirror 2/4: edge    -1  (spread 0.15)
+gen  19 Soviet     candidate    4/12 vs incumbent    3/12, mirror 4/4: edge     3  NEW BEST  (spread 0.15)
+gen  19 British    candidate    9/12 vs incumbent   11/12, mirror 0/4: edge    -4  (spread 0.15)
+gen  19 done in 11s, 112 games
+gen  20 US         candidate    6/12 vs incumbent    6/12, mirror 1/4: edge    -1  (spread 0.52)
+gen  20 Wehrmacht  candidate   11/12 vs incumbent    9/12, mirror 1/4: edge     1  (spread 0.14)
+gen  20 Soviet     candidate    1/12 vs incumbent    4/12, mirror 1/4: edge    -4  (spread 0.14)
+gen  20 British    candidate    5/12 vs incumbent    8/12, mirror 1/4: edge    -4  (spread 0.14)
+gen  20 done in 11s, 112 games
+gen  21 US         candidate    8/12 vs incumbent    6/12, mirror 2/4: edge     2  NEW BEST  (spread 0.60)
+gen  21 Wehrmacht  candidate    5/12 vs incumbent    4/12, mirror 3/4: edge     2  NEW BEST  (spread 0.18)
+gen  21 Soviet     candidate    4/12 vs incumbent    3/12, mirror 1/4: edge     0  (spread 0.13)
+gen  21 British    candidate    6/12 vs incumbent    8/12, mirror 0/4: edge    -4  (spread 0.13)
+gen  21 done in 10s, 112 games
+gen  22 US         candidate    5/12 vs incumbent    6/12, mirror 3/4: edge     0  (spread 0.56)
+gen  22 Wehrmacht  candidate    7/12 vs incumbent    4/12, mirror 1/4: edge     2  NEW BEST  (spread 0.22)
+gen  22 Soviet     candidate    6/12 vs incumbent    7/12, mirror 3/4: edge     0  (spread 0.12)
+gen  22 British    candidate   10/12 vs incumbent   10/12, mirror 1/4: edge    -1  (spread 0.12)
+gen  22 done in 11s, 112 games
+gen  23 US         candidate    3/12 vs incumbent    5/12, mirror 1/4: edge    -3  (spread 0.52)
+gen  23 Wehrmacht  candidate    4/12 vs incumbent    8/12, mirror 1/4: edge    -5  (spread 0.21)
+gen  23 Soviet     candidate    4/12 vs incumbent    4/12, mirror 2/4: edge     0  (spread 0.11)
+gen  23 British    candidate   10/12 vs incumbent    9/12, mirror 3/4: edge     2  NEW BEST  (spread 0.15)
+gen  23 done in 9s, 112 games
+gen  24 US         candidate    8/12 vs incumbent    6/12, mirror 3/4: edge     3  NEW BEST  (spread 0.60)
+gen  24 Wehrmacht  candidate    3/12 vs incumbent    3/12, mirror 2/4: edge     0  (spread 0.19)
+gen  24 Soviet     candidate    1/12 vs incumbent    2/12, mirror 3/4: edge     0  (spread 0.11)
+gen  24 British    candidate   10/12 vs incumbent    9/12, mirror 1/4: edge     0  (spread 0.14)
+gen  24 done in 10s, 112 games
+gen  25 US         candidate    7/12 vs incumbent    7/12, mirror 1/4: edge    -1  (spread 0.56)
+gen  25 Wehrmacht  candidate    5/12 vs incumbent    5/12, mirror 1/4: edge    -1  (spread 0.18)
+gen  25 Soviet     candidate    3/12 vs incumbent    5/12, mirror 2/4: edge    -2  (spread 0.10)
+gen  25 British    candidate   10/12 vs incumbent   11/12, mirror 2/4: edge    -1  (spread 0.13)
+gen  25 done in 10s, 112 games
+Weights in /home/schmidt/Projects/CohBoardGame/src/CohBoardGame.Ai/Weights
+2026-12-08 03:43: training US, Wehrmacht, Soviet, British: 60 generations, 4 games per side per opponent, margin 3
+gen   1 US         candidate   14/24 vs incumbent   17/24, mirror 6/8: edge    -1  (spread 0.19)
+gen   1 Wehrmacht  candidate   13/24 vs incumbent   10/24, mirror 4/8: edge     3  NEW BEST  (spread 0.25)
+gen   1 Soviet     candidate    8/24 vs incumbent   10/24, mirror 6/8: edge     0  (spread 0.19)
+gen   1 British    candidate   16/24 vs incumbent   21/24, mirror 0/8: edge    -9  (spread 0.19)
+gen   1 done in 24s, 224 games
+gen   2 US         candidate   16/24 vs incumbent   15/24, mirror 1/8: edge    -2  (spread 0.17)
+gen   2 Wehrmacht  candidate   12/24 vs incumbent   11/24, mirror 3/8: edge     0  (spread 0.23)
+gen   2 Soviet     candidate   10/24 vs incumbent    4/24, mirror 3/8: edge     5  NEW BEST  (spread 0.23)
+gen   2 British    candidate   19/24 vs incumbent   16/24, mirror 3/8: edge     2  (spread 0.17)
+gen   2 done in 20s, 224 games
+gen   3 US         candidate   13/24 vs incumbent   18/24, mirror 6/8: edge    -3  (spread 0.16)
+gen   3 Wehrmacht  candidate   14/24 vs incumbent   14/24, mirror 6/8: edge     2  (spread 0.22)
+gen   3 Soviet     candidate    8/24 vs incumbent   11/24, mirror 3/8: edge    -4  (spread 0.22)
+gen   3 British    candidate   14/24 vs incumbent   17/24, mirror 3/8: edge    -4  (spread 0.16)
+gen   3 done in 23s, 224 games
+gen   4 US         candidate   11/24 vs incumbent   14/24, mirror 5/8: edge    -2  (spread 0.15)
+gen   4 Wehrmacht  candidate    7/24 vs incumbent   13/24, mirror 3/8: edge    -7  (spread 0.20)
+gen   4 Soviet     candidate   11/24 vs incumbent   12/24, mirror 5/8: edge     0  (spread 0.20)
+gen   4 British    candidate   17/24 vs incumbent   18/24, mirror 1/8: edge    -4  (spread 0.15)
+gen   4 done in 25s, 224 games
+gen   5 US         candidate   15/24 vs incumbent   13/24, mirror 4/8: edge     2  (spread 0.14)
+gen   5 Wehrmacht  candidate   10/24 vs incumbent    9/24, mirror 4/8: edge     1  (spread 0.19)
+gen   5 Soviet     candidate   13/24 vs incumbent   12/24, mirror 1/8: edge    -2  (spread 0.19)
+gen   5 British    candidate   13/24 vs incumbent   17/24, mirror 3/8: edge    -5  (spread 0.14)
+gen   5 done in 21s, 224 games
+gen   6 US         candidate   17/24 vs incumbent   15/24, mirror 2/8: edge     0  (spread 0.13)
+gen   6 Wehrmacht  candidate    8/24 vs incumbent    8/24, mirror 2/8: edge    -2  (spread 0.17)
+gen   6 Soviet     candidate    7/24 vs incumbent   10/24, mirror 5/8: edge    -2  (spread 0.17)
+gen   6 British    candidate   15/24 vs incumbent   20/24, mirror 3/8: edge    -6  (spread 0.13)
+gen   6 done in 22s, 224 games
+2026-12-08 03:46: training US, Wehrmacht, Soviet, British: 60 generations, 4 games per side per opponent, margin 3
+gen   1 US         candidate   17/24 vs incumbent   15/24, mirror 3/8: edge     1  (spread 0.19)
+gen   1 Wehrmacht  candidate   15/24 vs incumbent   10/24, mirror 3/8: edge     4  NEW BEST  (spread 0.25)
+gen   1 Soviet     candidate   11/24 vs incumbent   15/24, mirror 2/8: edge    -6  (spread 0.19)
+gen   1 British    candidate   22/24 vs incumbent   16/24, mirror 6/8: edge     8  NEW BEST  (spread 0.25)
+gen   1 done in 29s, 224 games
+gen   2 US         candidate   13/24 vs incumbent   18/24, mirror 5/8: edge    -4  (spread 0.17)
+gen   2 Wehrmacht  candidate   12/24 vs incumbent   11/24, mirror 2/8: edge    -1  (spread 0.23)
+gen   2 Soviet     candidate   13/24 vs incumbent   11/24, mirror 3/8: edge     1  (spread 0.17)
+gen   2 British    candidate   17/24 vs incumbent   13/24, mirror 4/8: edge     4  NEW BEST  (spread 0.31)
+gen   2 done in 21s, 224 games
+gen   3 US         candidate   14/24 vs incumbent   17/24, mirror 2/8: edge    -5  (spread 0.16)
+gen   3 Wehrmacht  candidate   10/24 vs incumbent   14/24, mirror 5/8: edge    -3  (spread 0.22)
+gen   3 Soviet     candidate    9/24 vs incumbent   10/24, mirror 4/8: edge    -1  (spread 0.16)
+gen   3 British    candidate   15/24 vs incumbent   16/24, mirror 0/8: edge    -5  (spread 0.29)
+gen   3 done in 23s, 224 games
+gen   4 US         candidate   16/24 vs incumbent   16/24, mirror 1/8: edge    -3  (spread 0.15)
+gen   4 Wehrmacht  candidate   13/24 vs incumbent   11/24, mirror 3/8: edge     1  (spread 0.20)
+gen   4 Soviet     candidate    9/24 vs incumbent    6/24, mirror 2/8: edge     1  (spread 0.15)
+gen   4 British    candidate   13/24 vs incumbent   17/24, mirror 1/8: edge    -7  (spread 0.27)
+gen   4 done in 21s, 224 games
+gen   5 US         candidate   18/24 vs incumbent   16/24, mirror 5/8: edge     3  NEW BEST  (spread 0.19)
+gen   5 Wehrmacht  candidate   12/24 vs incumbent   15/24, mirror 5/8: edge    -2  (spread 0.19)
+gen   5 Soviet     candidate   11/24 vs incumbent   10/24, mirror 5/8: edge     2  (spread 0.14)
+gen   5 British    candidate    6/24 vs incumbent   16/24, mirror 6/8: edge    -8  (spread 0.25)
+gen   5 done in 23s, 224 games
+gen   6 US         candidate   16/24 vs incumbent   13/24, mirror 7/8: edge     6  NEW BEST  (spread 0.23)
+gen   6 Wehrmacht  candidate   11/24 vs incumbent   18/24, mirror 5/8: edge    -6  (spread 0.17)
+gen   6 Soviet     candidate    5/24 vs incumbent   11/24, mirror 5/8: edge    -5  (spread 0.13)
+gen   6 British    candidate   15/24 vs incumbent   13/24, mirror 2/8: edge     0  (spread 0.23)
+gen   6 done in 21s, 224 games
+gen   7 US         candidate   16/24 vs incumbent   14/24, mirror 6/8: edge     4  NEW BEST  (spread 0.29)
+gen   7 Wehrmacht  candidate   17/24 vs incumbent    9/24, mirror 6/8: edge    10  NEW BEST  (spread 0.22)
+gen   7 Soviet     candidate    8/24 vs incumbent    9/24, mirror 4/8: edge    -1  (spread 0.12)
+gen   7 British    candidate    7/24 vs incumbent   14/24, mirror 3/8: edge    -8  (spread 0.22)
+gen   7 done in 20s, 224 games
+gen   8 US         candidate   16/24 vs incumbent   15/24, mirror 1/8: edge    -2  (spread 0.27)
+gen   8 Wehrmacht  candidate   10/24 vs incumbent   15/24, mirror 4/8: edge    -5  (spread 0.20)
+gen   8 Soviet     candidate    9/24 vs incumbent    9/24, mirror 4/8: edge     0  (spread 0.11)
+gen   8 British    candidate   11/24 vs incumbent   11/24, mirror 4/8: edge     0  (spread 0.20)
+gen   8 done in 20s, 224 games
+gen   9 US         candidate   19/24 vs incumbent   14/24, mirror 2/8: edge     3  NEW BEST  (spread 0.34)
+gen   9 Wehrmacht  candidate   17/24 vs incumbent   13/24, mirror 5/8: edge     5  NEW BEST  (spread 0.25)
+gen   9 Soviet     candidate   10/24 vs incumbent   10/24, mirror 4/8: edge     0  (spread 0.10)
+gen   9 British    candidate   13/24 vs incumbent   14/24, mirror 5/8: edge     0  (spread 0.19)
+gen   9 done in 20s, 224 games
+gen  10 US         candidate   11/24 vs incumbent   18/24, mirror 1/8: edge   -10  (spread 0.32)
+gen  10 Wehrmacht  candidate   14/24 vs incumbent   14/24, mirror 2/8: edge    -2  (spread 0.24)
+gen  10 Soviet     candidate    7/24 vs incumbent   11/24, mirror 6/8: edge    -2  (spread 0.10)
+gen  10 British    candidate   17/24 vs incumbent   12/24, mirror 4/8: edge     5  NEW BEST  (spread 0.24)
+gen  10 done in 22s, 224 games
+gen  11 US         candidate   16/24 vs incumbent   18/24, mirror 3/8: edge    -3  (spread 0.29)
+gen  11 Wehrmacht  candidate   14/24 vs incumbent   17/24, mirror 5/8: edge    -2  (spread 0.22)
+gen  11 Soviet     candidate   10/24 vs incumbent    9/24, mirror 4/8: edge     1  (spread 0.09)
+gen  11 British    candidate   12/24 vs incumbent   14/24, mirror 7/8: edge     1  (spread 0.22)
+gen  11 done in 21s, 224 games
+gen  12 US         candidate   10/24 vs incumbent   18/24, mirror 5/8: edge    -7  (spread 0.27)
+gen  12 Wehrmacht  candidate   13/24 vs incumbent   17/24, mirror 3/8: edge    -5  (spread 0.20)
+gen  12 Soviet     candidate    8/24 vs incumbent    7/24, mirror 6/8: edge     3  NEW BEST  (spread 0.11)
+gen  12 British    candidate   11/24 vs incumbent   21/24, mirror 3/8: edge   -11  (spread 0.20)
+gen  12 done in 21s, 224 games
+gen  13 US         candidate   16/24 vs incumbent   18/24, mirror 1/8: edge    -5  (spread 0.25)
+gen  13 Wehrmacht  candidate   17/24 vs incumbent   12/24, mirror 6/8: edge     7  NEW BEST  (spread 0.25)
+gen  13 Soviet     candidate    4/24 vs incumbent    6/24, mirror 7/8: edge     1  (spread 0.10)
+gen  13 British    candidate   15/24 vs incumbent   13/24, mirror 4/8: edge     2  (spread 0.19)
+gen  13 done in 20s, 224 games
+gen  14 US         candidate   14/24 vs incumbent   14/24, mirror 6/8: edge     2  (spread 0.24)
+gen  14 Wehrmacht  candidate   18/24 vs incumbent   15/24, mirror 4/8: edge     3  NEW BEST  (spread 0.32)
+gen  14 Soviet     candidate    9/24 vs incumbent   13/24, mirror 6/8: edge    -2  (spread 0.10)
+gen  14 British    candidate   17/24 vs incumbent   17/24, mirror 4/8: edge     0  (spread 0.18)
+gen  14 done in 20s, 224 games
+gen  15 US         candidate   20/24 vs incumbent   16/24, mirror 1/8: edge     1  (spread 0.22)
+gen  15 Wehrmacht  candidate   18/24 vs incumbent   13/24, mirror 4/8: edge     5  NEW BEST  (spread 0.40)
+gen  15 Soviet     candidate   14/24 vs incumbent   10/24, mirror 4/8: edge     4  NEW BEST  (spread 0.12)
+gen  15 British    candidate   14/24 vs incumbent   13/24, mirror 3/8: edge     0  (spread 0.16)
+gen  15 done in 21s, 224 games
+gen  16 US         candidate   17/24 vs incumbent   18/24, mirror 5/8: edge     0  (spread 0.20)
+gen  16 Wehrmacht  candidate   17/24 vs incumbent   15/24, mirror 2/8: edge     0  (spread 0.37)
+gen  16 Soviet     candidate    7/24 vs incumbent    7/24, mirror 5/8: edge     1  (spread 0.11)
+gen  16 British    candidate    7/24 vs incumbent   12/24, mirror 3/8: edge    -6  (spread 0.15)
+gen  16 done in 21s, 224 games
+gen  17 US         candidate   18/24 vs incumbent   14/24, mirror 5/8: edge     5  NEW BEST  (spread 0.26)
+gen  17 Wehrmacht  candidate   13/24 vs incumbent   15/24, mirror 2/8: edge    -4  (spread 0.34)
+gen  17 Soviet     candidate   11/24 vs incumbent    9/24, mirror 2/8: edge     0  (spread 0.11)
+gen  17 British    candidate   15/24 vs incumbent   12/24, mirror 4/8: edge     3  NEW BEST  (spread 0.19)
+gen  17 done in 21s, 224 games
+gen  18 US         candidate   16/24 vs incumbent   18/24, mirror 7/8: edge     1  (spread 0.24)
+gen  18 Wehrmacht  candidate   15/24 vs incumbent   17/24, mirror 5/8: edge    -1  (spread 0.32)
+gen  18 Soviet     candidate    9/24 vs incumbent    8/24, mirror 1/8: edge    -2  (spread 0.10)
+gen  18 British    candidate   14/24 vs incumbent   15/24, mirror 0/8: edge    -5  (spread 0.18)
+gen  18 done in 21s, 224 games
+gen  19 US         candidate   19/24 vs incumbent   18/24, mirror 4/8: edge     1  (spread 0.22)
+gen  19 Wehrmacht  candidate   11/24 vs incumbent   14/24, mirror 1/8: edge    -6  (spread 0.30)
+gen  19 Soviet     candidate   10/24 vs incumbent   10/24, mirror 2/8: edge    -2  (spread 0.09)
+gen  19 British    candidate   15/24 vs incumbent   17/24, mirror 4/8: edge    -2  (spread 0.16)
+gen  19 done in 24s, 224 games
+gen  20 US         candidate   20/24 vs incumbent   20/24, mirror 3/8: edge    -1  (spread 0.21)
+gen  20 Wehrmacht  candidate   16/24 vs incumbent   12/24, mirror 3/8: edge     3  NEW BEST  (spread 0.37)
+gen  20 Soviet     candidate   11/24 vs incumbent   10/24, mirror 4/8: edge     1  (spread 0.08)
+gen  20 British    candidate   16/24 vs incumbent   18/24, mirror 4/8: edge    -2  (spread 0.15)
+gen  20 done in 23s, 224 games
+gen  21 US         candidate   20/24 vs incumbent   19/24, mirror 3/8: edge     0  (spread 0.19)
+gen  21 Wehrmacht  candidate   11/24 vs incumbent   16/24, mirror 1/8: edge    -8  (spread 0.35)
+gen  21 Soviet     candidate   11/24 vs incumbent   11/24, mirror 3/8: edge    -1  (spread 0.08)
+gen  21 British    candidate   12/24 vs incumbent   15/24, mirror 5/8: edge    -2  (spread 0.14)
+gen  21 done in 23s, 224 games
+gen  22 US         candidate   20/24 vs incumbent   17/24, mirror 4/8: edge     3  NEW BEST  (spread 0.24)
+gen  22 Wehrmacht  candidate   11/24 vs incumbent   13/24, mirror 4/8: edge    -2  (spread 0.32)
+gen  22 Soviet     candidate   11/24 vs incumbent   11/24, mirror 3/8: edge    -1  (spread 0.07)
+gen  22 British    candidate   14/24 vs incumbent   17/24, mirror 2/8: edge    -5  (spread 0.13)
+gen  22 done in 21s, 224 games
+gen  23 US         candidate   19/24 vs incumbent   19/24, mirror 2/8: edge    -2  (spread 0.22)
+gen  23 Wehrmacht  candidate   11/24 vs incumbent   16/24, mirror 1/8: edge    -8  (spread 0.30)
+gen  23 Soviet     candidate    5/24 vs incumbent    5/24, mirror 2/8: edge    -2  (spread 0.07)
+gen  23 British    candidate   14/24 vs incumbent   17/24, mirror 7/8: edge     0  (spread 0.12)
+gen  23 done in 22s, 224 games
+gen  24 US         candidate   14/24 vs incumbent   16/24, mirror 5/8: edge    -1  (spread 0.21)
+gen  24 Wehrmacht  candidate   12/24 vs incumbent   12/24, mirror 3/8: edge    -1  (spread 0.28)
+gen  24 Soviet     candidate   10/24 vs incumbent   12/24, mirror 2/8: edge    -4  (spread 0.06)
+gen  24 British    candidate   10/24 vs incumbent   16/24, mirror 3/8: edge    -7  (spread 0.11)
+gen  24 done in 23s, 224 games
+gen  25 US         candidate   19/24 vs incumbent   20/24, mirror 6/8: edge     1  (spread 0.19)
+gen  25 Wehrmacht  candidate   13/24 vs incumbent   16/24, mirror 3/8: edge    -4  (spread 0.26)
+gen  25 Soviet     candidate   16/24 vs incumbent   17/24, mirror 3/8: edge    -2  (spread 0.06)
+gen  25 British    candidate   15/24 vs incumbent   13/24, mirror 6/8: edge     4  NEW BEST  (spread 0.14)
+gen  25 done in 23s, 224 games
+gen  26 US         candidate   16/24 vs incumbent   18/24, mirror 2/8: edge    -4  (spread 0.18)
+gen  26 Wehrmacht  candidate   14/24 vs incumbent   12/24, mirror 3/8: edge     1  (spread 0.24)
+gen  26 Soviet     candidate   11/24 vs incumbent    8/24, mirror 4/8: edge     3  NEW BEST  (spread 0.07)
+gen  26 British    candidate   12/24 vs incumbent    9/24, mirror 2/8: edge     1  (spread 0.13)
+gen  26 done in 22s, 224 games
+gen  27 US         candidate   20/24 vs incumbent   18/24, mirror 3/8: edge     1  (spread 0.17)
+gen  27 Wehrmacht  candidate   18/24 vs incumbent   17/24, mirror 4/8: edge     1  (spread 0.22)
+gen  27 Soviet     candidate   11/24 vs incumbent   13/24, mirror 2/8: edge    -4  (spread 0.07)
+gen  27 British    candidate   14/24 vs incumbent   17/24, mirror 3/8: edge    -4  (spread 0.12)
+gen  27 done in 21s, 224 games
+gen  28 US         candidate   21/24 vs incumbent   18/24, mirror 6/8: edge     5  NEW BEST  (spread 0.21)
+gen  28 Wehrmacht  candidate   14/24 vs incumbent   12/24, mirror 3/8: edge     1  (spread 0.21)
+gen  28 Soviet     candidate   13/24 vs incumbent   14/24, mirror 0/8: edge    -5  (spread 0.06)
+gen  28 British    candidate   12/24 vs incumbent   14/24, mirror 4/8: edge    -2  (spread 0.11)
+gen  28 done in 23s, 224 games
+gen  29 US         candidate   19/24 vs incumbent   18/24, mirror 2/8: edge    -1  (spread 0.19)
+gen  29 Wehrmacht  candidate   14/24 vs incumbent   12/24, mirror 5/8: edge     3  NEW BEST  (spread 0.26)
+gen  29 Soviet     candidate    6/24 vs incumbent   11/24, mirror 4/8: edge    -5  (spread 0.06)
+gen  29 British    candidate   14/24 vs incumbent   12/24, mirror 6/8: edge     4  NEW BEST  (spread 0.14)
+gen  29 done in 21s, 224 games
+gen  30 US         candidate   21/24 vs incumbent   19/24, mirror 4/8: edge     2  (spread 0.18)
+gen  30 Wehrmacht  candidate   14/24 vs incumbent   15/24, mirror 7/8: edge     2  (spread 0.24)
+gen  30 Soviet     candidate    9/24 vs incumbent   13/24, mirror 4/8: edge    -4  (spread 0.06)
+gen  30 British    candidate   16/24 vs incumbent   12/24, mirror 2/8: edge     2  (spread 0.13)
+gen  30 done in 22s, 224 games
+gen  31 US         candidate   17/24 vs incumbent   20/24, mirror 7/8: edge     0  (spread 0.17)
+gen  31 Wehrmacht  candidate    3/24 vs incumbent   13/24, mirror 2/8: edge   -12  (spread 0.22)
+gen  31 Soviet     candidate    5/24 vs incumbent   12/24, mirror 0/8: edge   -11  (spread 0.05)
+gen  31 British    candidate   14/24 vs incumbent   13/24, mirror 6/8: edge     3  NEW BEST  (spread 0.17)
+gen  31 done in 21s, 224 games
+gen  32 US         candidate   18/24 vs incumbent   23/24, mirror 6/8: edge    -3  (spread 0.16)
+gen  32 Wehrmacht  candidate   15/24 vs incumbent   10/24, mirror 3/8: edge     4  NEW BEST  (spread 0.28)
+gen  32 Soviet     candidate   16/24 vs incumbent   15/24, mirror 2/8: edge    -1  (spread 0.05)
+gen  32 British    candidate   11/24 vs incumbent   13/24, mirror 1/8: edge    -5  (spread 0.16)
+gen  32 done in 20s, 224 games
+gen  33 US         candidate   18/24 vs incumbent   16/24, mirror 3/8: edge     1  (spread 0.14)
+gen  33 Wehrmacht  candidate   15/24 vs incumbent   14/24, mirror 4/8: edge     1  (spread 0.26)
+gen  33 Soviet     candidate   11/24 vs incumbent   13/24, mirror 3/8: edge    -3  (spread 0.05)
+gen  33 British    candidate   13/24 vs incumbent   12/24, mirror 4/8: edge     1  (spread 0.14)
+gen  33 done in 21s, 224 games
+gen  34 US         candidate   19/24 vs incumbent   19/24, mirror 2/8: edge    -2  (spread 0.13)
+gen  34 Wehrmacht  candidate   17/24 vs incumbent   14/24, mirror 3/8: edge     2  (spread 0.24)
+gen  34 Soviet     candidate    8/24 vs incumbent    9/24, mirror 1/8: edge    -4  (spread 0.05)
+gen  34 British    candidate   13/24 vs incumbent   14/24, mirror 1/8: edge    -4  (spread 0.13)
+gen  34 done in 21s, 224 games
+gen  35 US         candidate   17/24 vs incumbent   20/24, mirror 4/8: edge    -3  (spread 0.13)
+gen  35 Wehrmacht  candidate   16/24 vs incumbent   19/24, mirror 4/8: edge    -3  (spread 0.23)
+gen  35 Soviet     candidate   13/24 vs incumbent   12/24, mirror 6/8: edge     3  NEW BEST  (spread 0.06)
+gen  35 British    candidate   15/24 vs incumbent   14/24, mirror 5/8: edge     2  (spread 0.13)
+gen  35 done in 22s, 224 games
+gen  36 US         candidate   20/24 vs incumbent   19/24, mirror 6/8: edge     3  NEW BEST  (spread 0.16)
+gen  36 Wehrmacht  candidate   14/24 vs incumbent   19/24, mirror 2/8: edge    -7  (spread 0.21)
+gen  36 Soviet     candidate   11/24 vs incumbent   10/24, mirror 5/8: edge     2  (spread 0.06)
+gen  36 British    candidate   12/24 vs incumbent   15/24, mirror 4/8: edge    -3  (spread 0.12)
+gen  36 done in 21s, 224 games
+gen  37 US         candidate   18/24 vs incumbent   20/24, mirror 3/8: edge    -3  (spread 0.15)
+gen  37 Wehrmacht  candidate   12/24 vs incumbent   17/24, mirror 2/8: edge    -7  (spread 0.20)
+gen  37 Soviet     candidate    9/24 vs incumbent    9/24, mirror 1/8: edge    -3  (spread 0.05)
+gen  37 British    candidate   15/24 vs incumbent   13/24, mirror 4/8: edge     2  (spread 0.11)
+gen  37 done in 20s, 224 games
+gen  38 US         candidate   20/24 vs incumbent   20/24, mirror 2/8: edge    -2  (spread 0.14)
+gen  38 Wehrmacht  candidate   13/24 vs incumbent   12/24, mirror 3/8: edge     0  (spread 0.18)
+gen  38 Soviet     candidate   11/24 vs incumbent    9/24, mirror 5/8: edge     3  NEW BEST  (spread 0.07)
+gen  38 British    candidate    8/24 vs incumbent   11/24, mirror 3/8: edge    -4  (spread 0.10)
+gen  38 done in 20s, 224 games
+gen  39 US         candidate   22/24 vs incumbent   22/24, mirror 3/8: edge    -1  (spread 0.13)
+gen  39 Wehrmacht  candidate   19/24 vs incumbent   16/24, mirror 6/8: edge     5  NEW BEST  (spread 0.23)
+gen  39 Soviet     candidate   13/24 vs incumbent   10/24, mirror 3/8: edge     2  (spread 0.06)
+gen  39 British    candidate   11/24 vs incumbent   12/24, mirror 4/8: edge    -1  (spread 0.09)
+gen  39 done in 20s, 224 games
+gen  40 US         candidate   21/24 vs incumbent   21/24, mirror 3/8: edge    -1  (spread 0.12)
+gen  40 Wehrmacht  candidate   15/24 vs incumbent   14/24, mirror 5/8: edge     2  (spread 0.21)
+gen  40 Soviet     candidate   11/24 vs incumbent   11/24, mirror 6/8: edge     2  (spread 0.06)
+gen  40 British    candidate   12/24 vs incumbent   14/24, mirror 4/8: edge    -2  (spread 0.09)
+gen  40 done in 21s, 224 games
+gen  41 US         candidate   18/24 vs incumbent   16/24, mirror 0/8: edge    -2  (spread 0.11)
+gen  41 Wehrmacht  candidate   21/24 vs incumbent   15/24, mirror 4/8: edge     6  NEW BEST  (spread 0.26)
+gen  41 Soviet     candidate    9/24 vs incumbent   10/24, mirror 7/8: edge     2  (spread 0.05)
+gen  41 British    candidate   14/24 vs incumbent   16/24, mirror 3/8: edge    -3  (spread 0.08)
+gen  41 done in 23s, 224 games
+gen  42 US         candidate   18/24 vs incumbent   18/24, mirror 4/8: edge     0  (spread 0.10)
+gen  42 Wehrmacht  candidate   18/24 vs incumbent   18/24, mirror 4/8: edge     0  (spread 0.25)
+gen  42 Soviet     candidate   10/24 vs incumbent   10/24, mirror 4/8: edge     0  (spread 0.05)
+gen  42 British    candidate   13/24 vs incumbent   15/24, mirror 2/8: edge    -4  (spread 0.08)
+gen  42 done in 20s, 224 games
+gen  43 US         candidate   20/24 vs incumbent   18/24, mirror 3/8: edge     1  (spread 0.09)
+gen  43 Wehrmacht  candidate   19/24 vs incumbent   16/24, mirror 4/8: edge     3  NEW BEST  (spread 0.31)
+gen  43 Soviet     candidate    6/24 vs incumbent    7/24, mirror 0/8: edge    -5  (spread 0.05)
+gen  43 British    candidate   11/24 vs incumbent   11/24, mirror 5/8: edge     1  (spread 0.07)
+gen  43 done in 22s, 224 games
+gen  44 US         candidate   23/24 vs incumbent   20/24, mirror 3/8: edge     2  (spread 0.09)
+gen  44 Wehrmacht  candidate   18/24 vs incumbent   20/24, mirror 4/8: edge    -2  (spread 0.29)
+gen  44 Soviet     candidate   12/24 vs incumbent   10/24, mirror 2/8: edge     0  (spread 0.05)
+gen  44 British    candidate   10/24 vs incumbent   12/24, mirror 4/8: edge    -2  (spread 0.07)
+gen  44 done in 21s, 224 games
+gen  45 US         candidate   20/24 vs incumbent   17/24, mirror 2/8: edge     1  (spread 0.08)
+gen  45 Wehrmacht  candidate   17/24 vs incumbent   19/24, mirror 4/8: edge    -2  (spread 0.27)
+gen  45 Soviet     candidate   11/24 vs incumbent   10/24, mirror 4/8: edge     1  (spread 0.05)
+gen  45 British    candidate   15/24 vs incumbent   12/24, mirror 4/8: edge     3  NEW BEST  (spread 0.08)
+gen  45 done in 21s, 224 games
+gen  46 US         candidate   17/24 vs incumbent   18/24, mirror 0/8: edge    -5  (spread 0.08)
+gen  46 Wehrmacht  candidate   13/24 vs incumbent   18/24, mirror 5/8: edge    -4  (spread 0.25)
+gen  46 Soviet     candidate   13/24 vs incumbent   14/24, mirror 1/8: edge    -4  (spread 0.05)
+gen  46 British    candidate   12/24 vs incumbent   12/24, mirror 5/8: edge     1  (spread 0.08)
+gen  46 done in 22s, 224 games
+gen  47 US         candidate   18/24 vs incumbent   20/24, mirror 3/8: edge    -3  (spread 0.07)
+gen  47 Wehrmacht  candidate   18/24 vs incumbent   18/24, mirror 4/8: edge     0  (spread 0.23)
+gen  47 Soviet     candidate    7/24 vs incumbent   10/24, mirror 4/8: edge    -3  (spread 0.05)
+gen  47 British    candidate   12/24 vs incumbent   16/24, mirror 2/8: edge    -6  (spread 0.07)
+gen  47 done in 21s, 224 games
+gen  48 US         candidate   20/24 vs incumbent   20/24, mirror 5/8: edge     1  (spread 0.07)
+gen  48 Wehrmacht  candidate   18/24 vs incumbent   16/24, mirror 5/8: edge     3  NEW BEST  (spread 0.29)
+gen  48 Soviet     candidate   10/24 vs incumbent   10/24, mirror 3/8: edge    -1  (spread 0.05)
+gen  48 British    candidate   13/24 vs incumbent   15/24, mirror 0/8: edge    -6  (spread 0.07)
+gen  48 done in 21s, 224 games
+gen  49 US         candidate   19/24 vs incumbent   17/24, mirror 3/8: edge     1  (spread 0.06)
+gen  49 Wehrmacht  candidate   17/24 vs incumbent   18/24, mirror 4/8: edge    -1  (spread 0.27)
+gen  49 Soviet     candidate    6/24 vs incumbent    9/24, mirror 4/8: edge    -3  (spread 0.05)
+gen  49 British    candidate   12/24 vs incumbent   11/24, mirror 4/8: edge     1  (spread 0.06)
+gen  49 done in 22s, 224 games
+gen  50 US         candidate   18/24 vs incumbent   20/24, mirror 1/8: edge    -5  (spread 0.06)
+gen  50 Wehrmacht  candidate   18/24 vs incumbent   20/24, mirror 4/8: edge    -2  (spread 0.25)
+gen  50 Soviet     candidate    8/24 vs incumbent   11/24, mirror 3/8: edge    -4  (spread 0.05)
+gen  50 British    candidate   15/24 vs incumbent   14/24, mirror 4/8: edge     1  (spread 0.06)
+gen  50 done in 22s, 224 games
+gen  51 US         candidate   21/24 vs incumbent   19/24, mirror 5/8: edge     3  NEW BEST  (spread 0.07)
+gen  51 Wehrmacht  candidate   17/24 vs incumbent   16/24, mirror 4/8: edge     1  (spread 0.23)
+gen  51 Soviet     candidate   11/24 vs incumbent   11/24, mirror 5/8: edge     1  (spread 0.05)
+gen  51 British    candidate   16/24 vs incumbent   13/24, mirror 4/8: edge     3  NEW BEST  (spread 0.07)
+gen  51 done in 21s, 224 games
+gen  52 US         candidate   22/24 vs incumbent   20/24, mirror 2/8: edge     0  (spread 0.07)
+gen  52 Wehrmacht  candidate   15/24 vs incumbent   20/24, mirror 3/8: edge    -6  (spread 0.21)
+gen  52 Soviet     candidate    9/24 vs incumbent    9/24, mirror 0/8: edge    -4  (spread 0.05)
+gen  52 British    candidate   15/24 vs incumbent   11/24, mirror 3/8: edge     3  NEW BEST  (spread 0.09)
+gen  52 done in 23s, 224 games
+gen  53 US         candidate   19/24 vs incumbent   15/24, mirror 3/8: edge     3  NEW BEST  (spread 0.08)
+gen  53 Wehrmacht  candidate   11/24 vs incumbent   16/24, mirror 3/8: edge    -6  (spread 0.20)
+gen  53 Soviet     candidate   11/24 vs incumbent   11/24, mirror 6/8: edge     2  (spread 0.05)
+gen  53 British    candidate   14/24 vs incumbent   18/24, mirror 5/8: edge    -3  (spread 0.08)
+gen  53 done in 22s, 224 games
+gen  54 US         candidate   20/24 vs incumbent   16/24, mirror 3/8: edge     3  NEW BEST  (spread 0.10)
+gen  54 Wehrmacht  candidate   11/24 vs incumbent   13/24, mirror 4/8: edge    -2  (spread 0.19)
+gen  54 Soviet     candidate   12/24 vs incumbent   14/24, mirror 1/8: edge    -5  (spread 0.05)
+gen  54 British    candidate   11/24 vs incumbent   15/24, mirror 3/8: edge    -5  (spread 0.08)
+gen  54 done in 22s, 224 games
+gen  55 US         candidate   22/24 vs incumbent   21/24, mirror 3/8: edge     0  (spread 0.10)
+gen  55 Wehrmacht  candidate   14/24 vs incumbent   14/24, mirror 3/8: edge    -1  (spread 0.17)
+gen  55 Soviet     candidate   10/24 vs incumbent   14/24, mirror 6/8: edge    -2  (spread 0.05)
+gen  55 British    candidate   15/24 vs incumbent   14/24, mirror 3/8: edge     0  (spread 0.07)
+gen  55 done in 24s, 224 games
+gen  56 US         candidate   17/24 vs incumbent   17/24, mirror 3/8: edge    -1  (spread 0.09)
+gen  56 Wehrmacht  candidate   15/24 vs incumbent   16/24, mirror 4/8: edge    -1  (spread 0.16)
+gen  56 Soviet     candidate   14/24 vs incumbent   11/24, mirror 6/8: edge     5  NEW BEST  (spread 0.06)
+gen  56 British    candidate   14/24 vs incumbent   13/24, mirror 5/8: edge     2  (spread 0.07)
+gen  56 done in 22s, 224 games
+gen  57 US         candidate   17/24 vs incumbent   18/24, mirror 5/8: edge     0  (spread 0.08)
+gen  57 Wehrmacht  candidate   13/24 vs incumbent   14/24, mirror 7/8: edge     2  (spread 0.15)
+gen  57 Soviet     candidate   12/24 vs incumbent   11/24, mirror 5/8: edge     2  (spread 0.06)
+gen  57 British    candidate   10/24 vs incumbent   13/24, mirror 2/8: edge    -5  (spread 0.06)
+gen  57 done in 21s, 224 games
+gen  58 US         candidate   19/24 vs incumbent   18/24, mirror 3/8: edge     0  (spread 0.08)
+gen  58 Wehrmacht  candidate   16/24 vs incumbent   18/24, mirror 4/8: edge    -2  (spread 0.14)
+gen  58 Soviet     candidate   14/24 vs incumbent   13/24, mirror 4/8: edge     1  (spread 0.05)
+gen  58 British    candidate   16/24 vs incumbent   14/24, mirror 4/8: edge     2  (spread 0.06)
+gen  58 done in 22s, 224 games
+gen  59 US         candidate   21/24 vs incumbent   21/24, mirror 4/8: edge     0  (spread 0.07)
+gen  59 Wehrmacht  candidate   21/24 vs incumbent   16/24, mirror 3/8: edge     4  NEW BEST  (spread 0.17)
+gen  59 Soviet     candidate   11/24 vs incumbent   13/24, mirror 4/8: edge    -2  (spread 0.05)
+gen  59 British    candidate   13/24 vs incumbent   15/24, mirror 4/8: edge    -2  (spread 0.05)
+gen  59 done in 22s, 224 games
+gen  60 US         candidate   19/24 vs incumbent   17/24, mirror 4/8: edge     2  (spread 0.07)
+gen  60 Wehrmacht  candidate   16/24 vs incumbent   16/24, mirror 4/8: edge     0  (spread 0.16)
+gen  60 Soviet     candidate   11/24 vs incumbent   11/24, mirror 5/8: edge     1  (spread 0.05)
+gen  60 British    candidate   13/24 vs incumbent   12/24, mirror 4/8: edge     1  (spread 0.05)
+gen  60 done in 22s, 224 games
+Weights in /home/schmidt/Projects/CohBoardGame/src/CohBoardGame.Ai/Weights
+2026-12-08 04:10: training US, Wehrmacht, Soviet, British: 40 generations, 4 games per side per opponent, margin 3
+gen   1 US         candidate   17/24 vs incumbent   21/24, mirror 4/8: edge    -4  (spread 0.19)
+gen   1 Wehrmacht  candidate   13/24 vs incumbent   19/24, mirror 3/8: edge    -7  (spread 0.19)
+gen   1 Soviet     candidate   11/24 vs incumbent    7/24, mirror 2/8: edge     2  (spread 0.19)
+gen   1 British    candidate   15/24 vs incumbent   13/24, mirror 3/8: edge     1  (spread 0.19)
+gen   1 done in 34s, 224 games
+gen   2 US         candidate   21/24 vs incumbent   15/24, mirror 3/8: edge     5  NEW BEST  (spread 0.23)
+gen   2 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 2/8: edge    -1  (spread 0.17)
+gen   2 Soviet     candidate   17/24 vs incumbent   10/24, mirror 5/8: edge     8  NEW BEST  (spread 0.23)
+gen   2 British    candidate   13/24 vs incumbent   12/24, mirror 3/8: edge     0  (spread 0.17)
+gen   2 done in 22s, 224 games
+gen   3 US         candidate   17/24 vs incumbent   20/24, mirror 4/8: edge    -3  (spread 0.22)
+gen   3 Wehrmacht  candidate   16/24 vs incumbent   19/24, mirror 2/8: edge    -5  (spread 0.16)
+gen   3 Soviet     candidate    9/24 vs incumbent   13/24, mirror 3/8: edge    -5  (spread 0.22)
+gen   3 British    candidate   14/24 vs incumbent   10/24, mirror 2/8: edge     2  (spread 0.16)
+gen   3 done in 22s, 224 games
+gen   4 US         candidate   19/24 vs incumbent   21/24, mirror 3/8: edge    -3  (spread 0.20)
+gen   4 Wehrmacht  candidate   16/24 vs incumbent   19/24, mirror 2/8: edge    -5  (spread 0.15)
+gen   4 Soviet     candidate   13/24 vs incumbent   11/24, mirror 5/8: edge     3  NEW BEST  (spread 0.27)
+gen   4 British    candidate   14/24 vs incumbent   13/24, mirror 5/8: edge     2  (spread 0.15)
+gen   4 done in 21s, 224 games
+gen   5 US         candidate   21/24 vs incumbent   21/24, mirror 1/8: edge    -3  (spread 0.19)
+gen   5 Wehrmacht  candidate   19/24 vs incumbent   18/24, mirror 5/8: edge     2  (spread 0.14)
+gen   5 Soviet     candidate   13/24 vs incumbent   12/24, mirror 3/8: edge     0  (spread 0.25)
+gen   5 British    candidate   17/24 vs incumbent   12/24, mirror 2/8: edge     3  NEW BEST  (spread 0.19)
+gen   5 done in 23s, 224 games
+gen   6 US         candidate   19/24 vs incumbent   20/24, mirror 3/8: edge    -2  (spread 0.17)
+gen   6 Wehrmacht  candidate   20/24 vs incumbent   18/24, mirror 4/8: edge     2  (spread 0.13)
+gen   6 Soviet     candidate   14/24 vs incumbent   10/24, mirror 2/8: edge     2  (spread 0.23)
+gen   6 British    candidate   11/24 vs incumbent   12/24, mirror 5/8: edge     0  (spread 0.17)
+gen   6 done in 22s, 224 games
+gen   7 US         candidate   17/24 vs incumbent   20/24, mirror 2/8: edge    -5  (spread 0.16)
+gen   7 Wehrmacht  candidate   21/24 vs incumbent   19/24, mirror 6/8: edge     4  NEW BEST  (spread 0.16)
+gen   7 Soviet     candidate    9/24 vs incumbent   10/24, mirror 4/8: edge    -1  (spread 0.22)
+gen   7 British    candidate   10/24 vs incumbent   13/24, mirror 6/8: edge    -1  (spread 0.16)
+gen   7 done in 21s, 224 games
+gen   8 US         candidate   18/24 vs incumbent   17/24, mirror 3/8: edge     0  (spread 0.15)
+gen   8 Wehrmacht  candidate   19/24 vs incumbent   19/24, mirror 2/8: edge    -2  (spread 0.15)
+gen   8 Soviet     candidate   14/24 vs incumbent   12/24, mirror 2/8: edge     0  (spread 0.20)
+gen   8 British    candidate   14/24 vs incumbent   10/24, mirror 6/8: edge     6  NEW BEST  (spread 0.20)
+gen   8 done in 22s, 224 games
+gen   9 US         candidate   19/24 vs incumbent   19/24, mirror 4/8: edge     0  (spread 0.14)
+gen   9 Wehrmacht  candidate   17/24 vs incumbent   17/24, mirror 3/8: edge    -1  (spread 0.14)
+gen   9 Soviet     candidate   13/24 vs incumbent    8/24, mirror 4/8: edge     5  NEW BEST  (spread 0.25)
+gen   9 British    candidate    9/24 vs incumbent    7/24, mirror 3/8: edge     1  (spread 0.19)
+gen   9 done in 24s, 224 games
+gen  10 US         candidate   15/24 vs incumbent   21/24, mirror 6/8: edge    -4  (spread 0.13)
+gen  10 Wehrmacht  candidate   19/24 vs incumbent   18/24, mirror 3/8: edge     0  (spread 0.13)
+gen  10 Soviet     candidate   12/24 vs incumbent   10/24, mirror 6/8: edge     4  NEW BEST  (spread 0.32)
+gen  10 British    candidate   10/24 vs incumbent    8/24, mirror 5/8: edge     3  NEW BEST  (spread 0.24)
+gen  10 done in 24s, 224 games
+gen  11 US         candidate   19/24 vs incumbent   18/24, mirror 5/8: edge     2  (spread 0.12)
+gen  11 Wehrmacht  candidate   16/24 vs incumbent   19/24, mirror 3/8: edge    -4  (spread 0.12)
+gen  11 Soviet     candidate    1/24 vs incumbent   13/24, mirror 1/8: edge   -15  (spread 0.29)
+gen  11 British    candidate    9/24 vs incumbent    9/24, mirror 5/8: edge     1  (spread 0.22)
+gen  11 done in 22s, 224 games
+gen  12 US         candidate   18/24 vs incumbent   17/24, mirror 5/8: edge     2  (spread 0.11)
+gen  12 Wehrmacht  candidate   19/24 vs incumbent   16/24, mirror 0/8: edge    -1  (spread 0.11)
+gen  12 Soviet     candidate   16/24 vs incumbent   12/24, mirror 1/8: edge     1  (spread 0.27)
+gen  12 British    candidate   11/24 vs incumbent   15/24, mirror 3/8: edge    -5  (spread 0.20)
+gen  12 done in 23s, 224 games
+gen  13 US         candidate   18/24 vs incumbent   18/24, mirror 4/8: edge     0  (spread 0.10)
+gen  13 Wehrmacht  candidate   17/24 vs incumbent   18/24, mirror 5/8: edge     0  (spread 0.10)
+gen  13 Soviet     candidate   17/24 vs incumbent   17/24, mirror 7/8: edge     3  NEW BEST  (spread 0.34)
+gen  13 British    candidate   14/24 vs incumbent   10/24, mirror 4/8: edge     4  NEW BEST  (spread 0.25)
+gen  13 done in 22s, 224 games
+gen  14 US         candidate   19/24 vs incumbent   19/24, mirror 4/8: edge     0  (spread 0.10)
+gen  14 Wehrmacht  candidate   20/24 vs incumbent   21/24, mirror 2/8: edge    -3  (spread 0.10)
+gen  14 Soviet     candidate   13/24 vs incumbent   14/24, mirror 3/8: edge    -2  (spread 0.32)
+gen  14 British    candidate   13/24 vs incumbent   13/24, mirror 4/8: edge     0  (spread 0.24)
+gen  14 done in 21s, 224 games
+gen  15 US         candidate   19/24 vs incumbent   18/24, mirror 3/8: edge     0  (spread 0.09)
+gen  15 Wehrmacht  candidate   19/24 vs incumbent   17/24, mirror 4/8: edge     2  (spread 0.09)
+gen  15 Soviet     candidate   13/24 vs incumbent   17/24, mirror 6/8: edge    -2  (spread 0.30)
+gen  15 British    candidate    1/24 vs incumbent   12/24, mirror 0/8: edge   -15  (spread 0.22)
+gen  15 done in 21s, 224 games
+gen  16 US         candidate   20/24 vs incumbent   19/24, mirror 4/8: edge     1  (spread 0.08)
+gen  16 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 5/8: edge     2  (spread 0.08)
+gen  16 Soviet     candidate   16/24 vs incumbent   16/24, mirror 4/8: edge     0  (spread 0.27)
+gen  16 British    candidate    8/24 vs incumbent   14/24, mirror 2/8: edge    -8  (spread 0.20)
+gen  16 done in 25s, 224 games
+gen  17 US         candidate   18/24 vs incumbent   20/24, mirror 4/8: edge    -2  (spread 0.08)
+gen  17 Wehrmacht  candidate   16/24 vs incumbent   12/24, mirror 4/8: edge     4  NEW BEST  (spread 0.11)
+gen  17 Soviet     candidate   17/24 vs incumbent   16/24, mirror 3/8: edge     0  (spread 0.26)
+gen  17 British    candidate    8/24 vs incumbent   12/24, mirror 1/8: edge    -7  (spread 0.19)
+gen  17 done in 24s, 224 games
+gen  18 US         candidate   17/24 vs incumbent   14/24, mirror 1/8: edge     0  (spread 0.07)
+gen  18 Wehrmacht  candidate   17/24 vs incumbent   18/24, mirror 3/8: edge    -2  (spread 0.10)
+gen  18 Soviet     candidate   14/24 vs incumbent   13/24, mirror 4/8: edge     1  (spread 0.24)
+gen  18 British    candidate   12/24 vs incumbent   11/24, mirror 4/8: edge     1  (spread 0.18)
+gen  18 done in 23s, 224 games
+gen  19 US         candidate   21/24 vs incumbent   17/24, mirror 4/8: edge     4  NEW BEST  (spread 0.09)
+gen  19 Wehrmacht  candidate   16/24 vs incumbent   17/24, mirror 5/8: edge     0  (spread 0.09)
+gen  19 Soviet     candidate   17/24 vs incumbent   14/24, mirror 4/8: edge     3  NEW BEST  (spread 0.30)
+gen  19 British    candidate   15/24 vs incumbent    7/24, mirror 3/8: edge     7  NEW BEST  (spread 0.22)
+gen  19 done in 23s, 224 games
+gen  20 US         candidate   15/24 vs incumbent   17/24, mirror 2/8: edge    -4  (spread 0.08)
+gen  20 Wehrmacht  candidate   13/24 vs incumbent   13/24, mirror 2/8: edge    -2  (spread 0.08)
+gen  20 Soviet     candidate   14/24 vs incumbent   21/24, mirror 6/8: edge    -5  (spread 0.28)
+gen  20 British    candidate   16/24 vs incumbent   13/24, mirror 4/8: edge     3  NEW BEST  (spread 0.28)
+gen  20 done in 23s, 224 games
+gen  21 US         candidate   18/24 vs incumbent   16/24, mirror 5/8: edge     3  NEW BEST  (spread 0.11)
+gen  21 Wehrmacht  candidate   17/24 vs incumbent   16/24, mirror 5/8: edge     2  (spread 0.08)
+gen  21 Soviet     candidate   20/24 vs incumbent   10/24, mirror 7/8: edge    13  NEW BEST  (spread 0.35)
+gen  21 British    candidate   14/24 vs incumbent   18/24, mirror 4/8: edge    -4  (spread 0.26)
+gen  21 done in 22s, 224 games
+gen  22 US         candidate   17/24 vs incumbent   19/24, mirror 4/8: edge    -2  (spread 0.10)
+gen  22 Wehrmacht  candidate   15/24 vs incumbent   13/24, mirror 4/8: edge     2  (spread 0.07)
+gen  22 Soviet     candidate   12/24 vs incumbent   16/24, mirror 2/8: edge    -6  (spread 0.32)
+gen  22 British    candidate   18/24 vs incumbent   16/24, mirror 3/8: edge     1  (spread 0.24)
+gen  22 done in 24s, 224 games
+gen  23 US         candidate   18/24 vs incumbent   16/24, mirror 3/8: edge     1  (spread 0.09)
+gen  23 Wehrmacht  candidate   16/24 vs incumbent   19/24, mirror 2/8: edge    -5  (spread 0.07)
+gen  23 Soviet     candidate   18/24 vs incumbent   18/24, mirror 3/8: edge    -1  (spread 0.30)
+gen  23 British    candidate   13/24 vs incumbent   10/24, mirror 2/8: edge     1  (spread 0.22)
+gen  23 done in 23s, 224 games
+gen  24 US         candidate   18/24 vs incumbent   19/24, mirror 7/8: edge     2  (spread 0.09)
+gen  24 Wehrmacht  candidate   12/24 vs incumbent   13/24, mirror 2/8: edge    -3  (spread 0.06)
+gen  24 Soviet     candidate   15/24 vs incumbent   15/24, mirror 3/8: edge    -1  (spread 0.28)
+gen  24 British    candidate   15/24 vs incumbent   16/24, mirror 3/8: edge    -2  (spread 0.21)
+gen  24 done in 24s, 224 games
+gen  25 US         candidate   18/24 vs incumbent   19/24, mirror 3/8: edge    -2  (spread 0.08)
+gen  25 Wehrmacht  candidate   20/24 vs incumbent   19/24, mirror 4/8: edge     1  (spread 0.06)
+gen  25 Soviet     candidate   16/24 vs incumbent   17/24, mirror 4/8: edge    -1  (spread 0.26)
+gen  25 British    candidate   13/24 vs incumbent   17/24, mirror 6/8: edge    -2  (spread 0.19)
+gen  25 done in 21s, 224 games
+gen  26 US         candidate   15/24 vs incumbent   16/24, mirror 4/8: edge    -1  (spread 0.07)
+gen  26 Wehrmacht  candidate   15/24 vs incumbent   13/24, mirror 1/8: edge    -1  (spread 0.05)
+gen  26 Soviet     candidate   15/24 vs incumbent   15/24, mirror 4/8: edge     0  (spread 0.24)
+gen  26 British    candidate   17/24 vs incumbent   13/24, mirror 3/8: edge     3  NEW BEST  (spread 0.24)
+gen  26 done in 23s, 224 games
+gen  27 US         candidate   16/24 vs incumbent   17/24, mirror 1/8: edge    -4  (spread 0.07)
+gen  27 Wehrmacht  candidate   16/24 vs incumbent   16/24, mirror 5/8: edge     1  (spread 0.05)
+gen  27 Soviet     candidate   14/24 vs incumbent   16/24, mirror 7/8: edge     1  (spread 0.22)
+gen  27 British    candidate   16/24 vs incumbent   13/24, mirror 3/8: edge     2  (spread 0.22)
+gen  27 done in 22s, 224 games
+gen  28 US         candidate   18/24 vs incumbent   17/24, mirror 4/8: edge     1  (spread 0.06)
+gen  28 Wehrmacht  candidate   15/24 vs incumbent   18/24, mirror 7/8: edge     0  (spread 0.05)
+gen  28 Soviet     candidate   18/24 vs incumbent   13/24, mirror 4/8: edge     5  NEW BEST  (spread 0.28)
+gen  28 British    candidate   16/24 vs incumbent   16/24, mirror 2/8: edge    -2  (spread 0.21)
+gen  28 done in 21s, 224 games
+gen  29 US         candidate   15/24 vs incumbent   18/24, mirror 3/8: edge    -4  (spread 0.06)
+gen  29 Wehrmacht  candidate   14/24 vs incumbent   16/24, mirror 7/8: edge     1  (spread 0.05)
+gen  29 Soviet     candidate   12/24 vs incumbent   14/24, mirror 4/8: edge    -2  (spread 0.26)
+gen  29 British    candidate   16/24 vs incumbent   16/24, mirror 3/8: edge    -1  (spread 0.19)
+gen  29 done in 23s, 224 games
+gen  30 US         candidate   18/24 vs incumbent   15/24, mirror 4/8: edge     3  NEW BEST  (spread 0.07)
+gen  30 Wehrmacht  candidate   16/24 vs incumbent   16/24, mirror 3/8: edge    -1  (spread 0.05)
+gen  30 Soviet     candidate   11/24 vs incumbent   18/24, mirror 6/8: edge    -5  (spread 0.24)
+gen  30 British    candidate   10/24 vs incumbent   17/24, mirror 2/8: edge    -9  (spread 0.18)
+gen  30 done in 23s, 224 games
+gen  31 US         candidate   14/24 vs incumbent   15/24, mirror 6/8: edge     1  (spread 0.07)
+gen  31 Wehrmacht  candidate   16/24 vs incumbent   17/24, mirror 4/8: edge    -1  (spread 0.05)
+gen  31 Soviet     candidate   11/24 vs incumbent   16/24, mirror 2/8: edge    -7  (spread 0.22)
+gen  31 British    candidate   17/24 vs incumbent   15/24, mirror 3/8: edge     1  (spread 0.17)
+gen  31 done in 21s, 224 games
+gen  32 US         candidate   18/24 vs incumbent   14/24, mirror 1/8: edge     1  (spread 0.06)
+gen  32 Wehrmacht  candidate   18/24 vs incumbent   15/24, mirror 7/8: edge     6  NEW BEST  (spread 0.06)
+gen  32 Soviet     candidate   13/24 vs incumbent   12/24, mirror 6/8: edge     3  NEW BEST  (spread 0.28)
+gen  32 British    candidate   14/24 vs incumbent   17/24, mirror 4/8: edge    -3  (spread 0.16)
+gen  32 done in 22s, 224 games
+gen  33 US         candidate   17/24 vs incumbent   19/24, mirror 2/8: edge    -4  (spread 0.06)
+gen  33 Wehrmacht  candidate   21/24 vs incumbent   19/24, mirror 4/8: edge     2  (spread 0.06)
+gen  33 Soviet     candidate   18/24 vs incumbent   14/24, mirror 3/8: edge     3  NEW BEST  (spread 0.35)
+gen  33 British    candidate   17/24 vs incumbent   14/24, mirror 3/8: edge     2  (spread 0.14)
+gen  33 done in 22s, 224 games
+gen  34 US         candidate   14/24 vs incumbent   14/24, mirror 3/8: edge    -1  (spread 0.06)
+gen  34 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 4/8: edge     1  (spread 0.05)
+gen  34 Soviet     candidate   13/24 vs incumbent   13/24, mirror 2/8: edge    -2  (spread 0.33)
+gen  34 British    candidate   20/24 vs incumbent   15/24, mirror 5/8: edge     6  NEW BEST  (spread 0.18)
+gen  34 done in 21s, 224 games
+gen  35 US         candidate   19/24 vs incumbent   18/24, mirror 4/8: edge     1  (spread 0.05)
+gen  35 Wehrmacht  candidate   16/24 vs incumbent   17/24, mirror 6/8: edge     1  (spread 0.05)
+gen  35 Soviet     candidate   10/24 vs incumbent   12/24, mirror 5/8: edge    -1  (spread 0.30)
+gen  35 British    candidate   18/24 vs incumbent   17/24, mirror 3/8: edge     0  (spread 0.17)
+gen  35 done in 23s, 224 games
+gen  36 US         candidate   15/24 vs incumbent   17/24, mirror 5/8: edge    -1  (spread 0.05)
+gen  36 Wehrmacht  candidate   15/24 vs incumbent   13/24, mirror 2/8: edge     0  (spread 0.05)
+gen  36 Soviet     candidate   13/24 vs incumbent   13/24, mirror 4/8: edge     0  (spread 0.28)
+gen  36 British    candidate   14/24 vs incumbent   15/24, mirror 5/8: edge     0  (spread 0.16)
+gen  36 done in 21s, 224 games
+gen  37 US         candidate   15/24 vs incumbent   18/24, mirror 5/8: edge    -2  (spread 0.05)
+gen  37 Wehrmacht  candidate   16/24 vs incumbent   16/24, mirror 5/8: edge     1  (spread 0.05)
+gen  37 Soviet     candidate   15/24 vs incumbent   11/24, mirror 4/8: edge     4  NEW BEST  (spread 0.35)
+gen  37 British    candidate   21/24 vs incumbent   19/24, mirror 5/8: edge     3  NEW BEST  (spread 0.20)
+gen  37 done in 21s, 224 games
+gen  38 US         candidate   13/24 vs incumbent   15/24, mirror 3/8: edge    -3  (spread 0.05)
+gen  38 Wehrmacht  candidate   17/24 vs incumbent   19/24, mirror 4/8: edge    -2  (spread 0.05)
+gen  38 Soviet     candidate   15/24 vs incumbent   12/24, mirror 4/8: edge     3  NEW BEST  (spread 0.44)
+gen  38 British    candidate    9/24 vs incumbent   17/24, mirror 2/8: edge   -10  (spread 0.18)
+gen  38 done in 22s, 224 games
+gen  39 US         candidate   18/24 vs incumbent   19/24, mirror 5/8: edge     0  (spread 0.05)
+gen  39 Wehrmacht  candidate   14/24 vs incumbent   15/24, mirror 3/8: edge    -2  (spread 0.05)
+gen  39 Soviet     candidate   17/24 vs incumbent   18/24, mirror 4/8: edge    -1  (spread 0.41)
+gen  39 British    candidate   18/24 vs incumbent   15/24, mirror 5/8: edge     4  NEW BEST  (spread 0.23)
+gen  39 done in 22s, 224 games
+gen  40 US         candidate   17/24 vs incumbent   20/24, mirror 2/8: edge    -5  (spread 0.05)
+gen  40 Wehrmacht  candidate   20/24 vs incumbent   21/24, mirror 5/8: edge     0  (spread 0.05)
+gen  40 Soviet     candidate    6/24 vs incumbent   14/24, mirror 1/8: edge   -11  (spread 0.38)
+gen  40 British    candidate   10/24 vs incumbent   10/24, mirror 3/8: edge    -1  (spread 0.21)
+gen  40 done in 22s, 224 games
+Weights in /home/schmidt/Projects/CohBoardGame/src/CohBoardGame.Ai/Weights
+--- round 5: transports (passenger value, fire-out, threat budget, engagement), camouflage ---
+2026-12-08 08:12: training US, Wehrmacht, Soviet, British: 50 generations, 2 games per side per opponent, margin 2
+gen   1 US         candidate    9/12 vs incumbent    7/12, mirror 2/4: edge     2  NEW BEST  (spread 0.38)
+gen   1 Wehrmacht  candidate   10/12 vs incumbent   10/12, mirror 0/4: edge    -2  (spread 0.28)
+gen   1 Soviet     candidate    8/12 vs incumbent    8/12, mirror 3/4: edge     1  (spread 0.28)
+gen   1 British    candidate    7/12 vs incumbent    4/12, mirror 4/4: edge     5  NEW BEST  (spread 0.38)
+gen   1 done in 16s, 112 games
+gen   2 US         candidate    8/12 vs incumbent    9/12, mirror 1/4: edge    -2  (spread 0.35)
+gen   2 Wehrmacht  candidate    8/12 vs incumbent   10/12, mirror 2/4: edge    -2  (spread 0.26)
+gen   2 Soviet     candidate    9/12 vs incumbent    8/12, mirror 1/4: edge     0  (spread 0.26)
+gen   2 British    candidate    5/12 vs incumbent    6/12, mirror 2/4: edge    -1  (spread 0.35)
+gen   2 done in 11s, 112 games
+gen   3 US         candidate    6/12 vs incumbent    7/12, mirror 2/4: edge    -1  (spread 0.32)
+gen   3 Wehrmacht  candidate    9/12 vs incumbent    8/12, mirror 1/4: edge     0  (spread 0.24)
+gen   3 Soviet     candidate    6/12 vs incumbent    7/12, mirror 2/4: edge    -1  (spread 0.24)
+gen   3 British    candidate    4/12 vs incumbent    4/12, mirror 1/4: edge    -1  (spread 0.32)
+gen   3 done in 12s, 112 games
+gen   4 US         candidate   10/12 vs incumbent    7/12, mirror 3/4: edge     4  NEW BEST  (spread 0.41)
+gen   4 Wehrmacht  candidate    7/12 vs incumbent    6/12, mirror 2/4: edge     1  (spread 0.22)
+gen   4 Soviet     candidate    6/12 vs incumbent    6/12, mirror 3/4: edge     1  (spread 0.22)
+gen   4 British    candidate    4/12 vs incumbent    5/12, mirror 2/4: edge    -1  (spread 0.30)
+gen   4 done in 12s, 112 games
+gen   5 US         candidate    6/12 vs incumbent    8/12, mirror 1/4: edge    -3  (spread 0.38)
+gen   5 Wehrmacht  candidate    8/12 vs incumbent    5/12, mirror 3/4: edge     4  NEW BEST  (spread 0.28)
+gen   5 Soviet     candidate    7/12 vs incumbent    6/12, mirror 2/4: edge     1  (spread 0.21)
+gen   5 British    candidate    6/12 vs incumbent    5/12, mirror 1/4: edge     0  (spread 0.28)
+gen   5 done in 12s, 112 games
+gen   6 US         candidate    7/12 vs incumbent    6/12, mirror 2/4: edge     1  (spread 0.35)
+gen   6 Wehrmacht  candidate    8/12 vs incumbent    8/12, mirror 2/4: edge     0  (spread 0.26)
+gen   6 Soviet     candidate    7/12 vs incumbent    9/12, mirror 2/4: edge    -2  (spread 0.19)
+gen   6 British    candidate    3/12 vs incumbent    4/12, mirror 3/4: edge     0  (spread 0.26)
+gen   6 done in 12s, 112 games
+gen   7 US         candidate    7/12 vs incumbent    8/12, mirror 1/4: edge    -2  (spread 0.33)
+gen   7 Wehrmacht  candidate    9/12 vs incumbent    9/12, mirror 1/4: edge    -1  (spread 0.24)
+gen   7 Soviet     candidate    6/12 vs incumbent    7/12, mirror 3/4: edge     0  (spread 0.18)
+gen   7 British    candidate    6/12 vs incumbent    5/12, mirror 2/4: edge     1  (spread 0.24)
+gen   7 done in 11s, 112 games
+gen   8 US         candidate    8/12 vs incumbent   10/12, mirror 2/4: edge    -2  (spread 0.30)
+gen   8 Wehrmacht  candidate    8/12 vs incumbent    6/12, mirror 1/4: edge     1  (spread 0.23)
+gen   8 Soviet     candidate    9/12 vs incumbent    8/12, mirror 0/4: edge    -1  (spread 0.17)
+gen   8 British    candidate    1/12 vs incumbent    4/12, mirror 0/4: edge    -5  (spread 0.23)
+gen   8 done in 11s, 112 games
+gen   9 US         candidate    8/12 vs incumbent    7/12, mirror 2/4: edge     1  (spread 0.28)
+gen   9 Wehrmacht  candidate    9/12 vs incumbent    8/12, mirror 2/4: edge     1  (spread 0.21)
+gen   9 Soviet     candidate    8/12 vs incumbent   10/12, mirror 2/4: edge    -2  (spread 0.16)
+gen   9 British    candidate    6/12 vs incumbent    5/12, mirror 0/4: edge    -1  (spread 0.21)
+gen   9 done in 11s, 112 games
+gen  10 US         candidate    7/12 vs incumbent    7/12, mirror 0/4: edge    -2  (spread 0.26)
+gen  10 Wehrmacht  candidate   11/12 vs incumbent   10/12, mirror 2/4: edge     1  (spread 0.20)
+gen  10 Soviet     candidate    6/12 vs incumbent    7/12, mirror 2/4: edge    -1  (spread 0.15)
+gen  10 British    candidate    1/12 vs incumbent    5/12, mirror 2/4: edge    -4  (spread 0.20)
+gen  10 done in 12s, 112 games
+gen  11 US         candidate    6/12 vs incumbent    9/12, mirror 2/4: edge    -3  (spread 0.24)
+gen  11 Wehrmacht  candidate    6/12 vs incumbent    8/12, mirror 1/4: edge    -3  (spread 0.18)
+gen  11 Soviet     candidate    8/12 vs incumbent    4/12, mirror 2/4: edge     4  NEW BEST  (spread 0.18)
+gen  11 British    candidate    5/12 vs incumbent    5/12, mirror 1/4: edge    -1  (spread 0.18)
+gen  11 done in 11s, 112 games
+gen  12 US         candidate    7/12 vs incumbent    6/12, mirror 2/4: edge     1  (spread 0.23)
+gen  12 Wehrmacht  candidate    9/12 vs incumbent    8/12, mirror 3/4: edge     2  NEW BEST  (spread 0.23)
+gen  12 Soviet     candidate    7/12 vs incumbent    6/12, mirror 1/4: edge     0  (spread 0.17)
+gen  12 British    candidate    5/12 vs incumbent    9/12, mirror 1/4: edge    -5  (spread 0.17)
+gen  12 done in 11s, 112 games
+gen  13 US         candidate    6/12 vs incumbent    8/12, mirror 1/4: edge    -3  (spread 0.21)
+gen  13 Wehrmacht  candidate    8/12 vs incumbent   10/12, mirror 2/4: edge    -2  (spread 0.21)
+gen  13 Soviet     candidate   12/12 vs incumbent    9/12, mirror 3/4: edge     4  NEW BEST  (spread 0.21)
+gen  13 British    candidate    4/12 vs incumbent    4/12, mirror 1/4: edge    -1  (spread 0.16)
+gen  13 done in 12s, 112 games
+gen  14 US         candidate    8/12 vs incumbent    8/12, mirror 1/4: edge    -1  (spread 0.20)
+gen  14 Wehrmacht  candidate    7/12 vs incumbent    8/12, mirror 1/4: edge    -2  (spread 0.20)
+gen  14 Soviet     candidate    9/12 vs incumbent   11/12, mirror 1/4: edge    -3  (spread 0.20)
+gen  14 British    candidate    3/12 vs incumbent    4/12, mirror 2/4: edge    -1  (spread 0.15)
+gen  14 done in 12s, 112 games
+gen  15 US         candidate    9/12 vs incumbent    6/12, mirror 1/4: edge     2  NEW BEST  (spread 0.25)
+gen  15 Wehrmacht  candidate   10/12 vs incumbent   11/12, mirror 2/4: edge    -1  (spread 0.18)
+gen  15 Soviet     candidate    9/12 vs incumbent   10/12, mirror 0/4: edge    -3  (spread 0.18)
+gen  15 British    candidate    6/12 vs incumbent    5/12, mirror 1/4: edge     0  (spread 0.14)
+gen  15 done in 13s, 112 games
+gen  16 US         candidate    5/12 vs incumbent    8/12, mirror 2/4: edge    -3  (spread 0.23)
+gen  16 Wehrmacht  candidate   12/12 vs incumbent   10/12, mirror 4/4: edge     4  NEW BEST  (spread 0.23)
+gen  16 Soviet     candidate   10/12 vs incumbent   10/12, mirror 2/4: edge     0  (spread 0.17)
+gen  16 British    candidate    7/12 vs incumbent    5/12, mirror 1/4: edge     1  (spread 0.13)
+gen  16 done in 11s, 112 games
+gen  17 US         candidate    8/12 vs incumbent    5/12, mirror 3/4: edge     4  NEW BEST  (spread 0.29)
+gen  17 Wehrmacht  candidate   10/12 vs incumbent   11/12, mirror 1/4: edge    -2  (spread 0.21)
+gen  17 Soviet     candidate   12/12 vs incumbent   10/12, mirror 0/4: edge     0  (spread 0.16)
+gen  17 British    candidate    6/12 vs incumbent    7/12, mirror 2/4: edge    -1  (spread 0.12)
+gen  17 done in 13s, 112 games
+gen  18 US         candidate    7/12 vs incumbent    9/12, mirror 3/4: edge    -1  (spread 0.27)
+gen  18 Wehrmacht  candidate    7/12 vs incumbent    7/12, mirror 2/4: edge     0  (spread 0.20)
+gen  18 Soviet     candidate    8/12 vs incumbent   10/12, mirror 2/4: edge    -2  (spread 0.15)
+gen  18 British    candidate    5/12 vs incumbent    7/12, mirror 2/4: edge    -2  (spread 0.11)
+gen  18 done in 11s, 112 games
+gen  19 US         candidate    7/12 vs incumbent    7/12, mirror 2/4: edge     0  (spread 0.25)
+gen  19 Wehrmacht  candidate    8/12 vs incumbent    7/12, mirror 1/4: edge     0  (spread 0.18)
+gen  19 Soviet     candidate    6/12 vs incumbent   12/12, mirror 2/4: edge    -6  (spread 0.14)
+gen  19 British    candidate    4/12 vs incumbent    4/12, mirror 3/4: edge     1  (spread 0.10)
+gen  19 done in 12s, 112 games
+gen  20 US         candidate    8/12 vs incumbent    6/12, mirror 2/4: edge     2  NEW BEST  (spread 0.31)
+gen  20 Wehrmacht  candidate    6/12 vs incumbent    9/12, mirror 0/4: edge    -5  (spread 0.17)
+gen  20 Soviet     candidate   10/12 vs incumbent    9/12, mirror 2/4: edge     1  (spread 0.13)
+gen  20 British    candidate    6/12 vs incumbent    6/12, mirror 4/4: edge     2  NEW BEST  (spread 0.13)
+gen  20 done in 13s, 112 games
+gen  21 US         candidate    7/12 vs incumbent    8/12, mirror 1/4: edge    -2  (spread 0.29)
+gen  21 Wehrmacht  candidate   10/12 vs incumbent    9/12, mirror 4/4: edge     3  NEW BEST  (spread 0.21)
+gen  21 Soviet     candidate    7/12 vs incumbent   10/12, mirror 2/4: edge    -3  (spread 0.12)
+gen  21 British    candidate    7/12 vs incumbent    1/12, mirror 2/4: edge     6  NEW BEST  (spread 0.16)
+gen  21 done in 11s, 112 games
+gen  22 US         candidate    9/12 vs incumbent    9/12, mirror 1/4: edge    -1  (spread 0.27)
+gen  22 Wehrmacht  candidate    6/12 vs incumbent    8/12, mirror 3/4: edge    -1  (spread 0.20)
+gen  22 Soviet     candidate    8/12 vs incumbent    9/12, mirror 2/4: edge    -1  (spread 0.11)
+gen  22 British    candidate    2/12 vs incumbent    3/12, mirror 0/4: edge    -3  (spread 0.15)
+gen  22 done in 12s, 112 games
+gen  23 US         candidate    9/12 vs incumbent    7/12, mirror 2/4: edge     2  NEW BEST  (spread 0.33)
+gen  23 Wehrmacht  candidate   10/12 vs incumbent    9/12, mirror 1/4: edge     0  (spread 0.18)
+gen  23 Soviet     candidate   10/12 vs incumbent    9/12, mirror 3/4: edge     2  NEW BEST  (spread 0.14)
+gen  23 British    candidate    2/12 vs incumbent    2/12, mirror 2/4: edge     0  (spread 0.14)
+gen  23 done in 11s, 112 games
+gen  24 US         candidate    8/12 vs incumbent   10/12, mirror 4/4: edge     0  (spread 0.31)
+gen  24 Wehrmacht  candidate    8/12 vs incumbent    5/12, mirror 3/4: edge     4  NEW BEST  (spread 0.23)
+gen  24 Soviet     candidate   10/12 vs incumbent    9/12, mirror 1/4: edge     0  (spread 0.13)
+gen  24 British    candidate    1/12 vs incumbent    4/12, mirror 2/4: edge    -3  (spread 0.13)
+gen  24 done in 11s, 112 games
+gen  25 US         candidate    7/12 vs incumbent    8/12, mirror 4/4: edge     1  (spread 0.29)
+gen  25 Wehrmacht  candidate    8/12 vs incumbent    6/12, mirror 2/4: edge     2  NEW BEST  (spread 0.29)
+gen  25 Soviet     candidate   10/12 vs incumbent   10/12, mirror 0/4: edge    -2  (spread 0.12)
+gen  25 British    candidate    3/12 vs incumbent    5/12, mirror 1/4: edge    -3  (spread 0.12)
+gen  25 done in 13s, 112 games
+gen  26 US         candidate   10/12 vs incumbent    4/12, mirror 3/4: edge     7  NEW BEST  (spread 0.36)
+gen  26 Wehrmacht  candidate    7/12 vs incumbent    7/12, mirror 0/4: edge    -2  (spread 0.27)
+gen  26 Soviet     candidate   12/12 vs incumbent   12/12, mirror 2/4: edge     0  (spread 0.11)
+gen  26 British    candidate    3/12 vs incumbent    5/12, mirror 2/4: edge    -2  (spread 0.11)
+gen  26 done in 12s, 112 games
+gen  27 US         candidate    6/12 vs incumbent    7/12, mirror 2/4: edge    -1  (spread 0.34)
+gen  27 Wehrmacht  candidate    5/12 vs incumbent    8/12, mirror 1/4: edge    -4  (spread 0.25)
+gen  27 Soviet     candidate   11/12 vs incumbent   11/12, mirror 3/4: edge     1  (spread 0.10)
+gen  27 British    candidate    7/12 vs incumbent    5/12, mirror 1/4: edge     1  (spread 0.10)
+gen  27 done in 12s, 112 games
+gen  28 US         candidate    8/12 vs incumbent    6/12, mirror 2/4: edge     2  NEW BEST  (spread 0.42)
+gen  28 Wehrmacht  candidate    6/12 vs incumbent    6/12, mirror 2/4: edge     0  (spread 0.23)
+gen  28 Soviet     candidate   11/12 vs incumbent   11/12, mirror 3/4: edge     1  (spread 0.10)
+gen  28 British    candidate    6/12 vs incumbent    7/12, mirror 1/4: edge    -2  (spread 0.10)
+gen  28 done in 12s, 112 games
+gen  29 US         candidate    7/12 vs incumbent    8/12, mirror 0/4: edge    -3  (spread 0.39)
+gen  29 Wehrmacht  candidate    7/12 vs incumbent    7/12, mirror 0/4: edge    -2  (spread 0.22)
+gen  29 Soviet     candidate   11/12 vs incumbent   12/12, mirror 1/4: edge    -2  (spread 0.09)
+gen  29 British    candidate    6/12 vs incumbent    5/12, mirror 1/4: edge     0  (spread 0.09)
+gen  29 done in 13s, 112 games
+gen  30 US         candidate    8/12 vs incumbent    6/12, mirror 2/4: edge     2  NEW BEST  (spread 0.49)
+gen  30 Wehrmacht  candidate    7/12 vs incumbent    8/12, mirror 1/4: edge    -2  (spread 0.20)
+gen  30 Soviet     candidate   11/12 vs incumbent   11/12, mirror 2/4: edge     0  (spread 0.08)
+gen  30 British    candidate    2/12 vs incumbent    6/12, mirror 0/4: edge    -6  (spread 0.08)
+gen  30 done in 14s, 112 games
+gen  31 US         candidate    8/12 vs incumbent    8/12, mirror 1/4: edge    -1  (spread 0.45)
+gen  31 Wehrmacht  candidate    6/12 vs incumbent   10/12, mirror 1/4: edge    -5  (spread 0.19)
+gen  31 Soviet     candidate   11/12 vs incumbent   12/12, mirror 4/4: edge     1  (spread 0.08)
+gen  31 British    candidate    5/12 vs incumbent    6/12, mirror 0/4: edge    -3  (spread 0.08)
+gen  31 done in 25s, 112 games
+gen  32 US         candidate    1/12 vs incumbent    9/12, mirror 1/4: edge    -9  (spread 0.42)
+gen  32 Wehrmacht  candidate   11/12 vs incumbent    9/12, mirror 1/4: edge     1  (spread 0.17)
+gen  32 Soviet     candidate    9/12 vs incumbent    9/12, mirror 2/4: edge     0  (spread 0.07)
+gen  32 British    candidate    6/12 vs incumbent    5/12, mirror 0/4: edge    -1  (spread 0.07)
+gen  32 done in 10s, 112 games
+gen  33 US         candidate    4/12 vs incumbent    6/12, mirror 3/4: edge    -1  (spread 0.39)
+gen  33 Wehrmacht  candidate    6/12 vs incumbent    7/12, mirror 1/4: edge    -2  (spread 0.16)
+gen  33 Soviet     candidate   12/12 vs incumbent   11/12, mirror 2/4: edge     1  (spread 0.07)
+gen  33 British    candidate    7/12 vs incumbent    4/12, mirror 2/4: edge     3  NEW BEST  (spread 0.09)
+gen  33 done in 13s, 112 games
+gen  34 US         candidate    7/12 vs incumbent    9/12, mirror 2/4: edge    -2  (spread 0.36)
+gen  34 Wehrmacht  candidate    9/12 vs incumbent    9/12, mirror 2/4: edge     0  (spread 0.15)
+gen  34 Soviet     candidate    9/12 vs incumbent   10/12, mirror 2/4: edge    -1  (spread 0.06)
+gen  34 British    candidate    8/12 vs incumbent    7/12, mirror 4/4: edge     3  NEW BEST  (spread 0.11)
+gen  34 done in 16s, 112 games
+gen  35 US         candidate    5/12 vs incumbent    8/12, mirror 3/4: edge    -2  (spread 0.34)
+gen  35 Wehrmacht  candidate    9/12 vs incumbent    5/12, mirror 2/4: edge     4  NEW BEST  (spread 0.19)
+gen  35 Soviet     candidate    9/12 vs incumbent   11/12, mirror 1/4: edge    -3  (spread 0.06)
+gen  35 British    candidate    4/12 vs incumbent    3/12, mirror 1/4: edge     0  (spread 0.10)
+gen  35 done in 15s, 112 games
+gen  36 US         candidate   10/12 vs incumbent    7/12, mirror 1/4: edge     2  NEW BEST  (spread 0.42)
+gen  36 Wehrmacht  candidate    9/12 vs incumbent    8/12, mirror 1/4: edge     0  (spread 0.17)
+gen  36 Soviet     candidate    9/12 vs incumbent    9/12, mirror 0/4: edge    -2  (spread 0.05)
+gen  36 British    candidate    4/12 vs incumbent    7/12, mirror 2/4: edge    -3  (spread 0.10)
+gen  36 done in 15s, 112 games
+gen  37 US         candidate    8/12 vs incumbent    6/12, mirror 2/4: edge     2  NEW BEST  (spread 0.53)
+gen  37 Wehrmacht  candidate    9/12 vs incumbent   10/12, mirror 1/4: edge    -2  (spread 0.16)
+gen  37 Soviet     candidate   12/12 vs incumbent   11/12, mirror 3/4: edge     2  NEW BEST  (spread 0.07)
+gen  37 British    candidate    6/12 vs incumbent    6/12, mirror 1/4: edge    -1  (spread 0.09)
+gen  37 done in 13s, 112 games
+gen  38 US         candidate   10/12 vs incumbent    8/12, mirror 3/4: edge     3  NEW BEST  (spread 0.60)
+gen  38 Wehrmacht  candidate    7/12 vs incumbent    9/12, mirror 0/4: edge    -4  (spread 0.15)
+gen  38 Soviet     candidate   10/12 vs incumbent    9/12, mirror 0/4: edge    -1  (spread 0.06)
+gen  38 British    candidate    2/12 vs incumbent    3/12, mirror 2/4: edge    -1  (spread 0.08)
+gen  38 done in 16s, 112 games
+gen  39 US         candidate   10/12 vs incumbent    7/12, mirror 1/4: edge     2  NEW BEST  (spread 0.60)
+gen  39 Wehrmacht  candidate    6/12 vs incumbent    7/12, mirror 4/4: edge     1  (spread 0.14)
+gen  39 Soviet     candidate   12/12 vs incumbent   12/12, mirror 1/4: edge    -1  (spread 0.06)
+gen  39 British    candidate    7/12 vs incumbent    6/12, mirror 1/4: edge     0  (spread 0.08)
+gen  39 done in 11s, 112 games
+gen  40 US         candidate    7/12 vs incumbent    7/12, mirror 1/4: edge    -1  (spread 0.56)
+gen  40 Wehrmacht  candidate    5/12 vs incumbent    6/12, mirror 2/4: edge    -1  (spread 0.13)
+gen  40 Soviet     candidate    9/12 vs incumbent   11/12, mirror 2/4: edge    -2  (spread 0.05)
+gen  40 British    candidate    5/12 vs incumbent    3/12, mirror 2/4: edge     2  NEW BEST  (spread 0.10)
+gen  40 done in 12s, 112 games
+gen  41 US         candidate    6/12 vs incumbent    6/12, mirror 2/4: edge     0  (spread 0.52)
+gen  41 Wehrmacht  candidate    8/12 vs incumbent    6/12, mirror 1/4: edge     1  (spread 0.12)
+gen  41 Soviet     candidate   11/12 vs incumbent   11/12, mirror 3/4: edge     1  (spread 0.05)
+gen  41 British    candidate    3/12 vs incumbent    6/12, mirror 3/4: edge    -2  (spread 0.09)
+gen  41 done in 11s, 112 games
+gen  42 US         candidate    3/12 vs incumbent    5/12, mirror 3/4: edge    -1  (spread 0.48)
+gen  42 Wehrmacht  candidate    7/12 vs incumbent    8/12, mirror 3/4: edge     0  (spread 0.11)
+gen  42 Soviet     candidate    9/12 vs incumbent   11/12, mirror 3/4: edge    -1  (spread 0.05)
+gen  42 British    candidate    8/12 vs incumbent    7/12, mirror 2/4: edge     1  (spread 0.08)
+gen  42 done in 12s, 112 games
+gen  43 US         candidate    7/12 vs incumbent    7/12, mirror 3/4: edge     1  (spread 0.45)
+gen  43 Wehrmacht  candidate    7/12 vs incumbent    7/12, mirror 3/4: edge     1  (spread 0.10)
+gen  43 Soviet     candidate    9/12 vs incumbent   11/12, mirror 1/4: edge    -3  (spread 0.05)
+gen  43 British    candidate    6/12 vs incumbent    4/12, mirror 1/4: edge     1  (spread 0.08)
+gen  43 done in 16s, 112 games
+gen  44 US         candidate    6/12 vs incumbent    7/12, mirror 2/4: edge    -1  (spread 0.42)
+gen  44 Wehrmacht  candidate    8/12 vs incumbent    7/12, mirror 1/4: edge     0  (spread 0.10)
+gen  44 Soviet     candidate    9/12 vs incumbent   11/12, mirror 3/4: edge    -1  (spread 0.05)
+gen  44 British    candidate    2/12 vs incumbent    5/12, mirror 2/4: edge    -3  (spread 0.07)
+gen  44 done in 12s, 112 games
+gen  45 US         candidate    8/12 vs incumbent    8/12, mirror 1/4: edge    -1  (spread 0.39)
+gen  45 Wehrmacht  candidate    5/12 vs incumbent    8/12, mirror 1/4: edge    -4  (spread 0.09)
+gen  45 Soviet     candidate    9/12 vs incumbent   10/12, mirror 1/4: edge    -2  (spread 0.05)
+gen  45 British    candidate    4/12 vs incumbent    4/12, mirror 0/4: edge    -2  (spread 0.07)
+gen  45 done in 12s, 112 games
+gen  46 US         candidate    4/12 vs incumbent    6/12, mirror 0/4: edge    -4  (spread 0.36)
+gen  46 Wehrmacht  candidate    9/12 vs incumbent    6/12, mirror 3/4: edge     4  NEW BEST  (spread 0.11)
+gen  46 Soviet     candidate   10/12 vs incumbent   10/12, mirror 4/4: edge     2  NEW BEST  (spread 0.06)
+gen  46 British    candidate    8/12 vs incumbent    8/12, mirror 0/4: edge    -2  (spread 0.06)
+gen  46 done in 11s, 112 games
+gen  47 US         candidate    6/12 vs incumbent    6/12, mirror 4/4: edge     2  NEW BEST  (spread 0.45)
+gen  47 Wehrmacht  candidate    7/12 vs incumbent    7/12, mirror 2/4: edge     0  (spread 0.11)
+gen  47 Soviet     candidate   10/12 vs incumbent   10/12, mirror 2/4: edge     0  (spread 0.06)
+gen  47 British    candidate    3/12 vs incumbent    2/12, mirror 1/4: edge     0  (spread 0.06)
+gen  47 done in 12s, 112 games
+gen  48 US         candidate    8/12 vs incumbent    6/12, mirror 2/4: edge     2  NEW BEST  (spread 0.56)
+gen  48 Wehrmacht  candidate    5/12 vs incumbent    4/12, mirror 2/4: edge     1  (spread 0.10)
+gen  48 Soviet     candidate   11/12 vs incumbent   11/12, mirror 3/4: edge     1  (spread 0.05)
+gen  48 British    candidate    7/12 vs incumbent    5/12, mirror 0/4: edge     0  (spread 0.05)
+gen  48 done in 13s, 112 games
+gen  49 US         candidate    3/12 vs incumbent    6/12, mirror 0/4: edge    -5  (spread 0.52)
+gen  49 Wehrmacht  candidate   10/12 vs incumbent    9/12, mirror 3/4: edge     2  NEW BEST  (spread 0.12)
+gen  49 Soviet     candidate   10/12 vs incumbent   10/12, mirror 3/4: edge     1  (spread 0.05)
+gen  49 British    candidate    5/12 vs incumbent    5/12, mirror 0/4: edge    -2  (spread 0.05)
+gen  49 done in 11s, 112 games
+gen  50 US         candidate    6/12 vs incumbent    5/12, mirror 3/4: edge     2  NEW BEST  (spread 0.60)
+gen  50 Wehrmacht  candidate    9/12 vs incumbent    8/12, mirror 2/4: edge     1  (spread 0.11)
+gen  50 Soviet     candidate   10/12 vs incumbent   11/12, mirror 1/4: edge    -2  (spread 0.05)
+gen  50 British    candidate    6/12 vs incumbent    6/12, mirror 0/4: edge    -2  (spread 0.05)
+gen  50 done in 11s, 112 games
+Weights in /home/schmidt/Projects/CohBoardGame/src/CohBoardGame.Ai/Weights
+--- round 6: same code as round 5 plus match flow, 4 games per side (less noise) ---
+2026-12-08 08:26: training US, Wehrmacht, Soviet, British: 60 generations, 4 games per side per opponent, margin 3
+gen   1 US         candidate   13/24 vs incumbent   18/24, mirror 2/8: edge    -7  (spread 0.23)
+gen   1 Wehrmacht  candidate   19/24 vs incumbent   17/24, mirror 5/8: edge     3  NEW BEST  (spread 0.31)
+gen   1 Soviet     candidate   22/24 vs incumbent   18/24, mirror 5/8: edge     5  NEW BEST  (spread 0.31)
+gen   1 British    candidate   12/24 vs incumbent   14/24, mirror 5/8: edge    -1  (spread 0.23)
+gen   1 done in 30s, 224 games
+gen   2 US         candidate   10/24 vs incumbent   10/24, mirror 5/8: edge     1  (spread 0.22)
+gen   2 Wehrmacht  candidate   12/24 vs incumbent   14/24, mirror 2/8: edge    -4  (spread 0.29)
+gen   2 Soviet     candidate   22/24 vs incumbent   23/24, mirror 5/8: edge     0  (spread 0.29)
+gen   2 British    candidate   12/24 vs incumbent    8/24, mirror 1/8: edge     1  (spread 0.22)
+gen   2 done in 22s, 224 games
+gen   3 US         candidate    9/24 vs incumbent   12/24, mirror 3/8: edge    -4  (spread 0.20)
+gen   3 Wehrmacht  candidate   17/24 vs incumbent   15/24, mirror 5/8: edge     3  NEW BEST  (spread 0.36)
+gen   3 Soviet     candidate   18/24 vs incumbent   23/24, mirror 2/8: edge    -7  (spread 0.27)
+gen   3 British    candidate    7/24 vs incumbent    9/24, mirror 4/8: edge    -2  (spread 0.20)
+gen   3 done in 22s, 224 games
+gen   4 US         candidate   15/24 vs incumbent   17/24, mirror 6/8: edge     0  (spread 0.19)
+gen   4 Wehrmacht  candidate   17/24 vs incumbent   13/24, mirror 5/8: edge     5  NEW BEST  (spread 0.45)
+gen   4 Soviet     candidate   19/24 vs incumbent   24/24, mirror 2/8: edge    -7  (spread 0.25)
+gen   4 British    candidate    9/24 vs incumbent    9/24, mirror 0/8: edge    -4  (spread 0.19)
+gen   4 done in 23s, 224 games
+gen   5 US         candidate   17/24 vs incumbent   17/24, mirror 4/8: edge     0  (spread 0.17)
+gen   5 Wehrmacht  candidate   14/24 vs incumbent   13/24, mirror 2/8: edge    -1  (spread 0.42)
+gen   5 Soviet     candidate   16/24 vs incumbent   19/24, mirror 0/8: edge    -7  (spread 0.23)
+gen   5 British    candidate    6/24 vs incumbent   10/24, mirror 1/8: edge    -7  (spread 0.17)
+gen   5 done in 23s, 224 games
+gen   6 US         candidate   13/24 vs incumbent   12/24, mirror 6/8: edge     3  NEW BEST  (spread 0.22)
+gen   6 Wehrmacht  candidate   11/24 vs incumbent   13/24, mirror 4/8: edge    -2  (spread 0.39)
+gen   6 Soviet     candidate   20/24 vs incumbent   20/24, mirror 2/8: edge    -2  (spread 0.22)
+gen   6 British    candidate   13/24 vs incumbent    8/24, mirror 2/8: edge     3  NEW BEST  (spread 0.22)
+gen   6 done in 23s, 224 games
+gen   7 US         candidate    7/24 vs incumbent   17/24, mirror 0/8: edge   -14  (spread 0.20)
+gen   7 Wehrmacht  candidate   13/24 vs incumbent   12/24, mirror 5/8: edge     2  (spread 0.37)
+gen   7 Soviet     candidate   23/24 vs incumbent   21/24, mirror 7/8: edge     5  NEW BEST  (spread 0.27)
+gen   7 British    candidate    8/24 vs incumbent   11/24, mirror 3/8: edge    -4  (spread 0.20)
+gen   7 done in 26s, 224 games
+gen   8 US         candidate   15/24 vs incumbent   15/24, mirror 3/8: edge    -1  (spread 0.19)
+gen   8 Wehrmacht  candidate    7/24 vs incumbent   17/24, mirror 3/8: edge   -11  (spread 0.34)
+gen   8 Soviet     candidate   18/24 vs incumbent   23/24, mirror 2/8: edge    -7  (spread 0.25)
+gen   8 British    candidate    7/24 vs incumbent    8/24, mirror 7/8: edge     2  (spread 0.19)
+gen   8 done in 25s, 224 games
+gen   9 US         candidate   14/24 vs incumbent   13/24, mirror 2/8: edge    -1  (spread 0.17)
+gen   9 Wehrmacht  candidate   19/24 vs incumbent   13/24, mirror 6/8: edge     8  NEW BEST  (spread 0.42)
+gen   9 Soviet     candidate   22/24 vs incumbent   21/24, mirror 2/8: edge    -1  (spread 0.24)
+gen   9 British    candidate    9/24 vs incumbent   11/24, mirror 2/8: edge    -4  (spread 0.17)
+gen   9 done in 25s, 224 games
+gen  10 US         candidate   15/24 vs incumbent   13/24, mirror 5/8: edge     3  NEW BEST  (spread 0.22)
+gen  10 Wehrmacht  candidate    0/24 vs incumbent   13/24, mirror 0/8: edge   -17  (spread 0.39)
+gen  10 Soviet     candidate   18/24 vs incumbent   23/24, mirror 1/8: edge    -8  (spread 0.22)
+gen  10 British    candidate    8/24 vs incumbent   11/24, mirror 2/8: edge    -5  (spread 0.16)
+gen  10 done in 23s, 224 games
+gen  11 US         candidate   17/24 vs incumbent   13/24, mirror 5/8: edge     5  NEW BEST  (spread 0.27)
+gen  11 Wehrmacht  candidate   14/24 vs incumbent   13/24, mirror 5/8: edge     2  (spread 0.37)
+gen  11 Soviet     candidate   21/24 vs incumbent   23/24, mirror 2/8: edge    -4  (spread 0.20)
+gen  11 British    candidate   12/24 vs incumbent    8/24, mirror 0/8: edge     0  (spread 0.15)
+gen  11 done in 27s, 224 games
+gen  12 US         candidate   12/24 vs incumbent   14/24, mirror 3/8: edge    -3  (spread 0.25)
+gen  12 Wehrmacht  candidate   11/24 vs incumbent   19/24, mirror 1/8: edge   -11  (spread 0.34)
+gen  12 Soviet     candidate   18/24 vs incumbent   20/24, mirror 4/8: edge    -2  (spread 0.19)
+gen  12 British    candidate   14/24 vs incumbent    9/24, mirror 4/8: edge     5  NEW BEST  (spread 0.19)
+gen  12 done in 27s, 224 games
+gen  13 US         candidate   15/24 vs incumbent   12/24, mirror 3/8: edge     2  (spread 0.24)
+gen  13 Wehrmacht  candidate   12/24 vs incumbent   13/24, mirror 2/8: edge    -3  (spread 0.32)
+gen  13 Soviet     candidate   18/24 vs incumbent   21/24, mirror 1/8: edge    -6  (spread 0.18)
+gen  13 British    candidate   10/24 vs incumbent   10/24, mirror 5/8: edge     1  (spread 0.18)
+gen  13 done in 24s, 224 games
+gen  14 US         candidate   17/24 vs incumbent   16/24, mirror 5/8: edge     2  (spread 0.22)
+gen  14 Wehrmacht  candidate   14/24 vs incumbent   17/24, mirror 3/8: edge    -4  (spread 0.30)
+gen  14 Soviet     candidate   19/24 vs incumbent   18/24, mirror 4/8: edge     1  (spread 0.16)
+gen  14 British    candidate    8/24 vs incumbent   14/24, mirror 2/8: edge    -8  (spread 0.16)
+gen  14 done in 21s, 224 games
+gen  15 US         candidate   10/24 vs incumbent   12/24, mirror 3/8: edge    -3  (spread 0.20)
+gen  15 Wehrmacht  candidate    8/24 vs incumbent   13/24, mirror 4/8: edge    -5  (spread 0.27)
+gen  15 Soviet     candidate   23/24 vs incumbent   20/24, mirror 8/8: edge     7  NEW BEST  (spread 0.20)
+gen  15 British    candidate   11/24 vs incumbent   16/24, mirror 5/8: edge    -4  (spread 0.15)
+gen  15 done in 27s, 224 games
+gen  16 US         candidate   11/24 vs incumbent   17/24, mirror 6/8: edge    -4  (spread 0.19)
+gen  16 Wehrmacht  candidate   14/24 vs incumbent   12/24, mirror 5/8: edge     3  NEW BEST  (spread 0.34)
+gen  16 Soviet     candidate   19/24 vs incumbent   24/24, mirror 3/8: edge    -6  (spread 0.19)
+gen  16 British    candidate   13/24 vs incumbent   11/24, mirror 2/8: edge     0  (spread 0.14)
+gen  16 done in 31s, 224 games
+gen  17 US         candidate   15/24 vs incumbent   13/24, mirror 5/8: edge     3  NEW BEST  (spread 0.24)
+gen  17 Wehrmacht  candidate   16/24 vs incumbent   16/24, mirror 5/8: edge     1  (spread 0.32)
+gen  17 Soviet     candidate   21/24 vs incumbent   18/24, mirror 0/8: edge    -1  (spread 0.18)
+gen  17 British    candidate    8/24 vs incumbent   10/24, mirror 1/8: edge    -5  (spread 0.13)
+gen  17 done in 26s, 224 games
+gen  18 US         candidate   12/24 vs incumbent   10/24, mirror 2/8: edge     0  (spread 0.22)
+gen  18 Wehrmacht  candidate   15/24 vs incumbent   15/24, mirror 5/8: edge     1  (spread 0.30)
+gen  18 Soviet     candidate   23/24 vs incumbent   23/24, mirror 4/8: edge     0  (spread 0.16)
+gen  18 British    candidate    9/24 vs incumbent    6/24, mirror 2/8: edge     1  (spread 0.12)
+gen  18 done in 27s, 224 games
+gen  19 US         candidate   15/24 vs incumbent   14/24, mirror 3/8: edge     0  (spread 0.21)
+gen  19 Wehrmacht  candidate   15/24 vs incumbent    9/24, mirror 6/8: edge     8  NEW BEST  (spread 0.37)
+gen  19 Soviet     candidate   20/24 vs incumbent   19/24, mirror 4/8: edge     1  (spread 0.15)
+gen  19 British    candidate   10/24 vs incumbent   12/24, mirror 4/8: edge    -2  (spread 0.11)
+gen  19 done in 30s, 224 games
+gen  20 US         candidate   14/24 vs incumbent   10/24, mirror 3/8: edge     3  NEW BEST  (spread 0.26)
+gen  20 Wehrmacht  candidate   11/24 vs incumbent   15/24, mirror 1/8: edge    -7  (spread 0.35)
+gen  20 Soviet     candidate   20/24 vs incumbent   24/24, mirror 3/8: edge    -5  (spread 0.14)
+gen  20 British    candidate    7/24 vs incumbent    8/24, mirror 5/8: edge     0  (spread 0.11)
+gen  20 done in 27s, 224 games
+gen  21 US         candidate   12/24 vs incumbent   12/24, mirror 4/8: edge     0  (spread 0.24)
+gen  21 Wehrmacht  candidate    6/24 vs incumbent   16/24, mirror 2/8: edge   -12  (spread 0.32)
+gen  21 Soviet     candidate   22/24 vs incumbent   21/24, mirror 3/8: edge     0  (spread 0.13)
+gen  21 British    candidate    3/24 vs incumbent   10/24, mirror 1/8: edge   -10  (spread 0.10)
+gen  21 done in 24s, 224 games
+gen  22 US         candidate   13/24 vs incumbent    9/24, mirror 5/8: edge     5  NEW BEST  (spread 0.30)
+gen  22 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 2/8: edge    -1  (spread 0.30)
+gen  22 Soviet     candidate   20/24 vs incumbent   21/24, mirror 5/8: edge     0  (spread 0.12)
+gen  22 British    candidate   13/24 vs incumbent   12/24, mirror 6/8: edge     3  NEW BEST  (spread 0.12)
+gen  22 done in 29s, 224 games
+gen  23 US         candidate    7/24 vs incumbent   10/24, mirror 5/8: edge    -2  (spread 0.28)
+gen  23 Wehrmacht  candidate   13/24 vs incumbent   14/24, mirror 5/8: edge     0  (spread 0.28)
+gen  23 Soviet     candidate   20/24 vs incumbent   19/24, mirror 4/8: edge     1  (spread 0.11)
+gen  23 British    candidate    7/24 vs incumbent   10/24, mirror 2/8: edge    -5  (spread 0.11)
+gen  23 done in 26s, 224 games
+gen  24 US         candidate   11/24 vs incumbent    8/24, mirror 4/8: edge     3  NEW BEST  (spread 0.35)
+gen  24 Wehrmacht  candidate   13/24 vs incumbent   13/24, mirror 3/8: edge    -1  (spread 0.26)
+gen  24 Soviet     candidate   23/24 vs incumbent   22/24, mirror 3/8: edge     0  (spread 0.11)
+gen  24 British    candidate   15/24 vs incumbent    7/24, mirror 3/8: edge     7  NEW BEST  (spread 0.14)
+gen  24 done in 31s, 224 games
+gen  25 US         candidate    8/24 vs incumbent    7/24, mirror 4/8: edge     1  (spread 0.32)
+gen  25 Wehrmacht  candidate   15/24 vs incumbent   15/24, mirror 6/8: edge     2  (spread 0.24)
+gen  25 Soviet     candidate   22/24 vs incumbent   22/24, mirror 4/8: edge     0  (spread 0.10)
+gen  25 British    candidate   14/24 vs incumbent   11/24, mirror 3/8: edge     2  (spread 0.13)
+gen  25 done in 33s, 224 games
+gen  26 US         candidate   13/24 vs incumbent   13/24, mirror 4/8: edge     0  (spread 0.30)
+gen  26 Wehrmacht  candidate    8/24 vs incumbent   16/24, mirror 4/8: edge    -8  (spread 0.22)
+gen  26 Soviet     candidate   22/24 vs incumbent   23/24, mirror 5/8: edge     0  (spread 0.09)
+gen  26 British    candidate    8/24 vs incumbent   13/24, mirror 5/8: edge    -4  (spread 0.12)
+gen  26 done in 26s, 224 games
+gen  27 US         candidate    7/24 vs incumbent    8/24, mirror 4/8: edge    -1  (spread 0.28)
+gen  27 Wehrmacht  candidate   15/24 vs incumbent   19/24, mirror 6/8: edge    -2  (spread 0.21)
+gen  27 Soviet     candidate   23/24 vs incumbent   22/24, mirror 5/8: edge     2  (spread 0.09)
+gen  27 British    candidate   11/24 vs incumbent    9/24, mirror 5/8: edge     3  NEW BEST  (spread 0.15)
+gen  27 done in 26s, 224 games
+gen  28 US         candidate    9/24 vs incumbent    9/24, mirror 7/8: edge     3  NEW BEST  (spread 0.35)
+gen  28 Wehrmacht  candidate   17/24 vs incumbent   16/24, mirror 2/8: edge    -1  (spread 0.19)
+gen  28 Soviet     candidate   21/24 vs incumbent   22/24, mirror 4/8: edge    -1  (spread 0.08)
+gen  28 British    candidate   14/24 vs incumbent   17/24, mirror 4/8: edge    -3  (spread 0.14)
+gen  28 done in 24s, 224 games
+gen  29 US         candidate   12/24 vs incumbent   13/24, mirror 5/8: edge     0  (spread 0.32)
+gen  29 Wehrmacht  candidate    9/24 vs incumbent   13/24, mirror 4/8: edge    -4  (spread 0.18)
+gen  29 Soviet     candidate   22/24 vs incumbent   20/24, mirror 1/8: edge    -1  (spread 0.07)
+gen  29 British    candidate   13/24 vs incumbent   14/24, mirror 5/8: edge     0  (spread 0.13)
+gen  29 done in 38s, 224 games
+gen  30 US         candidate   11/24 vs incumbent   13/24, mirror 3/8: edge    -3  (spread 0.30)
+gen  30 Wehrmacht  candidate   15/24 vs incumbent   18/24, mirror 3/8: edge    -4  (spread 0.17)
+gen  30 Soviet     candidate   20/24 vs incumbent   21/24, mirror 4/8: edge    -1  (spread 0.07)
+gen  30 British    candidate   13/24 vs incumbent   13/24, mirror 2/8: edge    -2  (spread 0.12)
+gen  30 done in 42s, 224 games
+gen  31 US         candidate    7/24 vs incumbent    9/24, mirror 5/8: edge    -1  (spread 0.28)
+gen  31 Wehrmacht  candidate   15/24 vs incumbent   12/24, mirror 1/8: edge     0  (spread 0.16)
+gen  31 Soviet     candidate   18/24 vs incumbent   20/24, mirror 4/8: edge    -2  (spread 0.06)
+gen  31 British    candidate   11/24 vs incumbent   13/24, mirror 5/8: edge    -1  (spread 0.12)
+gen  31 done in 50s, 224 games
+gen  32 US         candidate   12/24 vs incumbent   11/24, mirror 6/8: edge     3  NEW BEST  (spread 0.35)
+gen  32 Wehrmacht  candidate   14/24 vs incumbent   14/24, mirror 1/8: edge    -3  (spread 0.14)
+gen  32 Soviet     candidate   21/24 vs incumbent   21/24, mirror 5/8: edge     1  (spread 0.06)
+gen  32 British    candidate   14/24 vs incumbent   15/24, mirror 4/8: edge    -1  (spread 0.11)
+gen  32 done in 56s, 224 games
+gen  33 US         candidate   12/24 vs incumbent   10/24, mirror 7/8: edge     5  NEW BEST  (spread 0.44)
+gen  33 Wehrmacht  candidate   16/24 vs incumbent   18/24, mirror 4/8: edge    -2  (spread 0.13)
+gen  33 Soviet     candidate   23/24 vs incumbent   23/24, mirror 4/8: edge     0  (spread 0.06)
+gen  33 British    candidate   19/24 vs incumbent   16/24, mirror 2/8: edge     1  (spread 0.10)
+gen  33 done in 35s, 224 games
+gen  34 US         candidate    8/24 vs incumbent    9/24, mirror 0/8: edge    -5  (spread 0.41)
+gen  34 Wehrmacht  candidate   12/24 vs incumbent   15/24, mirror 4/8: edge    -3  (spread 0.13)
+gen  34 Soviet     candidate   22/24 vs incumbent   21/24, mirror 7/8: edge     4  NEW BEST  (spread 0.07)
+gen  34 British    candidate   14/24 vs incumbent   12/24, mirror 1/8: edge    -1  (spread 0.09)
+gen  34 done in 25s, 224 games
+gen  35 US         candidate   10/24 vs incumbent   10/24, mirror 3/8: edge    -1  (spread 0.38)
+gen  35 Wehrmacht  candidate   19/24 vs incumbent   16/24, mirror 0/8: edge    -1  (spread 0.12)
+gen  35 Soviet     candidate   21/24 vs incumbent   22/24, mirror 4/8: edge    -1  (spread 0.06)
+gen  35 British    candidate   14/24 vs incumbent   15/24, mirror 3/8: edge    -2  (spread 0.09)
+gen  35 done in 24s, 224 games
+gen  36 US         candidate   13/24 vs incumbent   13/24, mirror 3/8: edge    -1  (spread 0.35)
+gen  36 Wehrmacht  candidate   16/24 vs incumbent   13/24, mirror 2/8: edge     1  (spread 0.11)
+gen  36 Soviet     candidate   20/24 vs incumbent   22/24, mirror 5/8: edge    -1  (spread 0.06)
+gen  36 British    candidate   13/24 vs incumbent   14/24, mirror 3/8: edge    -2  (spread 0.08)
+gen  36 done in 31s, 224 games
+gen  37 US         candidate    8/24 vs incumbent   11/24, mirror 3/8: edge    -4  (spread 0.33)
+gen  37 Wehrmacht  candidate   13/24 vs incumbent   16/24, mirror 6/8: edge    -1  (spread 0.10)
+gen  37 Soviet     candidate   21/24 vs incumbent   20/24, mirror 5/8: edge     2  (spread 0.06)
+gen  37 British    candidate   15/24 vs incumbent   15/24, mirror 5/8: edge     1  (spread 0.07)
+gen  37 done in 28s, 224 games
+gen  38 US         candidate   17/24 vs incumbent   12/24, mirror 4/8: edge     5  NEW BEST  (spread 0.41)
+gen  38 Wehrmacht  candidate   15/24 vs incumbent   17/24, mirror 4/8: edge    -2  (spread 0.09)
+gen  38 Soviet     candidate   21/24 vs incumbent   24/24, mirror 0/8: edge    -7  (spread 0.05)
+gen  38 British    candidate   13/24 vs incumbent   11/24, mirror 5/8: edge     3  NEW BEST  (spread 0.09)
+gen  38 done in 35s, 224 games
+gen  39 US         candidate    9/24 vs incumbent   12/24, mirror 4/8: edge    -3  (spread 0.38)
+gen  39 Wehrmacht  candidate   12/24 vs incumbent   17/24, mirror 6/8: edge    -3  (spread 0.09)
+gen  39 Soviet     candidate   21/24 vs incumbent   21/24, mirror 6/8: edge     2  (spread 0.05)
+gen  39 British    candidate   14/24 vs incumbent   17/24, mirror 3/8: edge    -4  (spread 0.09)
+gen  39 done in 28s, 224 games
+gen  40 US         candidate   11/24 vs incumbent   11/24, mirror 7/8: edge     3  NEW BEST  (spread 0.48)
+gen  40 Wehrmacht  candidate   15/24 vs incumbent   15/24, mirror 4/8: edge     0  (spread 0.08)
+gen  40 Soviet     candidate   17/24 vs incumbent   17/24, mirror 6/8: edge     2  (spread 0.05)
+gen  40 British    candidate   14/24 vs incumbent    9/24, mirror 4/8: edge     5  NEW BEST  (spread 0.11)
+gen  40 done in 25s, 224 games
+gen  41 US         candidate   11/24 vs incumbent    9/24, mirror 5/8: edge     3  NEW BEST  (spread 0.60)
+gen  41 Wehrmacht  candidate   19/24 vs incumbent   14/24, mirror 4/8: edge     5  NEW BEST  (spread 0.10)
+gen  41 Soviet     candidate   20/24 vs incumbent   19/24, mirror 6/8: edge     3  NEW BEST  (spread 0.06)
+gen  41 British    candidate   14/24 vs incumbent   12/24, mirror 4/8: edge     2  (spread 0.10)
+gen  41 done in 22s, 224 games
+gen  42 US         candidate    7/24 vs incumbent   11/24, mirror 5/8: edge    -3  (spread 0.55)
+gen  42 Wehrmacht  candidate   13/24 vs incumbent   17/24, mirror 1/8: edge    -7  (spread 0.09)
+gen  42 Soviet     candidate   18/24 vs incumbent   23/24, mirror 2/8: edge    -7  (spread 0.06)
+gen  42 British    candidate   14/24 vs incumbent   15/24, mirror 2/8: edge    -3  (spread 0.09)
+gen  42 done in 23s, 224 games
+gen  43 US         candidate   10/24 vs incumbent   11/24, mirror 5/8: edge     0  (spread 0.52)
+gen  43 Wehrmacht  candidate   14/24 vs incumbent   12/24, mirror 4/8: edge     2  (spread 0.09)
+gen  43 Soviet     candidate   18/24 vs incumbent   16/24, mirror 4/8: edge     2  (spread 0.05)
+gen  43 British    candidate   14/24 vs incumbent   13/24, mirror 5/8: edge     2  (spread 0.09)
+gen  43 done in 28s, 224 games
+gen  44 US         candidate   10/24 vs incumbent   10/24, mirror 5/8: edge     1  (spread 0.48)
+gen  44 Wehrmacht  candidate   16/24 vs incumbent   16/24, mirror 5/8: edge     1  (spread 0.08)
+gen  44 Soviet     candidate   20/24 vs incumbent   22/24, mirror 5/8: edge    -1  (spread 0.05)
+gen  44 British    candidate   10/24 vs incumbent   14/24, mirror 5/8: edge    -3  (spread 0.08)
+gen  44 done in 22s, 224 games
+gen  45 US         candidate   10/24 vs incumbent   14/24, mirror 3/8: edge    -5  (spread 0.45)
+gen  45 Wehrmacht  candidate   14/24 vs incumbent   12/24, mirror 2/8: edge     0  (spread 0.08)
+gen  45 Soviet     candidate   19/24 vs incumbent   21/24, mirror 3/8: edge    -3  (spread 0.05)
+gen  45 British    candidate   16/24 vs incumbent   16/24, mirror 3/8: edge    -1  (spread 0.08)
+gen  45 done in 23s, 224 games
+gen  46 US         candidate   12/24 vs incumbent    8/24, mirror 6/8: edge     6  NEW BEST  (spread 0.56)
+gen  46 Wehrmacht  candidate   16/24 vs incumbent   17/24, mirror 4/8: edge    -1  (spread 0.07)
+gen  46 Soviet     candidate   17/24 vs incumbent   19/24, mirror 5/8: edge    -1  (spread 0.05)
+gen  46 British    candidate   15/24 vs incumbent   14/24, mirror 4/8: edge     1  (spread 0.07)
+gen  46 done in 24s, 224 games
+gen  47 US         candidate    6/24 vs incumbent   10/24, mirror 2/8: edge    -6  (spread 0.52)
+gen  47 Wehrmacht  candidate   16/24 vs incumbent   17/24, mirror 2/8: edge    -3  (spread 0.07)
+gen  47 Soviet     candidate   21/24 vs incumbent   18/24, mirror 1/8: edge     0  (spread 0.05)
+gen  47 British    candidate   13/24 vs incumbent   13/24, mirror 4/8: edge     0  (spread 0.07)
+gen  47 done in 23s, 224 games
+gen  48 US         candidate    9/24 vs incumbent    9/24, mirror 1/8: edge    -3  (spread 0.48)
+gen  48 Wehrmacht  candidate   16/24 vs incumbent   19/24, mirror 4/8: edge    -3  (spread 0.06)
+gen  48 Soviet     candidate   21/24 vs incumbent   20/24, mirror 4/8: edge     1  (spread 0.05)
+gen  48 British    candidate   16/24 vs incumbent   14/24, mirror 5/8: edge     3  NEW BEST  (spread 0.08)
+gen  48 done in 22s, 224 games
+gen  49 US         candidate   12/24 vs incumbent   11/24, mirror 2/8: edge    -1  (spread 0.45)
+gen  49 Wehrmacht  candidate   19/24 vs incumbent   16/24, mirror 2/8: edge     1  (spread 0.06)
+gen  49 Soviet     candidate   23/24 vs incumbent   24/24, mirror 4/8: edge    -1  (spread 0.05)
+gen  49 British    candidate   16/24 vs incumbent   19/24, mirror 5/8: edge    -2  (spread 0.08)
+gen  49 done in 21s, 224 games
+gen  50 US         candidate    4/24 vs incumbent    5/24, mirror 5/8: edge     0  (spread 0.42)
+gen  50 Wehrmacht  candidate   16/24 vs incumbent   17/24, mirror 5/8: edge     0  (spread 0.05)
+gen  50 Soviet     candidate   18/24 vs incumbent   21/24, mirror 6/8: edge    -1  (spread 0.05)
+gen  50 British    candidate   15/24 vs incumbent   15/24, mirror 3/8: edge    -1  (spread 0.07)
+gen  50 done in 20s, 224 games
+gen  51 US         candidate   12/24 vs incumbent   11/24, mirror 4/8: edge     1  (spread 0.39)
+gen  51 Wehrmacht  candidate   18/24 vs incumbent   18/24, mirror 4/8: edge     0  (spread 0.05)
+gen  51 Soviet     candidate   18/24 vs incumbent   18/24, mirror 4/8: edge     0  (spread 0.05)
+gen  51 British    candidate   13/24 vs incumbent   14/24, mirror 4/8: edge    -1  (spread 0.07)
+gen  51 done in 23s, 224 games
+gen  52 US         candidate   13/24 vs incumbent   10/24, mirror 2/8: edge     1  (spread 0.36)
+gen  52 Wehrmacht  candidate   16/24 vs incumbent   17/24, mirror 2/8: edge    -3  (spread 0.05)
+gen  52 Soviet     candidate   22/24 vs incumbent   22/24, mirror 5/8: edge     1  (spread 0.05)
+gen  52 British    candidate   14/24 vs incumbent   14/24, mirror 5/8: edge     1  (spread 0.06)
+gen  52 done in 21s, 224 games
+gen  53 US         candidate    8/24 vs incumbent   12/24, mirror 2/8: edge    -6  (spread 0.34)
+gen  53 Wehrmacht  candidate   17/24 vs incumbent   17/24, mirror 4/8: edge     0  (spread 0.05)
+gen  53 Soviet     candidate   18/24 vs incumbent   19/24, mirror 3/8: edge    -2  (spread 0.05)
+gen  53 British    candidate   16/24 vs incumbent   12/24, mirror 5/8: edge     5  NEW BEST  (spread 0.08)
+gen  53 done in 21s, 224 games
+gen  54 US         candidate   11/24 vs incumbent    8/24, mirror 3/8: edge     2  (spread 0.31)
+gen  54 Wehrmacht  candidate   15/24 vs incumbent   14/24, mirror 3/8: edge     0  (spread 0.05)
+gen  54 Soviet     candidate   22/24 vs incumbent   20/24, mirror 2/8: edge     0  (spread 0.05)
+gen  54 British    candidate   10/24 vs incumbent   15/24, mirror 4/8: edge    -5  (spread 0.07)
+gen  54 done in 20s, 224 games
+gen  55 US         candidate   13/24 vs incumbent    9/24, mirror 0/8: edge     0  (spread 0.29)
+gen  55 Wehrmacht  candidate   14/24 vs incumbent   14/24, mirror 6/8: edge     2  (spread 0.05)
+gen  55 Soviet     candidate   21/24 vs incumbent   19/24, mirror 2/8: edge     0  (spread 0.05)
+gen  55 British    candidate   16/24 vs incumbent   16/24, mirror 2/8: edge    -2  (spread 0.07)
+gen  55 done in 20s, 224 games
+gen  56 US         candidate    7/24 vs incumbent   12/24, mirror 4/8: edge    -5  (spread 0.27)
+gen  56 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 4/8: edge     1  (spread 0.05)
+gen  56 Soviet     candidate   23/24 vs incumbent   23/24, mirror 1/8: edge    -3  (spread 0.05)
+gen  56 British    candidate   16/24 vs incumbent   14/24, mirror 7/8: edge     5  NEW BEST  (spread 0.08)
+gen  56 done in 20s, 224 games
+gen  57 US         candidate    6/24 vs incumbent   10/24, mirror 4/8: edge    -4  (spread 0.25)
+gen  57 Wehrmacht  candidate   16/24 vs incumbent   20/24, mirror 2/8: edge    -6  (spread 0.05)
+gen  57 Soviet     candidate   22/24 vs incumbent   23/24, mirror 5/8: edge     0  (spread 0.05)
+gen  57 British    candidate   15/24 vs incumbent   18/24, mirror 7/8: edge     0  (spread 0.08)
+gen  57 done in 21s, 224 games
+gen  58 US         candidate   11/24 vs incumbent   10/24, mirror 2/8: edge    -1  (spread 0.23)
+gen  58 Wehrmacht  candidate   16/24 vs incumbent   19/24, mirror 4/8: edge    -3  (spread 0.05)
+gen  58 Soviet     candidate   18/24 vs incumbent   18/24, mirror 3/8: edge    -1  (spread 0.05)
+gen  58 British    candidate   19/24 vs incumbent   18/24, mirror 5/8: edge     2  (spread 0.07)
+gen  58 done in 19s, 224 games
+gen  59 US         candidate   13/24 vs incumbent    9/24, mirror 3/8: edge     3  NEW BEST  (spread 0.29)
+gen  59 Wehrmacht  candidate   14/24 vs incumbent   12/24, mirror 4/8: edge     2  (spread 0.05)
+gen  59 Soviet     candidate   20/24 vs incumbent   19/24, mirror 6/8: edge     3  NEW BEST  (spread 0.06)
+gen  59 British    candidate   17/24 vs incumbent   16/24, mirror 2/8: edge    -1  (spread 0.07)
+gen  59 done in 20s, 224 games
+gen  60 US         candidate    9/24 vs incumbent   10/24, mirror 7/8: edge     2  (spread 0.27)
+gen  60 Wehrmacht  candidate   15/24 vs incumbent   17/24, mirror 3/8: edge    -3  (spread 0.05)
+gen  60 Soviet     candidate   17/24 vs incumbent   19/24, mirror 1/8: edge    -5  (spread 0.06)
+gen  60 British    candidate   19/24 vs incumbent   16/24, mirror 4/8: edge     3  NEW BEST  (spread 0.08)
+gen  60 done in 22s, 224 games
+Weights in /tmp/claude-1000/-home-schmidt-Projects/f58dc1da-71ca-4670-8c81-86deda0170c7/scratchpad/w6
+gen  60 British    candidate   19/24 vs incumbent   16/24, mirror 4/8: edge     3  NEW BEST  (spread 0.08)
+gen  60 done in 22s, 224 games
+Weights in /tmp/claude-1000/-home-schmidt-Projects/f58dc1da-71ca-4670-8c81-86deda0170c7/scratchpad/w6
+2026-12-08 09:06: training US, Wehrmacht, Soviet, British: 60 generations, 4 games per side per opponent, margin 3
+gen   1 US         candidate    9/24 vs incumbent    8/24, mirror 5/8: edge     2  (spread 0.23)
+gen   1 Wehrmacht  candidate   13/24 vs incumbent   16/24, mirror 7/8: edge     0  (spread 0.23)
+gen   1 Soviet     candidate   21/24 vs incumbent   22/24, mirror 2/8: edge    -3  (spread 0.23)
+gen   1 British    candidate   12/24 vs incumbent    7/24, mirror 6/8: edge     7  NEW BEST  (spread 0.31)
+gen   1 done in 29s, 224 games
+gen   2 US         candidate    8/24 vs incumbent    6/24, mirror 4/8: edge     2  (spread 0.22)
+gen   2 Wehrmacht  candidate   12/24 vs incumbent   13/24, mirror 2/8: edge    -3  (spread 0.22)
+gen   2 Soviet     candidate   20/24 vs incumbent   20/24, mirror 2/8: edge    -2  (spread 0.22)
+gen   2 British    candidate    6/24 vs incumbent   10/24, mirror 3/8: edge    -5  (spread 0.29)
+gen   2 done in 22s, 224 games
+gen   3 US         candidate    9/24 vs incumbent    9/24, mirror 3/8: edge    -1  (spread 0.20)
+gen   3 Wehrmacht  candidate   12/24 vs incumbent   10/24, mirror 4/8: edge     2  (spread 0.20)
+gen   3 Soviet     candidate   17/24 vs incumbent   20/24, mirror 3/8: edge    -4  (spread 0.20)
+gen   3 British    candidate    4/24 vs incumbent    8/24, mirror 1/8: edge    -7  (spread 0.27)
+gen   3 done in 22s, 224 games
+gen   4 US         candidate    7/24 vs incumbent    8/24, mirror 4/8: edge    -1  (spread 0.19)
+gen   4 Wehrmacht  candidate   15/24 vs incumbent   15/24, mirror 5/8: edge     1  (spread 0.19)
+gen   4 Soviet     candidate   20/24 vs incumbent   20/24, mirror 4/8: edge     0  (spread 0.19)
+gen   4 British    candidate    9/24 vs incumbent   11/24, mirror 3/8: edge    -3  (spread 0.25)
+gen   4 done in 23s, 224 games
+gen   5 US         candidate   11/24 vs incumbent   11/24, mirror 3/8: edge    -1  (spread 0.17)
+gen   5 Wehrmacht  candidate   15/24 vs incumbent   15/24, mirror 4/8: edge     0  (spread 0.17)
+gen   5 Soviet     candidate   23/24 vs incumbent   19/24, mirror 0/8: edge     0  (spread 0.17)
+gen   5 British    candidate    8/24 vs incumbent    7/24, mirror 3/8: edge     0  (spread 0.23)
+gen   5 done in 22s, 224 games
+gen   6 US         candidate   10/24 vs incumbent   10/24, mirror 3/8: edge    -1  (spread 0.16)
+gen   6 Wehrmacht  candidate   18/24 vs incumbent   13/24, mirror 6/8: edge     7  NEW BEST  (spread 0.22)
+gen   6 Soviet     candidate   21/24 vs incumbent   22/24, mirror 4/8: edge    -1  (spread 0.16)
+gen   6 British    candidate   11/24 vs incumbent   11/24, mirror 1/8: edge    -3  (spread 0.22)
+gen   6 done in 24s, 224 games
+gen   7 US         candidate   11/24 vs incumbent   12/24, mirror 5/8: edge     0  (spread 0.15)
+gen   7 Wehrmacht  candidate   11/24 vs incumbent   15/24, mirror 4/8: edge    -4  (spread 0.20)
+gen   7 Soviet     candidate   21/24 vs incumbent   22/24, mirror 6/8: edge     1  (spread 0.15)
+gen   7 British    candidate   15/24 vs incumbent    8/24, mirror 1/8: edge     4  NEW BEST  (spread 0.27)
+gen   7 done in 24s, 224 games
+gen   8 US         candidate    9/24 vs incumbent    8/24, mirror 2/8: edge    -1  (spread 0.14)
+gen   8 Wehrmacht  candidate   12/24 vs incumbent   12/24, mirror 6/8: edge     2  (spread 0.19)
+gen   8 Soviet     candidate   22/24 vs incumbent   22/24, mirror 5/8: edge     1  (spread 0.14)
+gen   8 British    candidate    9/24 vs incumbent    7/24, mirror 3/8: edge     1  (spread 0.25)
+gen   8 done in 22s, 224 games
+gen   9 US         candidate    5/24 vs incumbent   14/24, mirror 1/8: edge   -12  (spread 0.13)
+gen   9 Wehrmacht  candidate   16/24 vs incumbent   18/24, mirror 4/8: edge    -2  (spread 0.17)
+gen   9 Soviet     candidate   21/24 vs incumbent   20/24, mirror 0/8: edge    -3  (spread 0.13)
+gen   9 British    candidate    9/24 vs incumbent    8/24, mirror 1/8: edge    -2  (spread 0.24)
+gen   9 done in 22s, 224 games
+gen  10 US         candidate   11/24 vs incumbent   12/24, mirror 2/8: edge    -3  (spread 0.12)
+gen  10 Wehrmacht  candidate   11/24 vs incumbent   12/24, mirror 2/8: edge    -3  (spread 0.16)
+gen  10 Soviet     candidate   24/24 vs incumbent   23/24, mirror 6/8: edge     3  NEW BEST  (spread 0.16)
+gen  10 British    candidate   13/24 vs incumbent    9/24, mirror 3/8: edge     3  NEW BEST  (spread 0.29)
+gen  10 done in 22s, 224 games
+gen  11 US         candidate   14/24 vs incumbent   13/24, mirror 4/8: edge     1  (spread 0.11)
+gen  11 Wehrmacht  candidate   10/24 vs incumbent   14/24, mirror 4/8: edge    -4  (spread 0.15)
+gen  11 Soviet     candidate   18/24 vs incumbent   21/24, mirror 1/8: edge    -6  (spread 0.15)
+gen  11 British    candidate    5/24 vs incumbent    7/24, mirror 4/8: edge    -2  (spread 0.27)
+gen  11 done in 23s, 224 games
+gen  12 US         candidate   10/24 vs incumbent    7/24, mirror 0/8: edge    -1  (spread 0.10)
+gen  12 Wehrmacht  candidate   14/24 vs incumbent   15/24, mirror 4/8: edge    -1  (spread 0.14)
+gen  12 Soviet     candidate   19/24 vs incumbent   20/24, mirror 4/8: edge    -1  (spread 0.14)
+gen  12 British    candidate    9/24 vs incumbent    6/24, mirror 3/8: edge     2  (spread 0.25)
+gen  12 done in 21s, 224 games
+gen  13 US         candidate   13/24 vs incumbent   12/24, mirror 3/8: edge     0  (spread 0.10)
+gen  13 Wehrmacht  candidate   14/24 vs incumbent   12/24, mirror 3/8: edge     1  (spread 0.13)
+gen  13 Soviet     candidate   16/24 vs incumbent   23/24, mirror 2/8: edge    -9  (spread 0.13)
+gen  13 British    candidate    8/24 vs incumbent   10/24, mirror 5/8: edge    -1  (spread 0.24)
+gen  13 done in 23s, 224 games
+gen  14 US         candidate   10/24 vs incumbent   11/24, mirror 4/8: edge    -1  (spread 0.09)
+gen  14 Wehrmacht  candidate   15/24 vs incumbent   18/24, mirror 2/8: edge    -5  (spread 0.12)
+gen  14 Soviet     candidate   19/24 vs incumbent   20/24, mirror 3/8: edge    -2  (spread 0.12)
+gen  14 British    candidate    2/24 vs incumbent    5/24, mirror 4/8: edge    -3  (spread 0.22)
+gen  14 done in 23s, 224 games
+gen  15 US         candidate   10/24 vs incumbent    8/24, mirror 2/8: edge     0  (spread 0.08)
+gen  15 Wehrmacht  candidate    9/24 vs incumbent   18/24, mirror 5/8: edge    -8  (spread 0.11)
+gen  15 Soviet     candidate   21/24 vs incumbent   21/24, mirror 5/8: edge     1  (spread 0.11)
+gen  15 British    candidate   10/24 vs incumbent    9/24, mirror 5/8: edge     2  (spread 0.20)
+gen  15 done in 24s, 224 games
+gen  16 US         candidate   10/24 vs incumbent   12/24, mirror 5/8: edge    -1  (spread 0.08)
+gen  16 Wehrmacht  candidate   13/24 vs incumbent   12/24, mirror 4/8: edge     1  (spread 0.11)
+gen  16 Soviet     candidate   20/24 vs incumbent   22/24, mirror 3/8: edge    -3  (spread 0.11)
+gen  16 British    candidate   12/24 vs incumbent    8/24, mirror 4/8: edge     4  NEW BEST  (spread 0.26)
+gen  16 done in 21s, 224 games
+gen  17 US         candidate   13/24 vs incumbent   11/24, mirror 5/8: edge     3  NEW BEST  (spread 0.10)
+gen  17 Wehrmacht  candidate   14/24 vs incumbent   14/24, mirror 5/8: edge     1  (spread 0.10)
+gen  17 Soviet     candidate   23/24 vs incumbent   22/24, mirror 5/8: edge     2  (spread 0.10)
+gen  17 British    candidate    7/24 vs incumbent    6/24, mirror 6/8: edge     3  NEW BEST  (spread 0.32)
+gen  17 done in 22s, 224 games
+gen  18 US         candidate   14/24 vs incumbent    7/24, mirror 6/8: edge     9  NEW BEST  (spread 0.12)
+gen  18 Wehrmacht  candidate   15/24 vs incumbent   16/24, mirror 5/8: edge     0  (spread 0.09)
+gen  18 Soviet     candidate   22/24 vs incumbent   22/24, mirror 3/8: edge    -1  (spread 0.09)
+gen  18 British    candidate    6/24 vs incumbent    8/24, mirror 7/8: edge     1  (spread 0.30)
+gen  18 done in 20s, 224 games
+gen  19 US         candidate   10/24 vs incumbent   12/24, mirror 4/8: edge    -2  (spread 0.11)
+gen  19 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 3/8: edge     0  (spread 0.08)
+gen  19 Soviet     candidate   19/24 vs incumbent   21/24, mirror 3/8: edge    -3  (spread 0.08)
+gen  19 British    candidate    8/24 vs incumbent    5/24, mirror 5/8: edge     4  NEW BEST  (spread 0.37)
+gen  19 done in 22s, 224 games
+gen  20 US         candidate    7/24 vs incumbent    8/24, mirror 4/8: edge    -1  (spread 0.11)
+gen  20 Wehrmacht  candidate   15/24 vs incumbent   17/24, mirror 3/8: edge    -3  (spread 0.08)
+gen  20 Soviet     candidate   20/24 vs incumbent   21/24, mirror 3/8: edge    -2  (spread 0.08)
+gen  20 British    candidate    3/24 vs incumbent    7/24, mirror 3/8: edge    -5  (spread 0.35)
+gen  20 done in 25s, 224 games
+gen  21 US         candidate    9/24 vs incumbent    7/24, mirror 3/8: edge     1  (spread 0.10)
+gen  21 Wehrmacht  candidate   17/24 vs incumbent   19/24, mirror 2/8: edge    -4  (spread 0.07)
+gen  21 Soviet     candidate   22/24 vs incumbent   23/24, mirror 4/8: edge    -1  (spread 0.07)
+gen  21 British    candidate    2/24 vs incumbent   11/24, mirror 1/8: edge   -12  (spread 0.32)
+gen  21 done in 23s, 224 games
+gen  22 US         candidate   11/24 vs incumbent   11/24, mirror 5/8: edge     1  (spread 0.09)
+gen  22 Wehrmacht  candidate   11/24 vs incumbent   14/24, mirror 3/8: edge    -4  (spread 0.07)
+gen  22 Soviet     candidate   21/24 vs incumbent   21/24, mirror 8/8: edge     4  NEW BEST  (spread 0.09)
+gen  22 British    candidate   10/24 vs incumbent    7/24, mirror 4/8: edge     3  NEW BEST  (spread 0.40)
+gen  22 done in 23s, 224 games
+gen  23 US         candidate    9/24 vs incumbent    7/24, mirror 4/8: edge     2  (spread 0.09)
+gen  23 Wehrmacht  candidate   17/24 vs incumbent   12/24, mirror 6/8: edge     7  NEW BEST  (spread 0.09)
+gen  23 Soviet     candidate   19/24 vs incumbent   21/24, mirror 6/8: edge     0  (spread 0.09)
+gen  23 British    candidate    3/24 vs incumbent   12/24, mirror 0/8: edge   -13  (spread 0.37)
+gen  23 done in 22s, 224 games
+gen  24 US         candidate    9/24 vs incumbent    9/24, mirror 3/8: edge    -1  (spread 0.08)
+gen  24 Wehrmacht  candidate   17/24 vs incumbent   13/24, mirror 6/8: edge     6  NEW BEST  (spread 0.11)
+gen  24 Soviet     candidate   20/24 vs incumbent   20/24, mirror 4/8: edge     0  (spread 0.08)
+gen  24 British    candidate    5/24 vs incumbent   12/24, mirror 1/8: edge   -10  (spread 0.35)
+gen  24 done in 21s, 224 games
+gen  25 US         candidate    7/24 vs incumbent    9/24, mirror 7/8: edge     1  (spread 0.07)
+gen  25 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 3/8: edge     0  (spread 0.10)
+gen  25 Soviet     candidate   15/24 vs incumbent   21/24, mirror 2/8: edge    -8  (spread 0.07)
+gen  25 British    candidate    8/24 vs incumbent   10/24, mirror 3/8: edge    -3  (spread 0.32)
+gen  25 done in 25s, 224 games
+gen  26 US         candidate   10/24 vs incumbent   10/24, mirror 6/8: edge     2  (spread 0.07)
+gen  26 Wehrmacht  candidate   13/24 vs incumbent   13/24, mirror 5/8: edge     1  (spread 0.09)
+gen  26 Soviet     candidate   17/24 vs incumbent   18/24, mirror 6/8: edge     1  (spread 0.07)
+gen  26 British    candidate   14/24 vs incumbent   10/24, mirror 4/8: edge     4  NEW BEST  (spread 0.40)
+gen  26 done in 23s, 224 games
+gen  27 US         candidate    9/24 vs incumbent   10/24, mirror 3/8: edge    -2  (spread 0.06)
+gen  27 Wehrmacht  candidate   15/24 vs incumbent   12/24, mirror 6/8: edge     5  NEW BEST  (spread 0.11)
+gen  27 Soviet     candidate   17/24 vs incumbent   17/24, mirror 4/8: edge     0  (spread 0.06)
+gen  27 British    candidate   16/24 vs incumbent   15/24, mirror 3/8: edge     0  (spread 0.38)
+gen  27 done in 23s, 224 games
+gen  28 US         candidate   10/24 vs incumbent   11/24, mirror 5/8: edge     0  (spread 0.06)
+gen  28 Wehrmacht  candidate   15/24 vs incumbent   14/24, mirror 6/8: edge     3  NEW BEST  (spread 0.14)
+gen  28 Soviet     candidate   17/24 vs incumbent   19/24, mirror 2/8: edge    -4  (spread 0.06)
+gen  28 British    candidate   14/24 vs incumbent   16/24, mirror 4/8: edge    -2  (spread 0.35)
+gen  28 done in 22s, 224 games
+gen  29 US         candidate    7/24 vs incumbent    8/24, mirror 6/8: edge     1  (spread 0.06)
+gen  29 Wehrmacht  candidate   12/24 vs incumbent    8/24, mirror 4/8: edge     4  NEW BEST  (spread 0.18)
+gen  29 Soviet     candidate   21/24 vs incumbent   20/24, mirror 5/8: edge     2  (spread 0.06)
+gen  29 British    candidate   16/24 vs incumbent   14/24, mirror 5/8: edge     3  NEW BEST  (spread 0.44)
+gen  29 done in 23s, 224 games
+gen  30 US         candidate    8/24 vs incumbent    8/24, mirror 2/8: edge    -2  (spread 0.05)
+gen  30 Wehrmacht  candidate   13/24 vs incumbent   14/24, mirror 4/8: edge    -1  (spread 0.17)
+gen  30 Soviet     candidate   17/24 vs incumbent   16/24, mirror 4/8: edge     1  (spread 0.05)
+gen  30 British    candidate   10/24 vs incumbent   15/24, mirror 2/8: edge    -7  (spread 0.41)
+gen  30 done in 27s, 224 games
+gen  31 US         candidate    7/24 vs incumbent    9/24, mirror 6/8: edge     0  (spread 0.05)
+gen  31 Wehrmacht  candidate   12/24 vs incumbent   14/24, mirror 2/8: edge    -4  (spread 0.16)
+gen  31 Soviet     candidate   17/24 vs incumbent   18/24, mirror 6/8: edge     1  (spread 0.05)
+gen  31 British    candidate   11/24 vs incumbent   17/24, mirror 4/8: edge    -6  (spread 0.38)
+gen  31 done in 23s, 224 games
+gen  32 US         candidate    8/24 vs incumbent   11/24, mirror 5/8: edge    -2  (spread 0.05)
+gen  32 Wehrmacht  candidate   13/24 vs incumbent   11/24, mirror 4/8: edge     2  (spread 0.14)
+gen  32 Soviet     candidate   17/24 vs incumbent   18/24, mirror 5/8: edge     0  (spread 0.05)
+gen  32 British    candidate   15/24 vs incumbent   11/24, mirror 3/8: edge     3  NEW BEST  (spread 0.47)
+gen  32 done in 23s, 224 games
+gen  33 US         candidate   10/24 vs incumbent   12/24, mirror 2/8: edge    -4  (spread 0.05)
+gen  33 Wehrmacht  candidate   15/24 vs incumbent   15/24, mirror 6/8: edge     2  (spread 0.13)
+gen  33 Soviet     candidate   18/24 vs incumbent   17/24, mirror 3/8: edge     0  (spread 0.05)
+gen  33 British    candidate    9/24 vs incumbent   12/24, mirror 1/8: edge    -6  (spread 0.44)
+gen  33 done in 25s, 224 games
+gen  34 US         candidate    6/24 vs incumbent   13/24, mirror 4/8: edge    -7  (spread 0.05)
+gen  34 Wehrmacht  candidate   13/24 vs incumbent   15/24, mirror 3/8: edge    -3  (spread 0.13)
+gen  34 Soviet     candidate   19/24 vs incumbent   18/24, mirror 1/8: edge    -2  (spread 0.05)
+gen  34 British    candidate   16/24 vs incumbent   17/24, mirror 2/8: edge    -3  (spread 0.41)
+gen  34 done in 21s, 224 games
+gen  35 US         candidate   13/24 vs incumbent   10/24, mirror 4/8: edge     3  NEW BEST  (spread 0.06)
+gen  35 Wehrmacht  candidate   14/24 vs incumbent   14/24, mirror 3/8: edge    -1  (spread 0.12)
+gen  35 Soviet     candidate   18/24 vs incumbent   18/24, mirror 4/8: edge     0  (spread 0.05)
+gen  35 British    candidate   12/24 vs incumbent   15/24, mirror 5/8: edge    -2  (spread 0.38)
+gen  35 done in 25s, 224 games
+gen  36 US         candidate   10/24 vs incumbent    8/24, mirror 3/8: edge     1  (spread 0.06)
+gen  36 Wehrmacht  candidate   16/24 vs incumbent   13/24, mirror 3/8: edge     2  (spread 0.11)
+gen  36 Soviet     candidate   14/24 vs incumbent   13/24, mirror 4/8: edge     1  (spread 0.05)
+gen  36 British    candidate   14/24 vs incumbent   20/24, mirror 5/8: edge    -5  (spread 0.35)
+gen  36 done in 24s, 224 games
+gen  37 US         candidate    9/24 vs incumbent    8/24, mirror 7/8: edge     4  NEW BEST  (spread 0.07)
+gen  37 Wehrmacht  candidate   15/24 vs incumbent   15/24, mirror 4/8: edge     0  (spread 0.10)
+gen  37 Soviet     candidate   21/24 vs incumbent   22/24, mirror 3/8: edge    -2  (spread 0.05)
+gen  37 British    candidate   10/24 vs incumbent   16/24, mirror 3/8: edge    -7  (spread 0.33)
+gen  37 done in 26s, 224 games
+gen  38 US         candidate    7/24 vs incumbent    7/24, mirror 6/8: edge     2  (spread 0.07)
+gen  38 Wehrmacht  candidate   12/24 vs incumbent   14/24, mirror 5/8: edge    -1  (spread 0.09)
+gen  38 Soviet     candidate   19/24 vs incumbent   18/24, mirror 4/8: edge     1  (spread 0.05)
+gen  38 British    candidate    9/24 vs incumbent   13/24, mirror 1/8: edge    -7  (spread 0.31)
+gen  38 done in 24s, 224 games
+gen  39 US         candidate   10/24 vs incumbent   11/24, mirror 5/8: edge     0  (spread 0.06)
+gen  39 Wehrmacht  candidate   12/24 vs incumbent   14/24, mirror 4/8: edge    -2  (spread 0.09)
+gen  39 Soviet     candidate   19/24 vs incumbent   19/24, mirror 3/8: edge    -1  (spread 0.05)
+gen  39 British    candidate    8/24 vs incumbent   15/24, mirror 3/8: edge    -8  (spread 0.28)
+gen  39 done in 22s, 224 games
+gen  40 US         candidate   10/24 vs incumbent   11/24, mirror 5/8: edge     0  (spread 0.06)
+gen  40 Wehrmacht  candidate   15/24 vs incumbent   16/24, mirror 3/8: edge    -2  (spread 0.08)
+gen  40 Soviet     candidate   19/24 vs incumbent   21/24, mirror 3/8: edge    -3  (spread 0.05)
+gen  40 British    candidate    7/24 vs incumbent   13/24, mirror 4/8: edge    -6  (spread 0.26)
+gen  40 done in 24s, 224 games
+gen  41 US         candidate    8/24 vs incumbent    9/24, mirror 3/8: edge    -2  (spread 0.05)
+gen  41 Wehrmacht  candidate   13/24 vs incumbent   13/24, mirror 5/8: edge     1  (spread 0.08)
+gen  41 Soviet     candidate   18/24 vs incumbent   17/24, mirror 3/8: edge     0  (spread 0.05)
+gen  41 British    candidate   17/24 vs incumbent   18/24, mirror 6/8: edge     1  (spread 0.25)
+gen  41 done in 23s, 224 games
+gen  42 US         candidate    6/24 vs incumbent   10/24, mirror 5/8: edge    -3  (spread 0.05)
+gen  42 Wehrmacht  candidate    9/24 vs incumbent   13/24, mirror 2/8: edge    -6  (spread 0.07)
+gen  42 Soviet     candidate   16/24 vs incumbent   17/24, mirror 0/8: edge    -5  (spread 0.05)
+gen  42 British    candidate   10/24 vs incumbent   15/24, mirror 3/8: edge    -6  (spread 0.23)
+gen  42 done in 25s, 224 games
+gen  43 US         candidate    8/24 vs incumbent   10/24, mirror 3/8: edge    -3  (spread 0.05)
+gen  43 Wehrmacht  candidate   14/24 vs incumbent   13/24, mirror 4/8: edge     1  (spread 0.07)
+gen  43 Soviet     candidate   20/24 vs incumbent   21/24, mirror 4/8: edge    -1  (spread 0.05)
+gen  43 British    candidate   15/24 vs incumbent   14/24, mirror 4/8: edge     1  (spread 0.21)
+gen  43 done in 26s, 224 games
+gen  44 US         candidate    9/24 vs incumbent    8/24, mirror 6/8: edge     3  NEW BEST  (spread 0.06)
+gen  44 Wehrmacht  candidate   17/24 vs incumbent   14/24, mirror 4/8: edge     3  NEW BEST  (spread 0.08)
+gen  44 Soviet     candidate   16/24 vs incumbent   18/24, mirror 4/8: edge    -2  (spread 0.05)
+gen  44 British    candidate   15/24 vs incumbent    9/24, mirror 3/8: edge     5  NEW BEST  (spread 0.27)
+gen  44 done in 24s, 224 games
+gen  45 US         candidate   10/24 vs incumbent   12/24, mirror 3/8: edge    -3  (spread 0.06)
+gen  45 Wehrmacht  candidate   14/24 vs incumbent   18/24, mirror 5/8: edge    -3  (spread 0.08)
+gen  45 Soviet     candidate   18/24 vs incumbent   17/24, mirror 3/8: edge     0  (spread 0.05)
+gen  45 British    candidate   11/24 vs incumbent   10/24, mirror 4/8: edge     1  (spread 0.25)
+gen  45 done in 23s, 224 games
+gen  46 US         candidate   11/24 vs incumbent    9/24, mirror 5/8: edge     3  NEW BEST  (spread 0.07)
+gen  46 Wehrmacht  candidate   15/24 vs incumbent   14/24, mirror 3/8: edge     0  (spread 0.07)
+gen  46 Soviet     candidate   19/24 vs incumbent   18/24, mirror 4/8: edge     1  (spread 0.05)
+gen  46 British    candidate   16/24 vs incumbent   12/24, mirror 4/8: edge     4  NEW BEST  (spread 0.31)
+gen  46 done in 25s, 224 games
+gen  47 US         candidate   12/24 vs incumbent    8/24, mirror 3/8: edge     3  NEW BEST  (spread 0.09)
+gen  47 Wehrmacht  candidate   15/24 vs incumbent   18/24, mirror 3/8: edge    -4  (spread 0.07)
+gen  47 Soviet     candidate   19/24 vs incumbent   19/24, mirror 2/8: edge    -2  (spread 0.05)
+gen  47 British    candidate   12/24 vs incumbent   13/24, mirror 8/8: edge     3  NEW BEST  (spread 0.39)
+gen  47 done in 25s, 224 games
+gen  48 US         candidate    9/24 vs incumbent   11/24, mirror 1/8: edge    -5  (spread 0.08)
+gen  48 Wehrmacht  candidate   14/24 vs incumbent   17/24, mirror 5/8: edge    -2  (spread 0.06)
+gen  48 Soviet     candidate   19/24 vs incumbent   18/24, mirror 4/8: edge     1  (spread 0.05)
+gen  48 British    candidate    9/24 vs incumbent    9/24, mirror 0/8: edge    -4  (spread 0.36)
+gen  48 done in 23s, 224 games
+gen  49 US         candidate    9/24 vs incumbent    9/24, mirror 4/8: edge     0  (spread 0.08)
+gen  49 Wehrmacht  candidate    8/24 vs incumbent   15/24, mirror 4/8: edge    -7  (spread 0.06)
+gen  49 Soviet     candidate   15/24 vs incumbent   15/24, mirror 4/8: edge     0  (spread 0.05)
+gen  49 British    candidate   10/24 vs incumbent    8/24, mirror 4/8: edge     2  (spread 0.33)
+gen  49 done in 24s, 224 games
+gen  50 US         candidate   12/24 vs incumbent   11/24, mirror 3/8: edge     0  (spread 0.07)
+gen  50 Wehrmacht  candidate   13/24 vs incumbent   12/24, mirror 2/8: edge    -1  (spread 0.05)
+gen  50 Soviet     candidate   16/24 vs incumbent   20/24, mirror 6/8: edge    -2  (spread 0.05)
+gen  50 British    candidate    9/24 vs incumbent    7/24, mirror 4/8: edge     2  (spread 0.31)
+gen  50 done in 26s, 224 games
+gen  51 US         candidate   12/24 vs incumbent    9/24, mirror 6/8: edge     5  NEW BEST  (spread 0.09)
+gen  51 Wehrmacht  candidate   15/24 vs incumbent   14/24, mirror 8/8: edge     5  NEW BEST  (spread 0.07)
+gen  51 Soviet     candidate   19/24 vs incumbent   17/24, mirror 4/8: edge     2  (spread 0.05)
+gen  51 British    candidate    3/24 vs incumbent   12/24, mirror 2/8: edge   -11  (spread 0.29)
+gen  51 done in 20s, 224 games
+gen  52 US         candidate    9/24 vs incumbent   11/24, mirror 4/8: edge    -2  (spread 0.08)
+gen  52 Wehrmacht  candidate   13/24 vs incumbent   15/24, mirror 5/8: edge    -1  (spread 0.06)
+gen  52 Soviet     candidate   17/24 vs incumbent   18/24, mirror 3/8: edge    -2  (spread 0.05)
+gen  52 British    candidate   13/24 vs incumbent   11/24, mirror 4/8: edge     2  (spread 0.27)
+gen  52 done in 23s, 224 games
+gen  53 US         candidate    4/24 vs incumbent   10/24, mirror 3/8: edge    -7  (spread 0.08)
+gen  53 Wehrmacht  candidate   17/24 vs incumbent   14/24, mirror 6/8: edge     5  NEW BEST  (spread 0.08)
+gen  53 Soviet     candidate   21/24 vs incumbent   21/24, mirror 4/8: edge     0  (spread 0.05)
+gen  53 British    candidate    6/24 vs incumbent    9/24, mirror 2/8: edge    -5  (spread 0.25)
+gen  53 done in 23s, 224 games
+gen  54 US         candidate   11/24 vs incumbent   12/24, mirror 3/8: edge    -2  (spread 0.07)
+gen  54 Wehrmacht  candidate   10/24 vs incumbent   13/24, mirror 3/8: edge    -4  (spread 0.07)
+gen  54 Soviet     candidate   20/24 vs incumbent   18/24, mirror 5/8: edge     3  NEW BEST  (spread 0.06)
+gen  54 British    candidate   11/24 vs incumbent    9/24, mirror 3/8: edge     1  (spread 0.23)
+gen  54 done in 22s, 224 games
+gen  55 US         candidate   10/24 vs incumbent   11/24, mirror 4/8: edge    -1  (spread 0.07)
+gen  55 Wehrmacht  candidate   18/24 vs incumbent   18/24, mirror 5/8: edge     1  (spread 0.07)
+gen  55 Soviet     candidate   18/24 vs incumbent   20/24, mirror 5/8: edge    -1  (spread 0.06)
+gen  55 British    candidate   11/24 vs incumbent   12/24, mirror 5/8: edge     0  (spread 0.22)
+gen  55 done in 23s, 224 games
+gen  56 US         candidate    9/24 vs incumbent    7/24, mirror 3/8: edge     1  (spread 0.06)
+gen  56 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 4/8: edge     1  (spread 0.06)
+gen  56 Soviet     candidate   21/24 vs incumbent   19/24, mirror 6/8: edge     4  NEW BEST  (spread 0.07)
+gen  56 British    candidate    2/24 vs incumbent   13/24, mirror 3/8: edge   -12  (spread 0.20)
+gen  56 done in 21s, 224 games
+gen  57 US         candidate   11/24 vs incumbent   10/24, mirror 5/8: edge     2  (spread 0.06)
+gen  57 Wehrmacht  candidate   13/24 vs incumbent   15/24, mirror 1/8: edge    -5  (spread 0.06)
+gen  57 Soviet     candidate   17/24 vs incumbent   17/24, mirror 5/8: edge     1  (spread 0.07)
+gen  57 British    candidate    9/24 vs incumbent   11/24, mirror 4/8: edge    -2  (spread 0.19)
+gen  57 done in 22s, 224 games
+gen  58 US         candidate   13/24 vs incumbent   10/24, mirror 3/8: edge     2  (spread 0.05)
+gen  58 Wehrmacht  candidate   16/24 vs incumbent   17/24, mirror 4/8: edge    -1  (spread 0.05)
+gen  58 Soviet     candidate   17/24 vs incumbent   16/24, mirror 3/8: edge     0  (spread 0.06)
+gen  58 British    candidate    8/24 vs incumbent   14/24, mirror 3/8: edge    -7  (spread 0.17)
+gen  58 done in 23s, 224 games
+gen  59 US         candidate    9/24 vs incumbent    6/24, mirror 4/8: edge     3  NEW BEST  (spread 0.07)
+gen  59 Wehrmacht  candidate   16/24 vs incumbent   15/24, mirror 2/8: edge    -1  (spread 0.05)
+gen  59 Soviet     candidate   20/24 vs incumbent   19/24, mirror 5/8: edge     2  (spread 0.06)
+gen  59 British    candidate    7/24 vs incumbent    9/24, mirror 2/8: edge    -4  (spread 0.16)
+gen  59 done in 23s, 224 games
+gen  60 US         candidate    5/24 vs incumbent    5/24, mirror 3/8: edge    -1  (spread 0.06)
+gen  60 Wehrmacht  candidate   19/24 vs incumbent   13/24, mirror 4/8: edge     6  NEW BEST  (spread 0.06)
+gen  60 Soviet     candidate   17/24 vs incumbent   17/24, mirror 5/8: edge     1  (spread 0.05)
+gen  60 British    candidate    8/24 vs incumbent   10/24, mirror 3/8: edge    -3  (spread 0.15)
+gen  60 done in 23s, 224 games
+Weights in /tmp/claude-1000/-home-schmidt-Projects/f58dc1da-71ca-4670-8c81-86deda0170c7/scratchpad/w7
+2026-12-08 11:13: training US, Wehrmacht, Soviet, British: 25 generations, 2 games per side per opponent, margin 2
+gen   1 US         candidate    5/12 vs incumbent    3/12, mirror 1/4: edge     1  (spread 0.23)
+gen   1 Wehrmacht  candidate    7/12 vs incumbent    7/12, mirror 1/4: edge    -1  (spread 0.23)
+gen   1 Soviet     candidate    6/12 vs incumbent    6/12, mirror 3/4: edge     1  (spread 0.23)
+gen   1 British    candidate    6/12 vs incumbent    6/12, mirror 0/4: edge    -2  (spread 0.23)
+gen   1 done in 18s, 112 games
+gen   2 US         candidate    4/12 vs incumbent    2/12, mirror 0/4: edge     0  (spread 0.22)
+gen   2 Wehrmacht  candidate    7/12 vs incumbent    6/12, mirror 1/4: edge     0  (spread 0.22)
+gen   2 Soviet     candidate    8/12 vs incumbent    7/12, mirror 1/4: edge     0  (spread 0.22)
+gen   2 British    candidate    4/12 vs incumbent    4/12, mirror 1/4: edge    -1  (spread 0.22)
+gen   2 done in 14s, 112 games
+gen   3 US         candidate    6/12 vs incumbent    5/12, mirror 0/4: edge    -1  (spread 0.20)
+gen   3 Wehrmacht  candidate    3/12 vs incumbent    5/12, mirror 4/4: edge     0  (spread 0.20)
+gen   3 Soviet     candidate    9/12 vs incumbent   10/12, mirror 3/4: edge     0  (spread 0.20)
+gen   3 British    candidate    3/12 vs incumbent    5/12, mirror 3/4: edge    -1  (spread 0.20)
+gen   3 done in 14s, 112 games
+gen   4 US         candidate    2/12 vs incumbent    4/12, mirror 3/4: edge    -1  (spread 0.19)
+gen   4 Wehrmacht  candidate    4/12 vs incumbent    8/12, mirror 3/4: edge    -3  (spread 0.19)
+gen   4 Soviet     candidate    9/12 vs incumbent    7/12, mirror 4/4: edge     4  NEW BEST  (spread 0.25)
+gen   4 British    candidate    6/12 vs incumbent    2/12, mirror 1/4: edge     3  NEW BEST  (spread 0.25)
+gen   4 done in 13s, 112 games
+gen   5 US         candidate    4/12 vs incumbent    4/12, mirror 1/4: edge    -1  (spread 0.17)
+gen   5 Wehrmacht  candidate    5/12 vs incumbent    6/12, mirror 2/4: edge    -1  (spread 0.17)
+gen   5 Soviet     candidate   10/12 vs incumbent   11/12, mirror 2/4: edge    -1  (spread 0.23)
+gen   5 British    candidate    8/12 vs incumbent    4/12, mirror 1/4: edge     3  NEW BEST  (spread 0.31)
+gen   5 done in 18s, 112 games
+gen   6 US         candidate    5/12 vs incumbent    3/12, mirror 2/4: edge     2  NEW BEST  (spread 0.22)
+gen   6 Wehrmacht  candidate    8/12 vs incumbent    8/12, mirror 2/4: edge     0  (spread 0.16)
+gen   6 Soviet     candidate    9/12 vs incumbent   11/12, mirror 2/4: edge    -2  (spread 0.22)
+gen   6 British    candidate    4/12 vs incumbent    3/12, mirror 2/4: edge     1  (spread 0.29)
+gen   6 done in 34s, 112 games
+gen   7 US         candidate    4/12 vs incumbent    5/12, mirror 1/4: edge    -2  (spread 0.20)
+gen   7 Wehrmacht  candidate    5/12 vs incumbent    6/12, mirror 3/4: edge     0  (spread 0.15)
+gen   7 Soviet     candidate    7/12 vs incumbent    6/12, mirror 4/4: edge     3  NEW BEST  (spread 0.27)
+gen   7 British    candidate    5/12 vs incumbent    2/12, mirror 2/4: edge     3  NEW BEST  (spread 0.37)
+gen   7 done in 40s, 112 games
+gen   8 US         candidate    2/12 vs incumbent    4/12, mirror 0/4: edge    -4  (spread 0.19)
+gen   8 Wehrmacht  candidate    8/12 vs incumbent    5/12, mirror 3/4: edge     4  NEW BEST  (spread 0.19)
+gen   8 Soviet     candidate    7/12 vs incumbent   12/12, mirror 2/4: edge    -5  (spread 0.25)
+gen   8 British    candidate    1/12 vs incumbent    5/12, mirror 0/4: edge    -6  (spread 0.34)
+gen   8 done in 14s, 112 games
+gen   9 US         candidate    4/12 vs incumbent    2/12, mirror 3/4: edge     3  NEW BEST  (spread 0.24)
+gen   9 Wehrmacht  candidate    8/12 vs incumbent    6/12, mirror 3/4: edge     3  NEW BEST  (spread 0.24)
+gen   9 Soviet     candidate    9/12 vs incumbent    9/12, mirror 0/4: edge    -2  (spread 0.24)
+gen   9 British    candidate    5/12 vs incumbent    2/12, mirror 3/4: edge     4  NEW BEST  (spread 0.42)
+gen   9 done in 14s, 112 games
+gen  10 US         candidate    3/12 vs incumbent    2/12, mirror 2/4: edge     1  (spread 0.22)
+gen  10 Wehrmacht  candidate    9/12 vs incumbent    8/12, mirror 2/4: edge     1  (spread 0.22)
+gen  10 Soviet     candidate   10/12 vs incumbent   10/12, mirror 2/4: edge     0  (spread 0.22)
+gen  10 British    candidate    4/12 vs incumbent    4/12, mirror 3/4: edge     1  (spread 0.39)
+gen  10 done in 14s, 112 games
+gen  11 US         candidate    5/12 vs incumbent    2/12, mirror 1/4: edge     2  NEW BEST  (spread 0.27)
+gen  11 Wehrmacht  candidate    6/12 vs incumbent    8/12, mirror 1/4: edge    -3  (spread 0.20)
+gen  11 Soviet     candidate    9/12 vs incumbent    8/12, mirror 2/4: edge     1  (spread 0.20)
+gen  11 British    candidate    8/12 vs incumbent    6/12, mirror 3/4: edge     3  NEW BEST  (spread 0.49)
+gen  11 done in 13s, 112 games
+gen  12 US         candidate    4/12 vs incumbent    5/12, mirror 1/4: edge    -2  (spread 0.25)
+gen  12 Wehrmacht  candidate    6/12 vs incumbent    6/12, mirror 1/4: edge    -1  (spread 0.19)
+gen  12 Soviet     candidate   10/12 vs incumbent    6/12, mirror 2/4: edge     4  NEW BEST  (spread 0.25)
+gen  12 British    candidate    6/12 vs incumbent    5/12, mirror 3/4: edge     2  NEW BEST  (spread 0.60)
+gen  12 done in 13s, 112 games
+gen  13 US         candidate    2/12 vs incumbent    3/12, mirror 3/4: edge     0  (spread 0.24)
+gen  13 Wehrmacht  candidate    7/12 vs incumbent    5/12, mirror 2/4: edge     2  NEW BEST  (spread 0.24)
+gen  13 Soviet     candidate    8/12 vs incumbent    8/12, mirror 1/4: edge    -1  (spread 0.24)
+gen  13 British    candidate    3/12 vs incumbent    6/12, mirror 1/4: edge    -4  (spread 0.56)
+gen  13 done in 13s, 112 games
+gen  14 US         candidate    6/12 vs incumbent    2/12, mirror 2/4: edge     4  NEW BEST  (spread 0.30)
+gen  14 Wehrmacht  candidate    6/12 vs incumbent    4/12, mirror 2/4: edge     2  NEW BEST  (spread 0.30)
+gen  14 Soviet     candidate    8/12 vs incumbent   10/12, mirror 3/4: edge    -1  (spread 0.22)
+gen  14 British    candidate    2/12 vs incumbent    7/12, mirror 2/4: edge    -5  (spread 0.52)
+gen  14 done in 15s, 112 games
+gen  15 US         candidate    2/12 vs incumbent    2/12, mirror 3/4: edge     1  (spread 0.27)
+gen  15 Wehrmacht  candidate    9/12 vs incumbent    5/12, mirror 1/4: edge     3  NEW BEST  (spread 0.37)
+gen  15 Soviet     candidate    7/12 vs incumbent    7/12, mirror 2/4: edge     0  (spread 0.20)
+gen  15 British    candidate    9/12 vs incumbent    3/12, mirror 2/4: edge     6  NEW BEST  (spread 0.60)
+gen  15 done in 13s, 112 games
+gen  16 US         candidate    3/12 vs incumbent    1/12, mirror 3/4: edge     3  NEW BEST  (spread 0.34)
+gen  16 Wehrmacht  candidate    7/12 vs incumbent    6/12, mirror 1/4: edge     0  (spread 0.34)
+gen  16 Soviet     candidate   10/12 vs incumbent   11/12, mirror 2/4: edge    -1  (spread 0.19)
+gen  16 British    candidate    8/12 vs incumbent    5/12, mirror 2/4: edge     3  NEW BEST  (spread 0.60)
+gen  16 done in 17s, 112 games
+gen  17 US         candidate    2/12 vs incumbent    5/12, mirror 1/4: edge    -4  (spread 0.32)
+gen  17 Wehrmacht  candidate    8/12 vs incumbent    4/12, mirror 3/4: edge     5  NEW BEST  (spread 0.43)
+gen  17 Soviet     candidate    9/12 vs incumbent   11/12, mirror 0/4: edge    -4  (spread 0.18)
+gen  17 British    candidate    7/12 vs incumbent    2/12, mirror 1/4: edge     4  NEW BEST  (spread 0.60)
+gen  17 done in 18s, 112 games
+gen  18 US         candidate    1/12 vs incumbent    3/12, mirror 0/4: edge    -4  (spread 0.30)
+gen  18 Wehrmacht  candidate    5/12 vs incumbent    5/12, mirror 2/4: edge     0  (spread 0.40)
+gen  18 Soviet     candidate   10/12 vs incumbent   10/12, mirror 4/4: edge     2  NEW BEST  (spread 0.22)
+gen  18 British    candidate    7/12 vs incumbent    9/12, mirror 2/4: edge    -2  (spread 0.56)
+gen  18 done in 29s, 112 games
+gen  19 US         candidate    3/12 vs incumbent    4/12, mirror 1/4: edge    -2  (spread 0.28)
+gen  19 Wehrmacht  candidate    5/12 vs incumbent    5/12, mirror 3/4: edge     1  (spread 0.37)
+gen  19 Soviet     candidate   10/12 vs incumbent   10/12, mirror 2/4: edge     0  (spread 0.21)
+gen  19 British    candidate    6/12 vs incumbent    9/12, mirror 2/4: edge    -3  (spread 0.52)
+gen  19 done in 20s, 112 games
+gen  20 US         candidate    4/12 vs incumbent    5/12, mirror 4/4: edge     1  (spread 0.26)
+gen  20 Wehrmacht  candidate    6/12 vs incumbent    2/12, mirror 2/4: edge     4  NEW BEST  (spread 0.46)
+gen  20 Soviet     candidate    9/12 vs incumbent   11/12, mirror 2/4: edge    -2  (spread 0.19)
+gen  20 British    candidate    0/12 vs incumbent    8/12, mirror 0/4: edge   -10  (spread 0.48)
+gen  20 done in 22s, 112 games
+gen  21 US         candidate    0/12 vs incumbent    2/12, mirror 1/4: edge    -3  (spread 0.24)
+gen  21 Wehrmacht  candidate    4/12 vs incumbent    6/12, mirror 1/4: edge    -3  (spread 0.43)
+gen  21 Soviet     candidate    8/12 vs incumbent    9/12, mirror 2/4: edge    -1  (spread 0.18)
+gen  21 British    candidate    8/12 vs incumbent    5/12, mirror 1/4: edge     2  NEW BEST  (spread 0.60)
+gen  21 done in 18s, 112 games
+gen  22 US         candidate    1/12 vs incumbent    2/12, mirror 2/4: edge    -1  (spread 0.22)
+gen  22 Wehrmacht  candidate    1/12 vs incumbent    8/12, mirror 2/4: edge    -7  (spread 0.40)
+gen  22 Soviet     candidate    9/12 vs incumbent    7/12, mirror 2/4: edge     2  NEW BEST  (spread 0.22)
+gen  22 British    candidate    4/12 vs incumbent    7/12, mirror 1/4: edge    -4  (spread 0.56)
+gen  22 done in 14s, 112 games
+gen  23 US         candidate    2/12 vs incumbent    2/12, mirror 3/4: edge     1  (spread 0.21)
+gen  23 Wehrmacht  candidate    7/12 vs incumbent    4/12, mirror 2/4: edge     3  NEW BEST  (spread 0.50)
+gen  23 Soviet     candidate    7/12 vs incumbent    9/12, mirror 1/4: edge    -3  (spread 0.21)
+gen  23 British    candidate    9/12 vs incumbent    4/12, mirror 2/4: edge     5  NEW BEST  (spread 0.60)
+gen  23 done in 14s, 112 games
+gen  24 US         candidate    1/12 vs incumbent    3/12, mirror 3/4: edge    -1  (spread 0.19)
+gen  24 Wehrmacht  candidate    7/12 vs incumbent    7/12, mirror 3/4: edge     1  (spread 0.47)
+gen  24 Soviet     candidate   10/12 vs incumbent    8/12, mirror 2/4: edge     2  NEW BEST  (spread 0.26)
+gen  24 British    candidate    6/12 vs incumbent    6/12, mirror 4/4: edge     2  NEW BEST  (spread 0.60)
+gen  24 done in 14s, 112 games
+gen  25 US         candidate    2/12 vs incumbent    4/12, mirror 3/4: edge    -1  (spread 0.18)
+gen  25 Wehrmacht  candidate    3/12 vs incumbent    2/12, mirror 0/4: edge    -1  (spread 0.43)
+gen  25 Soviet     candidate    8/12 vs incumbent   10/12, mirror 4/4: edge     0  (spread 0.24)
+gen  25 British    candidate    4/12 vs incumbent    9/12, mirror 3/4: edge    -4  (spread 0.56)
+gen  25 done in 15s, 112 games
+Weights in /home/schmidt/Projects/CohBoardGame/src/CohBoardGame.Ai/Weights
