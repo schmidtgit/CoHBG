@@ -623,6 +623,13 @@
             <div class="card">
                 <h2>Hex</h2>
                 <p class="hex-info">@Describe(inspectedTile)</p>
+                @if (Buildings.IsIntact(S.State, inspected) && (!S.VersusAi || sandbox) && S.Unloading is null)
+                {
+                    <div class="buttons">
+                        <button title="Building damage is not tracked: mark this hex destroyed by hand. The unit inside retreats one hex, out of the building."
+                                @onclick="() => S.DestroyBuilding(inspected)">Destroy building</button>
+                    </div>
+                }
             </div>
         }
 

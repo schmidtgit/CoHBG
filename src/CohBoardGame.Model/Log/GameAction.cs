@@ -38,6 +38,7 @@ public readonly record struct ActionOutcome(string Text, UnitId? Unit = null);
 [JsonDerivedType(typeof(SetTankTrap), "tankTrap")]
 [JsonDerivedType(typeof(SetSandbags), "sandbags")]
 [JsonDerivedType(typeof(ClearDefenses), "clearDefenses")]
+[JsonDerivedType(typeof(DestroyBuilding), "destroyBuilding")]
 [JsonDerivedType(typeof(SetFlag), "flag")]
 [JsonDerivedType(typeof(AdjustHealth), "adjustHealth")]
 [JsonDerivedType(typeof(AdjustActions), "adjustActions")]
@@ -194,8 +195,8 @@ public sealed record RotateUnit(UnitId Unit, int Ticks) : GameAction
 }
 
 /// <summary>
-/// Resolves an Assault: won (no <see cref="RetreatTo"/>) the assaulter takes the hex; failed it retreats to the hex
-/// the player picked; <see cref="Movement.ResolveAssault"/>.
+/// Resolves an Assault: won (no <see cref="RetreatTo"/>) the assaulter takes the hex; failed it retreats one hex, to
+/// the hex the player picked (<see cref="Retreat.AfterFailedAssault"/>); <see cref="Movement.ResolveAssault"/>.
 /// </summary>
 public sealed record ResolveAssault(UnitId Unit, HexCoord? RetreatTo = null) : GameAction
 {
@@ -267,8 +268,9 @@ public sealed record ToggleCaptureMode(UnitId Unit) : GameAction
 }
 
 /// <summary>
-/// Infantry retreats (rulebook 4.2): moves for free to a hex the player picks among <see cref="Retreat.Destinations"/>
-/// (towards a Retreat Point), set-up teams pack up, and it cannot act until the round ends.
+/// Infantry retreats (rulebook 4.2): moves up to six hexes for free, to a hex the player picks among
+/// <see cref="Retreat.Destinations"/> (towards a Retreat Point; it stops at the first one it reaches), set-up teams
+/// pack up, and it cannot act, or retreat again, until the round ends.
 /// </summary>
 public sealed record RetreatUnit(UnitId Unit, HexCoord To) : GameAction
 {
@@ -279,11 +281,11 @@ public sealed record RetreatUnit(UnitId Unit, HexCoord To) : GameAction
             throw new InvalidOperationException($"Only Infantry on the board can retreat (not the {unit.Profile.Name}).");
         if (unit.Has(UnitStatus.Assaulting))
             throw new InvalidOperationException("Assaulting Infantry cannot retreat.");
+        if (unit.Has(UnitStatus.Retreating))
+            throw new InvalidOperationException($"The {unit.Profile.Name} is already retreating this round.");
         if (!Retreat.Destinations(game.State, unit).Contains(To))
             throw new InvalidOperationException($"The {unit.Profile.Name} cannot retreat to {LogText.Hex(To)}.");
-        var packed = unit.RequiresSetUp ? unit.With(UnitStatus.NoFire, true) : unit;
-        var moved = packed.With(UnitStatus.Retreating, true) with { Hex = To };
-        game.State.Put(moved);
+        var moved = Retreat.MoveTo(game.State, unit, To);
         return new($"{LogText.Unit(game, moved)} retreats {LogText.Hex(from)} → {LogText.Hex(To)}.", moved.Id);
     }
 }
@@ -511,6 +513,26 @@ public sealed record ClearDefenses(HexCoord Hex) : GameAction
         CheckOnMap(game, Hex);
         game.State.UpdateHex(Hex, h => h.WithoutBattlefieldDefenses());
         return new($"Defenses removed from {LogText.Hex(Hex)}.");
+    }
+}
+
+/// <summary>
+/// Marks a building hex destroyed (building damage is not modelled yet, BLD-5). The unit standing in it retreats one hex
+/// out of the building to <see cref="RetreatTo"/>, which the player picks (BLD-6); <see cref="Buildings.Destroy"/>.
+/// </summary>
+public sealed record DestroyBuilding(HexCoord Hex, HexCoord? RetreatTo = null) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        CheckOnMap(game, Hex);
+        var holder = game.State.HolderAt(Hex);
+        var retreated = Buildings.Destroy(game.State, Hex, RetreatTo);
+        var text = $"The building at {LogText.Hex(Hex)} was destroyed.";
+        if (retreated is not null)
+            text += $" {LogText.Unit(game, retreated)} retreated out of it to {LogText.Hex(retreated.Hex!.Value)}.";
+        else if (holder is not null)
+            text += $" {LogText.Unit(game, holder)} has nowhere to retreat to: move it by hand.";
+        return new(text, retreated?.Id ?? holder?.Id);
     }
 }
 
