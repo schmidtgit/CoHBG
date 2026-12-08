@@ -606,6 +606,10 @@ public sealed class MatchFlow
         EndTurn a => a.Team,
         EndRetreats a => a.Team,
         EndPurchases a => a.Team,
+        ChooseCommander a => a.Team,
+        UnlockCommanderTier a => a.Team,
+        SpawnCommanderUnit a => a.Team,
+        TradeExperience a => a.Team,
         _ when !IsSandbox(action) && UnitOf(action) is { } id => before.State.TryGetUnit(id, out var unit) ? unit.Team : null,
         _ => null,
     };

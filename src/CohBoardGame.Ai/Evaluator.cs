@@ -263,6 +263,8 @@ public static class Evaluator
         var kills = Combine(mgMine.KillChance, mine.KillChance, mgTheirs.KillChance, theirs.KillChance);
         var (flags, victoryFlags) = ProjectedFlags(game, me, w, kills, pinned, needMine, needTheirs);
         Add("flags", flags);
+        if (w.ProductionValue > 0)
+            Add("production", w.ProductionValue * (Production(state, me, kills, needMine, w) - Production(state, opp, kills, needTheirs, w)));
         if (phase.Endgame > 0 && w.FlagMajority > 0)
             Add("majority", w.FlagMajority * phase.Endgame * Game.VictoryFlagBonus * w.VictoryPoint * Math.Clamp(victoryFlags, -1, 1));
         Add("pressure", w.FlagPressure * (Pressure(game, me, knowledge, w, needMine, needTheirs) - Pressure(game, opp, knowledge, w, needTheirs, needMine)));
@@ -411,6 +413,25 @@ public static class Evaluator
         return (total, victoryFlags);
 
         (double Me, double Them) Owner(TeamId? team) => team is null ? (0, 0) : team == me ? (1, 0) : (0, 1);
+    }
+
+    /// <summary>
+    /// Infantry Doctrine tier 2 (CMD-7): the resource each producing unit adds at this Supply Phase, valued by the team's
+    /// needs, if it survives on its flag. A producing unit cannot fire (that is counted in the exchange), so this weighs
+    /// production against shooting, and against moving on to neutralize enemy flags.
+    /// </summary>
+    private static double Production(GameState state, TeamId team, IReadOnlyDictionary<UnitId, double> kills, ResourceNeeds needs, AiWeights w)
+    {
+        var total = 0.0;
+        foreach (var unit in state.Units)
+        {
+            if (unit.Team == team && unit.Production is { } resource && unit.Hex is { } hex && !unit.Has(UnitStatus.Retreating)
+                && CommanderRules.ProducibleAt(state, team, hex).Contains(resource))
+            {
+                total += (1 - kills.GetValueOrDefault(unit.Id)) * needs.ValueOf(ResourceAmounts.Of(resource), w);
+            }
+        }
+        return total;
     }
 
     /// <summary>

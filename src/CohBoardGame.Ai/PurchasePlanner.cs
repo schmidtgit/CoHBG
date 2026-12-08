@@ -28,7 +28,7 @@ namespace CohBoardGame.Ai;
 /// units and flag takers count more. It never spends into negative stockpiles and saves when nothing scores above the
 /// threshold.
 /// </summary>
-public sealed class PurchasePlanner(AiWeights weights, Random random)
+public sealed partial class PurchasePlanner(AiWeights weights, Random random)
 {
     private readonly AiWeights _weights = weights;
 
@@ -40,16 +40,24 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
     {
         w = _weights.ForGame(game);
         var board = new BoardRead(game, team, w);
+        // Picking a commander and placing its free units are not purchases: done first.
+        if (!freeOnly && CommanderFirst(board) is { } commander)
+            return commander;
         var options = Options(board, freeOnly).Where(o => o.Action is not null).OrderByDescending(o => o.Score).ToList();
         if (freeOnly)
             return options.FirstOrDefault().Action;
+        // Saving XP for the next commander tier: XP upgrades worth less per XP wait.
+        var saving = SavingFor(board);
+        if (saving > 0)
+            options.RemoveAll(o => o.Action is BuyUpgrade up && IsExperienceUpgrade(game, up) && o.Score < saving);
         var worth = options.Where(o => o.Score >= w.PurchaseThreshold).ToList();
         if (worth.Count == 0)
             return null;
         var bestUnit = worth.FirstOrDefault(o => o.Action is BuyUnit);
 
-        // Inconspicuous first: upgrades never compete with units for resources; a tier only if the best unit stays affordable.
-        var quiet = worth.FirstOrDefault(o => o.Action is BuyUpgrade
+        // Inconspicuous first: upgrades and commander tiers never compete with units for resources; a tier only if the
+        // best unit stays affordable.
+        var quiet = worth.FirstOrDefault(o => o.Action is BuyUpgrade or UnlockCommanderTier or MakeEliteVehicle or CommanderHeal or TradeExperience
             || (o.Action is BuildTier tier && (bestUnit.Action is null || o.Score >= bestUnit.Score
                 || StillAffordable(board, game.Setup[team].Faction.Building(tier.Tier).Cost, (BuyUnit)bestUnit.Action!))));
         if (quiet.Action is not null)
@@ -58,11 +66,10 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
             return worth[0].Action;
 
         // A transport before the Infantry that could spawn into it (and ride to the front).
-        var faction = game.Setup[team].Faction;
-        var profile = faction.Units.First(p => p.Name == unit.Unit);
+        var profile = ProfileNamed(game, team, unit.Unit);
         if (profile.Type == UnitType.Infantry && !board.HasEmptyTransportInSpawn
-            && worth.FirstOrDefault(o => o.Action is BuyUnit t && faction.Units.First(p => p.Name == t.Unit).BaseStats.Has(UnitTraits.Transport)) is { Action: BuyUnit transport }
-            && faction.Units.First(p => p.Name == transport.Unit) is var carrier
+            && worth.FirstOrDefault(o => o.Action is BuyUnit t && ProfileNamed(game, team, t.Unit).BaseStats.Has(UnitTraits.Transport)) is { Action: BuyUnit transport }
+            && ProfileNamed(game, team, transport.Unit) is var carrier
             && StillAffordable(board, carrier.Cost, unit, carrier.PassengerSpawnDiscount))
         {
             return transport;
@@ -70,14 +77,20 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         return unit;
     }
 
+    /// <summary>A unit the team can buy, by name: its faction's, or one its commander gives (the Command Panther).</summary>
+    private static UnitProfile ProfileNamed(Game game, TeamId team, string name) =>
+        game.Setup[team].Faction.Units.FirstOrDefault(p => p.Name == name) ?? CommanderRules.UnitsFor(game.State, team).First(p => p.Name == name);
+
+    private static bool IsExperienceUpgrade(Game game, BuyUpgrade upgrade) =>
+        game.State.TryGetUnit(upgrade.Unit, out var unit) && unit.Profile.Upgrades[upgrade.Slot].Kind == UpgradeKind.Experience;
+
     /// <summary>
     /// Whether the unit is still affordable after first paying <paramref name="cost"/> (for a transport whose passengers
     /// spawn cheaper, Infantry pay <paramref name="discount"/> less).
     /// </summary>
     private static bool StillAffordable(BoardRead board, ResourceAmounts cost, BuyUnit unit, ResourceAmounts discount = default)
     {
-        var faction = board.Game.Setup[board.Team].Faction;
-        var profile = faction.Units.First(p => p.Name == unit.Unit);
+        var profile = ProfileNamed(board.Game, board.Team, unit.Unit);
         var price = Purchasing.PriceOf(board.Game, board.Team, profile, unit.Hex);
         if (profile.Type == UnitType.Infantry && price != default)
             price -= discount;
@@ -98,7 +111,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         var faction = game.Setup[team].Faction;
         var economy = game.EconomyOf(team);
 
-        foreach (var profile in faction.Units)
+        foreach (var profile in faction.Units.Concat(CommanderRules.UnitsFor(game.State, team)))
         {
             if (!Purchasing.IsUnlocked(game, team, profile) || !Purchasing.WithinLimits(game, team, profile)
                 || (profile.Type == UnitType.Emplacement && freeOnly))
@@ -157,6 +170,9 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
                 }
             }
         }
+
+        foreach (var option in CommanderOptions(board))
+            yield return option;
     }
 
     private static bool Affordable(ResourceAmounts stock, ResourceAmounts cost) =>
@@ -289,7 +305,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         // Flag takers when we need them; fast ones (Kubelwagen, Jeep) get to the flags sooner.
         var capturer = IsCapturer(profile);
         if (capturer)
-            score += w.Capturers * board.CaptureNeed * Math.Pow(Math.Max(1, BoardRead.Moves(profile)) / (double)UnitStats.MaxCpPerRound, w.CapturerSpeed);
+            score += w.Capturers * board.CaptureNeed * Math.Pow(Math.Max(1, board.OwnMoves(profile)) / (double)UnitStats.MaxCpPerRound, w.CapturerSpeed);
 
         // A transport protects an Infantry unit and makes it a fast firing platform (a sniper in a half-track): worth
         // more for each rider without a seat, ranged ones most.
@@ -338,7 +354,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         var progress = board.GameProgress;
         if (progress > 0)
         {
-            var quick = BoardRead.Moves(profile) >= 4 || stats.Has(UnitTraits.Transport) || capturer;
+            var quick = board.OwnMoves(profile) >= 4 || stats.Has(UnitTraits.Transport) || capturer;
             score *= 1 + w.LateGameMobility * progress * (quick ? 1 : -1);
         }
 
@@ -434,7 +450,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         {
             if (!reaches)
                 return 0;
-            var pace = BoardRead.Moves(profile) + (transport is null ? 0 : BoardRead.Moves(transport)) - Slowed(hex);
+            var pace = board.OwnMoves(profile) + (transport is null ? 0 : BoardRead.Moves(transport)) - Slowed(hex);
             return targets.Max(f =>
             {
                 var steps = knowledge.DistanceToFlag(f, hex);
@@ -451,7 +467,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         var candidates = hexes.AsEnumerable();
         if (reaches && board.Game.Round <= 1)
         {
-            var now = hexes.Select(h => (Hex: h, Worth: targets.Where(f => knowledge.DistanceToFlag(f, h) <= BoardRead.Moves(profile))
+            var now = hexes.Select(h => (Hex: h, Worth: targets.Where(f => knowledge.DistanceToFlag(f, h) <= board.OwnMoves(profile))
                 .Select(f => worth[f]).DefaultIfEmpty(0).Max())).Where(x => x.Worth > 0).ToList();
             if (now.Count > 0)
             {
@@ -555,9 +571,16 @@ internal sealed class BoardRead
     public static int Moves(UnitType type, UnitStats stats, bool setsUp) =>
         type == UnitType.Emplacement ? 0 : Math.Max(0, stats.CpLimit + stats.SpeedDice - (setsUp ? 1 : 0));
 
-    public static int Moves(Unit unit) => Moves(unit.Type, unit.Stats, unit.RequiresSetUp);
+    /// <summary>A unit on the board: its own round limit, so the Infantry Doctrine's 4 CP Infantry (CMD-6) move further.</summary>
+    public static int Moves(Unit unit) =>
+        unit.Type == UnitType.Emplacement ? 0 : Math.Max(0, CommandPoints.RoundLimit(unit) + unit.Stats.SpeedDice - (unit.RequiresSetUp ? 1 : 0));
 
     public static int Moves(UnitProfile profile) => Moves(profile.Type, profile.BaseStats, profile.RequiresSetUp);
+
+    /// <summary>A unit we could buy: one more move for Infantry while our commander gives 4 CP Infantry (CMD-6).</summary>
+    public int OwnMoves(UnitProfile profile) =>
+        Moves(profile) + (profile.Type != UnitType.Emplacement
+            && (CommanderRules.TeamBonuses(Game.State.CommanderOf(Team), profile.Type) & CommanderBonus.FourCp) != 0 ? 1 : 0);
 
     /// <summary>
     /// How sure a unit is to fire at a target next round: already in range (neither has to move), in range after its
@@ -573,6 +596,10 @@ internal sealed class BoardRead
         .ToDictionary(t => t, t => new UnitProfile { Name = "probe", Type = t, BaseStats = new UnitStats { MaxHealth = 1, Range = 0 } });
 
     private readonly AiWeights _w;
+
+    /// <summary>The weights this board was read with.</summary>
+    public AiWeights Weights => _w;
+
     private readonly ResourceNeeds _needMine;
     private readonly ResourceNeeds _needTheirs;
     private readonly ThreatMap _danger;
@@ -671,7 +698,7 @@ internal sealed class BoardRead
     {
         if (target.Hex is not { } at || _spawns.Count == 0)
             return _w.ReachBothMove;
-        return ReachFactor(_spawns.Min(h => h.DistanceTo(at)), profile.BaseStats.Range, Moves(profile), target.Moves);
+        return ReachFactor(_spawns.Min(h => h.DistanceTo(at)), profile.BaseStats.Range, OwnMoves(profile), target.Moves);
     }
 
     /// <summary>
@@ -691,6 +718,9 @@ internal sealed class BoardRead
         }
         return gain;
     }
+
+    /// <summary>How much we need each resource (multipliers on its income value).</summary>
+    public ResourceNeeds Needs => _needMine;
 
     /// <summary>What taking the flag is worth to us: its income at our needs, and for an enemy flag what losing it costs them.</summary>
     public double FlagWorth(HexCoord flag)
