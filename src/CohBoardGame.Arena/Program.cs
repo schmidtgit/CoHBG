@@ -23,7 +23,8 @@ using CohBoardGame.Model.Log;
 // Options: --factions US,Wehrmacht,Soviet,British  --games N  --seed S  --out DIR  --weights-dir DIR (default
 // src/CohBoardGame.Ai/Weights; missing files use the built-in weights)  --max-rounds R  --parallel P  --dice-seed D
 // --first-game (4 turns a round, First Game Rules; default: the Operations Deck sets each round's turns)
-// --mirrors  --generations G  --reps R  --spread X  --share X  --margin X  --vs-dir DIR.
+// --mirrors  --generations G  --reps R  --spread X  --share X  --margin X  --vs-dir DIR
+// --map across-the-don|moro-river (default across-the-don; an id or name from Maps.All).
 // Dice are real (operating system randomness, rolled after both sides commit their targets) unless --dice-seed is
 // given; training seeds them so the candidate and the incumbent face the same rolls (a fairer comparison).
 
@@ -78,7 +79,7 @@ static void Play(Options options)
     {
         var (left, right) = games[i];
         var seed = options.Seed * 1000 + i;
-        var fight = Fight(left, right, weights[left.Name], weights[right.Name], seed, options.MaxRounds, options.DiceSeed + i, !options.FirstGame);
+        var fight = Fight(options.Map, left, right, weights[left.Name], weights[right.Name], seed, options.MaxRounds, options.DiceSeed + i, !options.FirstGame);
         var file = Path.Combine(options.Out, $"game-{i + 1:000}-{left.Name}-vs-{right.Name}-seed{seed}.json".ToLowerInvariant());
         File.WriteAllText(file, fight.Match.History.ToJson());
         results[i] = ($"game {i + 1:000}: {fight.Line}", left, right, fight.Winner);
@@ -178,7 +179,7 @@ static void Train(Options options)
             var theirs = job.Who == "mirror" ? champions[job.F.Name] : reference ? AiWeights.Default : champions[job.Opponent.Name];
             var (left, right) = job.Left ? (job.F, job.Opponent) : (job.Opponent, job.F);
             var (wl, wr) = job.Left ? (mine, theirs) : (theirs, mine);
-            var fight = Fight(left, right, wl, wr, job.Seed, options.MaxRounds, job.Seed, !options.FirstGame);
+            var fight = Fight(options.Map, left, right, wl, wr, job.Seed, options.MaxRounds, job.Seed, !options.FirstGame);
             var team = job.Left ? MapLibrary.Team1 : MapLibrary.Team2;
             var winner = fight.Match.History.Game.Winner;
             points.Add((job.F.Name, job.Who, winner is null ? 0.5 : winner == team ? 1 : 0));
@@ -245,7 +246,7 @@ static void League(Options options)
     {
         var (left, right) = job.ALeft ? (job.A, job.B) : (job.B, job.A);
         var (wl, wr) = job.ALeft ? (a[job.A.Name], b[job.B.Name]) : (b[job.B.Name], a[job.A.Name]);
-        var fight = Fight(left, right, wl, wr, job.Seed, options.MaxRounds, options.DiceSeed is { } d ? d + job.Seed : null, !options.FirstGame);
+        var fight = Fight(options.Map, left, right, wl, wr, job.Seed, options.MaxRounds, options.DiceSeed is { } d ? d + job.Seed : null, !options.FirstGame);
         var team = job.ALeft ? MapLibrary.Team1 : MapLibrary.Team2;
         var winner = fight.Match.History.Game.Winner;
         points.Add((job.A.Name, job.B.Name, winner is null ? 0.5 : winner == team ? 1 : 0));
@@ -346,10 +347,10 @@ static string WinTable(IReadOnlyList<Faction> factions, IEnumerable<(string Left
     return table.ToString();
 }
 
-static (string Line, Match Match, string? Winner) Fight(Faction left, Faction right, AiWeights wLeft, AiWeights wRight, int seed, int maxRounds, int? diceSeed,
-    bool operationsDeck)
+static (string Line, Match Match, string? Winner) Fight(MapEntry map, Faction left, Faction right, AiWeights wLeft, AiWeights wRight, int seed, int maxRounds,
+    int? diceSeed, bool operationsDeck)
 {
-    var setup = GameSetup.Create(Maps.AcrossTheDon, left, right);
+    var setup = GameSetup.Create(map, left, right);
     var match = new Match(setup, new HeuristicAi(wLeft, seed * 7 + 1), new HeuristicAi(wRight, seed * 7 + 2), diceSeed)
     {
         MaxRounds = maxRounds,
@@ -360,7 +361,8 @@ static (string Line, Match Match, string? Winner) Fight(Faction left, Faction ri
         var result = match.Play();
         var winner = result.Winner is { } t ? setup[t].Faction.Name : null;
         var score = string.Join(" – ", setup.Teams.Select(t => $"{t.Faction.Name} {result.VictoryPoints[t.Team]}"));
-        var line = $"{left.Name} (left) vs {right.Name} (right): {winner ?? "nobody (round limit)"} wins, {score}, " +
+        string Side(TeamSetup team) => map.Create().SpawnSide(team.Team).ToString().ToLowerInvariant();
+        var line = $"{left.Name} ({Side(setup.Team1)}) vs {right.Name} ({Side(setup.Team2)}): {winner ?? "nobody (round limit)"} wins, {score}, " +
                    $"{result.Rounds} rounds, {match.History.Log.Count} actions, {result.Duration.TotalSeconds:0}s" +
                    (result.Problems.Count > 0 ? $", {result.Problems.Count} refused AI actions" : "");
         foreach (var problem in result.Problems.Take(5))
@@ -388,6 +390,9 @@ internal sealed record Options(
 {
     public static readonly IReadOnlyList<Faction> AiFactions = HeuristicAi.Factions;
 
+    /// <summary>The map every game is played on (--map).</summary>
+    public MapEntry Map { get; init; } = Maps.AcrossTheDon;
+
     public static Options Parse(string[] args)
     {
         var o = new Options(AiFactions, 4, 1, "games", "src/CohBoardGame.Ai/Weights", null, 40, Environment.ProcessorCount,
@@ -413,6 +418,7 @@ internal sealed record Options(
                 "--mirrors" => o with { Mirrors = true },
                 "--with-defaults" => o with { WithDefaults = true },
                 "--first-game" => o with { FirstGame = true },
+                "--map" => o with { Map = Maps.Named(Value()) },
                 "--log" => o with { Log = Value() },
                 "--at" => o with { At = int.Parse(Value(), CultureInfo.InvariantCulture) },
                 "--top" => o with { Top = int.Parse(Value(), CultureInfo.InvariantCulture) },

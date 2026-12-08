@@ -1,3 +1,4 @@
+using CohBoardGame.Model.Content;
 using static CohBoardGame.Model.Tests.TestData;
 
 namespace CohBoardGame.Model.Tests;
@@ -99,5 +100,113 @@ public class MapTests
         Assert.Throws<InvalidOperationException>(() =>
             Hexagon(1).SetWater(H(0, 0)).AddBuilding(StructureKind.Building, H(0, 0)).Build());
         Assert.Throws<ArgumentException>(() => Hexagon(1).SetWater(H(5, 5)));
+    }
+}
+
+public class MoroRiverTests
+{
+    private static readonly GameMap Map = MapLibrary.MoroRiver();
+    private static readonly GameMap AcrossTheDon = MapLibrary.AcrossTheDon();
+
+    /// <summary>180° rotation of the board.</summary>
+    private static HexCoord Rotate(HexCoord hex)
+    {
+        var (col, row) = MapLibrary.BoardPosition(hex);
+        return MapLibrary.At((row % 2 == 0 ? 11 : 12) - col, 10 - row);
+    }
+
+    private static HexCoord[] Row(int row, int from, int to) =>
+        Enumerable.Range(from, to - from + 1).Select(col => MapLibrary.At(col, row)).ToArray();
+
+    [Fact]
+    public void Board_is_the_across_the_don_panels_with_its_own_flags_and_spawns()
+    {
+        Assert.Equal(6 * 12 + 5 * 13, Map.Tiles.Count);
+        HexCoord[] uncovered = [MapLibrary.At(0, 3), MapLibrary.At(0, 7), MapLibrary.At(12, 5), MapLibrary.At(12, 7)];
+        foreach (var tile in Map.Tiles)
+        {
+            var don = AcrossTheDon[tile.Coord];
+            Assert.Equal(don.Terrain, tile.Terrain);
+            Assert.Equal(don.Structure, tile.Structure);
+            Assert.Equal(don.BuildingId, tile.BuildingId);
+            Assert.Equal(don.PermanentTankTrap, tile.PermanentTankTrap);
+            foreach (var side in HexDirections.All)
+            {
+                Assert.Equal(don.Edges.IsImpassable(side), tile.Edges.IsImpassable(side));
+                if (!uncovered.Contains(tile.Coord))
+                    Assert.Equal(don.Edges.Cover(side), tile.Edges.Cover(side));
+            }
+        }
+        // Light cover hidden under Across the Don's spawn labels.
+        Assert.Equal(CoverLevel.Light, Map.CoverOn(MapLibrary.At(0, 3), HexDirection.East));
+        Assert.Equal(CoverLevel.Light, Map.CoverOn(MapLibrary.At(12, 7), HexDirection.West));
+    }
+
+    [Fact]
+    public void Team_1_spawns_along_the_top_and_Team_2_along_the_bottom()
+    {
+        Assert.Equal(Row(0, 4, 11), Map.SpawnArea(MapLibrary.Team1).OrderBy(h => h.Q));
+        Assert.Equal(Row(10, 0, 7), Map.SpawnArea(MapLibrary.Team2).OrderBy(h => h.Q));
+        Assert.Equal(BoardSide.Top, Map.SpawnSide(MapLibrary.Team1));
+        Assert.Equal(BoardSide.Bottom, Map.SpawnSide(MapLibrary.Team2));
+        Assert.Equal(HexDirection.SouthWest, Map.TowardsEnemySpawn(MapLibrary.Team1));
+        Assert.Equal(HexDirection.NorthEast, Map.TowardsEnemySpawn(MapLibrary.Team2));
+
+        Assert.Equal(BoardSide.Left, AcrossTheDon.SpawnSide(MapLibrary.Team1));
+        Assert.Equal(BoardSide.Right, AcrossTheDon.SpawnSide(MapLibrary.Team2));
+        Assert.Equal(HexDirection.East, AcrossTheDon.TowardsEnemySpawn(MapLibrary.Team1));
+        Assert.Equal(HexDirection.West, AcrossTheDon.TowardsEnemySpawn(MapLibrary.Team2));
+    }
+
+    [Fact]
+    public void Flags_and_spawns_are_point_symmetric_except_one_fuel_munitions_flag()
+    {
+        Assert.Equal(12, Map.ControlPoints.Count());
+        var total = Map.ControlPoints.Aggregate(default(ResourceAmounts), (sum, t) => sum + t.ControlPoint!.Income);
+        Assert.Equal(new ResourceAmounts(Manpower: 6, Fuel: 6, Munitions: 6, Victory: 6), total);
+
+        // As printed: Team 1's Fuel + Munitions flag is at (7,2), Team 2's at (4,7) rather than at the mirror image (4,8).
+        HexCoord odd1 = MapLibrary.At(7, 2), odd2 = MapLibrary.At(4, 7);
+        Assert.Equal(Map[odd1].ControlPoint, Map[odd2].ControlPoint);
+        foreach (var tile in Map.Tiles.Where(t => t.Coord != odd1 && t.Coord != odd2 && Rotate(t.Coord) != odd1 && Rotate(t.Coord) != odd2))
+        {
+            var mirror = Map[Rotate(tile.Coord)];
+            Assert.Equal(tile.ControlPoint, mirror.ControlPoint);
+            Assert.Equal(tile.SpawnArea is null, mirror.SpawnArea is null);
+        }
+    }
+
+    [Fact]
+    public void Every_hex_infantry_can_stand_on_is_reachable_from_both_spawns()
+    {
+        var s = new GameState(Map);
+        var standable = Map.Tiles.Where(t => t.Terrain != Terrain.Water).Select(t => t.Coord).ToHashSet();
+        foreach (var team in new[] { MapLibrary.Team1, MapLibrary.Team2 })
+        {
+            var start = Map.SpawnArea(team).First();
+            var seen = new HashSet<HexCoord> { start };
+            var queue = new Queue<HexCoord>([start]);
+            while (queue.Count > 0)
+            {
+                var hex = queue.Dequeue();
+                foreach (var d in HexDirections.All)
+                    if (Movement.CanStep(s, UnitType.Infantry, hex, d) && seen.Add(hex.Neighbor(d)))
+                        queue.Enqueue(hex.Neighbor(d));
+            }
+            Assert.Equal(standable.Count, seen.Count);
+        }
+    }
+
+    [Fact]
+    public void Is_offered_with_its_starting_stockpile_and_vehicles_start_facing_the_enemy()
+    {
+        Assert.Contains(Maps.MoroRiver, Maps.All);
+        Assert.Same(Maps.MoroRiver, Maps.Named("Moro River"));
+        Assert.Same(Maps.MoroRiver, Maps.Named("moro-river"));
+        Assert.Equal(new ResourceAmounts(Manpower: 6, Fuel: 6, Munitions: 6), Maps.MoroRiver.StartingStockpile);
+
+        var game = new Game(GameSetup.Create(Maps.MoroRiver, Factions.Us, Factions.Wehrmacht));
+        var sherman = Sandbox.Place(game, MapLibrary.Team1, UsForces.Sherman, MapLibrary.At(6, 0));
+        Assert.Equal(HexDirection.SouthWest, sherman.Facing);
     }
 }

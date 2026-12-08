@@ -124,7 +124,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
             }
             var spawn = SpawnHex(board, profile, hexes);
             yield return (UnitScore(board, profile, free, price: Purchasing.PriceOf(game, team, profile, spawn)),
-                new BuyUnit(team, profile.Name, spawn, Sandbox.StartFacing(team, profile)));
+                new BuyUnit(team, profile.Name, spawn, Sandbox.StartFacing(game.State.Map, team, profile)));
         }
         if (freeOnly)
             yield break;

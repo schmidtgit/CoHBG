@@ -13,7 +13,7 @@ using CohBoardGame.Model.Units;
 /// the viewer can load. Every command runs the same <see cref="MatchFlow"/> as the viewer: after your command the AI
 /// plays until it is your decision again, and the board is printed.
 /// <code>
-///   human new  --file my.json --me US --ai Wehrmacht      start (you play Team 1, on the left)
+///   human new  --file my.json --me US --ai Wehrmacht      start (you play Team 1; --map moro-river for another map)
 ///   human show --file my.json                             the board and whose move it is
 ///   human do   --file my.json "move 3 4,5; end"           one or more commands, separated by ';'
 /// </code>
@@ -30,6 +30,7 @@ internal static class HumanPlay
         if (args.Length == 0)
             return Usage();
         string? file = null, me = null, ai = null, commands = null, weightsDir = "src/CohBoardGame.Ai/Weights";
+        var map = Maps.AcrossTheDon;
         for (var i = 1; i < args.Length; i++)
         {
             string Value() => i + 1 < args.Length ? args[++i] : throw new ArgumentException($"{args[i]} needs a value");
@@ -39,6 +40,7 @@ internal static class HumanPlay
                 case "--me": me = Value(); break;
                 case "--ai": ai = Value(); break;
                 case "--weights-dir": weightsDir = Value(); break;
+                case "--map": map = Maps.Named(Value()); break;
                 default: commands = commands is null ? args[i] : commands + ";" + args[i]; break;
             }
         }
@@ -51,7 +53,7 @@ internal static class HumanPlay
             {
                 var mine = Faction(me ?? "US");
                 var theirs = Faction(ai ?? "Wehrmacht");
-                var setup = GameSetup.Create(Maps.AcrossTheDon, mine, theirs);
+                var setup = GameSetup.Create(map, mine, theirs);
                 var session = new Session(new GameHistory(setup), [setup.Team2.Team], weightsDir);
                 session.Run();
                 var board = session.Board();
@@ -93,7 +95,7 @@ internal static class HumanPlay
     private static int Usage()
     {
         Console.Error.WriteLine("""
-            human new  --file FILE --me US --ai Wehrmacht   start (you play Team 1, on the left)
+            human new  --file FILE --me US --ai Wehrmacht [--map moro-river]   start (you play Team 1)
             human show --file FILE                          the board and whose move it is
             human do   --file FILE "command; command"       one or more commands
             Commands: place NAME C,R [DIR] | buy NAME C,R [DIR] | move ID C,R | setup ID DIR | pack ID | rotate ID +1/-1 |
@@ -173,7 +175,7 @@ internal static class HumanPlay
                         var (name, rest) = NameAndRest(words[1..]);
                         var profile = Game.Setup[_me].Faction.Units.FirstOrDefault(u => u.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
                             ?? throw new ArgumentException($"No unit called {name}.");
-                        var facing = rest.Length > 1 ? Direction(rest[1]) : Sandbox.StartFacing(_me, profile);
+                        var facing = rest.Length > 1 ? Direction(rest[1]) : Sandbox.StartFacing(Game.State.Map, _me, profile);
                         return Do(new BuyUnit(_me, profile.Name, Hex(rest[0]), facing));
                     }
                     case "op":

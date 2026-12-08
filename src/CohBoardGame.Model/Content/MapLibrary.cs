@@ -12,17 +12,12 @@ public static class MapLibrary
     public static readonly TeamId Team2 = new(2);
 
     /// <summary>
-    /// "Across the Don": 11 rows of full hexes on the Moro River panels, alternating 12 hexes (even rows,
-    /// starting half a hex in) and 13 hexes (odd rows). Team 1 spawns on the left edge, Team 2 on the right.
-    /// Half hexes cut by the board edge are not part of the map.
+    /// "Across the Don" on the Moro River panels (<see cref="MoroRiverPanels"/>). Team 1 spawns on the left edge,
+    /// Team 2 on the right, in the hexes labelled 1 and 2.
     /// </summary>
     public static GameMap AcrossTheDon()
     {
-        const int rows = 11;
-        var b = new MapBuilder("Across the Don");
-        for (var row = 0; row < rows; row++)
-            for (var col = 0; col < (row % 2 == 0 ? 12 : 13); col++)
-                b.AddHex(At(col, row));
+        var b = MoroRiverPanels("Across the Don");
 
         b.SetSpawnArea(Team1, At(0, 1), At(0, 3), At(0, 5), At(0, 7), At(0, 9));
         b.SetSpawnArea(Team2, At(12, 1), At(12, 3), At(12, 5), At(12, 7), At(12, 9));
@@ -40,6 +35,59 @@ public static class MapLibrary
         b.SetControlPoint(At(3, 9), Manpower, Manpower);
         b.SetControlPoint(At(9, 9), Munitions, Munitions);
         b.SetControlPoint(At(5, 10), Manpower, Victory);
+
+        return b.Build();
+    }
+
+    /// <summary>
+    /// "Moro River": the Moro River panels (<see cref="MoroRiverPanels"/>) with their own flags. Team 1 spawns along
+    /// the top edge and Team 2 along the bottom, in the hexes under the printed "TEAM 1 SPAWN" and "TEAM 2 SPAWN"
+    /// banners.
+    /// </summary>
+    public static GameMap MoroRiver()
+    {
+        var b = MoroRiverPanels("Moro River");
+
+        // Light cover printed in edge hexes that Across the Don's spawn labels cover up.
+        var light = CoverLevel.Light;
+        b.SetCover(At(0, 3), light, NorthEast, East, SouthEast, SouthWest);
+        b.SetCover(At(12, 7), light, NorthEast, NorthWest, West, SouthWest);
+        b.SetCover(At(0, 7), light, NorthWest, NorthEast); // UNVERIFIED: NE may be only (0,6)'s line on the same edge
+        b.SetCover(At(12, 5), light, NorthEast);           // UNVERIFIED: may be only the off-board half hex's line
+
+        b.SetSpawnArea(Team1, At(4, 0), At(5, 0), At(6, 0), At(7, 0), At(8, 0), At(9, 0), At(10, 0), At(11, 0));
+        b.SetSpawnArea(Team2, At(0, 10), At(1, 10), At(2, 10), At(3, 10), At(4, 10), At(5, 10), At(6, 10), At(7, 10));
+
+        // Flags. Point-symmetric, except that Team 2's Fuel + Munitions flag is printed at (4,7), not at (4,8)
+        // opposite Team 1's (7,2).
+        b.SetControlPoint(At(1, 2), Victory, Manpower);
+        b.SetControlPoint(At(7, 2), Fuel, Munitions);
+        b.SetControlPoint(At(4, 3), Manpower, Fuel);
+        b.SetControlPoint(At(11, 3), Munitions, Manpower);
+        b.SetControlPoint(At(0, 4), Victory, Fuel);
+        b.SetControlPoint(At(5, 5), Victory, Munitions);
+        b.SetControlPoint(At(7, 5), Victory, Munitions);
+        b.SetControlPoint(At(11, 6), Victory, Fuel);
+        b.SetControlPoint(At(1, 7), Munitions, Manpower);
+        b.SetControlPoint(At(4, 7), Fuel, Munitions);
+        b.SetControlPoint(At(8, 7), Manpower, Fuel);
+        b.SetControlPoint(At(10, 8), Victory, Manpower);
+
+        return b.Build();
+    }
+
+    /// <summary>
+    /// The printed Moro River panels: 11 rows of full hexes, alternating 12 hexes (even rows, starting half a hex in)
+    /// and 13 hexes (odd rows). Half hexes cut by the board edge are not part of the map. The river, buildings, tank
+    /// traps, cover and red lines are the same in every scenario on these panels; flags and Spawn Areas are not.
+    /// </summary>
+    private static MapBuilder MoroRiverPanels(string name)
+    {
+        const int rows = 11;
+        var b = new MapBuilder(name);
+        for (var row = 0; row < rows; row++)
+            for (var col = 0; col < (row % 2 == 0 ? 12 : 13); col++)
+                b.AddHex(At(col, row));
 
         // The river. The footbridges at (5,4) and (6,6) are ordinary hexes with a permanent tank trap (below),
         // so only Infantry can cross there.
@@ -108,12 +156,12 @@ public static class MapLibrary
         b.SetImpassable(At(7, 8), West, SouthWest);
         b.SetImpassable(At(8, 9), West);
 
-        return b.Build();
+        return b;
     }
 
     /// <summary>
-    /// Board position on "Across the Don": column counted from the left edge of the row, row from the top.
-    /// Even rows (12 hexes) start half a hex further right than odd rows (13 hexes).
+    /// Board position on the Moro River panels (Across the Don, Moro River): column counted from the left edge of the
+    /// row, row from the top. Even rows (12 hexes) start half a hex further right than odd rows (13 hexes).
     /// </summary>
     public static HexCoord At(int column, int row) => new(column - (row + (row & 1)) / 2, row);
 

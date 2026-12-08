@@ -44,4 +44,57 @@ public sealed class GameMap
         _tiles.Values.Where(t => t.SpawnArea == team).Select(t => t.Coord);
 
     public IEnumerable<Tile> ControlPoints => _tiles.Values.Where(t => t.ControlPoint is not null);
+
+    /// <summary>
+    /// The board edge a team's Spawn Area is on, as the printed map is drawn. A map without Spawn Areas has Team 1 on
+    /// the left and the other team on the right.
+    /// </summary>
+    public BoardSide SpawnSide(TeamId team)
+    {
+        if (Middle(SpawnArea(team)) is not { } own || Middle(_tiles.Keys) is not { } middle)
+            return team.Value == 1 ? BoardSide.Left : BoardSide.Right;
+        var (x, y) = own;
+        var (mx, my) = middle;
+        return Math.Abs(x - mx) >= Math.Abs(y - my)
+            ? x < mx ? BoardSide.Left : BoardSide.Right
+            : y < my ? BoardSide.Top : BoardSide.Bottom;
+    }
+
+    /// <summary>
+    /// The hex side that points most nearly from a team's Spawn Area towards the other team's, e.g. East for the team
+    /// on the left. A map without Spawn Areas has Team 1 facing East and the other team West.
+    /// </summary>
+    public HexDirection TowardsEnemySpawn(TeamId team)
+    {
+        if (Middle(SpawnArea(team)) is not { } own
+            || Middle(_tiles.Values.Where(t => t.SpawnArea is { } other && other != team).Select(t => t.Coord)) is not { } enemy)
+        {
+            return team.Value == 1 ? HexDirection.East : HexDirection.West;
+        }
+        var angle = Math.Atan2(own.Y - enemy.Y, enemy.X - own.X); // counter-clockwise from East, like HexDirection (y grows down the board)
+        return (HexDirection)(((int)Math.Round(angle / (Math.PI / 3)) % 6 + 6) % 6);
+    }
+
+    /// <summary>The average position of the hexes' centres, in hex widths across and down the board; null if none.</summary>
+    private static (double X, double Y)? Middle(IEnumerable<HexCoord> hexes)
+    {
+        double x = 0, y = 0;
+        var count = 0;
+        foreach (var hex in hexes)
+        {
+            x += hex.Q + hex.R / 2.0;
+            y += hex.R * Math.Sqrt(3) / 2;
+            count++;
+        }
+        return count == 0 ? null : (x / count, y / count);
+    }
+}
+
+/// <summary>An edge of the board as the printed map is drawn.</summary>
+public enum BoardSide : byte
+{
+    Left,
+    Right,
+    Top,
+    Bottom,
 }

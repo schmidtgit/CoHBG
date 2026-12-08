@@ -1,4 +1,3 @@
-using CohBoardGame.Model.Content;
 using CohBoardGame.Model.Hexes;
 using CohBoardGame.Model.Map;
 using CohBoardGame.Model.State;
@@ -12,9 +11,9 @@ namespace CohBoardGame.Model.Rules;
 /// </summary>
 public static class Sandbox
 {
-    /// <summary>Vehicles start facing the enemy side: Team 1 spawns on the left, Team 2 on the right.</summary>
-    public static HexDirection? StartFacing(TeamId team, UnitProfile profile) =>
-        profile.Type.HasPermanentFacing() ? (team == MapLibrary.Team1 ? HexDirection.East : HexDirection.West) : null;
+    /// <summary>Vehicles start facing the enemy side: the hex side pointing most nearly at the other team's Spawn Area.</summary>
+    public static HexDirection? StartFacing(GameMap map, TeamId team, UnitProfile profile) =>
+        profile.Type.HasPermanentFacing() ? map.TowardsEnemySpawn(team) : null;
 
     /// <summary>Why a unit of this type cannot stand on the hex at all, or null if it can.</summary>
     public static string? PlacementProblem(GameState state, HexCoord hex, UnitType type)
@@ -48,7 +47,7 @@ public static class Sandbox
             return state.AddPassenger(profile, player, team, transport.Id);
         if (state.UnitsOn(hex).Any())
             throw new InvalidOperationException("Only one unit per hex (infantry may spawn into an empty own transport).");
-        return state.AddUnit(profile, player, team, hex, facing ?? StartFacing(team, profile));
+        return state.AddUnit(profile, player, team, hex, facing ?? StartFacing(state.Map, team, profile));
     }
 
     /// <summary>

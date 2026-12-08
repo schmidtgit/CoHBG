@@ -217,7 +217,7 @@
                 <span class="buttons"><button @onclick="() => confirmNewGame = true">New game</button></span>
             }
         </div>
-        <p class="matchup"><b class="team-text-1">@S.TeamName(S.Team1)</b> (left) vs <b class="team-text-2">@S.TeamName(S.Team2)</b> (right)
+        <p class="matchup"><b class="team-text-1">@S.TeamName(S.Team1)</b> (@Side(S.Team1)) vs <b class="team-text-2">@S.TeamName(S.Team2)</b> (@Side(S.Team2))
             <span class="score">· VP <b class="team-text-1">@S.Game.VictoryPoints(S.Team1)</b>–<b class="team-text-2">@S.Game.VictoryPoints(S.Team2)</b>@(S.Game.FirstTeam is null ? "" : $" of {S.Game.VictoryTarget}")</span></p>
         @if (S.Game.Winner is { } winner)
         {
@@ -1070,6 +1070,9 @@
         var pts = Enumerable.Range(0, 7).Select(i => $"{F(x - 18 + i * 6)},{F(y + (i % 2 == 0 ? 12 : 20))}");
         return string.Join(" ", pts);
     }
+
+    /// <summary>Where the team spawns: "left", "top", ...</summary>
+    private string Side(TeamId team) => S.State.Map.SpawnSide(team).ToString().ToLowerInvariant();
 
     private static string Position(HexCoord hex)
     {

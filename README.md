@@ -20,8 +20,8 @@ dotnet publish src/CohBoardGame.Viewer -c Release -o publish   # static site in 
 ```
 
 To host under a sub-path (e.g. GitHub Pages `/repo/`), change `<base href="/">` in `wwwroot/index.html`.
-`wwwroot/maps/across-the-don.png` is a photo of the printed board, used only for the "Show printed map" overlay;
-leave it out of a public site if you prefer.
+`wwwroot/maps/across-the-don.png` and `moro-river.webp` are pictures of the printed boards, used only for the "Printed
+map" overlay; leave them out of a public site if you prefer.
 
 ## Viewer
 
@@ -296,3 +296,12 @@ and `Dak`, registered in `Factions`, each with 3 Tier Buildings (Tier 2 costs 1 
 looks: rows from the top (0–10), columns from the left of each row; even rows have 12 hexes and start half a hex in,
 odd rows have 13. Half hexes cut by the board edge are not part of the map. The two barns, (3,4)+(4,5) and (8,5)+(8,6), are each one 2-hex building. The footbridges at (5,4) and (6,6) carry
 permanent tank traps. The rest is a best-effort reading of the photo; use the viewer's "Show printed map" to check it.
+
+## Moro River transcription
+
+`MapLibrary.MoroRiver()` is the same printed panels as Across the Don (its image matches pixel for pixel apart from the
+flags and spawn labels), so both maps share `MoroRiverPanels` and the same `At(column, row)` positions. Team 1 spawns in
+(4,0)–(11,0) under the "TEAM 1 SPAWN" banner, Team 2 in (0,10)–(7,10). Its 12 flags total 6 of each resource and are
+point-symmetric except Team 2's Fuel + Munitions flag at (4,7) (the mirror of Team 1's (7,2) would be (4,8)). It also
+has light cover in (0,3), (0,7), (12,5) and (12,7), which Across the Don's spawn labels hide. Play it in the arena with
+`--map moro-river`.

@@ -82,6 +82,9 @@ public static class Maps
     public static readonly MapEntry AcrossTheDon = new("across-the-don", "Across the Don", Shared(MapLibrary.AcrossTheDon),
         new ResourceAmounts(Manpower: 6, Fuel: 6, Munitions: 6));
 
+    public static readonly MapEntry MoroRiver = new("moro-river", "Moro River", Shared(MapLibrary.MoroRiver),
+        new ResourceAmounts(Manpower: 6, Fuel: 6, Munitions: 6));
+
     /// <summary>Maps never change, so every game can share one (and the sight-line caches built for it).</summary>
     private static Func<GameMap> Shared(Func<GameMap> build)
     {
@@ -89,5 +92,10 @@ public static class Maps
         return () => map.Value;
     }
 
-    public static readonly IReadOnlyList<MapEntry> All = [AcrossTheDon];
+    public static readonly IReadOnlyList<MapEntry> All = [AcrossTheDon, MoroRiver];
+
+    /// <summary>The map with this id or name, in any case: "moro-river" or "Moro River".</summary>
+    public static MapEntry Named(string idOrName) =>
+        All.FirstOrDefault(m => m.Id.Equals(idOrName, StringComparison.OrdinalIgnoreCase) || m.Name.Equals(idOrName, StringComparison.OrdinalIgnoreCase))
+        ?? throw new ArgumentException($"Unknown map \"{idOrName}\": use {string.Join(", ", All.Select(m => m.Id))}.");
 }
