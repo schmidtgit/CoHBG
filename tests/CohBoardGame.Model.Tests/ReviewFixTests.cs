@@ -64,11 +64,12 @@ public class ReviewFixTests
         var assaulting = Movement.Move(s, Movement.RangeOf(s, rifles), gren.Hex!.Value);
         Assert.True(assaulting.Has(UnitStatus.Assaulting));
 
-        // Defender still there: the assault fails and needs a retreat hex.
+        // Defender still there: the assault fails and needs a retreat hex, one hex back.
         Assert.False(Movement.AssaultWon(s, assaulting));
         Assert.Throws<InvalidOperationException>(() => Movement.ResolveAssault(s, rifles.Id));
-        var back = MapLibrary.At(1, 3);
-        Assert.Contains(back, Retreat.Destinations(s, assaulting));
+        Assert.Throws<InvalidOperationException>(() => Movement.ResolveAssault(s, rifles.Id, MapLibrary.At(1, 3))); // two hexes
+        var back = MapLibrary.At(2, 3);
+        Assert.Contains(back, Retreat.AfterFailedAssault(s, assaulting));
         var retreated = Movement.ResolveAssault(s, rifles.Id, back);
         Assert.Equal(back, retreated.Hex);
         Assert.True(retreated.Has(UnitStatus.Retreating) && !retreated.Has(UnitStatus.Assaulting));
