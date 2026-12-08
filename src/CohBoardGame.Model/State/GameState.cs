@@ -27,6 +27,7 @@ public sealed class GameState
     private readonly Dictionary<HexCoord, HexState> _hexes;
     private readonly Dictionary<HexCoord, UnitId> _holders;    // hex -> unit standing there (not assaulting)
     private readonly Dictionary<HexCoord, UnitId> _assaulters; // hex -> unit assaulting it
+    private readonly Dictionary<TeamId, CommanderState> _commanders = [];
     private int _nextUnitId;
     private int _destroyedStructures;
 
@@ -52,8 +53,13 @@ public sealed class GameState
 
     public GameMap Map { get; }
 
-    public GameState Clone() =>
-        new(Map, new(_units), new(_hexes), new(_holders), new(_assaulters), _nextUnitId) { _destroyedStructures = _destroyedStructures };
+    public GameState Clone()
+    {
+        var copy = new GameState(Map, new(_units), new(_hexes), new(_holders), new(_assaulters), _nextUnitId) { _destroyedStructures = _destroyedStructures };
+        foreach (var (team, commander) in _commanders)
+            copy._commanders[team] = commander;
+        return copy;
+    }
 
     /// <summary>
     /// Whether any building hex has been destroyed. While none has, sight lines depend only on the printed map, so they
@@ -116,6 +122,7 @@ public sealed class GameState
         Stats = profile.BaseStats,
         Health = profile.BaseStats.MaxHealth,
         Status = profile.RequiresSetUp ? UnitStatus.NoFire : UnitStatus.None,
+        Bonuses = Rules.CommanderRules.TeamBonuses(CommanderOf(team), profile.Type),
     };
 
     /// <summary>Inserts or replaces a unit (by id), checking the board invariants.</summary>
@@ -191,6 +198,26 @@ public sealed class GameState
         var index = unit.Has(UnitStatus.Assaulting) ? _assaulters : _holders;
         if (index.TryGetValue(hex, out var id) && id == unit.Id)
             index.Remove(hex);
+    }
+
+    // ------------------------------------------------------------------ commanders
+
+    /// <summary>The team's commander card, or null while it has not picked one.</summary>
+    public CommanderState? CommanderOf(TeamId team) => _commanders.GetValueOrDefault(team);
+
+    /// <summary>
+    /// Sets a team's commander card and gives its units the team-wide bonuses of the unlocked tiers (units spawned later
+    /// get them too). Rules are in <see cref="Rules.CommanderRules"/>.
+    /// </summary>
+    public void SetCommander(TeamId team, CommanderState commander)
+    {
+        _commanders[team] = commander;
+        foreach (var unit in _units.Values.Where(u => u.Team == team).ToList())
+        {
+            var bonuses = (unit.Bonuses & ~Rules.CommanderRules.TeamWide) | Rules.CommanderRules.TeamBonuses(commander, unit.Type);
+            if (bonuses != unit.Bonuses)
+                _units[unit.Id] = unit with { Bonuses = bonuses };
+        }
     }
 
     // ------------------------------------------------------------------ hexes

@@ -641,4 +641,25 @@ public class MatchFlowTests
         Assert.NotNull(flow.WhyNot(new BuyUnit(human, UsForces.Riflemen.Name, MapLibrary.At(0, 5)), human)); // not the Supply Phase
         Assert.NotNull(flow.WhyNot(new EndTurn(human, 1), human)); // the flow logs its own markers
     }
+
+    [Fact]
+    public void Commander_actions_follow_the_match_steps()
+    {
+        var (flow, human, ai) = VersusAi();
+        var choose = new ChooseCommander(human, Commanders.InfantryDoctrine.Name);
+
+        Assert.Null(flow.WhyNot(choose, human)); // at any time
+        Assert.NotNull(flow.WhyNot(choose, ai));
+        flow.History.Do(choose);
+        Assert.Contains("Supply Phase", flow.WhyNot(new UnlockCommanderTier(human, 1), human)); // a purchase
+        Assert.NotNull(flow.WhyNot(new SpawnCommanderUnit(human, 3, UsForces.Riflemen.Name, MapLibrary.At(0, 5)), human));
+        Assert.Null(flow.WhyNot(new TradeExperience(human, ResourceType.Fuel), human));
+        Assert.NotNull(flow.WhyNot(new TradeExperience(ai, ResourceType.Fuel), human));
+        Assert.All(new GameAction[]
+        {
+            choose, new UnlockCommanderTier(human, 1), new SpawnCommanderUnit(human, 3, "Riflemen", MapLibrary.At(0, 5)),
+            new ToggleProduction(new UnitId(1)), new MakeEliteVehicle(new UnitId(1)), new CommanderHeal(new UnitId(1)),
+            new PantherAdvance(new UnitId(1)), new TradeExperience(human, ResourceType.Fuel),
+        }, a => Assert.False(MatchFlow.IsSandbox(a)));
+    }
 }

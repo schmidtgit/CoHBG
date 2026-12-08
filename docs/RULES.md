@@ -174,7 +174,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **CP-1** Teams alternate turns. In each turn every player on the team spends up to 3 CP on their own units; unused
   CP are lost. Speed Dice don't count towards the 3.
   `[R 4.1 · done (matches with the computer: the Operation's turns, or 4, of 3 CP; checked for the person too) · Ai.MatchFlow.WhyNot]`
-- **CP-2** A unit can receive at most 3 CP per round (`CpLimit`). Each Slow icon lowers this by 1. *Slowed* lowers it
+- **CP-2** A unit can receive at most 3 CP per round (`CpLimit`; 4 for Infantry under CMD-6). Each Slow icon lowers this by 1. *Slowed* lowers it
   by 1 more for one round. `[R 4.1, 4.1.6 · done · CommandPoints.Limit]`
 - **CP-3** Speed Dice are free actions used before any CP, and they don't count towards the limit. A second Speed Die
   gives a second free action. `[R 4.1.5, Owner · done · CommandPoints.Spend]`
@@ -396,7 +396,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   Infantry, or switched to capturing: FAC-9) capture flags. A unit does not need to stay on a flag to keep it. Neutralizing also happens in Damage
   step 2. The table companion still sets flags by hand. `[R 7.1 · done · Flags.Neutralize, Flags.Capture]`
 - **SUP-2** Income for each player = 1 Manpower + 1 Fuel + 1 Munitions, plus the team's flags. VP income comes only from
-  Victory flags. `[R 2.2, 7.1 · done · Game.Income]`
+  Victory flags. Producing Infantry add to it (CMD-7). `[R 2.2, 7.1 · done · Game.Income]`
 - **SUP-3** Step 2: each player adds their income to their stockpile. Stockpiles have no cap. The tool allows negative
   stockpiles (P-1). `[R 7.2, Owner · done · Game.EndRound]`
 - **SUP-4** Step 3: check the game end (FLOW-5). `[R 7.3 · done · Game.CollectSupply]`
@@ -428,18 +428,69 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 
 ---
 
-## 8. Commanders and expansions (not modelled)
+## 8. Commanders and expansions
 
 - **CMD-1** Each player draws 3 commanders of their faction and may pick one at any time; they cannot switch later.
-  Tournament play: draw 4, ban 1 of the opponent's. `[R 8.2 · todo]`
+  Tournament play: draw 4, ban 1 of the opponent's.
+  `[R 8.2 · partial (picking at any time and no switching are done for the universal commanders, CMD-5; faction commanders, drawing and banning are not modelled) · CommanderRules.Choose, ChooseCommander]`
 - **CMD-2** Commander tiers unlock left to right by spending XP; some need a Tier Building. After tier 4, 2 XP may be
-  traded for 1 Manpower, Fuel or Munitions at any time. `[R 8.0 · todo]`
+  traded for 1 Manpower, Fuel or Munitions at any time.
+  `[R 8.0 · done (XP may go negative, P-1) · CommanderRules.Unlock, CommanderRules.TradeExperience]`
 - **CMD-3** Commander abilities affect only the player's own units, except repair, reinforce, retreat and sight.
   Damage abilities need no vision, give no XP, and do not trigger non-building cover or Frontal Armor. The card wins
-  over the rules. Until commanders are modelled, apply their effects with the sandbox (P-1).
+  over the rules. Commanders that are not modelled (all faction commanders) are applied with the sandbox (P-1).
   `[R 8.1 · user · Viewer "Adjust (sandbox)"]`
 - **CMD-4** Lost Brigades, variants (RTS, Purist, Sturdier Buildings, Advancing Spawn) and Terrain Packs 1–4 are not
   modelled. `[R 9–12 · todo]`
+
+### Universal commanders
+
+Two commanders any faction may pick, as the owner described them. The tier names in the tool are descriptive labels,
+not the printed card's. Where the description left a detail open, the tool's choice is marked UNVERIFIED here, in
+`Content/Commanders` and in [Open questions](#open-questions).
+
+- **CMD-5** Picking and unlocking: a team picks one universal commander at any time (`ChooseCommander`), unlocks its
+  tiers left to right for XP (`UnlockCommanderTier`; a purchase in matches with the computer, CMD-2), places each free
+  unit like a purchase but for nothing (`SpawnCommanderUnit`, in the Supply Phase), and every ability is a logged
+  action. The free unit must come from a Tier Building the team has built and counts towards the in-play limits
+  (UNVERIFIED). The AI never picks a commander, and the viewer has no commander panel yet (actions only through saved
+  games, tests and the model API).
+  `[Owner · partial (model done; AI and viewer todo) · Content/Commanders, State/CommanderState, CommanderRules, Ai.MatchFlow.WhyNot]`
+
+**Chris's Infantry Doctrine**
+
+- **CMD-6** Tier 1, 4 CP Infantry (2 XP): each own Infantry unit may receive 4 CP per round instead of 3 (CP-2; Slow
+  and Slowed still lower it). The team's 3 CP per turn (CP-1) do not change.
+  `[Owner · done · CommandPoints.RoundLimit, CommanderBonus.FourCp]`
+- **CMD-7** Tier 2, No Fire production (1 XP, UNVERIFIED: the owner wrote "1CP"): an Infantry unit standing on a
+  resource point its team holds may take a No Fire die (1 action) to raise that point's income by 1 of its resource (the
+  player picks on a mixed point). It cannot fire until it drops the die (1 action). Retreating units, units off the
+  point and points lost to the enemy produce nothing. Whether to produce or move on to neutralize is the player's call.
+  `[Owner · done (UNVERIFIED details) · CommanderRules.ToggleProduction, CommanderRules.Production, Game.Income]`
+- **CMD-8** Tier 3, Cover Defense (4 XP): own Infantry get one more Defense die whenever cover gives them dice (map
+  cover, buildings, sandbags; none while assaulting, DEF rules). Also one free Infantry unit.
+  `[Owner · done · Combat.PoolAgainst, CommanderRules.SpawnFreeUnit]`
+- **CMD-9** Tier 4, Paid Healing (4 XP): pay 2 Munitions to heal an own Infantry unit by 1 (a purchase in the Supply
+  Phase; not Retreating units, not past full health; UNVERIFIED timing). Also one free Infantry unit with all its
+  upgrades (the player picks each "or").
+  `[Owner · done · CommanderRules.Heal, CommanderHeal, SpawnCommanderUnit]`
+
+**Elite Vehicle Doctrine**
+
+- **CMD-10** Tier 1, Speed for Defense (2 XP): a free purchase that takes a purchase turn: a vehicle loses all its
+  Speed Dice and gains one Defense die, for good; later upgrades never give it Speed Dice. Any vehicle may be converted,
+  also one without Speed Dice (UNVERIFIED).
+  `[Owner · done · CommanderRules.MakeElite, MakeEliteVehicle, UnitUpgrades.Elite]`
+- **CMD-11** Tier 2, Paid Repair (4 XP, needs the Tier 2 building): pay 2 Munitions to repair a vehicle by 1 in the
+  Supply Phase (each repair a purchase turn; UNVERIFIED). Also one free vehicle from the Tier 1 or Tier 2 building.
+  `[Owner · done · CommanderRules.Heal, CommanderHeal, SpawnCommanderUnit]`
+- **CMD-12** Tier 3, Command Panther (5 XP, needs the Tier 3 building): the team may buy the Command Panther, which only
+  this commander gives; one in play at a time. Its stats, cost and upgrades are UNVERIFIED: coh-guide has no Command
+  Panther, so they are the OKW Panther's (5 Health, range 3, 3 AP + fixed AI, 3 Manpower + 5 Fuel; XP 1: Defense,
+  Munitions 3: Sight). `[Owner · done (stats UNVERIFIED) · Commanders.CommandPanther, Purchasing.Spawn]`
+- **CMD-13** Tier 4, Panther Advance (1 XP): when activating the Command Panther, pay 2 Munitions: it and each own
+  Infantry unit next to it get a Speed Die for this round, to move one hex (free, CP-3). Once per round, also for an
+  Elite Vehicle (UNVERIFIED). `[Owner · done · CommanderRules.Advance, PantherAdvance]`
 
 ---
 
@@ -476,7 +527,18 @@ These settle questions the rulebook leaves open. They are folded into the rules 
 
 ## Open questions
 
-- None at the moment.
+Universal commanders (CMD-5 to CMD-13), each implemented as stated until the owner answers:
+
+- Infantry Doctrine tier 2 costs "1CP": the tool reads 1 XP. Does the No Fire toggle cost 1 action each way, must the
+  unit stand on the point, and does it raise only that point's resource?
+- Free units (Infantry tiers 3 and 4, Elite tier 2): must they come from a built Tier Building, and do they count
+  towards the vehicle limits?
+- Paid healing and repair: Supply Phase purchases (one purchase turn each), and not for Retreating units?
+- Elite tier 1: may a vehicle without Speed Dice be converted?
+- Command Panther: its real stats, cost and upgrades (the tool uses the OKW Panther's).
+- Panther Advance: once per round? Do the infantry have to move with the Panther, and does an Elite (no Speed Dice)
+  Command Panther still advance?
+- The tier names in the tool are descriptive; what are the printed names?
 
 ## Glossary
 

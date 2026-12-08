@@ -227,6 +227,9 @@ public sealed class MatchFlow
         BuyUnit buy => buy.Team,
         BuildTier tier => tier.Team,
         BuyUpgrade upgrade => game.State.TryGetUnit(upgrade.Unit, out var unit) ? unit.Team : null,
+        UnlockCommanderTier unlock => unlock.Team,
+        MakeEliteVehicle elite => game.State.TryGetUnit(elite.Unit, out var vehicle) ? vehicle.Team : null,
+        CommanderHeal heal => game.State.TryGetUnit(heal.Unit, out var healed) ? healed.Team : null,
         _ => null,
     };
 
@@ -422,7 +425,7 @@ public sealed class MatchFlow
 
         switch (action)
         {
-            case MoveUnit or SetUpUnit or PackUpUnit or RotateUnit or BuildDefenses or ToggleCaptureMode:
+            case MoveUnit or SetUpUnit or PackUpUnit or RotateUnit or BuildDefenses or ToggleCaptureMode or ToggleProduction or PantherAdvance:
             {
                 if (p.Step != MatchStep.Maneuver || !mine || !p.Begun)
                     return "Units act in your Maneuver turns.";
@@ -433,6 +436,8 @@ public sealed class MatchFlow
                     PackUpUnit k => k.Unit,
                     RotateUnit r => r.Unit,
                     BuildDefenses d => d.Unit,
+                    ToggleProduction t => t.Unit,
+                    PantherAdvance a => a.Unit,
                     _ => ((ToggleCaptureMode)action).Unit,
                 };
                 if (Unit(id) is { } problem)
@@ -463,7 +468,15 @@ public sealed class MatchFlow
                     : "The team going first picks the Operation at the start of the Maneuver Phase.";
             case BuyUnit buy when p.Step == MatchStep.Setup:
                 return mine && buy.Team == team ? null : "Wait for your turn to place starting units.";
-            case BuyUnit or BuyUpgrade or BuildTier:
+            case ChooseCommander choose:
+                return choose.Team == team ? null : "Choose your own team's commander.";
+            case TradeExperience trade:
+                return trade.Team == team ? null : "Trade your own team's XP.";
+            case SpawnCommanderUnit spawn:
+                if (spawn.Team != team)
+                    return "Place your own team's free units.";
+                return p.Step == MatchStep.Purchases ? null : "Free units are placed in the Supply Phase, after the Damage Phase.";
+            case BuyUnit or BuyUpgrade or BuildTier or UnlockCommanderTier or MakeEliteVehicle or CommanderHeal:
                 if (p.Step != MatchStep.Purchases)
                     return "Purchases are made in the Supply Phase, after the Damage Phase.";
                 if (!mine)
@@ -484,7 +497,9 @@ public sealed class MatchFlow
     public static bool IsSandbox(GameAction action) => action is not (MoveUnit or SetUpUnit or PackUpUnit or RotateUnit
         or BuildDefenses or ToggleCaptureMode or RetreatUnit or ResolveAssault or BuyUnit or BuyUpgrade or BuildTier
         or BeginTurn or EndTurn or EndRetreats or EndPurchases or ResolveDamage or CollectSupply or FinishRound
-        or StartMatch or EndRound or RestartGame or DrawOperation or PickOperation);
+        or StartMatch or EndRound or RestartGame or DrawOperation or PickOperation
+        or ChooseCommander or UnlockCommanderTier or SpawnCommanderUnit or ToggleProduction or MakeEliteVehicle
+        or CommanderHeal or PantherAdvance or TradeExperience);
 
     /// <summary>The person playing <paramref name="team"/> ends their Maneuver turn.</summary>
     public void CloseTurn(TeamId team)

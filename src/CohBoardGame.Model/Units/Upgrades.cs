@@ -63,10 +63,19 @@ public readonly record struct PurchasedUpgrade(int Slot, int Option);
 
 public static class UnitUpgrades
 {
-    /// <summary>The stats the Building Board gives this unit: its profile with the upgrades it bought.</summary>
-    public static UnitStats BoardStats(this Unit unit) =>
-        unit.PurchasedUpgrades.Aggregate(unit.Profile.BaseStats,
+    /// <summary>
+    /// The stats the Building Board gives this unit: its profile with the upgrades it bought (and an Elite Vehicle
+    /// conversion: no Speed Dice, +1 Defense die).
+    /// </summary>
+    public static UnitStats BoardStats(this Unit unit)
+    {
+        var stats = unit.PurchasedUpgrades.Aggregate(unit.Profile.BaseStats,
             (stats, bought) => unit.Profile.Upgrades[bought.Slot].Options[bought.Option].ApplyTo(stats));
+        return unit.Has(CommanderBonus.EliteArmor) ? Elite(stats) : stats;
+    }
+
+    /// <summary>Elite Vehicle Doctrine tier 1: all Speed Dice lost, one Defense die gained.</summary>
+    public static UnitStats Elite(UnitStats stats) => stats with { SpeedDice = 0, DefenseDice = stats.DefenseDice + 1 };
 
     /// <summary>True when the unit's stats were changed by hand (e.g. for a commander ability the model lacks).</summary>
     public static bool IsAdjusted(this Unit unit) => !unit.Stats.SameAs(unit.BoardStats());
@@ -88,9 +97,11 @@ public static class UnitUpgrades
             throw new InvalidOperationException($"{unit.Id} already has {upgrade}.");
 
         var effect = upgrade.Options[option];
+        var stats = effect.ApplyTo(unit.Stats);
         var upgraded = unit with
         {
-            Stats = effect.ApplyTo(unit.Stats),
+            // An Elite Vehicle never gains Speed Dice again.
+            Stats = unit.Has(CommanderBonus.EliteArmor) ? stats with { SpeedDice = 0 } : stats,
             Health = unit.Health + effect.AddHealth,
             PurchasedUpgrades = unit.PurchasedUpgrades.Add(new PurchasedUpgrade(slot, option)),
         };

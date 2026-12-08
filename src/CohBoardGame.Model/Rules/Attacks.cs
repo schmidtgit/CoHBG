@@ -8,10 +8,11 @@ namespace CohBoardGame.Model.Rules;
 public static class Attacks
 {
     /// <summary>
-    /// Whether the unit may assign damage at all right now: not packed up / No Fire, not Pinned, not Retreating.
+    /// Whether the unit may assign damage at all right now: not packed up / No Fire (a producing Infantry Doctrine unit
+    /// has a No Fire die too), not Pinned, not Retreating.
     /// </summary>
     public static bool CanFire(Unit unit) =>
-        !unit.Stats.Attacks.IsEmpty
+        !unit.Stats.Attacks.IsEmpty && unit.Production is null
         && !unit.Has(UnitStatus.NoFire) && !unit.Has(UnitStatus.Pinned) && !unit.Has(UnitStatus.Retreating);
 
     /// <summary>
