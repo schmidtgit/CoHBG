@@ -140,11 +140,13 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 ## 3. Game flow
 
 - **FLOW-1** Each round has three phases: Maneuver, Damage, Supply. A full game logs them as `BeginTurn` and
-  `EndTurn` (per turn), `EndRetreats` (per team, after the final retreat step), `ResolveDamage`, `CollectSupply`,
-  purchases and `EndPurchases`, `FinishRound`; where a match stands is read off these, so it can be stepped back and
-  played on. Games against the computer (and AI vs AI) run this structure; the table companion's End round does
-  income and the end of the round in one step.
-  `[R 3.0 · done · Ai.MatchFlow, Game.CollectSupply, Game.FinishRound, Game.EndRound]`
+  `EndTurn` (per turn), `EndRetreats` (per team, after the final retreat step), `ResolveDamage`, the Supply Phase
+  step by step (`CaptureFlag` per flag that changes, `CollectIncome` per team, `CheckVictory`; older logs have one
+  `CollectSupply`), purchases and `EndPurchases`, `FinishRound`; where a match stands is read off these, so it can be
+  stepped back and played on. Two people at the table, games against the computer and AI vs AI all run this
+  structure (the viewer shows the round, the phase, whose turn it is and the CP left); only the free board (sandbox)
+  has End round, which does income and the end of the round in one step.
+  `[R 3.0 · done · Ai.MatchFlow, Game.CollectIncome, Game.CheckVictory, Game.FinishRound, Game.EndRound]`
 - **FLOW-2** Turn order: in round 1, each team rolls 3 damage dice. Most green symbols goes first; black symbols break
   ties; re-roll if still tied. The first team then alternates every round.
   `[R 4.0 · done · Ai.MatchFlow (roll), Game.StartMatch, Game.FirstThisRound]`
@@ -173,7 +175,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 
 - **CP-1** Teams alternate turns. In each turn every player on the team spends up to 3 CP on their own units; unused
   CP are lost. Speed Dice don't count towards the 3.
-  `[R 4.1 · done (matches with the computer: the Operation's turns, or 4, of 3 CP; checked for the person too) · Ai.MatchFlow.WhyNot]`
+  `[R 4.1 · done (every match, at the table too: the Operation's turns, or 4, of 3 CP; sandbox edits cost no CP) · Ai.MatchFlow.WhyNot, CpSpentThisTurn]`
 - **CP-2** A unit can receive at most 3 CP per round (`CpLimit`). Each Slow icon lowers this by 1. *Slowed* lowers it
   by 1 more for one round. `[R 4.1, 4.1.6 · done · CommandPoints.Limit]`
 - **CP-3** Speed Dice are free actions used before any CP, and they don't count towards the limit. A second Speed Die
@@ -394,7 +396,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **SUP-1** Step 1, neutralize and capture. Any unit except Pinned or Retreating Infantry neutralizes an enemy flag it
   stands on. Infantry (not Pinned, Retreating or carried), Emplacements, and vehicles with Capture (even when carrying
   Infantry, or switched to capturing: FAC-9) capture flags. A unit does not need to stay on a flag to keep it. Neutralizing also happens in Damage
-  step 2. The table companion still sets flags by hand. `[R 7.1 · done · Flags.Neutralize, Flags.Capture]`
+  step 2. In a match each change is its own logged step, e.g. "Supply: US Riflemen (U1) captures (4,5)." (the free
+  board sets flags by hand). `[R 7.1 · done · Flags.Neutralize, Flags.PendingChanges, CaptureFlag]`
 - **SUP-2** Income for each player = 1 Manpower + 1 Fuel + 1 Munitions, plus the team's flags. VP income comes only from
   Victory flags. `[R 2.2, 7.1 · done · Game.Income]`
 - **SUP-3** Step 2: each player adds their income to their stockpile. Stockpiles have no cap. The tool allows negative
@@ -402,7 +405,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **SUP-4** Step 3: check the game end (FLOW-5). `[R 7.3 · done · Game.CollectSupply]`
 - **SUP-5** Step 4: purchases. Teams alternate one purchase at a time in turn order; a team that passes buys nothing
   more this round. Teammates buy simultaneously.
-  `[R 7.4 · done (matches with the computer; any order in the table companion) · Ai.MatchFlow, EndPurchases]`
+  `[R 7.4 · done (every match, at the table too; any order on the free board) · Ai.MatchFlow, EndPurchases]`
 - **SUP-6** Units: pay the cost and place the unit on an empty Spawn Area hex. Infantry may also go into an empty own
   transport there, or next to a spawn point (Slow for their first round). Units must be from the player's faction
   and of an unlocked tier. At most 3 of each Tier 1/2 vehicle and 2 of each Tier 3 vehicle in play at a time;

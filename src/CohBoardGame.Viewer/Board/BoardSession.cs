@@ -49,17 +49,19 @@ public sealed partial class BoardSession
 {
     private TeamId _addTeam;
 
-    /// <param name="aiTeams">Teams the computer plays (none: a table companion game).</param>
-    /// <param name="operationsDeck">Against the computer: each round's turns come from the Operations Deck (else 4).</param>
-    public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true)
-        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck)
+    /// <param name="aiTeams">Teams the computer plays (none: two people, at the table or on a free board).</param>
+    /// <param name="operationsDeck">Each round's turns come from the Operations Deck (else 4).</param>
+    /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
+    public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false)
+        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table)
     {
     }
 
     /// <param name="message">Shown first, e.g. how loading a saved game went.</param>
-    /// <param name="aiTeams">Teams the computer plays (none: a table companion game).</param>
-    /// <param name="operationsDeck">For a new match against the computer (a saved one already says).</param>
-    public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true)
+    /// <param name="aiTeams">Teams the computer plays (none: two people, at the table or on a free board).</param>
+    /// <param name="operationsDeck">For a new match (a saved one already says).</param>
+    /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
+    public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false)
     {
         History = history;
         Setup = history.Setup;
@@ -67,7 +69,7 @@ public sealed partial class BoardSession
         _addTeam = Setup.Team1.Team;
         PlaceProfile = Setup.Team1.Faction.Units[0];
         Message = message;
-        StartFlow(aiTeams, operationsDeck);
+        StartFlow(aiTeams, operationsDeck, table);
         Refresh();
     }
 
@@ -201,6 +203,15 @@ public sealed partial class BoardSession
         Refresh();
     }
 
+    /// <summary>
+    /// Why the match does not allow a person's action now (null: it does). At the table the action is checked for the
+    /// team it is for; wiping the board is always allowed (the match starts again).
+    /// </summary>
+    private string? WhyNot(MatchFlow flow, GameAction action) =>
+        action is RestartGame ? null
+        : Humans.Count == 0 ? MatchFlow.IsSandbox(action) ? null : "The computer plays both sides; Sandbox tools change the board by hand."
+        : flow.WhyNot(action, Human ?? MatchFlow.TeamOf(action, Game) ?? flow.Position.Team ?? Team1);
+
     public string SaveFileName() =>
         $"coh-{Setup.Map.Id}-{Setup.Team1.Faction.Name}-vs-{Setup.Team2.Faction.Name}-round{Game.Round}-{DateTime.Now:yyyyMMdd-HHmm}.json"
             .ToLowerInvariant().Replace(' ', '-');
@@ -211,9 +222,7 @@ public sealed partial class BoardSession
     /// </summary>
     private bool Do(GameAction action, bool select = true)
     {
-        if (Flow is { } flow && (Human is { } human ? flow.WhyNot(action, human)
-                : MatchFlow.IsSandbox(action) ? null
-                : "The computer plays both sides; Sandbox tools change the board by hand.") is { } why)
+        if (Flow is { } flow && WhyNot(flow, action) is { } why)
         {
             Message = why;
             Refresh();
@@ -226,6 +235,7 @@ public sealed partial class BoardSession
             Message = outcome.Text;
             if (select && outcome.Unit is { } id && State.TryGetUnit(id, out var unit))
                 Selected = unit;
+            RunMatchSteps();
             return true;
         }
         catch (InvalidOperationException e)
@@ -507,6 +517,8 @@ public sealed partial class BoardSession
     public void Refresh()
     {
         Selected = Selected is { } s && State.TryGetUnit(s.Id, out var current) ? current : null;
+        if (Flow is not null && History.AtEnd)
+            FollowMatch(); // first: a new step may pick the tool, the team and the unit the overlays below are for
         Range = Selected is { } unit ? Movement.RangeOf(State, unit) : null;
         Threat = Range is not null ? Attacks.ThreatRange(State, Range) : new HashSet<HexCoord>();
         SeenByTeam1 = Visibility.SeenByTeam(State, Team1);
@@ -521,8 +533,6 @@ public sealed partial class BoardSession
                 Aiming = null;
                 AimTargets = new HashSet<HexCoord>();
             }
-            if (History.AtEnd)
-                FollowMatch();
         }
     }
 }

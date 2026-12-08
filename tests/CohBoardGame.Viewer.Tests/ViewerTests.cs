@@ -15,9 +15,11 @@ public class ViewerTests : BunitContext
 {
     public ViewerTests() => JSInterop.Mode = JSRuntimeMode.Loose; // localStorage and file saving return nothing
 
+    /// <summary>Starts a free board (sandbox): no turns or phases, everything by hand.</summary>
     private IRenderedComponent<Home> StartGame(string team2 = "Wehrmacht", string team1 = "US")
     {
         var cut = Render<Home>();
+        cut.FindAll("button.choice").First(b => b.TextContent == "Free board (sandbox)").Click();
         cut.FindAll(".teams > div")[0].QuerySelectorAll("button.choice").First(b => b.TextContent == team1).Click();
         cut.FindAll(".teams > div")[1].QuerySelectorAll("button.choice").First(b => b.TextContent == team2).Click();
         cut.Find("button.start").Click();

@@ -15,24 +15,41 @@ public readonly record struct Gun(UnitId Unit, DamageType? Only);
 public sealed record ShotForecast(Unit Target, double ExpectedDamage, double KillChance);
 
 /// <summary>
-/// Playing against the computer: the <see cref="MatchFlow"/> runs the rulebook's turn structure, the AI plays its team's
-/// steps, and the person's actions are checked against whose step it is (moves only in their turn, within 3 CP;
-/// purchases only on their pick). The person places their Damage Phase targets on the board, machine guns first.
+/// The match: the <see cref="MatchFlow"/> runs the rulebook's round (two people at the table, a person against the
+/// computer, or the computer against itself; not on a free board). The AI plays its teams' steps; people's actions are
+/// checked against whose step it is (moves only in their team's turn, within 3 CP; purchases only on their pick). People
+/// place their Damage Phase targets on the board, machine guns first. At the table both teams are people, and the steps
+/// the match runs itself (rolling for turn order, a turn beginning, the Supply Phase, the end of a round) happen at once.
 /// </summary>
 public sealed partial class BoardSession
 {
     private MatchPosition? _lastPosition;
 
-    /// <summary>Runs the match when the computer plays a team; null in a table companion game.</summary>
+    /// <summary>Runs the match (at the table both teams are people); null on a free board, where the table is copied by hand.</summary>
     public MatchFlow? Flow { get; private set; }
 
-    /// <summary>The team the person plays against the computer (null when watching two AIs, or with no AI).</summary>
+    /// <summary>The team the person plays against the computer (null at the table, where both teams are people, and when watching two AIs).</summary>
     public TeamId? Human { get; private set; }
 
-    /// <summary>The teams the computer plays.</summary>
+    /// <summary>The teams the computer plays (none at the table).</summary>
     public IReadOnlyList<TeamId> AiTeams { get; private set; } = [];
 
-    public bool VersusAi => Flow is not null;
+    /// <summary>The teams people play: both at the table, one against the computer, none when watching.</summary>
+    public IReadOnlyList<TeamId> Humans { get; private set; } = [];
+
+    public bool IsHuman(TeamId team) => !AiTeams.Contains(team);
+
+    /// <summary>Whether the computer plays a team (against the computer, or watching it play itself).</summary>
+    public bool VersusAi => AiTeams.Count > 0;
+
+    /// <summary>Two people at the table, playing the match: both teams are people, taking turns on this device.</summary>
+    public bool AtTable => Flow is not null && AiTeams.Count == 0;
+
+    /// <summary>
+    /// The team whose decision the match waits for, when people play it (null: the computer's step, a step the match
+    /// runs itself, or the Damage Phase, where every team of people places its damage).
+    /// </summary>
+    public TeamId? Acting => Position is { Team: { } team } p && IsHuman(team) && IsDecision(p) && p.Step != MatchStep.Damage ? team : null;
 
     /// <summary>Units the computer's last steps moved, hurt or bought (highlighted on the board).</summary>
     public IReadOnlySet<UnitId> Recent { get; private set; } = new HashSet<UnitId>();
@@ -57,7 +74,7 @@ public sealed partial class BoardSession
     private void AddNews(IEnumerable<LoggedAction> logged)
     {
         _news.AddRange(logged
-            .Where(l => (l.Action is not (EndTurn or EndRetreats or EndPurchases) || IsLastTurn(l.Action)) && !(l.Action is BeginTurn begin && begin.Team == Human))
+            .Where(l => (l.Action is not (EndTurn or EndRetreats or EndPurchases) || IsLastTurn(l.Action)) && !(l.Action is BeginTurn begin && IsHuman(begin.Team)))
             .Select(l => l.Text));
         if (_news.Count > NewsKept)
             _news.RemoveRange(0, _news.Count - NewsKept);
@@ -67,19 +84,36 @@ public sealed partial class BoardSession
     private bool IsLastTurn(GameAction action) =>
         action is EndTurn end && Game.Operation is { Turns: { } turns } op && end.Turn >= turns && end.Team != op.Team;
 
-    private void StartFlow(IReadOnlyCollection<TeamId>? aiTeams, bool operationsDeck)
+    private void StartFlow(IReadOnlyCollection<TeamId>? aiTeams, bool operationsDeck, bool table)
     {
-        if (aiTeams is not { Count: > 0 })
+        AiTeams = Setup.Teams.Select(t => t.Team).Where(t => aiTeams?.Contains(t) == true).ToList();
+        Humans = Setup.Teams.Select(t => t.Team).Where(IsHuman).ToList();
+        if (AiTeams.Count == 0 && !table)
             return;
-        AiTeams = Setup.Teams.Select(t => t.Team).Where(aiTeams.Contains).ToList();
         Flow = new MatchFlow(History, AiTeams.ToDictionary(t => t, t => (IGameAi)new HeuristicAi(AiWeights.ForFaction(Setup[t].Faction.Name), Random.Shared.Next())))
         {
             OperationsDeck = operationsDeck,
         };
-        Human = Setup.Teams.Select(t => (TeamId?)t.Team).FirstOrDefault(t => !AiTeams.Contains(t!.Value));
+        Human = Humans.Count == 1 && AiTeams.Count == 1 ? Humans[0] : null;
         if (Human is { } me)
             _addTeam = me;
         PlaceProfile = Setup[_addTeam].Faction.Units[0];
+        RunMatchSteps();
+    }
+
+    /// <summary>
+    /// At the table, the steps the match runs itself (rolling for turn order, a turn beginning, the Supply Phase, the end
+    /// of a round) happen at once, so the board always waits for a person. Their lines go to <see cref="News"/>.
+    /// </summary>
+    private void RunMatchSteps()
+    {
+        if (!AtTable || Flow is not { } flow)
+            return;
+        var count = History.Log.Count;
+        for (var i = 0; i < 200 && History.AtEnd && Unloading is null && flow.CanAdvance && flow.Advance(); i++)
+        {
+        }
+        AddNews(History.Log.Skip(count));
     }
 
     /// <summary>The game record to save: the log, and which teams the computer plays.</summary>
@@ -87,17 +121,20 @@ public sealed partial class BoardSession
 
     public MatchPosition? Position => Flow?.Position;
 
-    /// <summary>Whether the person may give orders to this unit (against the computer: only to their own).</summary>
-    public bool CanCommand(Unit unit) => Flow is null || unit.Team == Human;
+    /// <summary>Whether people give orders to this unit (not to the computer's).</summary>
+    public bool CanCommand(Unit unit) => IsHuman(unit.Team);
 
-    /// <summary>Whether the match is at this step and it is the person's to play.</summary>
-    public bool IsHumanStep(MatchStep step) => Flow?.Position is { } p && p.Step == step && Human is { } me && (p.Team == me || step == MatchStep.Damage);
+    /// <summary>Whether the match is at this step and people play it (the Damage Phase: whenever a team is played by people).</summary>
+    public bool IsHumanStep(MatchStep step) => Position is { } p && p.Step == step && (step == MatchStep.Damage ? Humans.Count > 0 : p.Team is { } t && IsHuman(t));
 
-    /// <summary>CP the person has left in their current Maneuver turn.</summary>
-    public int CpLeftThisTurn => Flow is { } flow && Human is { } me ? ManeuverPlanner.CpPerTurn - flow.CpSpentThisTurn(me) : 0;
+    /// <summary>Whether it is this team's purchase pick (or its starting units in Setup) and people play it.</summary>
+    public bool CanBuyNow(TeamId team) => Position is { Step: MatchStep.Purchases or MatchStep.Setup } p && p.Team == team && IsHuman(team);
+
+    /// <summary>CP left in the current Maneuver turn of the team whose turn it is (0 outside Maneuver turns).</summary>
+    public int CpLeftThisTurn => Flow is { } flow && flow.Position is { Step: MatchStep.Maneuver, Team: { } t } ? ManeuverPlanner.CpPerTurn - flow.CpSpentThisTurn(t) : 0;
 
     /// <summary>Whether the computer has something to do now (and the board shows the latest position).</summary>
-    public bool AiCanAdvance => Flow is { } flow && History.AtEnd && Unloading is null && flow.CanAdvance;
+    public bool AiCanAdvance => VersusAi && Flow is { } flow && History.AtEnd && Unloading is null && flow.CanAdvance;
 
     /// <summary>
     /// Whether the next step is a decision (an AI playing its part) rather than bookkeeping between steps (rolling for
@@ -141,15 +178,15 @@ public sealed partial class BoardSession
         return changed;
     }
 
-    /// <summary>The Operations card the person drew and has to pick an option of (null when it is not their pick).</summary>
+    /// <summary>The Operations card people drew and have to pick an option of (null when it is not their pick).</summary>
     public OperationCard? OperationToPick =>
         IsHumanStep(MatchStep.Operation) && Position is { Begun: true } && Game.Operation is { Side: null } op ? op.Card : null;
 
-    /// <summary>The person picks the top (2–4 turns) or bottom (3–5 turns) option of their Operations card.</summary>
+    /// <summary>The team that drew the Operations card picks its top (2–4 turns) or bottom (3–5 turns) option.</summary>
     public void PickOperation(OperationSide side)
     {
-        if (Human is { } me)
-            Do(new PickOperation(me, side), select: false);
+        if (Acting is { } team && Do(new PickOperation(team, side), select: false))
+            RunMatchSteps();
     }
 
     /// <summary>
@@ -162,17 +199,24 @@ public sealed partial class BoardSession
             return null;
         var (min, max) = Operations.Range(side);
         var picker = op.Team == Human ? "You" : TeamName(op.Team);
-        var known = Human is null || op.Team == Human ? $": {op.Card.Turns(side)} turns" : "";
+        // At the table both teams see this screen: the team that did not pick knows only the side.
+        var known = Humans.Count == 0 || op.Team == Human ? $": {op.Card.Turns(side)} turns" : "";
         return $"{picker} picked the {(side == OperationSide.Top ? "short" : "long")} Operation ({min}–{max} turns){known}.";
     }
 
-    /// <summary>The number of turns this round as the person knows it in turn <paramref name="turn"/>: "3", or "3–4".</summary>
-    public string TurnsText(int turn) => Operations.KnownText(Game, Human ?? Game.FirstThisRound, Human is null ? 0 : turn);
+    /// <summary>
+    /// The number of turns this round as the person knows it in turn <paramref name="turn"/>: "3", or "3–4". At the
+    /// table, what the team that did not pick knows (both see the screen); watching, the exact number.
+    /// </summary>
+    public string TurnsText(int turn) =>
+        Human is { } me ? Operations.KnownText(Game, me, turn)
+        : AtTable ? Operations.KnownText(Game, Game.Other(Game.FirstThisRound), turn)
+        : Operations.KnownText(Game, Game.FirstThisRound);
 
-    /// <summary>The person ends their Maneuver turn, final retreat step or purchases, whichever is theirs now.</summary>
+    /// <summary>The acting team ends its Maneuver turn, final retreat step or purchases, whichever is theirs now.</summary>
     public void EndHumanStep()
     {
-        if (Flow is not { } flow || Human is not { } me || flow.Position.Team != me)
+        if (Flow is not { } flow || Acting is not { } team || !History.AtEnd)
             return;
         var p = flow.Position;
         PersonActed();
@@ -180,13 +224,57 @@ public sealed partial class BoardSession
         {
             switch (p.Step)
             {
-                case MatchStep.Maneuver: flow.CloseTurn(me); break;
-                case MatchStep.FinalRetreats: flow.CloseRetreats(me); break;
-                case MatchStep.Purchases: flow.ClosePurchases(me); break;
+                case MatchStep.Maneuver: flow.CloseTurn(team); break;
+                case MatchStep.FinalRetreats: flow.CloseRetreats(team); break;
+                case MatchStep.Purchases: flow.ClosePurchases(team); break;
+                default: return;
             }
             Selected = null;
             Message = History.Log[^1].Text;
+            RunMatchSteps();
         });
+    }
+
+    /// <summary>The last thing people did that Undo takes back (null: nothing).</summary>
+    public LoggedAction? Undoable => History.AtEnd && Unloading is null ? Flow?.Undoable : null;
+
+    /// <summary>Takes back the last thing people did (a move, a purchase, ending a step), for good.</summary>
+    public void Undo()
+    {
+        if (Flow is not { } flow || Undoable is not { } last)
+            return;
+        Try(() =>
+        {
+            flow.Undo();
+            PersonActed();
+            Plan.Clear();
+            Aiming = null;
+            _lastPosition = null;
+            Message = $"Undone: {last.Text}";
+        });
+    }
+
+    /// <summary>Whether the team has finished its purchases this round.</summary>
+    public bool DoneBuying(TeamId team)
+    {
+        for (var i = History.Position - 1; i >= 0 && History.Log[i].Action is not (ResolveDamage or FinishRound or Model.Log.EndRound or StartMatch); i--)
+        {
+            if (History.Log[i].Action is EndPurchases end && end.Team == team)
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>This round's Supply Phase so far, one line per step (flags, income, VP), as logged.</summary>
+    public IReadOnlyList<string> SupplyLines()
+    {
+        var lines = new List<string>();
+        for (var i = History.Position - 1; i >= 0 && History.Log[i].Action is not (FinishRound or Model.Log.EndRound or ResolveDamage or StartMatch); i--)
+        {
+            if (History.Log[i].Action is CaptureFlag or CollectIncome or CheckVictory or CollectSupply)
+                lines.Insert(0, History.Log[i].Text);
+        }
+        return lines;
     }
 
     /// <summary>The selected Infantry retreats (free): the person taps where, among the hexes towards a Retreat Point.</summary>
@@ -221,6 +309,7 @@ public sealed partial class BoardSession
         {
             flow.CannotRetreat(unit);
             Unloading = null;
+            RunMatchSteps();
             Refresh();
         }
     }
@@ -228,25 +317,28 @@ public sealed partial class BoardSession
     /// <summary>When the match moves on to one of the person's steps, get the board ready for it.</summary>
     private void FollowMatch()
     {
-        if (Flow is null || Human is not { } me)
+        if (Flow is null)
             return;
         var position = Flow.Position;
         if (position == _lastPosition)
             return;
         _lastPosition = position;
-        if (position.Team != me && position.Step != MatchStep.Damage)
+        if (position.Step == MatchStep.Damage ? Humans.Count == 0 : position.Team is not { } me || !IsHuman(me))
             return;
+        var team = position.Team ?? Humans[0];
         switch (position.Step)
         {
             case MatchStep.Setup:
                 Tool = Tool.Add;
                 BuyMode = true;
-                _addTeam = me;
-                if (!Purchasing.IsFreeStartingUnit(Game, me, PlaceProfile))
-                    PlaceProfile = Setup[me].Faction.Units.FirstOrDefault(p => Purchasing.IsFreeStartingUnit(Game, me, p)) ?? PlaceProfile;
+                AddTeam = team;
+                if (!Purchasing.IsFreeStartingUnit(Game, team, PlaceProfile))
+                    PlaceProfile = Setup[team].Faction.Units.FirstOrDefault(p => Purchasing.IsFreeStartingUnit(Game, team, p)) ?? PlaceProfile;
                 break;
             case MatchStep.Maneuver or MatchStep.FinalRetreats:
                 Tool = Tool.Select;
+                if (Selected is { } other && other.Team != team)
+                    Selected = null; // the other team's unit, selected in its turn
                 break;
             case MatchStep.Damage:
                 Tool = Tool.Select;
@@ -264,7 +356,7 @@ public sealed partial class BoardSession
                 break;
             case MatchStep.Purchases:
                 BuyMode = true;
-                _addTeam = me;
+                AddTeam = team;
                 break;
         }
     }
@@ -286,17 +378,17 @@ public sealed partial class BoardSession
     /// <summary>Units pinned by the machine-gun fire committed this phase (none before step 1 is done).</summary>
     public IReadOnlySet<UnitId> Pinned => Flow?.CommittedMachineGuns is { } fire ? DamagePhase.Pins(State, fire) : new HashSet<UnitId>();
 
-    private IReadOnlySet<HexCoord> SeenByHuman => Human == Team1 ? SeenByTeam1 : SeenByTeam2;
+    private IReadOnlySet<HexCoord> SeenBy(TeamId team) => team == Team1 ? SeenByTeam1 : SeenByTeam2;
 
-    /// <summary>The person's guns that place damage in the current step: set-up machine guns first, then the rest (not pinned).</summary>
+    /// <summary>People's guns that place damage in the current step: set-up machine guns first, then the rest (not pinned).</summary>
     public IReadOnlyList<Gun> Guns()
     {
-        if (!IsHumanStep(MatchStep.Damage) || Human is not { } me)
+        if (!IsHumanStep(MatchStep.Damage))
             return [];
         var machineGunStep = MachineGunStep;
         var pinned = Pinned;
         var guns = new List<Gun>();
-        foreach (var unit in State.Units.Where(u => u.Team == me && Combat.CanAttack(u)).OrderBy(u => u.Id.Value))
+        foreach (var unit in State.Units.Where(u => IsHuman(u.Team) && Combat.CanAttack(u)).OrderBy(u => u.Team.Value).ThenBy(u => u.Id.Value))
         {
             if (DamagePhase.IsPinningMachineGun(unit) != machineGunStep || pinned.Contains(unit.Id))
                 continue;
@@ -328,7 +420,7 @@ public sealed partial class BoardSession
         var targets = new HashSet<HexCoord>();
         if (!State.TryGetUnit(gun.Unit, out var unit))
             return targets;
-        var seen = SeenByHuman;
+        var seen = SeenBy(unit.Team);
         foreach (var enemy in State.Units.Where(u => u.Team != unit.Team && u.Hex is not null))
         {
             if (Combat.DiceAgainst(State, unit, enemy, seen, gun.Only).Count > 0)
@@ -377,7 +469,7 @@ public sealed partial class BoardSession
     private void DamageClick(HexCoord hex)
     {
         var guns = Guns();
-        var own = UnitsAt(hex).FirstOrDefault(u => u.Team == Human && guns.Any(g => g.Unit == u.Id));
+        var own = UnitsAt(hex).FirstOrDefault(u => IsHuman(u.Team) && guns.Any(g => g.Unit == u.Id));
         if (own is not null && (Aiming is not { } current || !AimTargets.Contains(hex) || current.Unit == own.Id))
         {
             // Tapping a unit again moves on to its next damage type.
@@ -391,7 +483,7 @@ public sealed partial class BoardSession
             Message = "Tap one of your units that can fire, then its target.";
             return;
         }
-        var seen = SeenByHuman;
+        var seen = SeenBy(shooter.Team);
         var target = State.UnitsOn(hex).FirstOrDefault(u => u.Team != shooter.Team && Combat.DiceAgainst(State, shooter, u, seen, gun.Only).Count > 0);
         Assignment? shot = target is not null ? new Assignment(shooter.Id, target.Id, gun.Only)
             : Combat.HasSplash(shooter) && Combat.SplashDiceAt(State, shooter, hex, seen).Count > 0 ? new Assignment(shooter.Id, Hex: hex)
@@ -432,7 +524,6 @@ public sealed partial class BoardSession
     /// <summary>What the planned shots are expected to do to each targeted unit (direct dice only).</summary>
     public IReadOnlyList<ShotForecast> Forecast()
     {
-        var seen = SeenByHuman;
         var result = new List<ShotForecast>();
         foreach (var group in Plan.Values.Where(a => a.Target is not null).GroupBy(a => a.Target!.Value))
         {
@@ -440,7 +531,7 @@ public sealed partial class BoardSession
                 continue;
             var hits = group
                 .Where(a => State.TryGetUnit(a.Attacker, out _))
-                .Select(a => new Hit(State[a.Attacker], Combat.DiceAgainst(State, State[a.Attacker], target, seen, a.Only)))
+                .Select(a => new Hit(State[a.Attacker], Combat.DiceAgainst(State, State[a.Attacker], target, SeenBy(State[a.Attacker].Team), a.Only)))
                 .ToList();
             var odds = Combat.Odds(Combat.PoolAgainst(State, target, hits));
             var expected = 0.0;
@@ -454,20 +545,23 @@ public sealed partial class BoardSession
     /// <summary>Fills in the targets the AI would pick for the person's guns (they can still change them).</summary>
     public void SuggestTargets()
     {
-        if (Human is not { } me || !IsHumanStep(MatchStep.Damage))
+        if (!IsHumanStep(MatchStep.Damage))
             return;
         var guns = Guns().ToHashSet();
         var machineGunStep = MachineGunStep;
         var pinned = Pinned;
-        var plan = Targeting.Plan(State, me, AiWeights.ForFaction(Setup[me].Faction.Name), SeenByHuman,
-            attackers: u => DamagePhase.IsPinningMachineGun(u) == machineGunStep && !pinned.Contains(u.Id),
-            machineGunsPin: machineGunStep, attackDefenses: true);
         Plan.Clear();
-        foreach (var shot in plan.Assignments)
+        foreach (var team in Humans)
         {
-            var gun = new Gun(shot.Attacker, shot.Only);
-            if (guns.Contains(gun))
-                Plan[gun] = shot;
+            var plan = Targeting.Plan(State, team, AiWeights.ForFaction(Setup[team].Faction.Name), SeenBy(team),
+                attackers: u => DamagePhase.IsPinningMachineGun(u) == machineGunStep && !pinned.Contains(u.Id),
+                machineGunsPin: machineGunStep, attackDefenses: true);
+            foreach (var shot in plan.Assignments)
+            {
+                var gun = new Gun(shot.Attacker, shot.Only);
+                if (guns.Contains(gun))
+                    Plan[gun] = shot;
+            }
         }
         Aiming = null;
         AimTargets = new HashSet<HexCoord>();
@@ -503,6 +597,7 @@ public sealed partial class BoardSession
                 Message = History.Log[^1].Text;
                 AddNews([History.Log[^1]]);
                 Recent = Changed(before, []);
+                RunMatchSteps();
             }
             Aiming = null;
             AimTargets = new HashSet<HexCoord>();

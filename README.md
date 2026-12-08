@@ -27,9 +27,16 @@ leave it out of a public site if you prefer.
 
 Pick the map, each team's faction and who plays them:
 
-- **Two people at the table**: a table companion. Copy the table onto the board while you play. It is a
-  semi-sandbox: normal actions follow the rules, but you can also set up situations the rules model can't produce yet
-  (e.g. commander abilities).
+- **Two people at the table**: both teams take turns on one device, and the board runs the rulebook's round
+  (`MatchFlow` with no AI). A banner (sticky on phones) shows the round, the phase (Setup, Maneuver, Damage,
+  Supply), whose turn it is with its 3 CP as pips, and the step's button: **End turn**, **Done retreating**, **Done
+  buying**, plus **↶ Undo** for the last thing a person did. Moves outside a team's turn or over its 3 CP are refused
+  with the reason. Both teams assign their damage (machine guns first), then **Roll the dice**. The Supply Phase runs
+  by itself, one logged line per step (flags captured, each team's income, the VP check), then the teams buy one
+  pick at a time. *Sandbox tools* brings back the hand tools.
+- **Free board (sandbox)**: no turns or phases. Copy the table onto the board while you play; normal actions follow
+  the rules, but you can also set up situations the rules model can't produce yet (e.g. commander abilities), and
+  **End round** collects income by hand.
 - **Me against the computer**: you play one team, the AI the other (US, Wehrmacht, Soviet or British). The match
   runs the rulebook's round (`MatchFlow`): turn order, your free starting Infantry, four Maneuver turns each with
   3 CP per turn (the card shows what is left; **End turn**), final retreats (**Retreat…** on your Infantry, **Done
