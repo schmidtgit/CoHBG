@@ -293,18 +293,38 @@ public sealed partial class BoardSession
             Do(new ResolveAssault(unit.Id));
     }
 
-    /// <summary>The selected assaulter failed: the player taps where it retreats to.</summary>
+    /// <summary>The selected assaulter failed: the player taps where it retreats to (one hex back).</summary>
     public void RetreatFromAssault()
     {
         if (Selected is not { } unit)
             return;
         Try(() =>
         {
-            var hexes = Retreat.Destinations(State, unit);
+            var hexes = Retreat.AfterFailedAssault(State, unit);
             if (hexes.Count == 0)
                 throw new InvalidOperationException($"There is no room for the {unit.Profile.Name} to retreat.");
             Unloading = new PendingPick(unit, hexes, hex => Do(new ResolveAssault(unit.Id, hex)));
-            Message = $"The assault failed: tap where the {unit.Profile.Name} retreats to (towards a Retreat Point).";
+            Message = $"The assault failed: tap where the {unit.Profile.Name} retreats to (one hex back, towards a Retreat Point).";
+        });
+    }
+
+    // ------------------------------------------------------------------ buildings
+
+    /// <summary>
+    /// Sandbox: the building on <paramref name="hex"/> is destroyed (building damage is not modelled yet). The unit standing
+    /// in it retreats one hex out of the building: the player taps where.
+    /// </summary>
+    public void DestroyBuilding(HexCoord hex)
+    {
+        Try(() =>
+        {
+            if (State.HolderAt(hex) is not { } unit || Retreat.OutOfBuilding(State, unit) is not { Count: > 0 } hexes)
+            {
+                Do(new DestroyBuilding(hex));
+                return;
+            }
+            Unloading = new PendingPick(unit, hexes, to => Do(new DestroyBuilding(hex, to)));
+            Message = $"The building falls: tap where the {unit.Profile.Name} inside retreats to (one hex, out of the building).";
         });
     }
 

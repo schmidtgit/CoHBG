@@ -249,7 +249,7 @@ public static class Evaluator
         bool Fires(Unit u) => !DamagePhase.IsPinningMachineGun(u) && !pinned.Contains(u.Id);
         double EnemyStays(Unit u) =>
             (CanStillMove(u, turn.EnemyTurnsLeft) ? 1 - w.Evasion * turn.EnemyMoreChance : 1)
-            * (u.Type == UnitType.Infantry && u.Hex is not null && !u.Has(UnitStatus.Assaulting) ? 1 - w.RetreatEvasion : 1);
+            * (Retreat.CanRetreat(u) ? 1 - w.RetreatEvasion : 1);
         double WeStay(Unit u) => CanStillMove(u, turn.OurTurnsLeft) ? 1 - w.OwnEvasion * turn.OurMoreChance : 1;
         var mine = Targeting.Plan(state, me, w, seenMe, Fires, stays: EnemyStays);
         var theirs = Targeting.Plan(state, opp, w, seenOpp, Fires, stays: WeStay);

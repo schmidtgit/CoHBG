@@ -60,7 +60,8 @@ public static class Movement
 
     /// <summary>
     /// Resolves an Assault (rulebook 6.0, Damage Phase step 5). Won: the assaulter holds the hex (a heavy vehicle now
-    /// crushes defenses there). Failed: it retreats to <paramref name="retreatTo"/>, one of <see cref="Retreat.Destinations"/>.
+    /// crushes defenses there). Failed: it retreats one hex, to <paramref name="retreatTo"/>, one of
+    /// <see cref="Retreat.AfterFailedAssault"/>, and is Retreating for the rest of the round (ASL-5).
     /// </summary>
     public static Unit ResolveAssault(GameState state, UnitId id, HexCoord? retreatTo = null)
     {
@@ -68,18 +69,15 @@ public static class Movement
         if (!unit.Has(UnitStatus.Assaulting) || unit.Hex is not { } hex)
             throw new InvalidOperationException($"{id} is not assaulting.");
 
-        Unit resolved;
-        if (AssaultWon(state, unit))
+        if (!AssaultWon(state, unit))
         {
-            state.UpdateHex(hex, h => Defenses.AfterEntry(h, unit.Type));
-            resolved = unit.With(UnitStatus.Assaulting, false);
+            if (retreatTo is not { } to || !Retreat.AfterFailedAssault(state, unit).Contains(to))
+                throw new InvalidOperationException($"The assault failed: choose where the {unit.Profile.Name} retreats to (one hex back).");
+            return Retreat.MoveTo(state, unit, to);
         }
-        else
-        {
-            if (retreatTo is not { } to || !Retreat.Destinations(state, unit).Contains(to))
-                throw new InvalidOperationException($"The assault failed: choose where the {unit.Profile.Name} retreats to.");
-            resolved = unit.With(UnitStatus.Assaulting, false).With(UnitStatus.Retreating, true) with { Hex = to };
-        }
+
+        state.UpdateHex(hex, h => Defenses.AfterEntry(h, unit.Type));
+        var resolved = unit.With(UnitStatus.Assaulting, false);
         state.Put(resolved);
         return resolved;
     }
