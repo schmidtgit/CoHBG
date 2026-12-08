@@ -43,16 +43,17 @@ public class VersusComputerTests : BunitContext
     }
 
     [Fact]
-    public void The_computer_only_plays_factions_it_knows()
+    public void The_computer_plays_every_faction_including_okw_and_dak()
     {
         var cut = Render<Home>();
         cut.FindAll(".teams > div")[1].QuerySelectorAll("button.choice").First(b => b.TextContent == "OKW").Click();
-        Button(cut, "Me against the computer");
+        Button(cut, "Watch the computer play itself");
+        cut.FindAll(".teams > div")[0].QuerySelectorAll("button.choice").First(b => b.TextContent == "DAK").Click();
 
-        var team2 = cut.FindAll(".teams > div")[1];
-        Assert.True(team2.QuerySelectorAll("button.choice").First(b => b.TextContent == "OKW").HasAttribute("disabled"));
-        Assert.Contains("on", team2.QuerySelectorAll("button.choice").First(b => b.TextContent == "Wehrmacht").ClassName); // switched away from OKW
-        Assert.False(cut.FindAll(".teams > div")[0].QuerySelectorAll("button.choice").First(b => b.TextContent == "OKW").HasAttribute("disabled"));
+        foreach (var team in cut.FindAll(".teams > div"))
+            Assert.All(team.QuerySelectorAll("button.choice"), b => Assert.False(b.HasAttribute("disabled"), $"{b.TextContent} is disabled"));
+        Assert.Contains("on", cut.FindAll(".teams > div")[0].QuerySelectorAll("button.choice").First(b => b.TextContent == "DAK").ClassName);
+        Assert.Contains("on", cut.FindAll(".teams > div")[1].QuerySelectorAll("button.choice").First(b => b.TextContent == "OKW").ClassName);
     }
 
     [Fact]

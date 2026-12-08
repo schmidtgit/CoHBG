@@ -363,6 +363,57 @@ public sealed record AiWeights
     /// <summary>Each unit of the same kind already owned makes another one less attractive by this factor.</summary>
     public double Variety { get; init; } = 0.85;
 
+    // --------------------------------------------------------------- OKW Tier Buildings, spawn discounts (OKW, DAK)
+
+    /// <summary>
+    /// OKW Tier Buildings are a supply truck converted into an emplacement on its hex: how much the site counts (the
+    /// emplacement's own guns, a flag it holds, the risk of losing it, how far forward its units spawn) next to the
+    /// desire for the tier itself.
+    /// </summary>
+    public double TierSite { get; init; } = 1;
+
+    /// <summary>
+    /// Value of a forward spawn point (an OKW Tier Building) per step it saves the units of its tier on their way to the
+    /// flags we want, after their Slowed first round (counted up to 4 steps).
+    /// </summary>
+    public double TierForward { get; init; } = 0.6;
+
+    /// <summary>
+    /// Desire to rebuild a destroyed OKW Tier Building. Its tier stays unlocked, so the site counts on top of this: a
+    /// rebuild needs a good one.
+    /// </summary>
+    public double TierRebuild { get; init; } = 1.5;
+
+    /// <summary>
+    /// A supply truck bought to become a Tier Building: this share of the building's desire (truck included in its cost)
+    /// is added to the truck, less what converting a truck already on the map would score.
+    /// </summary>
+    public double TierTruck { get; init; } = 0.8;
+
+    /// <summary>
+    /// Maneuver: pull of the best-placed supply truck towards a better site for the Tier Building the team can pay for at
+    /// the coming Supply Phase (per point of site value).
+    /// </summary>
+    public double TierSitePull { get; init; } = 0.5;
+
+    /// <summary>Cost of converting a truck that carries a passenger (it is forced out and retreats), against an empty one.</summary>
+    public double TierUnload { get; init; } = 1;
+
+    /// <summary>Site penalty for a Tier Building on one of our Spawn Area hexes: new units cannot appear there any more.</summary>
+    public double TierSpawnBlock { get; init; } = 1;
+
+    /// <summary>
+    /// A truck is not converted yet when it could drive to a site this much better (in site value) next round and the
+    /// building's units cannot be bought this round anyway (it is converted at the next Supply Phase instead).
+    /// </summary>
+    public double TierPatience { get; init; } = 1;
+
+    /// <summary>
+    /// Purchases: value of each resource point a transport's spawn discount saves (SdKfz 250: Infantry spawned into it
+    /// cost less), added to the transport when Infantry can follow it this round, and to the spawn hex inside it.
+    /// </summary>
+    public double SpawnDiscount { get; init; } = 1;
+
     public static AiWeights Default { get; } = new();
 
     /// <summary>The file name trained weights for a faction are saved under, e.g. "wehrmacht.json".</summary>

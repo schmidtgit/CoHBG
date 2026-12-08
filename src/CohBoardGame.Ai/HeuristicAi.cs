@@ -49,12 +49,12 @@ public sealed class HeuristicAi : IGameAi
     private readonly PurchasePlanner _purchases;
     private EvalContext? _context;
 
-    /// <summary>
-    /// The factions the AI is built and trained for. OKW (Tier Buildings from converted supply trucks) and DAK are not
-    /// among them yet.
-    /// </summary>
+    /// <summary>The factions the AI is built and trained for: all six.</summary>
     public static IReadOnlyList<Faction> Factions { get; } =
-        [Model.Content.Factions.Us, Model.Content.Factions.Wehrmacht, Model.Content.Factions.Soviet, Model.Content.Factions.British];
+    [
+        Model.Content.Factions.Us, Model.Content.Factions.Wehrmacht, Model.Content.Factions.Soviet, Model.Content.Factions.British,
+        Model.Content.Factions.Okw, Model.Content.Factions.Dak,
+    ];
 
     public static bool Plays(Faction faction) => Factions.Contains(faction);
 

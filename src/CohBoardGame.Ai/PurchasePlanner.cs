@@ -1,3 +1,5 @@
+using CohBoardGame.Model.Content;
+
 namespace CohBoardGame.Ai;
 
 /// <summary>
@@ -11,9 +13,14 @@ namespace CohBoardGame.Ai;
 /// (in range now, after its move, only if both move, further; less if we already bring plenty against them), health,
 /// defense or camouflage where the enemy can hit it (enemies that must move first count less), speed when it is far
 /// from the action, splash against clustered enemies.</item>
-/// <item>The next Tier Building: when its units would be better buys than what is unlocked now.</item>
-/// <item>Emplacements (British): built next to a wrench unit, on the hex that covers the most enemy value, best on a
-/// flag (it captures it), away from enemy fire.</item>
+/// <item>The next Tier Building: when its units would be better buys than what is unlocked now. OKW converts a supply
+/// truck into it: the truck whose hex makes the best site (<see cref="TierBuildings.SiteValue"/>), preferably an empty
+/// one; a destroyed one is rebuilt when a good site makes up for its unlocked tier; with no truck to convert, a new
+/// truck counts what the building would.</item>
+/// <item>Emplacements (British, OKW Flak Guns): built next to a wrench unit, on the hex that covers the most enemy value,
+/// best on a flag (it captures it), away from enemy fire.</item>
+/// <item>Prices are those of the spawn hex: Infantry spawned into a discounting transport (SdKfz 250) cost less, so the
+/// transport counts the saving when Infantry can follow it this round, and is bought first.</item>
 /// </list>
 /// Order follows the strategy guide: inconspicuous purchases first (upgrades, tiers), units last so their type and
 /// spawn hex react to the enemy's; a transport before the Infantry that can ride in it. Machine guns are valued for
@@ -54,19 +61,26 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         var faction = game.Setup[team].Faction;
         var profile = faction.Units.First(p => p.Name == unit.Unit);
         if (profile.Type == UnitType.Infantry && !board.HasEmptyTransportInSpawn
-            && worth.FirstOrDefault(o => o.Action is BuyUnit t && faction.Units.First(p => p.Name == t.Unit).BaseStats.Has(UnitTraits.Transport)) is { Action: { } transport }
-            && StillAffordable(board, faction.Units.First(p => p.Name == ((BuyUnit)transport).Unit).Cost, unit))
+            && worth.FirstOrDefault(o => o.Action is BuyUnit t && faction.Units.First(p => p.Name == t.Unit).BaseStats.Has(UnitTraits.Transport)) is { Action: BuyUnit transport }
+            && faction.Units.First(p => p.Name == transport.Unit) is var carrier
+            && StillAffordable(board, carrier.Cost, unit, carrier.PassengerSpawnDiscount))
         {
             return transport;
         }
         return unit;
     }
 
-    /// <summary>Whether the unit is still affordable after first paying <paramref name="cost"/>.</summary>
-    private static bool StillAffordable(BoardRead board, ResourceAmounts cost, BuyUnit unit)
+    /// <summary>
+    /// Whether the unit is still affordable after first paying <paramref name="cost"/> (for a transport whose passengers
+    /// spawn cheaper, Infantry pay <paramref name="discount"/> less).
+    /// </summary>
+    private static bool StillAffordable(BoardRead board, ResourceAmounts cost, BuyUnit unit, ResourceAmounts discount = default)
     {
         var faction = board.Game.Setup[board.Team].Faction;
-        var price = Purchasing.PriceOf(board.Game, board.Team, faction.Units.First(p => p.Name == unit.Unit), unit.Hex);
+        var profile = faction.Units.First(p => p.Name == unit.Unit);
+        var price = Purchasing.PriceOf(board.Game, board.Team, profile, unit.Hex);
+        if (profile.Type == UnitType.Infantry && price != default)
+            price -= discount;
         return Affordable(board.Game.EconomyOf(board.Team).Stockpile - cost, price);
     }
 
@@ -87,14 +101,17 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         foreach (var profile in faction.Units)
         {
             if (!Purchasing.IsUnlocked(game, team, profile) || !Purchasing.WithinLimits(game, team, profile)
-                || (profile.Type == UnitType.Emplacement && (freeOnly || profile.RequiredBuilder != UnitTraits.None)))
+                || (profile.Type == UnitType.Emplacement && freeOnly))
             {
                 continue;
             }
             var free = Purchasing.IsFreeStartingUnit(game, team, profile);
-            if (freeOnly ? !free : !free && !Affordable(economy.Stockpile, profile.Cost))
+            if (freeOnly && !free)
                 continue;
+            // Where it may appear and we can pay for it there (Infantry spawned into a discounting transport cost less).
             var hexes = Purchasing.SpawnHexes(game, team, profile);
+            if (!free)
+                hexes = hexes.Where(h => Affordable(economy.Stockpile, Purchasing.PriceOf(game, team, profile, h))).ToHashSet();
             if (hexes.Count == 0)
                 continue;
             if (profile.Type == UnitType.Emplacement)
@@ -105,13 +122,20 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
                     yield return (score, new BuyUnit(team, profile.Name, hex, null, builder.Id));
                 continue;
             }
-            yield return (UnitScore(board, profile, free), new BuyUnit(team, profile.Name, SpawnHex(board, profile, hexes), Sandbox.StartFacing(team, profile)));
+            var spawn = SpawnHex(board, profile, hexes);
+            yield return (UnitScore(board, profile, free, price: Purchasing.PriceOf(game, team, profile, spawn)),
+                new BuyUnit(team, profile.Name, spawn, Sandbox.StartFacing(team, profile)));
         }
         if (freeOnly)
             yield break;
 
         if (Purchasing.NextBuilding(game, team) is { Emplacement: null } next && Affordable(economy.Stockpile, next.Cost))
             yield return (TierScore(board, next.Tier, next.Cost), new BuildTier(team, next.Tier));
+        foreach (var conversion in TruckConversions(board))
+        {
+            if (Affordable(economy.Stockpile, conversion.Building.Cost))
+                yield return (conversion.Score, new BuildTier(team, conversion.Building.Tier, conversion.Truck.Id, conversion.UnloadTo));
+        }
 
         foreach (var unit in board.Own)
         {
@@ -125,7 +149,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
                     continue;
                 for (var option = 0; option < upgrade.Options.Length; option++)
                 {
-                    if (Purchasing.PassengerDisplacedBy(game, unit.Id, slot, option) is not null)
+                    if (Purchasing.PassengerDisplacedBy(game, unit.Id, slot, option) is not null || CostsTheDiscountSeat(game, unit, upgrade.Options[option]))
                         continue;
                     var gain = UpgradeGain(board, unit, upgrade.Options[option]);
                     var cost = upgrade.Cost * (xp ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth);
@@ -138,13 +162,91 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
     private static bool Affordable(ResourceAmounts stock, ResourceAmounts cost) =>
         stock.Manpower >= cost.Manpower && stock.Fuel >= cost.Fuel && stock.Munitions >= cost.Munitions;
 
+    /// <summary>
+    /// An upgrade that would end a transport's Transport in the round it spawned with a passenger discount (the SdKfz 250
+    /// mortar): it waits until the discounted Infantry had its chance to spawn in.
+    /// </summary>
+    private static bool CostsTheDiscountSeat(Game game, Unit unit, UpgradeEffect effect) =>
+        (effect.RemoveTraits & UnitTraits.Transport) != 0 && unit.Stats.Has(UnitTraits.Transport)
+        && unit.Profile.PassengerSpawnDiscount != default && unit.SpawnedInRound == game.Round;
+
+    // ------------------------------------------------------------------------------------------------ OKW Tier Buildings
+
+    /// <summary>Converting one truck into one building: its score and where the truck's passenger goes.</summary>
+    private readonly record struct Conversion(double Score, TierBuilding Building, Unit Truck, HexCoord? UnloadTo);
+
+    /// <summary>
+    /// Every way to put up an OKW Tier Building now with a truck on the map (whether or not we can pay for it): the desire
+    /// for the building plus the truck's site, less the passenger it would force out. A truck that could drive to a much
+    /// better site next round (<see cref="AiWeights.TierPatience"/>) waits for it, unless a unit of the new tier could be
+    /// bought right after converting it.
+    /// </summary>
+    private IEnumerable<Conversion> TruckConversions(BoardRead board)
+    {
+        var game = board.Game;
+        var state = game.State;
+        var stock = game.EconomyOf(board.Team).Stockpile;
+        var faction = game.Setup[board.Team].Faction;
+        foreach (var building in TierBuildings.Buildable(game, board.Team))
+        {
+            if (building.Emplacement is not { } emplacement)
+                continue;
+            var desire = Desire(board, building, default);
+            var usedNow = building.Tier > game.EconomyOf(board.Team).Tier
+                && faction.Units.Any(p => p.Tier == building.Tier && p.Type != UnitType.Emplacement && Affordable(stock - building.Cost, p.Cost));
+            foreach (var truck in TierBuildings.Trucks(state, board.Team))
+            {
+                var hex = truck.Hex!.Value;
+                HexCoord? unload = null;
+                var passenger = state.PassengerOf(truck.Id);
+                if (passenger is not null && (unload = TierBuildings.UnloadHex(board, passenger, hex)) is null)
+                    continue;
+                var site = TierBuildings.SiteValue(board, w, emplacement, hex);
+                if (!usedNow && TierBuildings.BestSiteWithin(board, w, emplacement, truck) - site > w.TierPatience)
+                    continue;
+                var score = desire + w.TierSite * site - (passenger is null ? 0 : w.TierUnload);
+                yield return new Conversion(score, building, truck, unload);
+            }
+        }
+    }
+
+    /// <summary>
+    /// How much the team wants the building, before its site: the next tier as any Tier Building
+    /// (<see cref="TierScore"/>, its cost plus <paramref name="extra"/>), a destroyed one <see cref="AiWeights.TierRebuild"/>
+    /// (its tier is still unlocked).
+    /// </summary>
+    private double Desire(BoardRead board, TierBuilding building, ResourceAmounts extra) =>
+        building.Tier > board.Game.EconomyOf(board.Team).Tier ? TierScore(board, building.Tier, building.Cost + extra) : w.TierRebuild;
+
+    /// <summary>
+    /// What a new supply truck adds as a Tier Building to be: converting it (bought now, in the Spawn Area) would score
+    /// this much more than converting the best truck already on the map.
+    /// </summary>
+    private double TruckForTier(BoardRead board, UnitProfile truck)
+    {
+        var game = board.Game;
+        var spawns = Purchasing.SpawnHexes(game, board.Team, truck);
+        if (spawns.Count == 0)
+            return 0;
+        var fresh = TierBuildings.Buildable(game, board.Team)
+            .Where(b => b.Emplacement is not null)
+            .Select(b => Desire(board, b, truck.Cost) + w.TierSite * spawns.Max(h => TierBuildings.SiteValue(board, w, b.Emplacement!, h)))
+            .DefaultIfEmpty(0)
+            .Max();
+        var existing = TruckConversions(board).Select(c => c.Score).DefaultIfEmpty(0).Max();
+        return Math.Max(0, fresh - Math.Max(0, existing));
+    }
+
     // ------------------------------------------------------------------------------------------------ units
 
     /// <param name="at">For an emplacement: the hex it would be built on (it never moves).</param>
-    private double UnitScore(BoardRead board, UnitProfile profile, bool free, HexCoord? at = null)
+    /// <param name="price">What it costs on its spawn hex (less inside a discounting transport); null: its printed cost.</param>
+    private double UnitScore(BoardRead board, UnitProfile profile, bool free, HexCoord? at = null, ResourceAmounts? price = null)
     {
         var stats = profile.BaseStats;
-        var power = (profile.IsWeaponTeam ? w.WeaponTeamPower : 1) * (1 + w.RangeValue * (stats.Range - 2));
+        // Weapon teams and vehicles that set up like them (88mm Flak, Flakvierling) need CP to set up and fire into an arc.
+        var setsUp = profile.IsWeaponTeam || stats.Has(UnitTraits.SetsUp);
+        var power = (setsUp ? w.WeaponTeamPower : 1) * (1 + w.RangeValue * (stats.Range - 2));
         var gain = board.OffenseGain(t => (at is { } hex ? board.ReachFrom(hex, profile, t) : board.ReachFromSpawn(profile, t))
             * power * BoardRead.Capacity(stats.Attacks, t.Type), includeLikely: true);
 
@@ -164,7 +266,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
             : 0;
         lifetime *= 1 - Math.Min(1, w.EmplacementFragility) * risk;
 
-        var cost = free ? 1.5 : UnitValues.Of(profile);
+        var cost = free ? 1.5 : price is { } paid ? Math.Max(1.5, UnitValues.Of(paid)) : UnitValues.Of(profile);
         var score = w.PowerPerCost * gain * lifetime / cost + 0.15 * stats.SpeedDice;
         // Flag takers when we need them; fast ones (Kubelwagen, Jeep) get to the flags sooner.
         var capturer = IsCapturer(profile);
@@ -184,7 +286,21 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
                 .Take(2)
                 .Sum();
             score += w.TransportValue * riders;
+
+            // Infantry spawned into it this round cost less (SdKfz 250): the saving counts if one can follow it now.
+            if (profile.PassengerSpawnDiscount != default && !free && at is null)
+            {
+                var left = board.Game.EconomyOf(board.Team).Stockpile - (price ?? profile.Cost);
+                var follows = board.Game.Setup[board.Team].Faction.Units.Any(p => p.Type == UnitType.Infantry
+                    && Purchasing.IsUnlocked(board.Game, board.Team, p) && Affordable(left, p.Cost - profile.PassengerSpawnDiscount));
+                if (follows)
+                    score += w.SpawnDiscount * UnitValues.Of(profile.PassengerSpawnDiscount);
+            }
         }
+
+        // OKW: a supply truck may become the next Tier Building (not while that building's own desire is being worked out).
+        if (stats.Has(UnitTraits.ConvertsIntoTierBuilding) && !_scoringTier && w.TierTruck > 0)
+            score += w.TierTruck * TruckForTier(board, profile);
 
         // Machine guns deny ground to enemy Infantry (Overwatch, pins): worth more the more Infantry the enemy has.
         if (stats.Has(UnitTraits.MachineGun))
@@ -225,6 +341,23 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
     /// </summary>
     private double TierScore(BoardRead board, int tier, ResourceAmounts buildingCost)
     {
+        var outer = _scoringTier;
+        _scoringTier = true;
+        try
+        {
+            return TierScoreOf(board, tier, buildingCost);
+        }
+        finally
+        {
+            _scoringTier = outer;
+        }
+    }
+
+    /// <summary>Set while a Tier Building's desire is worked out: a truck's own tier value is left out of it.</summary>
+    private bool _scoringTier;
+
+    private double TierScoreOf(BoardRead board, int tier, ResourceAmounts buildingCost)
+    {
         var game = board.Game;
         var faction = game.Setup[board.Team].Faction;
         var scored = faction.Units.Where(p => p.Type != UnitType.Emplacement && p.Tier <= tier)
@@ -246,9 +379,10 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
 
     /// <summary>
     /// The spawn hex closest to a flag we do not hold, avoiding hexes the enemy can reach; Infantry prefer an empty
-    /// transport of ours (it saves getting in). A flag taker heads for valuable flags (a flag worth less counts as
-    /// further away) and prefers the hex from which the most valuable flag is within its next round's moves (a
-    /// Kubelwagen, or Infantry spawning into a transport, reaches far).
+    /// transport of ours (it saves getting in), more so one they spawn into cheaper. A flag taker heads for valuable flags
+    /// (a flag worth less counts as further away) and prefers the hex from which the most valuable flag is within its next
+    /// round's moves (a Kubelwagen, or Infantry spawning into a transport, reaches far). A unit spawned next to a spawn
+    /// point (an OKW Tier Building, a veteran Major) is Slowed for its first round: one move less.
     /// </summary>
     private HexCoord SpawnHex(BoardRead board, UnitProfile profile, IReadOnlySet<HexCoord> hexes)
     {
@@ -261,11 +395,14 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         var worth = targets.ToDictionary(f => f, board.FlagWorth);
         var best = worth.Values.DefaultIfEmpty(0).Max();
         var reaches = IsCapturer(profile) && best > 0 && w.SpawnReach != 0;
+        var listed = UnitValues.Of(profile.Cost);
+        int Slowed(HexCoord hex) => profile.Type != UnitType.Emplacement && state.Map[hex].SpawnArea != board.Team ? 1 : 0;
+        double Saving(HexCoord hex) => listed - UnitValues.Of(Purchasing.PriceOf(board.Game, board.Team, profile, hex));
         double Reach(HexCoord hex, Unit? transport)
         {
             if (!reaches)
                 return 0;
-            var pace = BoardRead.Moves(profile) + (transport is null ? 0 : BoardRead.Moves(transport));
+            var pace = BoardRead.Moves(profile) + (transport is null ? 0 : BoardRead.Moves(transport)) - Slowed(hex);
             return targets.Max(f =>
             {
                 var steps = knowledge.DistanceToFlag(f, hex);
@@ -278,8 +415,8 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
             : targets.Min(f => knowledge.DistanceToFlag(f, hex));
         return hexes
             .Select(h => (Hex: h, Transport: profile.Type == UnitType.Infantry ? Sandbox.OwnEmptyTransport(state, h, player) : null))
-            .OrderBy(x => Steps(x.Hex) + 0.5 * board.DangerAt(x.Hex) + random.NextDouble() * 0.5
-                - (x.Transport is not null ? 3 : 0) - w.SpawnReach * Reach(x.Hex, x.Transport))
+            .OrderBy(x => Steps(x.Hex) + Slowed(x.Hex) + 0.5 * board.DangerAt(x.Hex) + random.NextDouble() * 0.5
+                - (x.Transport is not null ? 3 : 0) - w.SpawnReach * Reach(x.Hex, x.Transport) - w.SpawnDiscount * Saving(x.Hex))
             .First().Hex;
     }
 

@@ -8,8 +8,9 @@ using CohBoardGame.Model.Units;
 
 /// <summary>
 /// Replays saved games and counts what each faction's AI actually did with the tools the game gives it: units bought,
-/// transports (spawning into them, getting in and out, passengers firing out), machine guns (set-ups, pins, overwatch)
-/// and who dealt the damage. Damage and kills on a target are shared between its attackers by dice placed.
+/// Tier Buildings (when, rebuilt, OKW trucks converted), transports (spawning into them, at a discount, getting in and
+/// out, passengers firing out), machine guns (set-ups, pins, overwatch) and who dealt the damage. Damage and kills on a
+/// target are shared between its attackers by dice placed.
 /// </summary>
 internal static class BehaviourStats
 {
@@ -19,6 +20,9 @@ internal static class BehaviourStats
         public int Wins;
         public readonly Dictionary<string, int> Bought = [];
         public readonly Dictionary<string, int> SpawnedInto = [];   // passenger profile spawned into a transport
+        public int DiscountedSpawns;                                 // ... paying less than its printed cost (SdKfz 250)
+        public int DiscountManpower;                                 // ... Manpower saved that way
+        public readonly List<(int Tier, int Round, bool Rebuilt, bool Truck)> TierBuilds = [];
         public readonly Dictionary<string, int> GotIn = [];         // passenger profile moved into a transport
         public int GotOut;
         public readonly Dictionary<string, int> PassengerPhases = []; // passenger profile present at a damage phase
@@ -142,6 +146,13 @@ internal static class BehaviourStats
         {
             case BuyUnit buy:
             {
+                if (before.Setup[buy.Team].Faction.Units.FirstOrDefault(p => p.Name == buy.Unit) is { } profile
+                    && !Purchasing.IsFreeStartingUnit(before, buy.Team, profile)
+                    && Purchasing.PriceOf(before, buy.Team, profile, buy.Hex) is var price && price != profile.Cost)
+                {
+                    of(buy.Team).DiscountedSpawns++;
+                    of(buy.Team).DiscountManpower += profile.Cost.Manpower - price.Manpower;
+                }
                 var added = after.State.Units.Where(u => !before.State.TryGetUnit(u.Id, out _)).ToList();
                 foreach (var unit in added)
                 {
@@ -165,6 +176,9 @@ internal static class BehaviourStats
             }
             case SetUpUnit setUp when before.State.TryGetUnit(setUp.Unit, out var unit) && unit.Stats.Has(UnitTraits.MachineGun):
                 of(unit.Team).MgSetUps++;
+                break;
+            case BuildTier build:
+                of(build.Team).TierBuilds.Add((build.Tier, before.Round, build.Tier <= before.EconomyOf(build.Team).Tier, build.Truck is not null));
                 break;
         }
 
@@ -193,7 +207,8 @@ internal static class BehaviourStats
             text.AppendLine();
             text.AppendLine(c, $"{faction}: {t.Games} games, {t.Wins} won");
             text.AppendLine(c, $"  bought (per game): {string.Join(", ", t.Bought.OrderByDescending(p => p.Value).Select(p => $"{p.Key} {(double)p.Value / t.Games:0.0}"))}");
-            text.AppendLine(c, $"  spawned into a transport: {List(t.SpawnedInto, Int)}");
+            text.AppendLine(c, $"  tier buildings: {Tiers(t)}");
+            text.AppendLine(c, $"  spawned into a transport: {List(t.SpawnedInto, Int)}; {t.DiscountedSpawns} at a discount ({t.DiscountManpower} Manpower saved)");
             text.AppendLine(c, $"  got into a transport: {List(t.GotIn, Int)}; got out {t.GotOut}");
             var phases = t.PassengerPhases.Values.Sum();
             text.AppendLine(c, $"  passengers at damage phases: {List(t.PassengerPhases, Int)}; {t.PassengersWithTargets} with a target, " +
@@ -209,5 +224,22 @@ internal static class BehaviourStats
         foreach (var problem in problems)
             text.AppendLine(c, $"REPLAY PROBLEM {problem}");
         return text.ToString();
+    }
+
+    /// <summary>For each tier: in how many games it was built and the average round; rebuilds and trucks converted (OKW).</summary>
+    private static string Tiers(Tally t)
+    {
+        var c = CultureInfo.InvariantCulture;
+        var first = t.TierBuilds.Where(b => !b.Rebuilt).ToList();
+        var parts = first.GroupBy(b => b.Tier).OrderBy(g => g.Key)
+            .Select(g => string.Create(c, $"Tier {g.Key} in {g.Count()} of {t.Games} games (round {g.Average(b => b.Round):0.0} on average)"))
+            .ToList();
+        var rebuilt = t.TierBuilds.Count(b => b.Rebuilt);
+        var trucks = t.TierBuilds.Count(b => b.Truck);
+        if (rebuilt > 0)
+            parts.Add(string.Create(c, $"{rebuilt} rebuilt"));
+        if (trucks > 0)
+            parts.Add(string.Create(c, $"{trucks} by converting a truck"));
+        return parts.Count == 0 ? "none" : string.Join(", ", parts);
     }
 }

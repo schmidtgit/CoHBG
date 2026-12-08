@@ -12,8 +12,19 @@ public static class UnitValues
 
     public static double Of(ResourceAmounts cost) => cost.Manpower + FuelWorth * cost.Fuel + MunitionsWorth * cost.Munitions;
 
-    /// <summary>Price of the profile (free starting units are still worth their price).</summary>
-    public static double Of(UnitProfile profile) => Math.Max(1.5, Of(profile.Cost));
+    /// <summary>
+    /// Price of the profile (free starting units are still worth their price). An OKW Tier Building's emplacement is
+    /// bought with no price of its own: it is worth the building and the supply truck converted into it.
+    /// </summary>
+    public static double Of(UnitProfile profile) =>
+        profile.SpawnPointForTier is not null && TierBuildingWorth.TryGetValue(profile, out var worth) ? worth : Math.Max(1.5, Of(profile.Cost));
+
+    private static readonly Dictionary<UnitProfile, double> TierBuildingWorth = Model.Content.Factions.All
+        .SelectMany(f => f.Buildings
+            .Where(b => b.Emplacement is not null)
+            .Select(b => (Emplacement: b.Emplacement!, Worth: Of(b.Cost)
+                + Of(f.Units.FirstOrDefault(u => u.BaseStats.Has(UnitTraits.ConvertsIntoTierBuilding))?.Cost ?? default))))
+        .ToDictionary<(UnitProfile Emplacement, double Worth), UnitProfile, double>(x => x.Emplacement, x => x.Worth, ReferenceEqualityComparer.Instance);
 
     /// <summary>The unit's price plus what was spent upgrading it.</summary>
     public static double Of(Unit unit)

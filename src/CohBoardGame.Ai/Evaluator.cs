@@ -177,7 +177,7 @@ public sealed class ThreatMap
 
 /// <summary>
 /// What the evaluator knows about the moment it judges: where the enemy can still hit, who still moves this round,
-/// and the enemy's sight (its units do not move during our turn).
+/// and the enemy's sight (its units do not move during our turn); for OKW, where a truck would make a good Tier Building.
 /// </summary>
 public sealed class EvalContext
 {
@@ -187,11 +187,15 @@ public sealed class EvalContext
         Threat = ThreatMap.Against(game.State, me, afterMoving: turn.EnemyTurnsLeft > 0 ? turn.EnemyMoreChance : 1,
             enemyTurnsLeft: turn.EnemyTurnsLeft, moversPerTurn: (w ?? AiWeights.Default).ThreatMovers);
         EnemySight = Visibility.SeenByTeam(game.State, game.Other(me));
+        TierSites = turn.Turn > 0 ? TierSitePlan.For(game, me, (w ?? AiWeights.Default).ForGame(game)) : null;
     }
 
     public TurnContext Turn { get; }
     public ThreatMap Threat { get; }
     public IReadOnlySet<HexCoord> EnemySight { get; }
+
+    /// <summary>OKW: site values for the Tier Building a truck is to become at the coming Supply Phase (null: none).</summary>
+    internal TierSitePlan? TierSites { get; }
 }
 
 /// <summary>
@@ -307,6 +311,10 @@ public static class Evaluator
             }
         }
         Add("flexibility", w.Flexibility * turn.OurMoreChance * Math.Min(spareActions, ManeuverPlanner.CpPerTurn * turn.OurTurnsLeft));
+
+        // OKW: the best-placed supply truck drives to a good site for the Tier Building it is to become this Supply Phase.
+        if (context?.TierSites is { } sites && w.TierSitePull > 0)
+            Add("tier site", w.TierSitePull * sites.Best(state, me));
         return score;
     }
 
