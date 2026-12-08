@@ -177,6 +177,17 @@
                     <text class="code" x="@F(x)" y="@F(y + 3.5)">@unit.Profile.ShortName</text>
                     <circle class="hp" cx="@F(x + 14)" cy="@F(y - 11)" r="7" />
                     <text class="hp-text" x="@F(x + 14)" y="@F(y - 8)">@unit.Health</text>
+                    @if (unit.Production is { } making)
+                    {
+                        <g class="producing"><title>Producing +1 @making (No Fire)</title>
+                            <circle class="res res-@making.ToString().ToLowerInvariant()" cx="@F(x - 14)" cy="@F(y - 11)" r="6" />
+                            <text class="res-label" x="@F(x - 14)" y="@F(y - 8.5)">@ResourceLetter(making)</text>
+                        </g>
+                    }
+                    @if (unit.Has(CommanderBonus.EliteArmor))
+                    {
+                        <g class="elite"><title>Elite Vehicle: +1 Defense, no Speed Dice</title><text class="elite-mark" x="@F(x - 14)" y="@F(y - 7)">★</text></g>
+                    }
                 </g>
                 @if (S.State.PassengerOf(unit.Id) is { } passenger)
                 {
@@ -405,7 +416,7 @@
                 </div>
             }
             <div class="buttons picker">
-                @foreach (var profile in S.Setup[S.AddTeam].Faction.Units)
+                @foreach (var profile in S.Setup[S.AddTeam].Faction.Units.Concat(S.CommanderUnits(S.AddTeam)))
                 {
                     var locked = !Purchasing.IsUnlocked(S.Game, S.AddTeam, profile);
                     <button class="@(S.PlaceProfile == profile ? "on" : "") @(locked ? "locked" : "")" title="@profile.Name (tier @profile.Tier, @profile.Cost)"
@@ -484,6 +495,31 @@
         @if (S.Unloading is not null)
         {
             <div class="buttons"><button @onclick="S.CancelUnload">Cancel</button></div>
+        }
+        @if (S.PlacingFree is { } placing)
+        {
+            <div class="card free-unit">
+                <h2>Free @placing.Profile.Name · commander tier @placing.Tier</h2>
+                @if (S.FreeUnitUpgraded(placing))
+                {
+                    <p class="hint">It comes with all its upgrades: pick each option.</p>
+                    @for (var slot = 0; slot < placing.Profile.Upgrades.Length; slot++)
+                    {
+                        var i = slot;
+                        var options = placing.Profile.Upgrades[i].Options;
+                        <div class="buttons">
+                            <span class="label">Upgrade @(i + 1)</span>
+                            @for (var option = 0; option < options.Length; option++)
+                            {
+                                var j = option;
+                                <button class="@(placing.Options[i] == j ? "on" : "")" @onclick="() => S.PickFreeUnitOption(i, j)">@options[j].Name</button>
+                            }
+                        </div>
+                    }
+                }
+                <p class="hint">Tap a highlighted spawn hex to place it for free.</p>
+                <div class="buttons"><button @onclick="S.CancelFreeUnit">Cancel</button></div>
+            </div>
         }
 
         @if (DamageStep)
@@ -629,6 +665,68 @@
                         <button disabled="@(CommandPoints.Available(u) < 1)" @onclick="S.ToggleCaptureMode">Switch (1 action)</button>
                     </div>
                 }
+                @if (S.CanCommand(u) && S.CommanderOf(u.Team) is { } uc)
+                {
+                    @if (u.Type == UnitType.Infantry && uc.Is(Commanders.InfantryDoctrine) && uc.Has(2))
+                    {
+                        <div class="buttons commander-ability">
+                            <span class="label">@(u.Production is { } making ? $"Producing +1 {making} · cannot fire" : "No Fire production")</span>
+                            @if (u.Production is not null)
+                            {
+                                var why = Why(new ToggleProduction(u.Id), CommanderRules.WhyCannotToggleProduction(S.State, u));
+                                <button disabled="@(why is not null)" title="@(why ?? "Drop the No Fire die so the unit can fire again")" @onclick="() => S.ToggleProduction(null)">Drop the die (1 action)</button>
+                            }
+                            else
+                            {
+                                var here = u.Hex is { } at ? CommanderRules.ProducibleAt(S.State, u.Team, at) : [];
+                                @foreach (var resource in here)
+                                {
+                                    var made = resource;
+                                    var why = Why(new ToggleProduction(u.Id, made), CommanderRules.WhyCannotToggleProduction(S.State, u));
+                                    <button disabled="@(why is not null)" title="@(why ?? $"Take a No Fire die: this point produces 1 more {made} at the Supply Phase")" @onclick="() => S.ToggleProduction(made)">+1 @made (1 action)</button>
+                                }
+                                @if (here.Count == 0)
+                                {
+                                    <span class="hint">stand on a resource point your team holds</span>
+                                }
+                            }
+                        </div>
+                    }
+                    @if ((u.Type == UnitType.Infantry && uc.Is(Commanders.InfantryDoctrine) && uc.Has(4))
+                         || (u.Type.IsVehicle() && uc.Is(Commanders.EliteVehicleDoctrine) && uc.Has(2)))
+                    {
+                        var verb = u.Type == UnitType.Infantry ? "Heal" : "Repair";
+                        var why = Why(new CommanderHeal(u.Id), CommanderRules.WhyCannotHeal(S.State, u));
+                        <div class="buttons commander-ability">
+                            <span class="label">Commander @verb.ToLowerInvariant() · a purchase</span>
+                            <button disabled="@(why is not null)" title="@(why ?? $"Pay {CommanderRules.HealCost} Munitions for +1 Health")" @onclick="S.CommanderHeal">@verb +1 (@CommanderRules.HealCost Munitions)</button>
+                        </div>
+                    }
+                    @if (u.Type.IsVehicle() && uc.Is(Commanders.EliteVehicleDoctrine) && uc.Has(1))
+                    {
+                        <div class="buttons commander-ability">
+                            @if (u.Has(CommanderBonus.EliteArmor))
+                            {
+                                <span class="label">★ Elite Vehicle: +1 Defense, no Speed Dice</span>
+                            }
+                            else
+                            {
+                                var why = Why(new MakeEliteVehicle(u.Id), CommanderRules.WhyCannotMakeElite(S.State, u));
+                                <span class="label">Elite Vehicle · a free purchase</span>
+                                <button disabled="@(why is not null)" title="@(why ?? "For good: it loses all Speed Dice and gains a Defense die")" @onclick="S.MakeElite">Speed Dice → +1 Defense</button>
+                            }
+                        </div>
+                    }
+                    @if (u.Profile == Commanders.CommandPanther && uc.Is(Commanders.EliteVehicleDoctrine) && uc.Has(4))
+                    {
+                        var why = Why(new PantherAdvance(u.Id), CommanderRules.WhyCannotAdvance(S.State, u));
+                        var riders = CommanderRules.AdvanceGroup(S.State, u).Count - 1;
+                        <div class="buttons commander-ability">
+                            <span class="label">Panther Advance · @riders infantry next to it</span>
+                            <button disabled="@(why is not null)" title="@(why ?? "It and each own infantry unit next to it get a Speed Die this round (move one hex for free)")" @onclick="S.PantherAdvance">Advance (@CommanderRules.AdvanceCost Munitions)</button>
+                        </div>
+                    }
+                }
                 @if (u.Type.HasPermanentFacing() && S.CanCommand(u))
                 {
                     <div class="buttons">
@@ -753,6 +851,90 @@
                 </div>
             }
             <p class="hint">Small numbers are income per round (base 1 + flags), collected @(S.Flow is not null ? "in the Supply Phase" : "at End round"). Stockpiles may go negative.</p>
+        </div>
+
+        <div class="card commanders">
+            <h2>Commanders</h2>
+            @foreach (var team in S.Setup.Teams)
+            {
+                var id = team.Team;
+                var c = S.CommanderOf(id);
+                var mayAct = FreeTools || S.IsHuman(id);
+                var xp = S.EconomyOf(id).Experience;
+                <div class="team-commander">
+                    <div class="team-head">
+                        <b class="team-text-@id.Value">@team.Faction.Name@(S.AiTeams.Contains(id) ? " (computer)" : S.Human == id ? " (you)" : "")</b>
+                        <span>@(c?.Commander.Name ?? "no commander yet") · XP @xp</span>
+                    </div>
+                    @if (c is null)
+                    {
+                        @if (mayAct)
+                        {
+                            @foreach (var commander in Commanders.Universal)
+                            {
+                                var pick = commander;
+                                var why = S.WhyNotNow(new ChooseCommander(id, pick.Name));
+                                <details class="commander-option">
+                                    <summary>@pick.Name: <small>@pick.Summary</small></summary>
+                                    @Tiers(pick, null)
+                                </details>
+                                <div class="buttons"><button disabled="@(why is not null)" title="@why" @onclick="() => S.ChooseCommander(id, pick)">Choose @pick.Name</button></div>
+                            }
+                            <p class="hint">Pick one at any time; there is no switching later.</p>
+                        }
+                    }
+                    else
+                    {
+                        @Tiers(c.Commander, c)
+                        @if (mayAct && c.Next is { } next)
+                        {
+                            var why = CommanderRules.WhyCannotUnlock(S.Game, id) ?? S.WhyNotNow(new UnlockCommanderTier(id, next.Number));
+                            <div class="buttons">
+                                <button disabled="@(why is not null)" title="@(why ?? $"A purchase: {next.Cost} XP (you have {xp})")" @onclick="() => S.UnlockCommanderTier(id)">Unlock tier @next.Number: @next.Name (@next.Cost XP)</button>
+                            </div>
+                            @if (why is not null)
+                            {
+                                <p class="hint">@why</p>
+                            }
+                        }
+                        @if (mayAct)
+                        {
+                            @foreach (var freeTier in c.FreeUnits)
+                            {
+                                var tier = freeTier;
+                                var choices = S.FreeUnitChoices(id, tier);
+                                <div class="buttons free-units">
+                                    <span class="label">Free unit (tier @tier)</span>
+                                    @foreach (var profile in choices)
+                                    {
+                                        var p = profile;
+                                        var why = S.WhyNotNow(new SpawnCommanderUnit(id, tier, p.Name, default));
+                                        <button class="@(S.PlacingFree is { } f && f.Tier == tier && f.Profile == p ? "on" : "")" disabled="@(why is not null)" title="@(why ?? p.Name)"
+                                                @onclick="() => S.StartFreeUnit(id, tier, p)">@p.ShortName</button>
+                                    }
+                                    @if (choices.Count == 0)
+                                    {
+                                        <span class="hint">none to place now (a built Tier Building, within the limits)</span>
+                                    }
+                                </div>
+                            }
+                        }
+                        @if (mayAct && c.IsComplete)
+                        {
+                            <div class="buttons">
+                                <span class="label">Trade @CommanderRules.TradeCost XP for 1</span>
+                                @foreach (var resource in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
+                                {
+                                    var bought = resource;
+                                    var why = xp < CommanderRules.TradeCost ? $"Trading needs {CommanderRules.TradeCost} XP." : S.WhyNotNow(new TradeExperience(id, bought));
+                                    <button disabled="@(why is not null)" title="@why" @onclick="() => S.TradeExperience(id, bought)">@bought</button>
+                                }
+                            </div>
+                        }
+                    }
+                </div>
+            }
+            <p class="hint">Universal commanders, as the owner described them. Tiers unlock left to right for XP (a purchase in the Supply Phase); free units are placed in the Supply Phase; production and Panther Advance are used in the team's Maneuver turn.</p>
         </div>
 
         <div class="card log">
@@ -884,6 +1066,29 @@
 
     private bool DamageStep => S.IsHumanStep(MatchStep.Damage) && S.History.AtEnd;
 
+    /// <summary>Why a commander ability cannot be used now: the rules first, then the match's step (null: it can).</summary>
+    private string? Why(GameAction action, string? rule) => rule ?? S.WhyNotNow(action);
+
+    /// <summary>A commander's tiers: unlocked ones ticked (when <paramref name="state"/> is given), with what each does.</summary>
+    private RenderFragment Tiers(Commander commander, CommanderState? state) => __builder =>
+    {
+        <ol class="tiers">
+            @foreach (var tier in commander.Tiers)
+            {
+                var unlocked = state?.Has(tier.Number) == true;
+                <li class="@(unlocked ? "unlocked" : "locked")">
+                    <b>@(state is null ? "" : unlocked ? "✓ " : "🔒 ")@tier.Name</b>
+                    <small>@tier.Cost XP@(tier.RequiresBuilding > 1 ? $" · needs the Tier {tier.RequiresBuilding} building" : "")</small>
+                    <div class="tier-text">@tier.Text</div>
+                    @if (tier.Unverified.Length > 0)
+                    {
+                        <div class="tier-unverified">Unverified: @tier.Unverified</div>
+                    }
+                </li>
+            }
+        </ol>
+    };
+
     /// <summary>Against the computer, upgrades and buildings are bought on the person's purchase pick.</summary>
     private bool CanBuyNow => S.Flow is null || S.IsHumanStep(MatchStep.Purchases);
 
@@ -995,7 +1200,7 @@
                 : "Your assault failed: pick where the unit retreats to.",
             MatchStep.FailedAssault => $"{who}: a failed assault retreats…",
             MatchStep.Supply => "Supply: flags are captured and income collected…",
-            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit (Buy unit), building (Economy) or upgrade (select a unit), then the computer picks. Done buying when you have finished.",
+            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit (Buy unit), building (Economy), upgrade (select a unit) or commander tier (Commanders), then the computer picks. Done buying when you have finished.",
             MatchStep.Purchases => $"{who} is buying…",
             MatchStep.EndOfRound => "The round ends…",
             _ => S.Game.Winner is { } winner ? $"{Name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
@@ -1024,7 +1229,7 @@
                 ? $"{team}'s {unit.Profile.Name} failed its assault: tap where it retreats to (towards a Retreat Point)."
                 : $"{team}'s assault failed: pick where the unit retreats to.",
             MatchStep.Supply => "Supply Phase: flags are captured, income collected and VP scored…",
-            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit (Buy unit), building (Economy) or upgrade (select a unit){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
+            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit (Buy unit), building (Economy), upgrade (select a unit) or commander tier (Commanders){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
             MatchStep.EndOfRound => "The round ends…",
             _ => S.Game.Winner is { } winner ? $"{name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
         };

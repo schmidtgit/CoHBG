@@ -98,7 +98,7 @@ public sealed partial class BoardSession
         set
         {
             _addTeam = value;
-            if (!Setup[value].Faction.Units.Contains(PlaceProfile))
+            if (!Setup[value].Faction.Units.Contains(PlaceProfile) && !CommanderUnits(value).Contains(PlaceProfile))
                 PlaceProfile = Setup[value].Faction.Units[0];
         }
     }
@@ -151,6 +151,15 @@ public sealed partial class BoardSession
                 return;
             }
         }
+        if (PlacingFree is { } placing)
+        {
+            if (SpawnTargets.Contains(hex))
+                PlaceFreeUnit(placing, hex);
+            else
+                Message = $"Tap a highlighted spawn hex for the free {placing.Profile.Name}, or Cancel.";
+            Refresh();
+            return;
+        }
         if (IsHumanStep(Ai.MatchStep.Damage) && History.AtEnd && Tool == Tool.Select)
         {
             DamageClick(hex);
@@ -199,6 +208,7 @@ public sealed partial class BoardSession
     {
         History.Seek(position);
         Unloading = null;
+        PlacingFree = null;
         Message = null;
         Refresh();
     }
@@ -543,8 +553,11 @@ public sealed partial class BoardSession
         Threat = Range is not null ? Attacks.ThreatRange(State, Range) : new HashSet<HexCoord>();
         SeenByTeam1 = Visibility.SeenByTeam(State, Team1);
         SeenByTeam2 = Visibility.SeenByTeam(State, Team2);
-        SpawnTargets = Tool == Tool.Add && BuyMode
-            ? Purchasing.SpawnHexes(Game, AddTeam, PlaceProfile)
+        // A free commander unit waits to be placed only while its tier still has one (not after an undo, say).
+        if (PlacingFree is { } placing && (!History.AtEnd || CommanderOf(placing.Team) is not { } c || !c.FreeUnits.Contains(placing.Tier)))
+            PlacingFree = null;
+        SpawnTargets = PlacingFree is { } free ? Purchasing.SpawnHexes(Game, free.Team, free.Profile)
+            : Tool == Tool.Add && BuyMode ? Purchasing.SpawnHexes(Game, AddTeam, PlaceProfile)
             : new HashSet<HexCoord>();
         if (Flow is not null)
         {

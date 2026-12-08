@@ -471,9 +471,13 @@ not the printed card's. Where the description left a detail open, the tool's cho
   tiers left to right for XP (`UnlockCommanderTier`; a purchase in matches with the computer, CMD-2), places each free
   unit like a purchase but for nothing (`SpawnCommanderUnit`, in the Supply Phase), and every ability is a logged
   action. The free unit must come from a Tier Building the team has built and counts towards the in-play limits
-  (UNVERIFIED). The AI never picks a commander, and the viewer has no commander panel yet (actions only through saved
-  games, tests and the model API).
-  `[Owner · partial (model done; AI and viewer todo) · Content/Commanders, State/CommanderState, CommanderRules, Ai.MatchFlow.WhyNot]`
+  (UNVERIFIED). The AI picks the commander whose tiers it values most (once it can afford a tier 1), weighs each tier
+  against XP upgrades (saving XP for a good one), places the free units and uses every ability: 4 CP Infantry in its
+  moves, No Fire production where the income beats the lost fire, paid heal and repair, Elite Vehicle once a vehicle
+  is in position, the Command Panther and Panther Advance, and trades XP after tier 4. The viewer's Commanders card
+  picks and unlocks, lists the tiers and places free units; the selected unit shows each ability, allowed in the
+  team's step of a match (Purchases or its Maneuver turn) and at any time on a free board.
+  `[Owner · done · Content/Commanders, State/CommanderState, CommanderRules, Ai.MatchFlow.WhyNot, Ai.PurchasePlanner.Commanders, Ai.ManeuverPlanner.CommanderSteps, Ai.Evaluator "production", Viewer BoardSession.Commanders, BoardView "Commanders"]`
 
 **Chris's Infantry Doctrine**
 

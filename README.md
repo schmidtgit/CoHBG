@@ -35,7 +35,7 @@ Pick the map, each team's faction and who plays them:
   by itself, one logged line per step (flags captured, each team's income, the VP check), then the teams buy one
   pick at a time. *Sandbox tools* brings back the hand tools.
 - **Free board (sandbox)**: no turns or phases. Copy the table onto the board while you play; normal actions follow
-  the rules, but you can also set up situations the rules model can't produce yet (e.g. commander abilities), and
+  the rules, but you can also set up situations the rules model can't produce yet (e.g. faction commander abilities), and
   **End round** collects income by hand.
 - **Me against the computer**: you play one team, the AI the other (any of the six factions). The match
   runs the rulebook's round (`MatchFlow`): turn order, your free starting Infantry, four Maneuver turns each with
@@ -56,6 +56,11 @@ Pick the map, each team's faction and who plays them:
   first three Tier 1 infantry are free). *Free placement* puts it anywhere it can stand, to match the table.
 - **Economy** card: stockpiles with income per round, XP, built tier and "Build" for the next Tier Building; ± buttons
   to correct anything by hand. **End round** collects income and restores CP.
+- **Commanders** card: pick one of the two universal commanders (any time), see its tiers (✓ unlocked, 🔒 locked,
+  UNVERIFIED notes), **Unlock tier N** for XP (a purchase in a match), place each tier's **Free unit** on a
+  highlighted spawn hex, and trade 2 XP for a resource after tier 4. The selected unit shows its abilities: No Fire
+  production on a point, paid heal or repair, Speed Dice → +1 Defense (★ on the token) and Panther Advance; in a
+  match each is allowed only in the team's own step (the button's tooltip says why not).
 - **Reposition**: move a unit anywhere for free, to match the table.
 - Barbed wire, tank traps, sandbags, flag owners, remove; line of sight per team; New round restores CP.
 - **Adjust (sandbox)** on the selected unit: health, extra actions this round, sight, range, attack dice, pinned,
@@ -210,6 +215,14 @@ hex, every turn, dice) is too big to search, so it is cut down:
   `Evaluator` pulls trucks towards good sites when the building is affordable at the coming Supply Phase. DAK buys
   an SdKfz 250 together with Infantry that spawns into it for 2 Manpower less (FAC-7) when that Infantry is worth
   buying at the lower price; the half-track's score counts the saving and its rider.
+- **Universal commanders.** With XP for a tier 1 it picks the commander whose tiers are worth most to its faction and
+  board (`InfantryDoctrine`, `EliteDoctrine`). A tier competes with XP upgrades by what it adds over the next rounds
+  (`CommanderTier`, `CommanderHorizon`), and a good tier it cannot yet afford holds back cheaper XP upgrades
+  (`CommanderSaving`). Free units are picked and placed like purchases. In its moves, Infantry count the 4th CP; a
+  squad on a point it can produce on takes the No Fire die when the income (`ProductionValue`, scored by the
+  `Evaluator`) beats its lost fire; paid heal and repair go to units that would not heal anyway; a vehicle becomes an
+  Elite Vehicle once its Speed Dice matter less than the Defense die where it stands; the Command Panther advances
+  with the infantry next to it; after tier 4 spare XP is traded for the resource it needs most.
 
 Many of these come from the community strategy guide (`coh-guide`). `MatchFlow` runs a game by the rulebook's
 structure (turn-order roll, setup, the Operations card the first team draws and picks 2–5 turns from (or 4 turns,
@@ -257,7 +270,7 @@ dotnet run --project src/CohBoardGame.Arena -c Release -- human do --file my.jso
 ```
 
 To watch a game, open the viewer, choose **Load a game file** on the setup screen, and step through the log. Not
-modelled yet: building damage and commanders (see RULES.md).
+modelled yet: building damage and faction commanders (see RULES.md).
 
 **Operations Deck.** The AI that draws the card counts the turns of 3 CP it wants this round (each unit with a step
 worth taking wants that step's CP; a set-up mortar or MG in position wants none), and picks the option closest to it,
@@ -268,7 +281,7 @@ played.
 
 ## Units
 
-Six factions from the core set and expansions (no commanders): `UsForces`, `Wehrmacht`, `British`, `Soviet`, `Okw`
+Six factions from the core set and expansions (no faction commanders; the two universal ones are in `Commanders`): `UsForces`, `Wehrmacht`, `British`, `Soviet`, `Okw`
 and `Dak`, registered in `Factions`, each with 3 Tier Buildings (Tier 2 costs 1 Manpower + 2 Fuel, Tier 3 costs
 1 Manpower + 3 Fuel for everyone).
 
