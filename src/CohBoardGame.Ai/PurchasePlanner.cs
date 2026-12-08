@@ -411,9 +411,9 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         var worth = targets.ToDictionary(f => f, board.FlagWorth);
         var best = worth.Values.DefaultIfEmpty(0).Max();
         var reaches = TakesFlags(profile) && best > 0 && w.SpawnReach != 0;
-        var listed = UnitValues.Of(profile.Cost);
+        var listed = Purchasing.IsFreeStartingUnit(board.Game, board.Team, profile) ? 0 : UnitValues.Of(profile.Cost);
         int Slowed(HexCoord hex) => profile.Type != UnitType.Emplacement && state.Map[hex].SpawnArea != board.Team ? 1 : 0;
-        double Saving(HexCoord hex) => listed - UnitValues.Of(Purchasing.PriceOf(board.Game, board.Team, profile, hex));
+        double Saving(HexCoord hex) => listed <= 0 ? 0 : listed - UnitValues.Of(Purchasing.PriceOf(board.Game, board.Team, profile, hex));
         double Reach(HexCoord hex, Unit? transport)
         {
             if (!reaches)
