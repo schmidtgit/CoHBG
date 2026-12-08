@@ -138,9 +138,10 @@ public class FlagValueTests
         TestBoard.Add(game, TestBoard.Us, Wehrmacht.Grenadiers, TestBoard.H(-2, 0));
         Assert.Equal(0, Term(game, TestBoard.Ger, "presence"), 6);
 
-        // Ours waits in the Spawn Area, 4 steps out of range at 3 a round: it counts (3/4)² as much.
+        // Ours waits in the Spawn Area, 4 steps out of range at 3 a round: it must move first and counts ThreatMove × (3/4)².
         game.State.Put(game.State[grens.Id] with { Hex = TestBoard.H(6, 0) });
-        var share = (9 / 16.0 - 1) / (9 / 16.0 + 1);
+        var far = Quiet.ThreatMove * 9 / 16.0;
+        var share = (far - 1) / (far + 1);
         Assert.Equal(share * alone, Term(game, TestBoard.Ger, "presence"), 6);
     }
 

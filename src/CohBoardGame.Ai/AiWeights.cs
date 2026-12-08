@@ -139,10 +139,17 @@ public sealed record AiWeights
     public double ExposureKillVp { get; init; } = 1;
 
     /// <summary>
-    /// Our share of the firepower both teams can bring onto each flag next round, by what the flag is worth to both: draws
-    /// the army (tanks included, which never take flags) towards the contested flags instead of leaving it at spawn.
+    /// Our share of the threat both teams put on each flag (dice against the Infantry that would take it), by what the
+    /// flag is worth to both: units with a flag in range (MGs, snipers, mortars covering Victory flags) make it hard for
+    /// the enemy to take, and units far behind add little until they move up.
     /// </summary>
     public double Presence { get; init; } = 0.25;
+
+    /// <summary>How much a unit that must move before the flag is in range counts towards it, divided by rounds² past one.</summary>
+    public double ThreatMove { get; init; } = 0.5;
+
+    /// <summary>Extra threat of a machine gun on a flag (its pins and Overwatch stop Infantry taking it), as a share.</summary>
+    public double ThreatPins { get; init; } = 0.5;
 
     /// <summary>
     /// The Victory flag bonus (3 VP to the team holding the most Victory flags when the game ends), as the endgame nears:
