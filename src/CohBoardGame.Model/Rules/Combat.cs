@@ -146,7 +146,8 @@ public static class Combat
     /// <summary>
     /// The defense situation of a target hit by these attacks: damage by type, resistance dice (5.5), and static dice:
     /// the best cover for Infantry (5.6; none while it assaults; HE Splash only triggers building cover, and not from
-    /// its own side), Frontal Armor for heavy vehicles hit by AP from inside their front arc (5.7), and defense bonuses.
+    /// its own side; one more die under the Infantry Doctrine's tier 3), Frontal Armor for heavy vehicles hit by AP
+    /// from inside their front arc (5.7), and defense bonuses.
     /// Splash HE counts as HE dice here; <see cref="Roll"/> takes their results, which were rolled once for the area.
     /// </summary>
     public static DefensePool PoolAgainst(GameState state, Unit target, IEnumerable<Hit> attacks)
@@ -193,7 +194,9 @@ public static class Combat
         if (!any)
             return default;
         var heResisted = DefenseMatrix.For(target.Type, DamageType.HighExplosive) == Resistance.Resistant;
-        var statics = cover + (frontal ? DefenseMatrix.FrontalArmorDice : 0) + target.Stats.DefenseDice;
+        // Infantry Doctrine tier 3: one more die whenever cover applies (CMD-8).
+        var doctrine = cover > 0 && target.Has(CommanderBonus.CoverDefense) ? 1 : 0;
+        var statics = cover + doctrine + (frontal ? DefenseMatrix.FrontalArmorDice : 0) + target.Stats.DefenseDice;
         return new DefensePool(flame, direct, he, heResisted, resisted, statics);
     }
 

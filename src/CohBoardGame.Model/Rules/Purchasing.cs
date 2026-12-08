@@ -102,8 +102,12 @@ public static class Purchasing
     {
         var setup = game.Setup[team];
         var state = game.State;
-        if (!setup.Faction.Units.Contains(profile))
-            throw new InvalidOperationException($"{profile.Name} is not a {setup.Faction.Name} unit.");
+        if (!setup.Faction.Units.Contains(profile) && !CommanderRules.UnitsFor(state, team).Contains(profile))
+        {
+            throw new InvalidOperationException(Commanders.Units.Contains(profile)
+                ? $"The {profile.Name} needs its commander tier."
+                : $"{profile.Name} is not a {setup.Faction.Name} unit.");
+        }
         if (!IsUnlocked(game, team, profile))
             throw new InvalidOperationException($"{profile.Name} needs the Tier {profile.Tier} building ({setup.Faction.Building(profile.Tier).Name}).");
         if (profile.MaxInPlay is { } limit && state.Units.Count(u => u.Team == team && u.Profile == profile) >= limit)

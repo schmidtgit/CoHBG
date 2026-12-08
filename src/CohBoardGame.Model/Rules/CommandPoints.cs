@@ -8,10 +8,18 @@ namespace CohBoardGame.Model.Rules;
 /// </summary>
 public static class CommandPoints
 {
-    public static int SpeedDiceLeft(Unit unit) => Math.Max(0, unit.Stats.SpeedDice - unit.SpeedDiceUsed);
+    /// <summary>Speed Dice left this round: printed ones plus any a commander ability gave for this round.</summary>
+    public static int SpeedDiceLeft(Unit unit) => Math.Max(0, unit.Stats.SpeedDice + unit.GrantedSpeedDice - unit.SpeedDiceUsed);
+
+    /// <summary>
+    /// CP the unit may spend in a round before a spawn Slow: 3 (4 for Infantry under the Infantry Doctrine, CMD-6), one
+    /// less per Slow icon.
+    /// </summary>
+    public static int RoundLimit(Unit unit) =>
+        Math.Max(0, UnitStats.MaxCpPerRound + (unit.Has(CommanderBonus.FourCp) ? 1 : 0) - unit.Stats.Slow);
 
     /// <summary>CP the unit may spend this round: its limit, one less while Slowed.</summary>
-    public static int Limit(Unit unit) => Math.Max(0, unit.Stats.CpLimit - (unit.Has(UnitStatus.Slowed) ? 1 : 0));
+    public static int Limit(Unit unit) => Math.Max(0, RoundLimit(unit) - (unit.Has(UnitStatus.Slowed) ? 1 : 0));
 
     /// <summary>Actions the unit can still take this round: CP left plus unused Speed Dice.</summary>
     public static int Available(Unit unit) => Math.Max(0, Limit(unit) - unit.CpSpent) + SpeedDiceLeft(unit);
@@ -25,6 +33,6 @@ public static class CommandPoints
         return unit with { SpeedDiceUsed = unit.SpeedDiceUsed + speed, CpSpent = unit.CpSpent + actions - speed };
     }
 
-    /// <summary>The unit at the start of a new round: all CP and Speed Dice back.</summary>
-    public static Unit Refresh(Unit unit) => unit with { CpSpent = 0, SpeedDiceUsed = 0, ConstructionsThisRound = 0 };
+    /// <summary>The unit at the start of a new round: all CP and Speed Dice back (Speed Dice given for a round are gone).</summary>
+    public static Unit Refresh(Unit unit) => unit with { CpSpent = 0, SpeedDiceUsed = 0, ConstructionsThisRound = 0, GrantedSpeedDice = 0 };
 }

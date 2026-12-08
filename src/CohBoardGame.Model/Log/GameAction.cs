@@ -64,6 +64,14 @@ public readonly record struct ActionOutcome(string Text, UnitId? Unit = null);
 [JsonDerivedType(typeof(EndRetreats), "endRetreats")]
 [JsonDerivedType(typeof(DrawOperation), "drawOperation")]
 [JsonDerivedType(typeof(PickOperation), "pickOperation")]
+[JsonDerivedType(typeof(ChooseCommander), "chooseCommander")]
+[JsonDerivedType(typeof(UnlockCommanderTier), "unlockCommanderTier")]
+[JsonDerivedType(typeof(SpawnCommanderUnit), "spawnCommanderUnit")]
+[JsonDerivedType(typeof(ToggleProduction), "toggleProduction")]
+[JsonDerivedType(typeof(MakeEliteVehicle), "eliteVehicle")]
+[JsonDerivedType(typeof(CommanderHeal), "commanderHeal")]
+[JsonDerivedType(typeof(PantherAdvance), "pantherAdvance")]
+[JsonDerivedType(typeof(TradeExperience), "tradeExperience")]
 public abstract record GameAction
 {
     /// <summary>Changes the game, or throws <see cref="InvalidOperationException"/> without changing it meaningfully.</summary>
@@ -433,6 +441,117 @@ public sealed record FinishRound : GameAction
     }
 }
 
+// ---------------------------------------------------------------------------------------------- commanders (CMD-5 to CMD-13)
+
+/// <summary>The team picks its commander: once, at any time, no switching (CMD-1); <see cref="CommanderRules.Choose"/>.</summary>
+/// <param name="Commander">The commander's name (<see cref="Commanders.Universal"/>).</param>
+public sealed record ChooseCommander(TeamId Team, string Commander) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var commander = Commanders.Named(Commander) ?? throw new InvalidOperationException($"There is no commander called \"{Commander}\".");
+        CommanderRules.Choose(game, Team, commander);
+        return new($"{LogText.Team(game, Team)} chose {commander.Name}.");
+    }
+}
+
+/// <summary>Unlocks the commander's next tier for its XP (a purchase); <see cref="CommanderRules.Unlock"/>.</summary>
+public sealed record UnlockCommanderTier(TeamId Team, int Tier) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var tier = CommanderRules.Unlock(game, Team, Tier);
+        var commander = game.State.CommanderOf(Team)!.Commander;
+        var free = tier.FreeUnit is null ? "" : " Its free unit is ready to place.";
+        return new($"{LogText.Team(game, Team)} unlocked {commander.Name} tier {tier.Number} ({tier.Name}) for {tier.Cost} XP.{free}{LogText.NegativeWarning(game, Team)}");
+    }
+}
+
+/// <summary>
+/// Places the free unit of an unlocked commander tier; <see cref="CommanderRules.SpawnFreeUnit"/>.
+/// </summary>
+/// <param name="Unit">The unit's name on its faction's Building Boards.</param>
+/// <param name="Options">For a unit that comes with all its upgrades: the option picked for each upgrade slot (default the first).</param>
+public sealed record SpawnCommanderUnit(TeamId Team, int Tier, string Unit, HexCoord Hex, HexDirection? Facing = null,
+    IReadOnlyList<int>? Options = null) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var profile = LogText.Profile(game, Team, Unit);
+        var unit = CommanderRules.SpawnFreeUnit(game, Team, Tier, profile, Hex, Facing, Options);
+        var upgrades = unit.PurchasedUpgrades.IsEmpty ? "" : $" with {string.Join(", ", unit.PurchasedUpgrades.Select(p => unit.Profile.Upgrades[p.Slot].Options[p.Option].Name))}";
+        return new($"{LogText.Team(game, Team)} placed a free {profile.Name}{upgrades} at {LogText.Hex(Hex)}{LogText.Inside(game, unit)} (commander tier {Tier}).", unit.Id);
+    }
+}
+
+/// <summary>
+/// Infantry Doctrine tier 2: an infantry unit takes a No Fire die to raise its point's production by one, or drops it
+/// (1 action); <see cref="CommanderRules.ToggleProduction"/>.
+/// </summary>
+/// <param name="Resource">Which resource to raise (default: the one of the flag it stands on).</param>
+public sealed record ToggleProduction(UnitId Unit, ResourceType? Resource = null) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var unit = CommanderRules.ToggleProduction(game.State, Unit, Resource);
+        return new(unit.Production is { } r
+            ? $"{LogText.Unit(game, unit)} took a No Fire die: +1 {r} production."
+            : $"{LogText.Unit(game, unit)} dropped its No Fire die and can fire again.", unit.Id);
+    }
+}
+
+/// <summary>
+/// Elite Vehicle Doctrine tier 1, a free purchase: the vehicle swaps all its Speed Dice for a Defense die, for good;
+/// <see cref="CommanderRules.MakeElite"/>.
+/// </summary>
+public sealed record MakeEliteVehicle(UnitId Unit) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var unit = CommanderRules.MakeElite(game.State, Unit);
+        return new($"{LogText.Unit(game, unit)} became an Elite Vehicle: no Speed Dice, +1 Defense die.", unit.Id);
+    }
+}
+
+/// <summary>
+/// Pays 2 Munitions to heal 1 Health: infantry under Infantry Doctrine tier 4, vehicles under Elite Vehicle Doctrine
+/// tier 2; <see cref="CommanderRules.Heal"/>.
+/// </summary>
+public sealed record CommanderHeal(UnitId Unit) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var unit = CommanderRules.Heal(game, Unit);
+        var verb = unit.Type == UnitType.Infantry ? "healed" : "repaired";
+        return new($"{LogText.Unit(game, unit)} {verb} +1 for {CommanderRules.HealCost} Munitions (now {unit.Health}/{unit.Stats.MaxHealth}).{LogText.NegativeWarning(game, unit.Team)}", unit.Id);
+    }
+}
+
+/// <summary>
+/// Elite Vehicle Doctrine tier 4: for 2 Munitions the Command Panther and each adjacent own infantry unit get a Speed
+/// Die this round, to move one hex; <see cref="CommanderRules.Advance"/>.
+/// </summary>
+public sealed record PantherAdvance(UnitId Unit) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var group = CommanderRules.Advance(game, Unit);
+        var infantry = group.Skip(1).Select(u => u.Profile.Name).ToList();
+        var with = infantry.Count == 0 ? "" : $" with the {string.Join(", ", infantry)}";
+        return new($"{LogText.Unit(game, group[0])} advances{with}: a Speed Die each this round, for {CommanderRules.AdvanceCost} Munitions.{LogText.NegativeWarning(game, group[0].Team)}", Unit);
+    }
+}
+
+/// <summary>With every commander tier unlocked, 2 XP buy 1 Manpower, Fuel or Munitions, at any time; <see cref="CommanderRules.TradeExperience"/>.</summary>
+public sealed record TradeExperience(TeamId Team, ResourceType Resource) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        CommanderRules.TradeExperience(game, Team, Resource);
+        return new($"{LogText.Team(game, Team)} traded {CommanderRules.TradeCost} XP for 1 {Resource}.");
+    }
+}
+
 // ---------------------------------------------------------------------------------------------- units, sandbox
 
 /// <summary>Puts a unit on the board for free, to match the table; <see cref="Sandbox.Place"/>.</summary>
@@ -712,11 +831,12 @@ public static class LogText
     internal static string NegativeWarning(Game game, TeamId team) =>
         game.EconomyOf(team).Stockpile.IsNegative || game.EconomyOf(team).Experience < 0 ? " Stockpile is now negative." : "";
 
-    /// <summary>A unit of the team's faction, by its Building Board name.</summary>
+    /// <summary>A unit of the team's faction (or one a universal commander gives access to), by its Building Board name.</summary>
     public static UnitProfile Profile(Game game, TeamId team, string name)
     {
         var faction = game.Setup[team].Faction;
         return faction.Units.FirstOrDefault(p => p.Name == name)
+            ?? Commanders.Units.FirstOrDefault(p => p.Name == name)
             ?? throw new InvalidOperationException($"{faction.Name} has no unit called \"{name}\".");
     }
 }

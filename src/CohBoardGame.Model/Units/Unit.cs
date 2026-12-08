@@ -118,6 +118,27 @@ public sealed record Unit
     /// <summary>Upgrades bought for this unit (already applied to <see cref="Stats"/>).</summary>
     public ImmutableArray<PurchasedUpgrade> PurchasedUpgrades { get; init; } = [];
 
+    /// <summary>
+    /// Commander effects on this unit. Team-wide tiers are stamped on every unit they apply to (and on units spawned
+    /// later) by <see cref="State.GameState"/>; per-unit ones (Elite Vehicle conversion) are bought. See
+    /// <see cref="Rules.CommanderRules"/>.
+    /// </summary>
+    public CommanderBonus Bonuses { get; init; }
+
+    /// <summary>
+    /// Infantry Doctrine tier 2: the unit took a No Fire die to raise the production of this resource by one (it
+    /// cannot fire); null while it is not producing. See <see cref="Rules.CommanderRules.Production"/>.
+    /// </summary>
+    public ResourceType? Production { get; init; }
+
+    /// <summary>
+    /// Speed Dice a commander ability gave it for this round only (Elite Vehicle Doctrine tier 4: the Command Panther's
+    /// advance). Used like printed Speed Dice; gone when the round ends.
+    /// </summary>
+    public int GrantedSpeedDice { get; init; }
+
+    public bool Has(CommanderBonus bonus) => (Bonuses & bonus) == bonus;
+
     public UnitType Type => Profile.Type;
 
     public bool Has(UnitStatus status) => (Status & status) == status;

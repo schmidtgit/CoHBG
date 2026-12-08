@@ -144,8 +144,11 @@ public sealed class Game
 
     public void UpdateEconomy(TeamId team, Func<Economy, Economy> change) => _economies[team] = change(_economies[team]);
 
-    /// <summary>What the team collects each Supply Phase: base income plus its flags.</summary>
-    public ResourceAmounts Income(TeamId team) => BaseIncome + State.FlagIncome(team);
+    /// <summary>
+    /// What the team collects each Supply Phase: base income plus its flags (and +1 per producing unit under the
+    /// Infantry Doctrine, <see cref="CommanderRules.Production"/>).
+    /// </summary>
+    public ResourceAmounts Income(TeamId team) => BaseIncome + State.FlagIncome(team) + CommanderRules.Production(State, team);
 
     /// <summary>Clears the board and economies back to the start of the game.</summary>
     public void Restart()

@@ -124,6 +124,10 @@ public class LogTests
             new BuildDefenses(new UnitId(1), [new DefensePiece(DefenseKind.BarbedWire), new DefensePiece(DefenseKind.Sandbags, HexDirection.West)]),
             new ToggleCaptureMode(new UnitId(2)), new StartMatch(Us, 21, OperationsDeck: true), new DrawOperation(Us, new OperationCard(3, 5)),
             new PickOperation(Us, OperationSide.Bottom),
+            new ChooseCommander(Us, "Elite Vehicle Doctrine"), new UnlockCommanderTier(Us, 2),
+            new SpawnCommanderUnit(Us, 4, "Riflemen", hex, HexDirection.East, [1, 0]), new SpawnCommanderUnit(Ger, 2, "Kubelwagen", hex),
+            new ToggleProduction(new UnitId(1), ResourceType.Fuel), new ToggleProduction(new UnitId(1)), new MakeEliteVehicle(new UnitId(2)),
+            new CommanderHeal(new UnitId(1)), new PantherAdvance(new UnitId(3)), new TradeExperience(Ger, ResourceType.Munitions),
         ];
         var record = GameRecord.For(NewHistory().Setup, actions.Select(a => new LoggedAction(1, "", a)).ToList());
 
@@ -131,7 +135,8 @@ public class LogTests
 
         Assert.Equal(record.ToJson(), read.ToJson()); // lists inside actions compare by reference, so compare the text
         Assert.Equal(actions.Select(a => a.GetType()), read.Actions.Select(a => a.Action.GetType()));
-        Assert.Equal(actions.Where(a => a is not ResolveDamage and not BuildDefenses), read.Actions.Select(a => a.Action).Where(a => a is not ResolveDamage and not BuildDefenses));
+        Assert.Equal(actions.Where(a => a is not ResolveDamage and not BuildDefenses and not SpawnCommanderUnit { Options: not null }),
+            read.Actions.Select(a => a.Action).Where(a => a is not ResolveDamage and not BuildDefenses and not SpawnCommanderUnit { Options: not null }));
         var derivedTypes = typeof(GameAction).Assembly.GetTypes().Count(t => t.IsSubclassOf(typeof(GameAction)) && !t.IsAbstract);
         Assert.Equal(derivedTypes, actions.Select(a => a.GetType()).Distinct().Count());
     }
