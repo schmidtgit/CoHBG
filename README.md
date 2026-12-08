@@ -231,6 +231,13 @@ each faction good overall instead of good against one. Trained weights are saved
 and embedded in the AI library (`AiWeights.ForFaction`); `league` measures them against the defaults. A knob missing
 from a saved file (added after it was saved) keeps its default.
 
+**Maps.** `play`, `train` and `league` rotate through every map in `Maps.All` by default, so the weights are not tuned
+to one board. Both sides of a pairing play the same map, and in training the candidate and the incumbent always play
+the same map, seed and dice. Each training rep of a pairing is on the next map and the rotation moves on every
+generation, so `--reps` at least the number of maps plays every map each generation. `--map moro-river` (or a
+comma-separated list) restricts the pool. The game lines, logs (`game-001-us-vs-wehrmacht-moro-river-seed1000.json`)
+and headers name the map.
+
 ```bash
 # Every faction pairing, 4 games each (sides alternate); logs and summary.txt (with a win table) in games/
 dotnet run --project src/CohBoardGame.Arena -c Release -- play --games 4 --out games
@@ -310,5 +317,5 @@ permanent tank traps. The rest is a best-effort reading of the photo; use the vi
 flags and spawn labels), so both maps share `MoroRiverPanels` and the same `At(column, row)` positions. Team 1 spawns in
 (4,0)–(11,0) under the "TEAM 1 SPAWN" banner, Team 2 in (0,10)–(7,10). Its 12 flags total 6 of each resource and are
 point-symmetric except Team 2's Fuel + Munitions flag at (4,7) (the mirror of Team 1's (7,2) would be (4,8)). It also
-has light cover in (0,3), (0,7), (12,5) and (12,7), which Across the Don's spawn labels hide. Play it in the arena with
-`--map moro-river`.
+has light cover in (0,3), (0,7), (12,5) and (12,7), which Across the Don's spawn labels hide. The arena plays it in its
+map rotation; `--map moro-river` plays only it.

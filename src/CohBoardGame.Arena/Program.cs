@@ -24,7 +24,8 @@ using CohBoardGame.Model.Log;
 // src/CohBoardGame.Ai/Weights; missing files use the built-in weights)  --max-rounds R  --parallel P  --dice-seed D
 // --first-game (4 turns a round, First Game Rules; default: the Operations Deck sets each round's turns)
 // --mirrors  --generations G  --reps R  --spread X  --share X  --margin X  --vs-dir DIR
-// --map across-the-don|moro-river (default across-the-don; an id or name from Maps.All).
+// --map all|ID[,ID...] (default all: games rotate through every map in Maps.All, both sides of a pairing on the same
+// map; or one or more ids or names, e.g. --map moro-river).
 // Dice are real (operating system randomness, rolled after both sides commit their targets) unless --dice-seed is
 // given; training seeds them so the candidate and the incumbent face the same rolls (a fairer comparison).
 
@@ -72,22 +73,23 @@ static void Play(Options options)
     var weights = options.Factions.ToDictionary(f => f.Name, f => Load(options.WeightsDir, f));
     var pairings = Pairings(options.Factions, options.Mirrors).ToList();
     var games = pairings.SelectMany(p => Enumerable.Range(0, options.Games).Select(i => i % 2 == 0 ? p : (p.B, p.A))).ToList();
-    Console.WriteLine($"{games.Count} games ({string.Join(", ", options.Factions.Select(f => f.Name))}), seed {options.Seed}, logs in {Path.GetFullPath(options.Out)}");
+    Console.WriteLine($"{games.Count} games ({string.Join(", ", options.Factions.Select(f => f.Name))}) on {options.MapNames}, seed {options.Seed}, logs in {Path.GetFullPath(options.Out)}");
 
     var results = new ConcurrentDictionary<int, (string Line, Faction Left, Faction Right, string? Winner)>();
     Parallel.For(0, games.Count, new ParallelOptions { MaxDegreeOfParallelism = options.Parallel }, i =>
     {
         var (left, right) = games[i];
         var seed = options.Seed * 1000 + i;
-        var fight = Fight(options.Map, left, right, weights[left.Name], weights[right.Name], seed, options.MaxRounds, options.DiceSeed + i, !options.FirstGame);
-        var file = Path.Combine(options.Out, $"game-{i + 1:000}-{left.Name}-vs-{right.Name}-seed{seed}.json".ToLowerInvariant());
+        var map = options.MapFor(i / 2); // a side-swapped pair on the same map
+        var fight = Fight(map, left, right, weights[left.Name], weights[right.Name], seed, options.MaxRounds, options.DiceSeed + i, !options.FirstGame);
+        var file = Path.Combine(options.Out, $"game-{i + 1:000}-{left.Name}-vs-{right.Name}-{map.Id}-seed{seed}.json".ToLowerInvariant());
         File.WriteAllText(file, fight.Match.History.ToJson());
         results[i] = ($"game {i + 1:000}: {fight.Line}", left, right, fight.Winner);
         Console.WriteLine(results[i].Line);
     });
 
     var summary = new StringBuilder();
-    summary.AppendLine(CultureInfo.InvariantCulture, $"{DateTime.Now:yyyy-MM-dd HH:mm}: {games.Count} games, seed {options.Seed}");
+    summary.AppendLine(CultureInfo.InvariantCulture, $"{DateTime.Now:yyyy-MM-dd HH:mm}: {games.Count} games on {options.MapNames}, seed {options.Seed}");
     foreach (var (_, r) in results.OrderBy(p => p.Key))
         summary.AppendLine(r.Line);
     summary.AppendLine();
@@ -137,14 +139,16 @@ static void Train(Options options)
         File.AppendAllText(log, line + Environment.NewLine);
     }
     Write($"{DateTime.Now:yyyy-MM-dd HH:mm}: training {string.Join(", ", factions.Select(f => f.Name))}: " +
-          $"{options.Generations} generations, {options.Reps} games per side per opponent, margin {options.Margin}");
+          $"{options.Generations} generations, {options.Reps} games per side per opponent, margin {options.Margin}, maps {options.MapNames}");
+    if (options.Reps < options.MapPool.Count)
+        Write($"  ({options.Reps} reps for {options.MapPool.Count} maps: each generation plays {options.Reps} of them, rotating; --reps {options.MapPool.Count} plays all)");
 
     var played = 0;
     for (var generation = 1; generation <= options.Generations && !stop.IsCancellationRequested; generation++)
     {
         var clock = System.Diagnostics.Stopwatch.StartNew();
         var candidates = factions.ToDictionary(f => f.Name, f => champions[f.Name].Mutate(random, spread[f.Name], options.Share));
-        var jobs = new List<(Faction F, Faction Opponent, bool Left, int Seed, string Who)>();
+        var jobs = new List<(Faction F, Faction Opponent, bool Left, int Seed, string Who, MapEntry Map)>();
         var seedBase = options.Seed * 1_000_000 + generation * 1000; // a multiple of 4
         var slot = 0;
         foreach (var f in factions)
@@ -153,17 +157,20 @@ static void Train(Options options)
             {
                 for (var rep = 0; rep < options.Reps; rep++)
                 {
+                    // Each rep of a pairing on the next map, both sides on it; the rotation moves on every generation,
+                    // so with fewer reps than maps each generation still plays a different one.
+                    var map = options.MapFor(generation + rep);
                     foreach (var left in new[] { true, false })
                     {
                         // Unique per game slot; seed % 4 == 2 marks the odd reps (played against the defaults with --with-defaults).
                         var seed = seedBase + 4 * slot++ + (rep % 2) * 2;
                         if (g == f)
                         {
-                            jobs.Add((f, g, left, seed, "mirror"));
+                            jobs.Add((f, g, left, seed, "mirror", map));
                             continue;
                         }
-                        jobs.Add((f, g, left, seed, "candidate"));
-                        jobs.Add((f, g, left, seed, "incumbent")); // same seed: same dice and AI noise
+                        jobs.Add((f, g, left, seed, "candidate", map));
+                        jobs.Add((f, g, left, seed, "incumbent", map)); // same seed and map: same dice and AI noise
                     }
                 }
             }
@@ -179,7 +186,7 @@ static void Train(Options options)
             var theirs = job.Who == "mirror" ? champions[job.F.Name] : reference ? AiWeights.Default : champions[job.Opponent.Name];
             var (left, right) = job.Left ? (job.F, job.Opponent) : (job.Opponent, job.F);
             var (wl, wr) = job.Left ? (mine, theirs) : (theirs, mine);
-            var fight = Fight(options.Map, left, right, wl, wr, job.Seed, options.MaxRounds, job.Seed, !options.FirstGame);
+            var fight = Fight(job.Map, left, right, wl, wr, job.Seed, options.MaxRounds, job.Seed, !options.FirstGame);
             var team = job.Left ? MapLibrary.Team1 : MapLibrary.Team2;
             var winner = fight.Match.History.Game.Winner;
             points.Add((job.F.Name, job.Who, winner is null ? 0.5 : winner == team ? 1 : 0));
@@ -232,13 +239,13 @@ static void League(Options options)
 {
     var a = options.Factions.ToDictionary(f => f.Name, f => Load(options.WeightsDir, f));
     var b = options.Factions.ToDictionary(f => f.Name, f => options.VsDir is null ? AiWeights.Default : Load(options.VsDir, f));
-    var jobs = new List<(Faction A, Faction B, bool ALeft, int Seed)>();
+    var jobs = new List<(Faction A, Faction B, bool ALeft, int Seed, MapEntry Map)>();
     foreach (var fa in options.Factions)
     {
         foreach (var fb in options.Factions)
         {
             for (var i = 0; i < options.Games; i++)
-                jobs.Add((fa, fb, i % 2 == 0, options.Seed * 100_000 + jobs.Count));
+                jobs.Add((fa, fb, i % 2 == 0, options.Seed * 100_000 + jobs.Count, options.MapFor(jobs.Count / 2))); // both sides on a map
         }
     }
     var points = new ConcurrentBag<(string Faction, string Opponent, double Points)>();
@@ -246,7 +253,7 @@ static void League(Options options)
     {
         var (left, right) = job.ALeft ? (job.A, job.B) : (job.B, job.A);
         var (wl, wr) = job.ALeft ? (a[job.A.Name], b[job.B.Name]) : (b[job.B.Name], a[job.A.Name]);
-        var fight = Fight(options.Map, left, right, wl, wr, job.Seed, options.MaxRounds, options.DiceSeed is { } d ? d + job.Seed : null, !options.FirstGame);
+        var fight = Fight(job.Map, left, right, wl, wr, job.Seed, options.MaxRounds, options.DiceSeed is { } d ? d + job.Seed : null, !options.FirstGame);
         var team = job.ALeft ? MapLibrary.Team1 : MapLibrary.Team2;
         var winner = fight.Match.History.Game.Winner;
         points.Add((job.A.Name, job.B.Name, winner is null ? 0.5 : winner == team ? 1 : 0));
@@ -254,7 +261,7 @@ static void League(Options options)
 
     var report = new StringBuilder();
     report.AppendLine(CultureInfo.InvariantCulture,
-        $"{DateTime.Now:yyyy-MM-dd HH:mm}: league, {options.WeightsDir ?? "built-in"} (A) vs {options.VsDir ?? "defaults"} (B), {jobs.Count} games");
+        $"{DateTime.Now:yyyy-MM-dd HH:mm}: league, {options.WeightsDir ?? "built-in"} (A) vs {options.VsDir ?? "defaults"} (B), {jobs.Count} games on {options.MapNames}");
     report.AppendLine($"{"A \\ vs B",-12}" + string.Concat(options.Factions.Select(f => $"{f.Name,11}")) + "      total");
     foreach (var fa in options.Factions)
     {
@@ -362,7 +369,7 @@ static (string Line, Match Match, string? Winner) Fight(MapEntry map, Faction le
         var winner = result.Winner is { } t ? setup[t].Faction.Name : null;
         var score = string.Join(" – ", setup.Teams.Select(t => $"{t.Faction.Name} {result.VictoryPoints[t.Team]}"));
         string Side(TeamSetup team) => map.Create().SpawnSide(team.Team).ToString().ToLowerInvariant();
-        var line = $"{left.Name} ({Side(setup.Team1)}) vs {right.Name} ({Side(setup.Team2)}): {winner ?? "nobody (round limit)"} wins, {score}, " +
+        var line = $"{map.Name}: {left.Name} ({Side(setup.Team1)}) vs {right.Name} ({Side(setup.Team2)}): {winner ?? "nobody (round limit)"} wins, {score}, " +
                    $"{result.Rounds} rounds, {match.History.Log.Count} actions, {result.Duration.TotalSeconds:0}s" +
                    (result.Problems.Count > 0 ? $", {result.Problems.Count} refused AI actions" : "");
         foreach (var problem in result.Problems.Take(5))
@@ -379,7 +386,7 @@ static (string Line, Match Match, string? Winner) Fight(MapEntry map, Faction le
     }
     catch (Exception e)
     {
-        return ($"{left.Name} vs {right.Name}: CRASHED after {match.History.Log.Count} actions: {e}", match, null);
+        return ($"{map.Name}: {left.Name} vs {right.Name}: CRASHED after {match.History.Log.Count} actions: {e}", match, null);
     }
 }
 
@@ -390,8 +397,20 @@ internal sealed record Options(
 {
     public static readonly IReadOnlyList<Faction> AiFactions = HeuristicAi.Factions;
 
-    /// <summary>The map every game is played on (--map).</summary>
-    public MapEntry Map { get; init; } = Maps.AcrossTheDon;
+    /// <summary>The maps games rotate through (--map; default every map).</summary>
+    public IReadOnlyList<MapEntry> MapPool { get; init; } = Maps.All;
+
+    /// <summary>The map of the <paramref name="index"/>th game (or pair of games) in the rotation.</summary>
+    public MapEntry MapFor(int index) => MapPool[index % MapPool.Count];
+
+    /// <summary>The maps in the pool, for headers.</summary>
+    public string MapNames => string.Join(", ", MapPool.Select(m => m.Name));
+
+    /// <summary>"all", or a comma-separated list of map ids or names.</summary>
+    private static IReadOnlyList<MapEntry> ParseMaps(string value) =>
+        value.Equals("all", StringComparison.OrdinalIgnoreCase)
+            ? Maps.All
+            : value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(Maps.Named).Distinct().ToList();
 
     public static Options Parse(string[] args)
     {
@@ -418,7 +437,7 @@ internal sealed record Options(
                 "--mirrors" => o with { Mirrors = true },
                 "--with-defaults" => o with { WithDefaults = true },
                 "--first-game" => o with { FirstGame = true },
-                "--map" => o with { Map = Maps.Named(Value()) },
+                "--map" => o with { MapPool = ParseMaps(Value()) },
                 "--log" => o with { Log = Value() },
                 "--at" => o with { At = int.Parse(Value(), CultureInfo.InvariantCulture) },
                 "--top" => o with { Top = int.Parse(Value(), CultureInfo.InvariantCulture) },
