@@ -23,7 +23,8 @@ using CohBoardGame.Model.Log;
 // Options: --factions US,Wehrmacht,Soviet,British  --games N  --seed S  --out DIR  --weights-dir DIR (default
 // src/CohBoardGame.Ai/Weights; missing files use the built-in weights)  --max-rounds R  --parallel P  --dice-seed D
 // --first-game (4 turns a round, First Game Rules; default: the Operations Deck sets each round's turns)
-// --mirrors  --generations G  --reps R  --spread X  --share X  --margin X  --vs-dir DIR
+// --mirrors  --generations G  --reps R  --spread X  --share X  --margin X  --vs-dir DIR  --with-defaults
+// --checkpoint N  --bench-games N  --bench-margin X  --reset-below X (training; see Train)
 // --map all|ID[,ID...] (default all: games rotate through every map in Maps.All, both sides of a pairing on the same
 // map; or one or more ids or names, e.g. --map moro-river).
 // Dice are real (operating system randomness, rolled after both sides commit their targets) unless --dice-seed is
@@ -102,35 +103,56 @@ static void Play(Options options)
 
 /// <summary>
 /// Per-faction tuning by self-play, so each faction's AI becomes good against everyone rather than against one
-/// opponent. Every generation, for each faction: mutate its best weights (a few knobs, log-normal steps), then play the
-/// candidate and the incumbent through the same games (same seeds and dice) against the current best weights of every
-/// other faction, on both sides, plus candidate against incumbent in the mirror. The candidate replaces the incumbent
-/// when it scores clearly more (--margin). Step sizes grow after a success and shrink after a failure. With
-/// --with-defaults every other game against an opponent uses that opponent's untrained weights instead of its current
-/// best, so the AIs keep beating a fixed reference too instead of only adapting to each other.
+/// opponent. A game's result is mostly luck, so the run guards against keeping lucky changes and against drifting:
+/// <list type="bullet">
+/// <item>Every generation, for each faction: mutate its current weights (the champion; a few knobs, log-normal steps),
+/// then play the candidate and the champion through the same games (same seeds, maps and dice) against every faction,
+/// on both sides, plus candidate against champion in the mirror. Every other rep is against a fixed opponent (an
+/// anchor: the weights the run started from, or a past best) instead of that faction's current champion, so the
+/// factions cannot just adapt to each other's drift.</item>
+/// <item>A candidate that scores clearly more (--margin) plays a second batch on fresh seeds and replaces the champion
+/// only if it clears the margin again. Step sizes grow after a success and shrink slowly after a failure.</item>
+/// <item>Every --checkpoint generations the champions play a fixed benchmark against the starting weights of every
+/// faction: the same games every time (seeds, maps, dice), and games replay exactly from their seeds, so the best
+/// weights' score on it is known and an unchanged champion ties it exactly. A champion that beats the best's score by
+/// --bench-margin then plays fresh benchmark games, and so does the best, on the same seeds; if it beats the best
+/// there by the margin too, it becomes the faction's best: saved to --weights-dir and OUT/weights and added to the
+/// anchors. A champion that fell below the best's score by --reset-below goes back to the best. So the saved weights
+/// are never the result of drift, and the run never ends worse than it started.</item>
+/// </list>
+/// The current champions are saved in OUT/current (to inspect, or to resume with --weights-dir OUT/current).
 /// </summary>
 static void Train(Options options)
 {
-    // Ctrl+C (or SIGTERM) stops gracefully: the generation being played is dropped, the best weights so far are saved
-    // (they are also saved whenever they change). A second Ctrl+C quits at once.
+    // Ctrl+C (or SIGTERM) stops gracefully: the generation or benchmark being played is dropped; the best weights were
+    // saved when they were found and the champions are saved now. A second Ctrl+C quits at once.
     using var stop = new CancellationTokenSource();
     void Stop(System.Runtime.InteropServices.PosixSignalContext context)
     {
         if (stop.IsCancellationRequested)
             return;
         context.Cancel = true;
-        Console.Error.WriteLine("Stopping: saving the best weights so far (Ctrl+C again to quit at once).");
+        Console.Error.WriteLine("Stopping: saving the weights (Ctrl+C again to quit at once).");
         stop.Cancel();
     }
     using var sigint = System.Runtime.InteropServices.PosixSignalRegistration.Create(System.Runtime.InteropServices.PosixSignal.SIGINT, Stop);
     using var sigterm = System.Runtime.InteropServices.PosixSignalRegistration.Create(System.Runtime.InteropServices.PosixSignal.SIGTERM, Stop);
 
     Directory.CreateDirectory(options.WeightsDir!);
-    var best = Path.Combine(options.Out, "weights");
-    Directory.CreateDirectory(best);
+    var bestDir = Path.Combine(options.Out, "weights");
+    var currentDir = Path.Combine(options.Out, "current");
+    Directory.CreateDirectory(bestDir);
+    Directory.CreateDirectory(currentDir);
     var random = new Random(options.Seed);
     var factions = options.Factions;
-    var champions = factions.ToDictionary(f => f.Name, f => Load(options.WeightsDir, f));
+    var start = factions.ToDictionary(f => f.Name, f => Load(options.WeightsDir, f));
+    var champions = new Dictionary<string, AiWeights>(start);
+    var best = new Dictionary<string, AiWeights>(start);
+    var bestScore = new Dictionary<string, double>(); // the best weights' score on the fixed benchmark (set 0)
+    var startScore = new Dictionary<string, double>();
+    // Fixed opponents: the starting weights (and the untrained defaults with --with-defaults), then each new best.
+    var anchors = factions.ToDictionary(f => f.Name, f => options.WithDefaults ? new List<AiWeights> { start[f.Name], AiWeights.Default } : [start[f.Name]]);
+    var fixedAnchors = anchors.Values.First().Count;
     var spread = factions.ToDictionary(f => f.Name, _ => options.Spread);
     var log = Path.Combine(options.Out, "training.txt");
     void Write(string line)
@@ -138,39 +160,46 @@ static void Train(Options options)
         Console.WriteLine(line);
         File.AppendAllText(log, line + Environment.NewLine);
     }
+    void Save(string dir, IReadOnlyDictionary<string, AiWeights> weights, Faction f) =>
+        File.WriteAllText(Path.Combine(dir, AiWeights.FileName(f.Name)), weights[f.Name].ToJson());
+
     Write($"{DateTime.Now:yyyy-MM-dd HH:mm}: training {string.Join(", ", factions.Select(f => f.Name))}: " +
-          $"{options.Generations} generations, {options.Reps} games per side per opponent, margin {options.Margin}, maps {options.MapNames}");
+          $"{options.Generations} generations, {options.Reps} games per side per opponent, margin {options.Margin} (confirmed on fresh seeds), " +
+          $"maps {options.MapNames}; benchmark every {options.Checkpoint} generations, {options.BenchGames} games per pairing, " +
+          $"bench margin {options.BenchMargin:0.00}, reset below best -{options.ResetBelow:0.00}");
     if (options.Reps < options.MapPool.Count)
         Write($"  ({options.Reps} reps for {options.MapPool.Count} maps: each generation plays {options.Reps} of them, rotating; --reps {options.MapPool.Count} plays all)");
 
-    var played = 0;
-    for (var generation = 1; generation <= options.Generations && !stop.IsCancellationRequested; generation++)
+    // One batch of candidate-vs-champion games for the factions being tested: per faction the candidate's and the
+    // champion's points in the cross games, and the candidate's points in the mirror. Null if stopped.
+    Dictionary<string, (double Cand, double Inc, int Cross, double Mirror, int MirrorGames)>? Batch(
+        int generation, int batch, IReadOnlyList<Faction> testing, IReadOnlyDictionary<string, AiWeights> candidates)
     {
-        var clock = System.Diagnostics.Stopwatch.StartNew();
-        var candidates = factions.ToDictionary(f => f.Name, f => champions[f.Name].Mutate(random, spread[f.Name], options.Share));
-        var jobs = new List<(Faction F, Faction Opponent, bool Left, int Seed, string Who, MapEntry Map)>();
-        var seedBase = options.Seed * 1_000_000 + generation * 1000; // a multiple of 4
+        var jobs = new List<(Faction F, Faction Opponent, bool Left, int Seed, string Who, MapEntry Map, AiWeights Theirs)>();
+        var seedBase = options.Seed * 10_000_000 + generation * 10_000 + batch * 4000; // slots < 4000; 8000+ is the checkpoint's
         var slot = 0;
-        foreach (var f in factions)
+        foreach (var f in testing)
         {
             foreach (var g in factions)
             {
                 for (var rep = 0; rep < options.Reps; rep++)
                 {
-                    // Each rep of a pairing on the next map, both sides on it; the rotation moves on every generation,
-                    // so with fewer reps than maps each generation still plays a different one.
-                    var map = options.MapFor(generation + rep);
+                    // Each rep of a pairing on the next map, both sides on it; the rotation moves on every generation
+                    // (and batch), so with fewer reps than maps each generation still plays a different one.
+                    var map = options.MapFor(generation + batch + rep);
+                    // Odd reps against one of the opponent's anchors (rotating), the rest against its current champion.
+                    var pool = anchors[g.Name];
+                    var theirs = rep % 2 == 1 ? pool[(generation + batch + rep / 2 + slot) % pool.Count] : champions[g.Name];
                     foreach (var left in new[] { true, false })
                     {
-                        // Unique per game slot; seed % 4 == 2 marks the odd reps (played against the defaults with --with-defaults).
-                        var seed = seedBase + 4 * slot++ + (rep % 2) * 2;
+                        var seed = seedBase + slot++;
                         if (g == f)
                         {
-                            jobs.Add((f, g, left, seed, "mirror", map));
+                            jobs.Add((f, g, left, seed, "mirror", map, champions[f.Name]));
                             continue;
                         }
-                        jobs.Add((f, g, left, seed, "candidate", map));
-                        jobs.Add((f, g, left, seed, "incumbent", map)); // same seed and map: same dice and AI noise
+                        jobs.Add((f, g, left, seed, "candidate", map, theirs));
+                        jobs.Add((f, g, left, seed, "incumbent", map, theirs)); // same seed, map and opponent: same dice and AI noise
                     }
                 }
             }
@@ -179,59 +208,195 @@ static void Train(Options options)
         var points = new ConcurrentBag<(string Faction, string Who, double Points)>();
         try
         {
-        Parallel.ForEach(Partitioner.Create(jobs, EnumerablePartitionerOptions.NoBuffering), new ParallelOptions { MaxDegreeOfParallelism = options.Parallel, CancellationToken = stop.Token }, job =>
-        {
-            var mine = job.Who == "incumbent" ? champions[job.F.Name] : candidates[job.F.Name];
-            var reference = options.WithDefaults && job.Who != "mirror" && job.Seed % 4 == 2; // half the cross games
-            var theirs = job.Who == "mirror" ? champions[job.F.Name] : reference ? AiWeights.Default : champions[job.Opponent.Name];
-            var (left, right) = job.Left ? (job.F, job.Opponent) : (job.Opponent, job.F);
-            var (wl, wr) = job.Left ? (mine, theirs) : (theirs, mine);
-            var fight = Fight(job.Map, left, right, wl, wr, job.Seed, options.MaxRounds, job.Seed, !options.FirstGame);
-            var team = job.Left ? MapLibrary.Team1 : MapLibrary.Team2;
-            var winner = fight.Match.History.Game.Winner;
-            points.Add((job.F.Name, job.Who, winner is null ? 0.5 : winner == team ? 1 : 0));
-        });
+            Parallel.ForEach(Partitioner.Create(jobs, EnumerablePartitionerOptions.NoBuffering), new ParallelOptions { MaxDegreeOfParallelism = options.Parallel, CancellationToken = stop.Token }, job =>
+            {
+                var mine = job.Who == "incumbent" ? champions[job.F.Name] : candidates[job.F.Name];
+                var (left, right) = job.Left ? (job.F, job.Opponent) : (job.Opponent, job.F);
+                var (wl, wr) = job.Left ? (mine, job.Theirs) : (job.Theirs, mine);
+                var fight = Fight(job.Map, left, right, wl, wr, job.Seed, options.MaxRounds, job.Seed, !options.FirstGame);
+                var team = job.Left ? MapLibrary.Team1 : MapLibrary.Team2;
+                var winner = fight.Match.History.Game.Winner;
+                points.Add((job.F.Name, job.Who, winner is null ? 0.5 : winner == team ? 1 : 0));
+            });
         }
         catch (OperationCanceledException)
         {
-            Write($"gen {generation,3} stopped after {points.Count} of {jobs.Count} games: not counted");
+            return null;
+        }
+        return testing.ToDictionary(f => f.Name, f =>
+        {
+            var mine = points.Where(p => p.Faction == f.Name).ToList();
+            var mirror = mine.Where(p => p.Who == "mirror").ToList();
+            return (mine.Where(p => p.Who == "candidate").Sum(p => p.Points), mine.Where(p => p.Who == "incumbent").Sum(p => p.Points),
+                mine.Count(p => p.Who == "candidate"), mirror.Sum(p => p.Points), mirror.Count);
+        });
+    }
+
+    // The candidate's edge: cross points over the champion's, plus half its mirror margin (wins minus losses).
+    static double Edge((double Cand, double Inc, int Cross, double Mirror, int MirrorGames) r) =>
+        r.Cand - r.Inc + (r.Mirror - (r.MirrorGames - r.Mirror)) / 2;
+
+    // The benchmark: each tested faction's weights against every faction's starting weights, both sides, --bench-games
+    // per pairing. Set 0 is the fixed one (the same games every checkpoint); a generation's number gives that
+    // checkpoint's fresh games. Score = share of points. Null if stopped.
+    Dictionary<string, double>? Benchmark(IReadOnlyDictionary<string, AiWeights> weights, IReadOnlyList<Faction> testing, int set)
+    {
+        var seedBase = set == 0 ? 900_000_000 : options.Seed * 10_000_000 + set * 10_000 + 8000;
+        var jobs = new List<(Faction F, Faction Opponent, bool Left, int Seed, MapEntry Map)>();
+        var index = 0;
+        foreach (var f in factions)
+        {
+            foreach (var g in factions)
+            {
+                for (var i = 0; i < options.BenchGames; i++, index++)
+                {
+                    // Seeds and maps depend only on the position in the full benchmark, so a subset plays the same games.
+                    if (testing.Contains(f))
+                        jobs.Add((f, g, i % 2 == 0, seedBase + index, options.MapFor(index / 2)));
+                }
+            }
+        }
+        var points = new ConcurrentBag<(string Faction, double Points)>();
+        try
+        {
+            Parallel.ForEach(Partitioner.Create(jobs, EnumerablePartitionerOptions.NoBuffering), new ParallelOptions { MaxDegreeOfParallelism = options.Parallel, CancellationToken = stop.Token }, job =>
+            {
+                var (mine, theirs) = (weights[job.F.Name], start[job.Opponent.Name]);
+                var (left, right) = job.Left ? (job.F, job.Opponent) : (job.Opponent, job.F);
+                var (wl, wr) = job.Left ? (mine, theirs) : (theirs, mine);
+                var fight = Fight(job.Map, left, right, wl, wr, job.Seed, options.MaxRounds, job.Seed, !options.FirstGame);
+                var team = job.Left ? MapLibrary.Team1 : MapLibrary.Team2;
+                var winner = fight.Match.History.Game.Winner;
+                points.Add((job.F.Name, winner is null ? 0.5 : winner == team ? 1 : 0));
+            });
+        }
+        catch (OperationCanceledException)
+        {
+            return null;
+        }
+        return testing.ToDictionary(f => f.Name, f => points.Where(p => p.Faction == f.Name).Average(p => p.Points));
+    }
+
+    // A checkpoint: benchmark the champions; the ones that beat their best play fresh games against it; keep or reset.
+    // False if stopped.
+    bool Checkpoint(int generation)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        // Unchanged champions score exactly what their best scored: only the changed ones need playing.
+        var changed = factions.Where(f => !ReferenceEquals(champions[f.Name], best[f.Name])).ToList();
+        if (Benchmark(champions, changed, 0) is not { } fixedScores)
+            return false;
+        var hopefuls = changed.Where(f => fixedScores[f.Name] > bestScore[f.Name] + options.BenchMargin).ToList();
+        Dictionary<string, double>? freshChampion = [], freshBest = [];
+        if (hopefuls.Count > 0 && ((freshChampion = Benchmark(champions, hopefuls, generation)) is null || (freshBest = Benchmark(best, hopefuls, generation)) is null))
+            return false;
+        foreach (var f in factions)
+        {
+            if (!fixedScores.TryGetValue(f.Name, out var score))
+            {
+                Write($"checkpoint {generation,3} {f.Name,-10} champion unchanged since the best ({100 * bestScore[f.Name]:0}% vs the starting weights)");
+                continue;
+            }
+            var line = $"checkpoint {generation,3} {f.Name,-10} champion {100 * score,3:0}% vs the starting weights, best {100 * bestScore[f.Name]:0}%";
+            if (freshChampion.TryGetValue(f.Name, out var mine) && freshBest.TryGetValue(f.Name, out var theirs))
+            {
+                line += $"; fresh games: champion {100 * mine:0}%, best {100 * theirs:0}%";
+                if (mine >= theirs + options.BenchMargin)
+                {
+                    best[f.Name] = champions[f.Name];
+                    bestScore[f.Name] = score;
+                    Save(options.WeightsDir!, best, f);
+                    Save(bestDir, best, f);
+                    var pool = anchors[f.Name];
+                    pool.Add(best[f.Name]);
+                    if (pool.Count > fixedAnchors + 4) // the fixed ones and the last 4 bests
+                        pool.RemoveAt(fixedAnchors);
+                    line += "  NEW BEST (saved)";
+                }
+            }
+            else if (score < bestScore[f.Name] - options.ResetBelow)
+            {
+                champions[f.Name] = best[f.Name];
+                Save(currentDir, champions, f);
+                spread[f.Name] = options.Spread;
+                line += "  drifted: reset to the best";
+            }
+            Write(line);
+        }
+        Write($"checkpoint {generation,3} done in {clock.Elapsed.TotalSeconds:0}s");
+        return true;
+    }
+
+    // The starting weights' score on the fixed benchmark: the bar a champion has to clear.
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        if (Benchmark(start, factions, 0) is not { } startScores)
+        {
+            Write("stopped before training");
+            return;
+        }
+        foreach (var f in factions)
+            bestScore[f.Name] = startScore[f.Name] = startScores[f.Name];
+        Write($"benchmark of the starting weights against themselves ({options.BenchGames} games per pairing, {clock.Elapsed.TotalSeconds:0}s): " +
+              string.Join(", ", factions.Select(f => $"{f.Name} {100 * bestScore[f.Name]:0}%")));
+    }
+
+    var played = 0;
+    for (var generation = 1; generation <= options.Generations && !stop.IsCancellationRequested; generation++)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var candidates = factions.ToDictionary(f => f.Name, f => champions[f.Name].Mutate(random, spread[f.Name], options.Share));
+        if (Batch(generation, 0, factions, candidates) is not { } results)
+        {
+            Write($"gen {generation,3} stopped: not counted");
+            break;
+        }
+        var passed = factions.Where(f => Edge(results[f.Name]) >= options.Margin).ToList();
+        Dictionary<string, (double Cand, double Inc, int Cross, double Mirror, int MirrorGames)>? confirm = [];
+        if (passed.Count > 0 && (confirm = Batch(generation, 1, passed, candidates)) is null)
+        {
+            Write($"gen {generation,3} stopped while confirming: not counted");
             break;
         }
         played = generation;
 
         foreach (var f in factions)
         {
-            var mine = points.Where(p => p.Faction == f.Name).ToList();
-            var cand = mine.Where(p => p.Who == "candidate").Sum(p => p.Points);
-            var inc = mine.Where(p => p.Who == "incumbent").Sum(p => p.Points);
-            var mirror = mine.Where(p => p.Who == "mirror").ToList();
-            var mirrorEdge = mirror.Sum(p => p.Points) - mirror.Sum(p => 1 - p.Points);
-            var crossGames = mine.Count(p => p.Who == "candidate");
-            var edge = cand - inc + mirrorEdge / 2;
-            var accepted = edge >= options.Margin;
+            var r = results[f.Name];
+            var edge = Edge(r);
+            var line = $"gen {generation,3} {f.Name,-10} candidate {r.Cand,4:0.#}/{r.Cross} vs champion {r.Inc,4:0.#}/{r.Cross}, " +
+                       $"mirror {r.Mirror:0.#}/{r.MirrorGames}: edge {edge,5:0.#}";
+            var accepted = false;
+            if (confirm.TryGetValue(f.Name, out var again))
+            {
+                accepted = Edge(again) >= options.Margin;
+                line += $", confirm {Edge(again),5:0.#}{(accepted ? "  ACCEPTED" : "")}";
+            }
             if (accepted)
             {
                 champions[f.Name] = candidates[f.Name];
-                File.WriteAllText(Path.Combine(options.WeightsDir!, AiWeights.FileName(f.Name)), champions[f.Name].ToJson());
-                File.WriteAllText(Path.Combine(best, AiWeights.FileName(f.Name)), champions[f.Name].ToJson());
+                Save(currentDir, champions, f);
                 spread[f.Name] = Math.Min(0.6, spread[f.Name] * 1.25);
             }
             else
             {
-                spread[f.Name] = Math.Max(0.05, spread[f.Name] * 0.93);
+                // About one success in ten keeps the step size steady (a confirmed success is rarer than a lucky one).
+                spread[f.Name] = Math.Max(0.05, spread[f.Name] * 0.975);
             }
-            Write($"gen {generation,3} {f.Name,-10} candidate {cand,4:0.#}/{crossGames} vs incumbent {inc,4:0.#}/{crossGames}, " +
-                  $"mirror {mirror.Sum(p => p.Points):0.#}/{mirror.Count}: edge {edge,5:0.#}{(accepted ? "  NEW BEST" : "")}  (spread {spread[f.Name]:0.00})");
+            Write($"{line}  (spread {spread[f.Name]:0.00})");
         }
-        Write($"gen {generation,3} done in {clock.Elapsed.TotalSeconds:0}s, {jobs.Count} games");
+        var games = results.Values.Sum(r => 2 * r.Cross + r.MirrorGames) + confirm.Values.Sum(r => 2 * r.Cross + r.MirrorGames);
+        Write($"gen {generation,3} done in {clock.Elapsed.TotalSeconds:0}s, {games} games");
+
+        var last = generation == options.Generations;
+        if ((generation % options.Checkpoint == 0 || last) && !Checkpoint(generation))
+            Write($"checkpoint {generation,3} stopped: not counted");
     }
     foreach (var f in factions)
-    {
-        File.WriteAllText(Path.Combine(options.WeightsDir!, AiWeights.FileName(f.Name)), champions[f.Name].ToJson());
-        File.WriteAllText(Path.Combine(best, AiWeights.FileName(f.Name)), champions[f.Name].ToJson());
-    }
+        Save(currentDir, champions, f);
     Write($"{DateTime.Now:yyyy-MM-dd HH:mm}: {(stop.IsCancellationRequested ? "stopped" : "done")} after {played} generations. " +
-          $"Best weights in {Path.GetFullPath(options.WeightsDir!)} and {Path.GetFullPath(best)}");
+          $"Best weights on the fixed benchmark vs the starting weights ({string.Join(", ", factions.Select(f => $"{f.Name} {100 * bestScore[f.Name]:0}% (start {100 * startScore[f.Name]:0}%)"))}) in " +
+          $"{Path.GetFullPath(options.WeightsDir!)} and {Path.GetFullPath(bestDir)}; current champions in {Path.GetFullPath(currentDir)}");
 }
 
 /// <summary>Weights from --weights-dir ("A") against weights from --vs-dir ("B"), every faction pairing and mirror, both sides.</summary>
@@ -397,6 +562,18 @@ internal sealed record Options(
 {
     public static readonly IReadOnlyList<Faction> AiFactions = HeuristicAi.Factions;
 
+    /// <summary>Training: generations between benchmark checkpoints (--checkpoint).</summary>
+    public int Checkpoint { get; init; } = 25;
+
+    /// <summary>Training: benchmark games per faction pairing, sides alternating (--bench-games).</summary>
+    public int BenchGames { get; init; } = 12;
+
+    /// <summary>Training: how much more than the best a champion must score on the benchmark to become the best (--bench-margin).</summary>
+    public double BenchMargin { get; init; } = 0.03;
+
+    /// <summary>Training: a champion this far below the best on the benchmark goes back to the best (--reset-below).</summary>
+    public double ResetBelow { get; init; } = 0.15;
+
     /// <summary>The maps games rotate through (--map; default every map).</summary>
     public IReadOnlyList<MapEntry> MapPool { get; init; } = Maps.All;
 
@@ -446,6 +623,10 @@ internal sealed record Options(
                 "--spread" => o with { Spread = double.Parse(Value(), CultureInfo.InvariantCulture) },
                 "--share" => o with { Share = double.Parse(Value(), CultureInfo.InvariantCulture) },
                 "--margin" => o with { Margin = double.Parse(Value(), CultureInfo.InvariantCulture) },
+                "--checkpoint" => o with { Checkpoint = Math.Max(1, int.Parse(Value(), CultureInfo.InvariantCulture)) },
+                "--bench-games" => o with { BenchGames = Math.Max(1, int.Parse(Value(), CultureInfo.InvariantCulture)) },
+                "--bench-margin" => o with { BenchMargin = double.Parse(Value(), CultureInfo.InvariantCulture) },
+                "--reset-below" => o with { ResetBelow = double.Parse(Value(), CultureInfo.InvariantCulture) },
                 _ => throw new ArgumentException($"Unknown option {args[i]}"),
             };
         }

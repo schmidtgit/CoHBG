@@ -224,12 +224,29 @@ game, so the only way an AI changes the real game is by committing actions. Dice
 system's randomness only after both teams have committed their Damage Phase targets (`RandomDice`); `--dice-seed`
 exists only to reproduce a game while debugging (training seeds dice so candidates are compared on the same rolls).
 
-**Training.** `train` tunes each faction's weights by self-play: every generation a mutated copy of each faction's
-weights plays the same games as the current weights (same seeds and dice) against every other faction's current
-weights, on both sides, plus a mirror match, and replaces them if it scores clearly more. Playing all opponents keeps
-each faction good overall instead of good against one. Trained weights are saved in `src/CohBoardGame.Ai/Weights/`
-and embedded in the AI library (`AiWeights.ForFaction`); `league` measures them against the defaults. A knob missing
-from a saved file (added after it was saved) keeps its default.
+**Training.** `train` tunes each faction's weights by self-play, a (1+1) evolution strategy. Every generation a
+mutated copy of each faction's current weights (the champion) plays the same games as the champion (same seeds, maps
+and dice) against every faction, on both sides, plus a mirror match. Playing all opponents keeps each faction good
+overall instead of good against one. A single game is mostly luck, so the run guards against keeping lucky changes:
+
+- **Confirmed acceptance.** A candidate that scores clearly more (`--margin`, default 2) plays a second batch on
+  fresh seeds and replaces the champion only if it clears the margin again. Step sizes grow after a success and
+  shrink slowly after a failure.
+- **Fixed opponents.** Every other rep is against an *anchor* of the opponent faction (the weights the run started
+  from, then its past bests; `--with-defaults` adds the untrained defaults) instead of its current champion, so the
+  factions cannot just adapt to each other's drift.
+- **Best checkpoint, not the last.** Every `--checkpoint` generations (25) the champions play a fixed benchmark
+  against every faction's starting weights, `--bench-games` per pairing (12). Games replay exactly from their seeds,
+  so the benchmark is the same games every time and an unchanged champion ties its best exactly. A champion that beats
+  its best by `--bench-margin` (0.03) then plays fresh benchmark games, and so does the best; if it wins those by the
+  margin too it becomes the best: saved to `--weights-dir` and `OUT/weights`, and added to the anchors. A champion that
+  falls `--reset-below` (0.15) under its best goes back to the best. The saved weights are never the result of drift,
+  and a run never ends worse than it started.
+
+The current champions are in `OUT/current`, the log in `OUT/training.txt`. Ctrl+C stops gracefully (the generation
+being played is dropped). Trained weights are saved in `src/CohBoardGame.Ai/Weights/` and embedded in the AI library
+(`AiWeights.ForFaction`); `league` measures them against the defaults or another set. A knob missing from a saved
+file (added after it was saved) keeps its default.
 
 **Maps.** `play`, `train` and `league` rotate through every map in `Maps.All` by default, so the weights are not tuned
 to one board. Both sides of a pairing play the same map, and in training the candidate and the incumbent always play
