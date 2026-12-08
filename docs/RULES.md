@@ -66,8 +66,13 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **BLD-5** Only HE and Flame damage buildings. When a unit inside is attacked, all HE and Flame assigned to it also
   hits the building, whatever the unit's defense rolls. A visible building can be targeted directly. Buildings never
   roll defense. `[R 5.6.1 · todo]`
-- **BLD-6** When a building is destroyed, the units inside retreat at the end of the Damage Phase to the nearest
-  empty hex towards a chosen allied Retreat Point. They still fight that phase. `[R 5.6.1 · todo (P-2: player picks)]`
+- **BLD-6** When a building hex is destroyed, the unit standing in it retreats one hex, out of the building (not into
+  another hex of the same building), and is Retreating for the rest of the round. It still fights that phase. The
+  player picks the hex; only if no neighbour is free, the nearest free hexes out of the building. With nowhere to go
+  it stays, for the player to move by hand. An assaulter on the hex is not standing in it: its Assault resolves as
+  usual (the defender has left, so it is won). Building damage is not modelled (BLD-5), so the player destroys the hex
+  by hand (Hex card: Destroy building). `[R 5.6.1, Owner · user (player picks the hex) · Buildings.Destroy,
+  Retreat.OutOfBuilding, DestroyBuilding]`
 - **BLD-7** A control point in a building that is destroyed is neutralized that round and cannot be captured that
   round. `[R 7.2 · todo]`
 
@@ -246,8 +251,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **TRN-6** Passengers do not capture (unless the transport does), cannot retreat, and are not part of an Assault the
   transport makes; they may only get out to an adjacent hex. `[R 4.1.2, 6.0 · partial (capture/retreat todo)]`
 - **TRN-7** A vehicle that loses Transport (upgrade) or is converted (OKW) drops its passenger. The passenger retreats
-  to the nearest empty hex towards a Retreat Point. The player picks the hex from those reachable within 6 legal
-  steps. `[Board, Owner · user · Purchasing.UnloadHexes]`
+  to the nearest empty hex towards a Retreat Point. The player picks the hex from those of a full retreat (RET-2:
+  within 6 legal steps, ending at the first Retreat Point reached). `[Board, Owner · user · Purchasing.UnloadHexes]`
 
 ### Machine guns and Overwatch
 
@@ -262,12 +267,15 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 ### Retreat
 
 - **RET-1** A *Retreat Point* is any hex of the team's Spawn Area, or a non-building hex adjacent to an allied unit
-  with the Retreat Point ability. `[R 4.2 · todo (the player, or the AI, picks a hex towards one)]`
+  with the Retreat Point ability (on the board and not retreating itself). Which one a retreat heads for is the
+  player's choice (P-2); the AI heads for the Spawn Area or the nearest one. `[R 4.2 · done · Retreat.Points]`
 - **RET-2** Infantry may retreat at any time in its team's turn, whatever CP it has spent, and in a final retreat
-  step at the end of the Maneuver Phase. It moves up to 6 hexes towards a chosen Retreat Point for free. It may pass
+  step at the end of the Maneuver Phase, once a round. It moves up to 6 hexes towards a chosen Retreat Point for free.
+  The retreat ends when it reaches its team's Spawn Area or another Retreat Point: it never moves on past the first
+  one it could stop on (it may pass through taken ones, and reach a hex beyond only by a way around). It may pass
   through, but not end on, defenses that would stop it. Set-up teams pack up for free.
   Matches with the computer have the final retreat step after the fourth turn, in turn order.
-  `[R 4.2 · user (player picks the hex) · RetreatUnit, Retreat.Destinations, Ai.MatchFlow]`
+  `[R 4.2, Owner · user (player picks the hex) · RetreatUnit, Retreat.Destinations, Retreat.CanRetreat, Ai.MatchFlow]`
 - **RET-3** Retreating units cannot attack, neutralize, capture, build, repair, reinforce, be reinforced, use
   abilities, spot or spend CP. They still get cover and take no Overwatch damage. `[R 4.2 · partial (spot, attack, move done)]`
 - **RET-4** The retreat status is removed at the very end of the Supply Phase once the unit is on a Retreat Point.
@@ -378,11 +386,12 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   `[R 6.0 · todo]`
 - **ASL-5** Resolution (Damage step 5):
   - The target left or was destroyed (or the defense is gone): the assaulter takes the hex.
-  - The target is still there: the assault failed, and the assaulter retreats to the nearest empty hex towards a
-    Retreat Point. Vehicles retreat too.
+  - The target is still there: the assault failed, and the assaulter retreats one hex (not a full retreat) to an
+    empty neighbour towards a Retreat Point, and is Retreating for the rest of the round. Vehicles retreat too. Only
+    if every neighbour is taken or blocked, the nearest empty hexes.
   - The assaulter was destroyed: it is removed.
 
-  `[R 6.0 · done/user · Movement.ResolveAssault]`
+  `[R 6.0, Owner · done/user (player picks the hex) · Movement.ResolveAssault, Retreat.AfterFailedAssault]`
 - **ASL-6** The tool takes the hex automatically at End round when the target is gone. A failed Assault stays pending
   until the player presses "Failed: retreat…" and picks the hex, because the tool cannot tell a failed Assault from an
   unresolved one. `[Owner · user]`
@@ -524,8 +533,15 @@ These settle questions the rulebook leaves open. They are folded into the rules 
 22. Assault matters: it stops the defender neutralizing the flag in the Damage Phase, and a won Assault takes the hex
     (and captures it) in the same round.
 23. VP only when the enemy kills: a unit destroyed only by its own side's HE Splash gives no VP.
+24. Retreats: a failed Assault retreats only 1 hex; the unit in a destroyed building hex retreats 1 hex, out of the
+    building; a full retreat moves up to 6 hexes and ends when it reaches the Spawn Area or another Retreat Point.
 
 ## Open questions
+
+- Retreats (ruling 24), as implemented; please confirm: "out of the building" also rules out the building's other
+  hexes; when no neighbour is free, a one-hex retreat goes to the nearest free hexes instead; a one-hex retreat
+  leaves the unit Retreating for the rest of the round; a unit retreats once a round; "towards a Retreat Point" stays
+  the player's choice (the model does not check the direction).
 
 Universal commanders (CMD-5 to CMD-13), each implemented as stated until the owner answers:
 

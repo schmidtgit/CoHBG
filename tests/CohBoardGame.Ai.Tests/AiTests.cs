@@ -210,7 +210,7 @@ public class AssaultTests
         Assert.True(history.Game.State[new UnitId(2)].Has(UnitStatus.Assaulting));
 
         var ai = new HeuristicAi(AiWeights.Default, 1);
-        var options = Retreat.Destinations(history.Game.State, history.Game.State[new UnitId(2)]);
+        var options = Retreat.AfterFailedAssault(history.Game.State, history.Game.State[new UnitId(2)]);
         var to = ai.RetreatAfterFailedAssault(history.Game.Clone(), TestBoard.Us, new UnitId(2), options);
 
         Assert.Equal(1, to.DistanceTo(TestBoard.H(0, 0)));

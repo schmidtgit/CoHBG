@@ -139,23 +139,57 @@ public sealed class ManeuverPlanner(AiWeights w, Random random)
     /// <summary>CP the team's units have spent this round (Speed Dice are free and not counted).</summary>
     public static int CpSpent(Game game, TeamId team) => game.State.Units.Where(u => u.Team == team).Sum(u => u.CpSpent);
 
-    private static bool CanRetreat(Unit unit) =>
-        unit.Type == UnitType.Infantry && unit.Hex is not null && !unit.Has(UnitStatus.Assaulting) && !unit.Has(UnitStatus.Retreating);
+    private static bool CanRetreat(Unit unit) => Retreat.CanRetreat(unit);
 
-    /// <summary>The safest hex closer to home within a retreat's six steps, or null if none is closer.</summary>
-    public static HexCoord? RetreatTarget(GameState state, Unit unit, ThreatMap threat)
+    /// <summary>
+    /// The safest hex closer to home within a retreat's six steps (which end at the first Retreat Point reached), or
+    /// null if none is closer.
+    /// </summary>
+    public static HexCoord? RetreatTarget(GameState state, Unit unit, ThreatMap threat) =>
+        SafestTowardsHome(state, unit, Retreat.Destinations(state, unit), threat);
+
+    /// <summary>
+    /// Of <paramref name="options"/>, hexes the unit may retreat to, the safest one towards a Retreat Point: closer to its
+    /// Spawn Area, or to the nearest of its Retreat Points (next to a Major, say), than where it is. On equal danger the
+    /// one nearest a Retreat Point, then nearest the Spawn Area. Null if none is towards one.
+    /// </summary>
+    public static HexCoord? SafestTowardsHome(GameState state, Unit unit, IEnumerable<HexCoord> options, ThreatMap threat)
     {
         var knowledge = MapKnowledge.For(state.Map);
         var at = state.LocationOf(unit);
-        var homeward = Retreat.Destinations(state, unit)
-            .Where(h => knowledge.DistanceToSpawn(unit.Team, h) < knowledge.DistanceToSpawn(unit.Team, at))
-            .ToList();
-        if (homeward.Count == 0)
-            return null;
-        return homeward
-            .OrderBy(h => threat.DangerTo(state, unit with { Hex = h }))
-            .ThenBy(h => knowledge.DistanceToSpawn(unit.Team, h))
-            .First();
+        var toPoint = DistancesToRetreatPoints(state, unit);
+        int ToPoint(HexCoord h) => toPoint.GetValueOrDefault(h, 99);
+        int ToSpawn(HexCoord h) => knowledge.DistanceToSpawn(unit.Team, h);
+        return options
+            .Where(h => ToSpawn(h) < ToSpawn(at) || ToPoint(h) < ToPoint(at))
+            .OrderBy(h => threat.DangerTo(state, unit with { Hex = h, CarriedBy = null }))
+            .ThenBy(ToPoint)
+            .ThenBy(ToSpawn)
+            .ThenBy(h => h.R).ThenBy(h => h.Q)
+            .Cast<HexCoord?>()
+            .FirstOrDefault();
+    }
+
+    /// <summary>Retreat steps from each hex to the nearest of the unit's Retreat Points (around water and red lines).</summary>
+    private static Dictionary<HexCoord, int> DistancesToRetreatPoints(GameState state, Unit unit)
+    {
+        var points = Retreat.Points(state, unit.Team, unit.Id);
+        var distance = points.ToDictionary(h => h, _ => 0);
+        var queue = new Queue<HexCoord>(points);
+        while (queue.Count > 0)
+        {
+            var hex = queue.Dequeue();
+            foreach (var d in HexDirections.All)
+            {
+                var next = hex.Neighbor(d);
+                if (!distance.ContainsKey(next) && state.Map.Contains(next) && Movement.CanRetreatThrough(state, unit.Type, next, d.Opposite()))
+                {
+                    distance[next] = distance[hex] + 1;
+                    queue.Enqueue(next);
+                }
+            }
+        }
+        return distance;
     }
 
     private static bool TryApply(Game game, IReadOnlyList<GameAction> step)

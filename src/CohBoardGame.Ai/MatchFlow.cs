@@ -352,7 +352,7 @@ public sealed class MatchFlow
             case MatchStep.FailedAssault when IsAi(p.Team!.Value):
             {
                 var unit = Game.State[p.Unit!.Value];
-                var options = Retreat.Destinations(Game.State, unit);
+                var options = Retreat.AfterFailedAssault(Game.State, unit);
                 if (options.Count == 0)
                 {
                     CannotRetreat(unit.Id);
