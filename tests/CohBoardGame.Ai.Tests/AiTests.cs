@@ -179,7 +179,7 @@ internal static class TestBoard
     }
 
     public static Unit Add(Game game, TeamId team, UnitProfile profile, HexCoord hex, HexDirection? facing = null) =>
-        game.State.AddUnit(profile, game.Setup[team].Player, team, hex, facing ?? Sandbox.StartFacing(team, profile));
+        game.State.AddUnit(profile, game.Setup[team].Player, team, hex, facing ?? Sandbox.StartFacing(game.State.Map, team, profile));
 }
 
 public class AssaultTests

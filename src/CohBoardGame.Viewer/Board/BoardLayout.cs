@@ -21,7 +21,14 @@ public sealed record BoardLayout(
     /// <summary>"Across the Don", fitted to the photo of the printed board (912 × 684 px).</summary>
     public static readonly BoardLayout AcrossTheDon = new(70.13, 54.55, 70.11, 57.57, 912, 684, "maps/across-the-don.png");
 
-    private static readonly Dictionary<string, BoardLayout> ByMap = new() { [Maps.AcrossTheDon.Id] = AcrossTheDon };
+    /// <summary>"Moro River": the same panels, in an image that matches Across the Don's pixel for pixel (912 × 682 px).</summary>
+    public static readonly BoardLayout MoroRiver = AcrossTheDon with { Height = 682, Background = "maps/moro-river.webp" };
+
+    private static readonly Dictionary<string, BoardLayout> ByMap = new()
+    {
+        [Maps.AcrossTheDon.Id] = AcrossTheDon,
+        [Maps.MoroRiver.Id] = MoroRiver,
+    };
 
     public static BoardLayout For(MapEntry map) =>
         ByMap.TryGetValue(map.Id, out var layout) ? layout : throw new KeyNotFoundException($"No board layout for map '{map.Name}'.");

@@ -333,7 +333,7 @@ public sealed partial class BoardSession
         var builder = PlaceProfile.Type == UnitType.Emplacement
             ? Purchasing.BuildersFor(Game, AddTeam, PlaceProfile, hex).OrderBy(b => b.Id == Selected?.Id ? 0 : 1).FirstOrDefault()
             : null;
-        Do(new BuyUnit(AddTeam, PlaceProfile.Name, hex, Sandbox.StartFacing(AddTeam, PlaceProfile), builder?.Id));
+        Do(new BuyUnit(AddTeam, PlaceProfile.Name, hex, Sandbox.StartFacing(State.Map, AddTeam, PlaceProfile), builder?.Id));
     }
 
     private void Try(Action action)

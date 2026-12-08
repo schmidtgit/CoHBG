@@ -105,7 +105,7 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
                     yield return (score, new BuyUnit(team, profile.Name, hex, null, builder.Id));
                 continue;
             }
-            yield return (UnitScore(board, profile, free), new BuyUnit(team, profile.Name, SpawnHex(board, profile, hexes), Sandbox.StartFacing(team, profile)));
+            yield return (UnitScore(board, profile, free), new BuyUnit(team, profile.Name, SpawnHex(board, profile, hexes), Sandbox.StartFacing(game.State.Map, team, profile)));
         }
         if (freeOnly)
             yield break;
