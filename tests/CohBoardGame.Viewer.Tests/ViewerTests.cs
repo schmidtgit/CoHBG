@@ -79,6 +79,22 @@ public class ViewerTests : BunitContext
     }
 
     [Fact]
+    public void Moro_river_spawns_top_and_bottom_with_its_printed_map()
+    {
+        var cut = Render<Home>();
+        cut.FindAll("button.choice").First(b => b.TextContent == "Moro River").Click();
+        Assert.Contains("spawns top", cut.FindAll(".teams h2")[0].TextContent);
+        Assert.Contains("spawns bottom", cut.FindAll(".teams h2")[1].TextContent);
+        cut.Find("button.start").Click();
+
+        Assert.Contains("Moro River", cut.Find("h1").TextContent);
+        Assert.Contains("US (top) vs Wehrmacht (bottom)", cut.Find(".matchup").TextContent);
+        Assert.Equal(137, cut.FindAll("polygon.hex").Count);
+        cut.FindAll("label.check").First(l => l.TextContent.Contains("Printed map")).QuerySelector("input")!.Change(true);
+        Assert.Equal("maps/moro-river.webp", cut.Find("svg.board image").GetAttribute("href"));
+    }
+
+    [Fact]
     public void Placing_and_selecting_infantry_shows_movement_and_attack_range()
     {
         var cut = StartGame();
