@@ -330,7 +330,13 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         return score * Math.Pow(w.Variety, same) * (1 + 0.05 * random.NextDouble());
     }
 
-    /// <summary>Infantry (not weapon teams) and vehicles that capture: the units that take flags.</summary>
+    /// <summary>
+    /// Any unit that can capture a flag: weapon teams too (rarely worth it, but in round 1 a starting MG or mortar can
+    /// take one of the flags near the Spawn Area).
+    /// </summary>
+    private static bool TakesFlags(UnitProfile profile) => profile.Type == UnitType.Infantry || IsCapturer(profile);
+
+    /// <summary>Infantry (not weapon teams) and vehicles that capture: the units bought to take flags.</summary>
     private static bool IsCapturer(UnitProfile profile) =>
         (profile.Type == UnitType.Infantry && !profile.IsWeaponTeam)
         || profile.BaseStats.Has(UnitTraits.Capture) || profile.BaseStats.Has(UnitTraits.FireCaptureToggle);
@@ -389,12 +395,22 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
         var state = board.Game.State;
         var knowledge = MapKnowledge.For(state.Map);
         var targets = knowledge.Flags.Where(f => state.FlagAt(f) != board.Team).ToList();
+        // A flag another of our flag takers reaches this round is taken care of: spread out over the others (the three
+        // starting squads each take one of the flags near the Spawn Area in round 1).
+        foreach (var own in board.Own.Where(u => TakesFlags(u.Profile) && !u.Has(UnitStatus.Retreating)).OrderBy(u => u.Id.Value))
+        {
+            var at = state.LocationOf(own);
+            var claim = targets.Where(f => knowledge.DistanceToFlag(f, at) <= BoardRead.Moves(own.Profile))
+                .OrderByDescending(board.FlagWorth).FirstOrDefault();
+            if (claim != default && targets.Count > 1)
+                targets.Remove(claim);
+        }
         if (targets.Count == 0)
             targets = knowledge.Flags.ToList();
         var player = board.Game.Setup[board.Team].Player;
         var worth = targets.ToDictionary(f => f, board.FlagWorth);
         var best = worth.Values.DefaultIfEmpty(0).Max();
-        var reaches = IsCapturer(profile) && best > 0 && w.SpawnReach != 0;
+        var reaches = TakesFlags(profile) && best > 0 && w.SpawnReach != 0;
         var listed = UnitValues.Of(profile.Cost);
         int Slowed(HexCoord hex) => profile.Type != UnitType.Emplacement && state.Map[hex].SpawnArea != board.Team ? 1 : 0;
         double Saving(HexCoord hex) => listed - UnitValues.Of(Purchasing.PriceOf(board.Game, board.Team, profile, hex));
@@ -406,14 +422,29 @@ public sealed class PurchasePlanner(AiWeights weights, Random random)
             return targets.Max(f =>
             {
                 var steps = knowledge.DistanceToFlag(f, hex);
-                return worth[f] * (steps <= pace ? 1 : Math.Pow(pace / (double)steps, 2));
+                return worth[f] * (steps <= pace ? 1 : w.SpawnLater * Math.Pow(pace / (double)steps, 2));
             }) / best;
         }
         // Steps to the nearest flag worth taking; for a flag taker a flag worth a quarter as much counts as twice as far.
         double Steps(HexCoord hex) => reaches
             ? targets.Where(f => worth[f] > 0).Min(f => knowledge.DistanceToFlag(f, hex) * Math.Sqrt(best / worth[f]))
             : targets.Min(f => knowledge.DistanceToFlag(f, hex));
-        return hexes
+        // In round 1 a flag taker starts where it takes a flag no other of ours takes this round, the most valuable one
+        // first: taking the flags near the Spawn Area in round 1 is almost always right (each may be in reach of a single
+        // spawn hex only).
+        var candidates = hexes.AsEnumerable();
+        if (reaches && board.Game.Round <= 1)
+        {
+            var now = hexes.Select(h => (Hex: h, Worth: targets.Where(f => knowledge.DistanceToFlag(f, h) <= BoardRead.Moves(profile))
+                .Select(f => worth[f]).DefaultIfEmpty(0).Max())).Where(x => x.Worth > 0).ToList();
+            if (now.Count > 0)
+            {
+                // ... or inside a transport it spawns into cheaper (SdKfz 250), which drives it there.
+                candidates = now.Where(x => x.Worth >= now.Max(y => y.Worth) - 1e-9).Select(x => x.Hex)
+                    .Concat(hexes.Where(h => Saving(h) > 0)).Distinct();
+            }
+        }
+        return candidates
             .Select(h => (Hex: h, Transport: profile.Type == UnitType.Infantry ? Sandbox.OwnEmptyTransport(state, h, player) : null))
             .OrderBy(x => Steps(x.Hex) + Slowed(x.Hex) + 0.5 * board.DangerAt(x.Hex) + random.NextDouble() * 0.5
                 - (x.Transport is not null ? 3 : 0) - w.SpawnReach * Reach(x.Hex, x.Transport) - w.SpawnDiscount * Saving(x.Hex))
