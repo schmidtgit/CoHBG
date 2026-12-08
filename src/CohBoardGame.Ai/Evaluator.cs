@@ -444,9 +444,14 @@ public static class Evaluator
     private static double Presence(Game game, TeamId me, MapKnowledge knowledge, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
     {
         var state = game.State;
+        // What a unit threatens on a flag: its dice against the Infantry that would take it (machine guns also pin), by
+        // health. MGs and snipers covering a flag count as much as the squads on it.
+        double Threat(Unit u) => BoardRead.Capacity(u.Stats.Attacks, UnitType.Infantry)
+            * (u.Stats.Has(UnitTraits.MachineGun) ? 1 + w.ThreatPins : 1)
+            * (0.5 + 0.5 * u.Health / Math.Max(1.0, u.Stats.MaxHealth));
         var fighters = state.Units
             .Where(u => !u.Stats.Attacks.IsEmpty && !u.Has(UnitStatus.Retreating))
-            .Select(u => (Mine: u.Team == me, At: state.LocationOf(u), u.Stats.Range, Pace: Pace(state, u), Value: UnitValues.Alive(u, w.HealthShare)))
+            .Select(u => (Mine: u.Team == me, At: state.LocationOf(u), u.Stats.Range, Pace: Pace(state, u), Value: Threat(u)))
             .ToList();
         var total = 0.0;
         foreach (var tile in state.Map.ControlPoints)
@@ -454,11 +459,17 @@ public static class Evaluator
             double ours = 0, enemy = 0;
             foreach (var f in fighters)
             {
-                var steps = knowledge.DistanceToFlag(tile.Coord, f.At) - f.Range;
-                if (steps > 0 && f.Pace <= 0)
-                    continue;
-                var rounds = steps <= 0 ? 0 : steps / (double)f.Pace;
-                var reach = rounds <= 1 ? 1 : 1 / (rounds * rounds);
+                // In range now, it already threatens the flag (and whoever steps onto it); otherwise it has to move
+                // there first, which counts less, and less still the more rounds it takes.
+                var reach = 1.0;
+                if (tile.Coord.DistanceTo(f.At) > f.Range)
+                {
+                    var steps = knowledge.DistanceToFlag(tile.Coord, f.At) - f.Range;
+                    if (f.Pace <= 0)
+                        continue;
+                    var rounds = Math.Max(0, steps) / (double)f.Pace;
+                    reach = w.ThreatMove / Math.Max(1, rounds * rounds);
+                }
                 if (f.Mine)
                     ours += f.Value * reach;
                 else

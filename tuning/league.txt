@@ -79,3 +79,7 @@ Adopted: Soviet from round 7 (75%); US, Wehrmacht, British stay (31%, 59%, 50%: 
   UpgradeRisk off 96 games  A 51.0%  (neutral)
   TierWait off    96 games  A 47.9%  (neutral; trained NextTier is high for US 20 / Wehrmacht 30: self-play likes fast tech)
 Vehicles idle in the Spawn Area per unit-round: 26% before Presence, 6–9% with it.
+
+2026-12-08: manual training run (train --generations 100 --reps 10 --out manual-run, stopped after 64 generations).
+Its weights (manual-run/weights) vs the previous built-in weights, 96 games: A 45.8% (US 33%, Wehrmacht 42%, Soviet 54%,
+British 54%; mirrors 9/24). Not adopted: no faction clearly better.
