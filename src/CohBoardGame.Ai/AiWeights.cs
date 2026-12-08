@@ -346,6 +346,13 @@ public sealed record AiWeights
     /// </summary>
     public double TransportValue { get; init; } = 0.8;
 
+    /// <summary>
+    /// When choosing a spawn hex, a flag the unit cannot reach in the coming round counts this much (times (moves/steps)²):
+    /// a flag taken this round beats creeping towards a better one (the starting squads take the flags near the Spawn
+    /// Area in round 1, not the Victory flag one step too far).
+    /// </summary>
+    public double SpawnLater { get; init; } = 0.35;
+
     /// <summary>A second weapon team among the three starting Infantry counts this much (one is usually right).</summary>
     public double StartingWeaponTeams { get; init; } = 0.35;
 
