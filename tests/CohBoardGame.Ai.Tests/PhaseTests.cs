@@ -138,9 +138,10 @@ public class FlagValueTests
         TestBoard.Add(game, TestBoard.Us, Wehrmacht.Grenadiers, TestBoard.H(-2, 0));
         Assert.Equal(0, Term(game, TestBoard.Ger, "presence"), 6);
 
-        // Ours waits in the Spawn Area, 4 steps out of range at 3 a round: it counts (3/4)² as much.
+        // Ours waits in the Spawn Area, 4 steps out of range at 3 a round: it must move first and counts ThreatMove × (3/4)².
         game.State.Put(game.State[grens.Id] with { Hex = TestBoard.H(6, 0) });
-        var share = (9 / 16.0 - 1) / (9 / 16.0 + 1);
+        var far = Quiet.ThreatMove * 9 / 16.0;
+        var share = (far - 1) / (far + 1);
         Assert.Equal(share * alone, Term(game, TestBoard.Ger, "presence"), 6);
     }
 
@@ -175,6 +176,21 @@ public class FlagValueTests
 
 public class SpawnTests
 {
+    [Fact]
+    public void The_starting_squads_each_start_in_reach_of_a_different_home_flag()
+    {
+        // Across the Don: each of Team 1's three home flags is 3 steps from just one spawn hex, so taking all three in
+        // round 1 needs exactly those three hexes.
+        var history = new GameHistory(GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht));
+        history.Do(new StartMatch(MapLibrary.Team1));
+        var ai = new HeuristicAi(AiWeights.Default, 1);
+        for (var i = 0; i < 3; i++)
+            history.Do(ai.StartingUnit(history.Game.Clone(), MapLibrary.Team1));
+
+        var hexes = history.Game.State.Units.Where(u => u.Team == MapLibrary.Team1).Select(u => u.Hex!.Value).ToHashSet();
+        Assert.Equal(new HashSet<HexCoord> { new(-1, 1), new(-4, 7), new(-5, 9) }, hexes);
+    }
+
     [Fact]
     public void A_jeep_spawns_where_it_reaches_the_Victory_flag_next_round_not_next_to_a_lesser_flag()
     {
