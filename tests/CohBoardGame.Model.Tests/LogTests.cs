@@ -122,7 +122,7 @@ public class LogTests
             new CollectSupply(), new EndPurchases(Ger), new FinishRound(), new RetreatUnit(new UnitId(1), hex),
             new BuildDefenses(new UnitId(1), [new DefensePiece(DefenseKind.BarbedWire), new DefensePiece(DefenseKind.Sandbags, HexDirection.West)]),
             new ToggleCaptureMode(new UnitId(2)), new StartMatch(Us, 21, OperationsDeck: true), new DrawOperation(Us, new OperationCard(3, 5)),
-            new PickOperation(Us, OperationSide.Bottom),
+            new PickOperation(Us, OperationSide.Bottom), new CaptureFlag(hex), new CollectIncome(Ger), new CheckVictory(),
         ];
         var record = GameRecord.For(NewHistory().Setup, actions.Select(a => new LoggedAction(1, "", a)).ToList());
 

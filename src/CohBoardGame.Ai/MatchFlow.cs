@@ -27,7 +27,10 @@ public enum MatchStep
     /// <summary>An Assault failed: its owner picks where <see cref="MatchPosition.Unit"/> retreats.</summary>
     FailedAssault,
 
-    /// <summary>Capture and income.</summary>
+    /// <summary>
+    /// Supply steps 1–3, automatic: each flag that changes hands (<see cref="CaptureFlag"/>), each team's income
+    /// (<see cref="CollectIncome"/>), then the check for the end of the game (<see cref="CheckVictory"/>), one log line each.
+    /// </summary>
     Supply,
 
     /// <summary>Purchases, one at a time in turn order, until both teams are done.</summary>
@@ -55,13 +58,14 @@ public readonly record struct MatchPosition(MatchStep Step, TeamId? Team = null,
 /// step in turn order. <see cref="EndTurn"/> and <see cref="EndRetreats"/> markers in the log close each.</item>
 /// <item>Damage: machine guns first (pins), then everything else; the dice are rolled only after every team has
 /// committed, and stored in the log.</item>
-/// <item>Supply: capture and income (the game ends at the VP target), then purchases one at a time in turn order until
-/// both teams pass, then the end of the round.</item>
+/// <item>Supply: each flag that changes hands, each team's income, the check for the end of the game (one log line each),
+/// then purchases one at a time in turn order until both teams pass, then the end of the round.</item>
 /// </list>
 /// <see cref="Advance"/> does the next thing that is not up to a person: an AI decision (one Maneuver step, one purchase,
 /// ...) or the bookkeeping between steps. People act through ordinary actions on the <see cref="History"/> (check them
 /// with <see cref="WhyNot"/> first) and close their steps with <see cref="CloseTurn"/>, <see cref="CloseRetreats"/>,
-/// <see cref="ClosePurchases"/> and <see cref="RollDamage"/>.
+/// <see cref="ClosePurchases"/> and <see cref="RollDamage"/>; <see cref="Undo"/> takes back their last action. With no
+/// AI at all, two people play every step (the viewer's table companion).
 /// <para>
 /// The AIs only ever get copies of the game: the one way they change it is through the actions the flow commits for
 /// them. Dice are real (operating system randomness) unless a seed is given to reproduce a game.
@@ -121,19 +125,13 @@ public sealed class MatchFlow
             var game = Game;
             if (game.IsOver)
                 return new(MatchStep.Over, game.Winner);
-            var log = History.Log;
-            var end = History.Position;
-            var start = LastIndex(log, end, 0, a => a is StartMatch);
-            if (start < 0)
+            if (MatchStart() < 0)
                 return new(MatchStep.Start);
             if (game.Round > MaxRounds)
                 return new(MatchStep.Over);
-            var roundStart = Math.Max(start, LastIndex(log, end, start, a => a is FinishRound));
-            var round = new List<GameAction>();
-            for (var i = roundStart + 1; i < end; i++)
-                round.Add(log[i].Action);
-            var first = game.FirstThisRound;
-            TeamId[] order = [first, game.Other(first)];
+            var round = RoundActions();
+            var order = TurnOrder.ToArray();
+            var first = order[0];
 
             // Setup: free starting Infantry, the team going second first.
             if (!round.Any(a => a is BeginTurn))
@@ -183,8 +181,9 @@ public sealed class MatchFlow
                 return new(MatchStep.Damage);
             }
 
-            // After the Damage Phase: failed assaults retreat, then Supply, then purchases.
-            var supply = round.FindIndex(a => a is CollectSupply);
+            // After the Damage Phase: failed assaults retreat, then Supply (CollectSupply: older logs did steps 1–3 at once),
+            // then purchases.
+            var supply = round.FindIndex(a => a is CheckVictory or CollectSupply);
             if (supply < 0)
             {
                 var assaulter = game.State.Units.FirstOrDefault(u => u.Has(UnitStatus.Assaulting) && !_cannotRetreat.Contains(u.Id));
@@ -220,6 +219,33 @@ public sealed class MatchFlow
         }
         return -1;
     }
+
+    /// <summary>
+    /// Where in the log (up to the current position) the match was started, or -1: never, or the board was wiped since
+    /// (<see cref="RestartGame"/>), when it starts again.
+    /// </summary>
+    private int MatchStart()
+    {
+        var log = History.Log;
+        var start = LastIndex(log, History.Position, 0, a => a is StartMatch);
+        return start >= 0 && LastIndex(log, History.Position, start, a => a is RestartGame) > start ? -1 : start;
+    }
+
+    /// <summary>The actions of the current round so far (since the match started or the last round ended).</summary>
+    private List<GameAction> RoundActions()
+    {
+        var log = History.Log;
+        var end = History.Position;
+        var start = MatchStart();
+        var roundStart = Math.Max(start, LastIndex(log, end, Math.Max(start, 0), a => a is FinishRound or EndRound));
+        var round = new List<GameAction>();
+        for (var i = roundStart + 1; i < end; i++)
+            round.Add(log[i].Action);
+        return round;
+    }
+
+    /// <summary>This round's turn order: the team going first, then the other.</summary>
+    public IReadOnlyList<TeamId> TurnOrder => [Game.FirstThisRound, Game.Other(Game.FirstThisRound)];
 
     /// <summary>The team a purchase action is for (null if it is not a purchase).</summary>
     private static TeamId? Buyer(Game game, GameAction action) => action switch
@@ -261,8 +287,12 @@ public sealed class MatchFlow
         switch (p.Step)
         {
             case MatchStep.Start:
-                Log(new StartMatch(RollForFirstTurn(), VictoryTarget, OperationsDeck));
+            {
+                // A wiped board starts again with the same settings.
+                var before = History.Log.Take(History.Position).Select(l => l.Action).OfType<StartMatch>().LastOrDefault();
+                Log(new StartMatch(RollForFirstTurn(), before?.VictoryPoints ?? VictoryTarget, before?.OperationsDeck ?? OperationsDeck));
                 return true;
+            }
 
             case MatchStep.Operation when !p.Begun:
             {
@@ -362,8 +392,29 @@ public sealed class MatchFlow
             }
 
             case MatchStep.Supply:
-                Log(new CollectSupply());
+            {
+                // Step 1: each flag that changes hands; step 2: each team's income; step 3: the end of the game?
+                var round = RoundActions();
+                var collected = round.OfType<CollectIncome>().Select(c => c.Team).ToHashSet();
+                if (collected.Count == 0)
+                {
+                    var captured = round.OfType<CaptureFlag>().Select(c => c.Hex).ToHashSet();
+                    var next = Flags.PendingChanges(Game.State, Game.Round).Where(c => !captured.Contains(c.Hex)).Select(c => (HexCoord?)c.Hex).FirstOrDefault();
+                    if (next is { } hex)
+                    {
+                        Log(new CaptureFlag(hex));
+                        return true;
+                    }
+                }
+                var uncollected = TurnOrder.Where(t => !collected.Contains(t)).ToList();
+                if (uncollected.Count > 0)
+                {
+                    Log(new CollectIncome(uncollected[0]));
+                    return true;
+                }
+                Log(new CheckVictory());
                 return true;
+            }
 
             case MatchStep.Purchases when IsAi(p.Team!.Value):
             {
@@ -390,11 +441,37 @@ public sealed class MatchFlow
         _aiSteps = 0;
     }
 
-    /// <summary>CP the team has spent since its current turn began (Speed Dice are free).</summary>
+    /// <summary>
+    /// CP the team has spent since its current turn began (Speed Dice are free), counted action by action: sandbox
+    /// adjustments are not moves, and a unit destroyed on its way (Overwatch) still spent what the move cost.
+    /// </summary>
     public int CpSpentThisTurn(TeamId team)
     {
         var begin = LastIndex(History.Log, History.Position, 0, a => a is BeginTurn b && b.Team == team);
-        return begin < 0 ? 0 : ManeuverPlanner.CpSpent(Game, team) - ManeuverPlanner.CpSpent(History.GameAt(begin + 1), team);
+        if (begin < 0)
+            return 0;
+        var spent = 0;
+        for (var i = begin + 1; i < History.Position; i++)
+        {
+            var action = History.Log[i].Action;
+            if (!IsSandbox(action))
+                spent += CpSpentBy(action, History.GameAt(i), History.GameAt(i + 1), team);
+        }
+        return spent;
+    }
+
+    /// <summary>The CP the team's units spent in one action, from the game before and after it.</summary>
+    private static int CpSpentBy(GameAction action, Game before, Game after, TeamId team)
+    {
+        var spent = 0;
+        foreach (var unit in before.State.Units.Where(u => u.Team == team))
+        {
+            if (after.State.TryGetUnit(unit.Id, out var now))
+                spent += Math.Max(0, now.CpSpent - unit.CpSpent);
+            else if (action is MoveUnit move && move.Unit == unit.Id && Movement.RangeOf(before.State, unit) is var range && range.CanReach(move.To))
+                spent += Math.Max(0, range.CostTo(move.To) - CommandPoints.SpeedDiceLeft(unit));
+        }
+        return spent;
     }
 
     /// <summary>A failed assaulter with nowhere to retreat: noted, and left for the player to sort out by hand.</summary>
@@ -415,27 +492,21 @@ public sealed class MatchFlow
     {
         var p = Position;
         var mine = p.Team == team;
+        var whose = p.Team is { } now ? Name(now) : "the other team";
         string? Unit(UnitId id) =>
             !Game.State.TryGetUnit(id, out var unit) ? "That unit is gone."
-            : unit.Team != team ? "That is not your unit."
+            : unit.Team != team ? $"That is not a {Name(team)} unit."
             : null;
 
         switch (action)
         {
             case MoveUnit or SetUpUnit or PackUpUnit or RotateUnit or BuildDefenses or ToggleCaptureMode:
             {
-                if (p.Step != MatchStep.Maneuver || !mine || !p.Begun)
-                    return "Units act in your Maneuver turns.";
-                var id = action switch
-                {
-                    MoveUnit m => m.Unit,
-                    SetUpUnit s => s.Unit,
-                    PackUpUnit k => k.Unit,
-                    RotateUnit r => r.Unit,
-                    BuildDefenses d => d.Unit,
-                    _ => ((ToggleCaptureMode)action).Unit,
-                };
-                if (Unit(id) is { } problem)
+                if (p.Step != MatchStep.Maneuver || !p.Begun)
+                    return $"Units act in their team's Maneuver turns (now: {StepName(p)}).";
+                if (!mine)
+                    return $"It is {whose}'s turn: {Name(team)} units wait for their own.";
+                if (Unit(UnitOf(action)!.Value) is { } problem)
                     return problem;
                 var trial = Game.Clone();
                 try
@@ -446,15 +517,16 @@ public sealed class MatchFlow
                 {
                     return e.Message;
                 }
-                var spent = CpSpentThisTurn(team) + ManeuverPlanner.CpSpent(trial, team) - ManeuverPlanner.CpSpent(Game, team);
-                return spent > ManeuverPlanner.CpPerTurn
-                    ? $"That needs {spent - CpSpentThisTurn(team)} CP, but only {ManeuverPlanner.CpPerTurn - CpSpentThisTurn(team)} of this turn's {ManeuverPlanner.CpPerTurn} are left."
+                var spentBefore = CpSpentThisTurn(team);
+                var cost = CpSpentBy(action, Game, trial, team);
+                return spentBefore + cost > ManeuverPlanner.CpPerTurn
+                    ? $"That needs {cost} CP, but only {ManeuverPlanner.CpPerTurn - spentBefore} of this turn's {ManeuverPlanner.CpPerTurn} are left."
                     : null;
             }
             case RetreatUnit retreat:
-                return (p.Step is MatchStep.Maneuver or MatchStep.FinalRetreats) && mine && (p.Begun || p.Step == MatchStep.FinalRetreats)
-                    ? Unit(retreat.Unit)
-                    : "Infantry retreats in your Maneuver turns or in your final retreat step.";
+                if (!(p.Step == MatchStep.Maneuver && p.Begun) && p.Step != MatchStep.FinalRetreats)
+                    return $"Infantry retreats in its team's Maneuver turns or in the final retreat step (now: {StepName(p)}).";
+                return mine ? Unit(retreat.Unit) : $"It is {whose}'s turn.";
             case ResolveAssault resolve:
                 return p.Step == MatchStep.FailedAssault && mine && p.Unit == resolve.Unit ? null : "Assaults are resolved after the Damage Phase.";
             case PickOperation pick:
@@ -462,20 +534,66 @@ public sealed class MatchFlow
                     ? null
                     : "The team going first picks the Operation at the start of the Maneuver Phase.";
             case BuyUnit buy when p.Step == MatchStep.Setup:
-                return mine && buy.Team == team ? null : "Wait for your turn to place starting units.";
+                return !mine ? $"{whose} places its starting units now." : buy.Team == team ? null : "Place your own team's units.";
             case BuyUnit or BuyUpgrade or BuildTier:
                 if (p.Step != MatchStep.Purchases)
-                    return "Purchases are made in the Supply Phase, after the Damage Phase.";
+                    return $"Purchases are made at the end of the Supply Phase, after the Damage Phase (now: {StepName(p)}).";
                 if (!mine)
-                    return "It is the other team's pick.";
+                    return $"It is {whose}'s pick.";
                 return Buyer(Game, action) == team ? null : "Buy for your own team.";
-            case BeginTurn or EndTurn or EndRetreats or EndPurchases or ResolveDamage or CollectSupply or FinishRound or StartMatch or EndRound or RestartGame
-                or DrawOperation:
+            case BeginTurn or EndTurn or EndRetreats or EndPurchases or ResolveDamage or CollectSupply or CaptureFlag or CollectIncome or CheckVictory
+                or FinishRound or StartMatch or EndRound or RestartGame or DrawOperation:
                 return "The match runs these steps itself.";
             default:
                 return null; // sandbox adjustments
         }
     }
+
+    /// <summary>The step in a few words, for messages: "US's turn 2", "the Damage Phase".</summary>
+    public string StepName(MatchPosition p) => p.Step switch
+    {
+        MatchStep.Start => "the roll for turn order",
+        MatchStep.Setup => $"{Name(p.Team!.Value)} placing its starting units",
+        MatchStep.Operation => "the Operations card",
+        MatchStep.Maneuver => $"{Name(p.Team!.Value)}'s turn {p.Turn}",
+        MatchStep.FinalRetreats => "the final retreats",
+        MatchStep.Damage or MatchStep.FailedAssault => "the Damage Phase",
+        MatchStep.Supply => "the Supply Phase",
+        MatchStep.Purchases => $"{Name(p.Team!.Value)}'s purchase",
+        MatchStep.EndOfRound => "the end of the round",
+        _ => "the game is over",
+    };
+
+    /// <summary>The unit a unit action is for (null: not a unit action).</summary>
+    private static UnitId? UnitOf(GameAction action) => action switch
+    {
+        MoveUnit a => a.Unit,
+        SetUpUnit a => a.Unit,
+        PackUpUnit a => a.Unit,
+        RotateUnit a => a.Unit,
+        BuildDefenses a => a.Unit,
+        ToggleCaptureMode a => a.Unit,
+        RetreatUnit a => a.Unit,
+        ResolveAssault a => a.Unit,
+        BuyUpgrade a => a.Unit,
+        _ => null,
+    };
+
+    /// <summary>
+    /// The team a move, purchase or decision is taken for, in the game before it (null: a step the match runs itself,
+    /// or a sandbox adjustment).
+    /// </summary>
+    public static TeamId? TeamOf(GameAction action, Game before) => action switch
+    {
+        BuyUnit a => a.Team,
+        BuildTier a => a.Team,
+        PickOperation a => a.Team,
+        EndTurn a => a.Team,
+        EndRetreats a => a.Team,
+        EndPurchases a => a.Team,
+        _ when !IsSandbox(action) && UnitOf(action) is { } id => before.State.TryGetUnit(id, out var unit) ? unit.Team : null,
+        _ => null,
+    };
 
     /// <summary>
     /// Whether an action is a sandbox adjustment (placing, repositioning, adjusting by hand) rather than a move, a
@@ -483,8 +601,53 @@ public sealed class MatchFlow
     /// </summary>
     public static bool IsSandbox(GameAction action) => action is not (MoveUnit or SetUpUnit or PackUpUnit or RotateUnit
         or BuildDefenses or ToggleCaptureMode or RetreatUnit or ResolveAssault or BuyUnit or BuyUpgrade or BuildTier
-        or BeginTurn or EndTurn or EndRetreats or EndPurchases or ResolveDamage or CollectSupply or FinishRound
-        or StartMatch or EndRound or RestartGame or DrawOperation or PickOperation);
+        or BeginTurn or EndTurn or EndRetreats or EndPurchases or ResolveDamage or CollectSupply or CaptureFlag or CollectIncome
+        or CheckVictory or FinishRound or StartMatch or EndRound or RestartGame or DrawOperation or PickOperation);
+
+    // ------------------------------------------------------------------ undo
+
+    /// <summary>
+    /// How many actions at the end of the log <see cref="Undo"/> would take back (0: none): the last thing a person did
+    /// (a move, a purchase, a sandbox change, ending a step), with the next turn's start if it began by itself. Dice rolls,
+    /// the computer's moves and the steps the match runs itself (supply, the end of a round, drawing an Operations card)
+    /// are not undone this way; stepping back in the log still shows any earlier point.
+    /// </summary>
+    public int UndoCount
+    {
+        get
+        {
+            if (!History.AtEnd)
+                return 0;
+            var log = History.Log;
+            var start = MatchStart();
+            var i = log.Count - 1;
+            while (i > start && log[i].Action is BeginTurn)
+                i--;
+            return i > start && i >= 0 && IsPersons(log[i].Action, History.GameAt(i)) ? log.Count - i : 0;
+        }
+    }
+
+    /// <summary>The last thing a person did, which <see cref="Undo"/> takes back (null: nothing).</summary>
+    public LoggedAction? Undoable => UndoCount is var n and > 0 ? History.Log[^n] : null;
+
+    /// <summary>Takes back the last thing a person did (<see cref="UndoCount"/>), for good.</summary>
+    public void Undo()
+    {
+        var count = UndoCount;
+        if (count == 0)
+            throw new InvalidOperationException("There is nothing of yours to undo.");
+        History.Seek(History.Position - count);
+        History.Truncate();
+    }
+
+    /// <summary>Whether a person (not the computer, not the match itself) took this action.</summary>
+    private bool IsPersons(GameAction action, Game before) => action switch
+    {
+        ResolveDamage or BeginTurn or DrawOperation or StartMatch or CollectSupply or CaptureFlag or CollectIncome or CheckVictory
+            or FinishRound or EndRound or RestartGame => false,
+        _ when IsSandbox(action) => true,
+        _ => TeamOf(action, before) is { } team && !IsAi(team),
+    };
 
     /// <summary>The person playing <paramref name="team"/> ends their Maneuver turn.</summary>
     public void CloseTurn(TeamId team)
