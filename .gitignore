@@ -21,6 +21,8 @@ bld/
 [Bb]in/
 [Oo]bj/
 [Ll]og/
+# The model's action log is source code, not a log folder.
+!src/CohBoardGame.Model/Log/
 [Ll]ogs/
 
 # .NET Core
