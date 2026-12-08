@@ -210,3 +210,109 @@ public class MoroRiverTests
         Assert.Equal(HexDirection.SouthWest, sherman.Facing);
     }
 }
+
+public class TroisPontsTests
+{
+    private static readonly GameMap Map = MapLibrary.TroisPonts();
+
+    /// <summary>180° rotation of the board: even rows are columns 0–12, odd rows 1–12.</summary>
+    private static HexCoord Rotate(HexCoord hex)
+    {
+        var (col, row) = MapLibrary.BoardPosition(hex);
+        return MapLibrary.At((row % 2 == 0 ? 12 : 13) - col, 10 - row);
+    }
+
+    private static HexCoord[] Row(int row, int from, int to) =>
+        Enumerable.Range(from, to - from + 1).Select(col => MapLibrary.At(col, row)).ToArray();
+
+    [Fact]
+    public void Board_has_13_hexes_in_even_rows_from_the_left_edge_and_12_in_odd_rows()
+    {
+        Assert.Equal(6 * 13 + 5 * 12, Map.Tiles.Count);
+        Assert.True(Map.Contains(MapLibrary.At(0, 0)));
+        Assert.True(Map.Contains(MapLibrary.At(12, 10)));
+        Assert.False(Map.Contains(MapLibrary.At(0, 1)));
+        Assert.True(Map.Contains(MapLibrary.At(1, 1)));
+        Assert.True(Map.Contains(MapLibrary.At(12, 9)));
+        Assert.False(Map.Contains(MapLibrary.At(13, 9)));
+    }
+
+    [Fact]
+    public void Team_1_spawns_along_the_top_and_Team_2_along_the_bottom()
+    {
+        Assert.Equal(Row(0, 0, 9), Map.SpawnArea(MapLibrary.Team1).OrderBy(h => h.Q));
+        Assert.Equal(Row(10, 3, 12), Map.SpawnArea(MapLibrary.Team2).OrderBy(h => h.Q));
+        Assert.Equal(BoardSide.Top, Map.SpawnSide(MapLibrary.Team1));
+        Assert.Equal(BoardSide.Bottom, Map.SpawnSide(MapLibrary.Team2));
+        Assert.Equal(HexDirection.SouthEast, Map.TowardsEnemySpawn(MapLibrary.Team1));
+        Assert.Equal(HexDirection.NorthWest, Map.TowardsEnemySpawn(MapLibrary.Team2));
+    }
+
+    [Fact]
+    public void Flags_and_spawns_are_point_symmetric_and_total_the_starting_stockpile()
+    {
+        Assert.Equal(12, Map.ControlPoints.Count());
+        var total = Map.ControlPoints.Aggregate(default(ResourceAmounts), (sum, t) => sum + t.ControlPoint!.Income);
+        Assert.Equal(new ResourceAmounts(Manpower: 6, Fuel: 4, Munitions: 4, Victory: 6), total);
+        foreach (var tile in Map.Tiles)
+        {
+            var mirror = Map[Rotate(tile.Coord)];
+            Assert.Equal(tile.ControlPoint, mirror.ControlPoint);
+            Assert.Equal(tile.SpawnArea is null, mirror.SpawnArea is null);
+        }
+    }
+
+    [Fact]
+    public void Has_the_river_three_bridges_and_its_buildings()
+    {
+        HexCoord[] water = [MapLibrary.At(7, 2), MapLibrary.At(7, 3), MapLibrary.At(7, 7), MapLibrary.At(7, 8), MapLibrary.At(8, 10)];
+        Assert.Equal(water.OrderBy(h => h.R).ThenBy(h => h.Q), Map.Tiles.Where(t => t.Terrain == Terrain.Water).Select(t => t.Coord).OrderBy(h => h.R).ThenBy(h => h.Q));
+        foreach (var bridge in new[] { MapLibrary.At(8, 2), MapLibrary.At(6, 4), MapLibrary.At(8, 9) })
+            Assert.Equal(Terrain.Open, Map[bridge].Terrain);
+        Assert.Equal(6, Map.Tiles.Count(t => t.Structure == StructureKind.Building));
+        Assert.Equal(StructureKind.DestroyedBuilding, Map[MapLibrary.At(3, 3)].Structure);
+        Assert.Equal(StructureKind.DestroyedBuilding, Map[MapLibrary.At(10, 8)].Structure);
+        Assert.DoesNotContain(Map.Tiles, t => t.PermanentTankTrap);
+
+        // Red lines apply to both hexes.
+        Assert.True(Map[MapLibrary.At(9, 1)].Edges.IsImpassable(HexDirection.SouthEast));
+        Assert.True(Map[MapLibrary.At(9, 2)].Edges.IsImpassable(HexDirection.NorthWest));
+        // Cover belongs to the hex it is drawn in.
+        Assert.Equal(CoverLevel.Heavy, Map.CoverOn(MapLibrary.At(7, 1), HexDirection.West));
+        Assert.Equal(CoverLevel.Light, Map.CoverOn(MapLibrary.At(12, 5), HexDirection.West));
+    }
+
+    [Fact]
+    public void Every_hex_infantry_can_stand_on_is_reachable_from_both_spawns()
+    {
+        var s = new GameState(Map);
+        var standable = Map.Tiles.Where(t => t.Terrain != Terrain.Water).Select(t => t.Coord).ToHashSet();
+        foreach (var team in new[] { MapLibrary.Team1, MapLibrary.Team2 })
+        {
+            var start = Map.SpawnArea(team).First();
+            var seen = new HashSet<HexCoord> { start };
+            var queue = new Queue<HexCoord>([start]);
+            while (queue.Count > 0)
+            {
+                var hex = queue.Dequeue();
+                foreach (var d in HexDirections.All)
+                    if (Movement.CanStep(s, UnitType.Infantry, hex, d) && seen.Add(hex.Neighbor(d)))
+                        queue.Enqueue(hex.Neighbor(d));
+            }
+            Assert.Equal(standable.Count, seen.Count);
+        }
+    }
+
+    [Fact]
+    public void Is_offered_with_its_starting_stockpile_and_vehicles_start_facing_the_enemy()
+    {
+        Assert.Contains(Maps.TroisPonts, Maps.All);
+        Assert.Same(Maps.TroisPonts, Maps.Named("Trois Ponts"));
+        Assert.Same(Maps.TroisPonts, Maps.Named("trois-ponts"));
+        Assert.Equal(new ResourceAmounts(Manpower: 6, Fuel: 4, Munitions: 4), Maps.TroisPonts.StartingStockpile);
+
+        var game = new Game(GameSetup.Create(Maps.TroisPonts, Factions.Us, Factions.Wehrmacht));
+        var sherman = Sandbox.Place(game, MapLibrary.Team1, UsForces.Sherman, MapLibrary.At(6, 0));
+        Assert.Equal(HexDirection.SouthEast, sherman.Facing);
+    }
+}

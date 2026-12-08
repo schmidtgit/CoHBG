@@ -20,8 +20,8 @@ dotnet publish src/CohBoardGame.Viewer -c Release -o publish   # static site in 
 ```
 
 To host under a sub-path (e.g. GitHub Pages `/repo/`), change `<base href="/">` in `wwwroot/index.html`.
-`wwwroot/maps/across-the-don.png` and `moro-river.webp` are pictures of the printed boards, used only for the "Printed
-map" overlay; leave them out of a public site if you prefer.
+`wwwroot/maps/across-the-don.png`, `moro-river.webp` and `trois-ponts.webp` are pictures of the printed boards, used only
+for the "Printed map" overlay; leave them out of a public site if you prefer.
 
 ## Viewer
 
@@ -237,12 +237,36 @@ game, so the only way an AI changes the real game is by committing actions. Dice
 system's randomness only after both teams have committed their Damage Phase targets (`RandomDice`); `--dice-seed`
 exists only to reproduce a game while debugging (training seeds dice so candidates are compared on the same rolls).
 
-**Training.** `train` tunes each faction's weights by self-play: every generation a mutated copy of each faction's
-weights plays the same games as the current weights (same seeds and dice) against every other faction's current
-weights, on both sides, plus a mirror match, and replaces them if it scores clearly more. Playing all opponents keeps
-each faction good overall instead of good against one. Trained weights are saved in `src/CohBoardGame.Ai/Weights/`
-and embedded in the AI library (`AiWeights.ForFaction`); `league` measures them against the defaults. A knob missing
-from a saved file (added after it was saved) keeps its default.
+**Training.** `train` tunes each faction's weights by self-play, a (1+1) evolution strategy. Every generation a
+mutated copy of each faction's current weights (the champion) plays the same games as the champion (same seeds, maps
+and dice) against every faction, on both sides, plus a mirror match. Playing all opponents keeps each faction good
+overall instead of good against one. A single game is mostly luck, so the run guards against keeping lucky changes:
+
+- **Confirmed acceptance.** A candidate that scores clearly more (`--margin`, default 2) plays a second batch on
+  fresh seeds and replaces the champion only if it clears the margin again. Step sizes grow after a success and
+  shrink slowly after a failure.
+- **Fixed opponents.** Every other rep is against an *anchor* of the opponent faction (the weights the run started
+  from, then its past bests; `--with-defaults` adds the untrained defaults) instead of its current champion, so the
+  factions cannot just adapt to each other's drift.
+- **Best checkpoint, not the last.** Every `--checkpoint` generations (25) the champions play a fixed benchmark
+  against every faction's starting weights, `--bench-games` per pairing (12). Games replay exactly from their seeds,
+  so the benchmark is the same games every time and an unchanged champion ties its best exactly. A champion that beats
+  its best by `--bench-margin` (0.03) then plays fresh benchmark games, and so does the best; if it wins those by the
+  margin too it becomes the best: saved to `--weights-dir` and `OUT/weights`, and added to the anchors. A champion that
+  falls `--reset-below` (0.15) under its best goes back to the best. The saved weights are never the result of drift,
+  and a run never ends worse than it started.
+
+The current champions are in `OUT/current`, the log in `OUT/training.txt`. Ctrl+C stops gracefully (the generation
+being played is dropped). Trained weights are saved in `src/CohBoardGame.Ai/Weights/` and embedded in the AI library
+(`AiWeights.ForFaction`); `league` measures them against the defaults or another set. A knob missing from a saved
+file (added after it was saved) keeps its default.
+
+**Maps.** `play`, `train` and `league` rotate through every map in `Maps.All` by default, so the weights are not tuned
+to one board. Both sides of a pairing play the same map, and in training the candidate and the incumbent always play
+the same map, seed and dice. Each training rep of a pairing is on the next map and the rotation moves on every
+generation, so `--reps` at least the number of maps plays every map each generation. `--map moro-river` (or a
+comma-separated list) restricts the pool. The game lines, logs (`game-001-us-vs-wehrmacht-moro-river-seed1000.json`)
+and headers name the map.
 
 ```bash
 # Every faction pairing, 4 games each (sides alternate); logs and summary.txt (with a win table) in games/
@@ -323,5 +347,18 @@ permanent tank traps. The rest is a best-effort reading of the photo; use the vi
 flags and spawn labels), so both maps share `MoroRiverPanels` and the same `At(column, row)` positions. Team 1 spawns in
 (4,0)–(11,0) under the "TEAM 1 SPAWN" banner, Team 2 in (0,10)–(7,10). Its 12 flags total 6 of each resource and are
 point-symmetric except Team 2's Fuel + Munitions flag at (4,7) (the mirror of Team 1's (7,2) would be (4,8)). It also
-has light cover in (0,3), (0,7), (12,5) and (12,7), which Across the Don's spawn labels hide. Play it in the arena with
-`--map moro-river`.
+has light cover in (0,3), (0,7), (12,5) and (12,7), which Across the Don's spawn labels hide. The arena plays it in its
+map rotation; `--map moro-river` plays only it.
+
+## Trois Ponts transcription
+
+`MapLibrary.TroisPonts()` was read from `wwwroot/maps/trois-ponts.webp` (overlay calibration `BoardLayout.TroisPonts`,
+fitted to the printed grid lines). Its rows are the other way round from the Moro River panels: even rows have 13 hexes
+from the left edge, odd rows 12 starting half a hex in. It keeps the shared `At(column, row)` positions (saved games
+use them), so even rows are columns 0–12 and odd rows columns 1–12 (138 hexes). Team 1 spawns in (0,0)–(9,0) under the
+"TEAM 1 SPAWN" banner, Team 2 in (3,10)–(12,10). Its 12 flags are point-symmetric and total 6 Manpower, 4 Fuel, 4
+Munitions and 6 VP, counting each large single icon ((10,4), (2,6) Manpower; (5,5), (8,5) VP) as one (UNVERIFIED);
+the starting stockpile is 6/4/4. The terrain is not symmetric. Water: (7,2), (7,3), (7,7), (7,8), (8,10); the three
+bridges (8,2), (6,4) and (8,9) are ordinary hexes. Red lines: (9,1) SW and SE (pond), (6,2)–(7,1) and (6,3)–(6,4). No
+tank traps. Cover lines were picked out by colour and checked by eye; lines under the spawn banners ((7,1) NE, (4,10) W
+and SW) are guesses. The arena plays it in its map rotation; `--map trois-ponts` plays only it.

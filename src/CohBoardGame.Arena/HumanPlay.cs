@@ -13,7 +13,7 @@ using CohBoardGame.Model.Units;
 /// the viewer can load. Every command runs the same <see cref="MatchFlow"/> as the viewer: after your command the AI
 /// plays until it is your decision again, and the board is printed.
 /// <code>
-///   human new  --file my.json --me US --ai Wehrmacht      start (you play Team 1; --map moro-river for another map)
+///   human new  --file my.json --me US --ai Wehrmacht      start (you play Team 1; --map moro-river or trois-ponts for another map)
 ///   human show --file my.json                             the board and whose move it is
 ///   human do   --file my.json "move 3 4,5; end"           one or more commands, separated by ';'
 /// </code>
@@ -95,7 +95,7 @@ internal static class HumanPlay
     private static int Usage()
     {
         Console.Error.WriteLine("""
-            human new  --file FILE --me US --ai Wehrmacht [--map moro-river]   start (you play Team 1)
+            human new  --file FILE --me US --ai Wehrmacht [--map moro-river|trois-ponts]   start (you play Team 1)
             human show --file FILE                          the board and whose move it is
             human do   --file FILE "command; command"       one or more commands
             Commands: place NAME C,R [DIR] | buy NAME C,R [DIR] | move ID C,R | setup ID DIR | pack ID | rotate ID +1/-1 |
