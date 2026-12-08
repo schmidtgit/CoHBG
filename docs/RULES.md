@@ -268,7 +268,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 
 - **RET-1** A *Retreat Point* is any hex of the team's Spawn Area, or a non-building hex adjacent to an allied unit
   with the Retreat Point ability (on the board and not retreating itself). Which one a retreat heads for is the
-  player's choice (P-2); the AI heads for the Spawn Area or the nearest one. `[R 4.2 · done · Retreat.Points]`
+  player's choice (P-2); the AI heads for the Spawn Area or the nearest one. `[R 4.2, Owner · done · Retreat.Points]`
 - **RET-2** Infantry may retreat at any time in its team's turn, whatever CP it has spent, and in a final retreat
   step at the end of the Maneuver Phase, once a round. It moves up to 6 hexes towards a chosen Retreat Point for free.
   The retreat ends when it reaches its team's Spawn Area or another Retreat Point: it never moves on past the first
@@ -483,14 +483,14 @@ These settle questions the rulebook leaves open. They are folded into the rules 
     (and captures it) in the same round.
 23. VP only when the enemy kills: a unit destroyed only by its own side's HE Splash gives no VP.
 24. Retreats: a failed Assault retreats only 1 hex; the unit in a destroyed building hex retreats 1 hex, out of the
-    building; a full retreat moves up to 6 hexes and ends when it reaches the Spawn Area or another Retreat Point.
+    building (not into its other hexes); a full retreat moves up to 6 hexes and ends when it reaches the Spawn Area or
+    another Retreat Point. When no neighbour is free, a 1-hex retreat goes to the nearest free hexes. After a 1-hex
+    retreat the unit is Retreating for the rest of the round. A unit retreats once a round. Which Retreat Point to head
+    for, and so the direction, is the player's choice: the model does not check it.
 
 ## Open questions
 
-- Retreats (ruling 24), as implemented; please confirm: "out of the building" also rules out the building's other
-  hexes; when no neighbour is free, a one-hex retreat goes to the nearest free hexes instead; a one-hex retreat
-  leaves the unit Retreating for the rest of the round; a unit retreats once a round; "towards a Retreat Point" stays
-  the player's choice (the model does not check the direction).
+- None at the moment.
 
 ## Glossary
 
