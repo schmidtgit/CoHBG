@@ -30,7 +30,7 @@ Pick the map, each team's faction and who plays them:
 - **Two people at the table**: a table companion. Copy the table onto the board while you play. It is a
   semi-sandbox: normal actions follow the rules, but you can also set up situations the rules model can't produce yet
   (e.g. commander abilities).
-- **Me against the computer**: you play one team, the AI the other (US, Wehrmacht, Soviet or British). The match
+- **Me against the computer**: you play one team, the AI the other (any of the six factions). The match
   runs the rulebook's round (`MatchFlow`): turn order, your free starting Infantry, four Maneuver turns each with
   3 CP per turn (the card shows what is left; **End turn**), final retreats (**Retreat…** on your Infantry, **Done
   retreating**), the Damage Phase, supply, purchases one at a time (**Done buying**) and the end of the round. In the
@@ -131,7 +131,7 @@ which action stopped it.
 ## AI (`CohBoardGame.Ai`) and the arena
 
 Not an LLM: a heuristic player with tunable weights (`AiWeights`, all in resource points), one set per faction
-(US, Wehrmacht, Soviet and British; OKW and DAK are not supported by the AI yet). The search space (every unit, every
+(all six: US, Wehrmacht, Soviet, British, OKW and DAK). The search space (every unit, every
 hex, every turn, dice) is too big to search, so it is cut down:
 
 - **One unit-step at a time.** In each Maneuver turn (3 CP) the `ManeuverPlanner` tries every single step for one
@@ -194,6 +194,15 @@ hex, every turn, dice) is too big to search, so it is cut down:
   weapon team; late in the game fast units and flag takers count more. A Tier Building counts less the more rounds of
   income its best unit would still need once the building is paid for (`TierWait`), and what an upgrade adds counts
   less on a unit the enemy is likely to kill first (`UpgradeRisk`).
+- **OKW Tier Buildings and the DAK half-track.** OKW builds a tier by converting a supply truck where it stands
+  (`TierBuildings`): a site scores by the steps the tier's units save by spawning there (as long as the building
+  is likely to stand), its guns, a flag under it, less the risk of losing it (truck, building and a VP) and a
+  Spawn Area hex it would block. A truck that could drive to a much better site waits a round unless a unit of the
+  new tier can be bought at once (`TierPatience`); a loaded truck counts less (its passenger must get out); a
+  destroyed building is rebuilt; a new truck counts for the building it could become. In the Maneuver Phase the
+  `Evaluator` pulls trucks towards good sites when the building is affordable at the coming Supply Phase. DAK buys
+  an SdKfz 250 together with Infantry that spawns into it for 2 Manpower less (FAC-7) when that Infantry is worth
+  buying at the lower price; the half-track's score counts the saving and its rider.
 
 Many of these come from the community strategy guide (`coh-guide`). `MatchFlow` runs a game by the rulebook's
 structure (turn-order roll, setup, the Operations card the first team draws and picks 2–5 turns from (or 4 turns,
@@ -218,7 +227,7 @@ from a saved file (added after it was saved) keeps its default.
 ```bash
 # Every faction pairing, 4 games each (sides alternate); logs and summary.txt (with a win table) in games/
 dotnet run --project src/CohBoardGame.Arena -c Release -- play --games 4 --out games
-# Train all four factions' weights (writes src/CohBoardGame.Ai/Weights/*.json; rebuild to embed them)
+# Train all six factions' weights (writes src/CohBoardGame.Ai/Weights/*.json; rebuild to embed them)
 dotnet run --project src/CohBoardGame.Arena -c Release -- train --generations 25 --reps 2 --out tuning
 # Trained weights against the defaults, every pairing and mirror, both sides
 dotnet run --project src/CohBoardGame.Arena -c Release -- league --games 4 --out tuning
@@ -241,7 +250,7 @@ dotnet run --project src/CohBoardGame.Arena -c Release -- human do --file my.jso
 ```
 
 To watch a game, open the viewer, choose **Load a game file** on the setup screen, and step through the log. Not
-modelled yet: building damage, commanders, and OKW/DAK for the AI (see RULES.md).
+modelled yet: building damage and commanders (see RULES.md).
 
 **Operations Deck.** The AI that draws the card counts the turns of 3 CP it wants this round (each unit with a step
 worth taking wants that step's CP; a set-up mortar or MG in position wants none), and picks the option closest to it,

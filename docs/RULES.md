@@ -121,14 +121,18 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **FAC-4** OKW builds Tier 2 and 3 by converting an SWS Supply Truck into the building's emplacement on the truck's
   hex. Only one of each tier can be on the map at a time. If it is destroyed, the tier stays unlocked and another
   truck may rebuild it. Units of that tier may spawn adjacent to it with Slow for their first round (Double Slow if
-  already Slow), or in the Spawn Area. Passengers in the converted truck get out and retreat (TRN-7).
+  already Slow), or in the Spawn Area. Passengers in the converted truck get out and retreat (TRN-7). The AI picks
+  the truck and site (`TierBuildings`, `PurchasePlanner.TruckConversions`).
   `[R 7.4, Board, Owner · done · Purchasing.Build]`
 - **FAC-5** OKW Sturmpioneers build Flak Gun emplacements (their Munitions column). Each costs 4 Munitions, and they
   may keep building new ones as long as they can pay, one per wrench per round like any emplacement.
   `[Owner · done · Okw.FlakGun]`
 - **FAC-6** US Major: only one at a time. Retreat Point and Reinforce. XP upgrade: Infantry may spawn adjacent to him
   with Slow for their first round. `[Board · done (spawn, limit) · UsForces.Major]`
-- **FAC-7** SdKfz 250: Infantry spawned into it in the round it spawned cost 2 Manpower less. `[Board · done · PassengerSpawnDiscount]`
+- **FAC-7** SdKfz 250: Infantry spawned into it in the round it spawned cost 2 Manpower less (the half-track must
+  itself have spawned that round: "on the round it spawns" on the board, "spawned within the half-track that round"
+  per the owner). The AI buys the half-track first and the Infantry into it in the same Supply Phase.
+  `[Board, Owner · done · PassengerSpawnDiscount, Purchasing.PriceOf; tests FactionTests, OkwDakTests]`
 - **FAC-8** Board abilities not applied by the model: Centaur Strafing Fire (targets two adjacent units), Command
   Tiger's capture order, "treat AP/HE as AI against planes". `[Board · user · UnitProfile.Notes]`
 - **FAC-9** Fire/capture vehicles (Soviet T-70, DAK's toggle unit) fire by default; 1 CP switches them to capturing
