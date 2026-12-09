@@ -14,9 +14,94 @@
 <PageTitle>CoH Board Game · @S.State.Map.Name</PageTitle>
 
 <div class="viewer">
+    @* The header across the top, as in an RTS: team 1 on the left, the round, phase and whose step it is in the middle
+       (with the step's main button), team 2 on the right. *@
+    @{ var hudMatch = S.Flow; var hudAt = hudMatch?.Position; var turn = hudAt is { } hudPosition ? Turn(hudPosition) : null; }
+    <header class="hud @(hudMatch is not null ? "turn-banner" : "") @(turn is { } t ? $"team-{t.Team.Value}" : "") @(turn?.Yours == true ? "yours" : "")">
+        @HudTeam(S.Team1, turn?.Team)
+        <div class="hud-center">
+            <div class="phase-bar">
+                <span class="round-no">Round @S.Game.Round</span>
+                @if (hudAt is { } now)
+                {
+                    @foreach (var (on, label) in PhaseChips(now))
+                    {
+                        <span class="phase @(on ? "on" : "")">@label</span>
+                    }
+                }
+                else
+                {
+                    <span class="phase on">Free board</span>
+                }
+            </div>
+            @if (turn is { } whose)
+            {
+                <div class="whose-row">
+                    <span class="whose"><b>@S.TeamName(whose.Team)</b>@(S.Human == whose.Team ? " (you)" : S.AiTeams.Contains(whose.Team) ? " (computer)" : "") · @whose.What</span>
+                    @if (whose.Cp is { } cp)
+                    {
+                        <span class="cp" title="Command Points left in this turn">
+                            @for (var i = 0; i < ManeuverPlanner.CpPerTurn; i++)
+                            {
+                                <span class="pip @(i < cp ? "full" : "")"></span>
+                            }
+                            <b>@cp</b>&nbsp;of @ManeuverPlanner.CpPerTurn CP left
+                        </span>
+                    }
+                </div>
+            }
+            else if (hudAt?.Step == MatchStep.Damage)
+            {
+                <div class="whose-row"><span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first" : "Step 2: every other unit") · @(S.AtTable ? "both teams assign their damage" : "assign your damage")</span></div>
+            }
+            else if (S.Game.Winner is { } won)
+            {
+                <div class="whose-row"><span class="whose">Game over: <b class="team-text-@won.Value">@S.TeamName(won)</b> wins</span></div>
+            }
+            else if (hudMatch is null)
+            {
+                <div class="whose-row"><span class="whose">@S.State.Map.Name</span></div>
+            }
+            @if (hudAt is { } step)
+            {
+                @if (S.History.AtEnd && (S.Acting is not null && step.Step is MatchStep.Maneuver or MatchStep.FinalRetreats or MatchStep.Purchases || S.Undoable is not null))
+                {
+                    <div class="buttons">
+                        @if (S.Acting is not null && step.Step == MatchStep.Maneuver && step.Begun)
+                        {
+                            <button class="primary" @onclick="S.EndHumanStep">End turn @step.Turn</button>
+                        }
+                        @if (S.Acting is not null && step.Step == MatchStep.FinalRetreats)
+                        {
+                            <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
+                        }
+                        @if (S.Acting is not null && step.Step == MatchStep.Purchases)
+                        {
+                            <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
+                        }
+                        @if (S.Undoable is { } last)
+                        {
+                            <button class="undo" title="Take back: @last.Text" @onclick="S.Undo">↶ Undo</button>
+                        }
+                    </div>
+                }
+            }
+        </div>
+        @HudTeam(S.Team2, turn?.Team)
+    </header>
+
     <div class="map-area">
     <div class="board-wrap">
-    <svg class="board @(showImage ? "with-image" : "")" viewBox="0 0 @F(L.Width) @F(L.Height)" style="--zoom: @F(zoom)">
+    <svg class="board @(showImage ? "with-image" : "")" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMin meet" style="--zoom: @F(zoom)">
+        <defs>
+            @foreach (var team in S.Setup.Teams)
+            {
+                <marker id="trail-head-@team.Team.Value" class="trail-head team-@team.Team.Value" viewBox="0 0 10 10" refX="6" refY="5"
+                        markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" />
+                </marker>
+            }
+        </defs>
         @if (showImage && L.Background is { } background)
         {
             <image href="@background" x="0" y="0" width="@F(L.Width)" height="@F(L.Height)" opacity="@F(imageOpacity)" />
@@ -59,8 +144,10 @@
             }
 
             @* Selected unit: attack range, movement range, assaults (not while picking Damage Phase targets) *@
+            @* Hexes the turn's CP cannot pay for are faded; ⚡ marks moves a free Speed Die pays for. *@
             @if (S.Range is { } range && !DamageStep)
             {
+                var mover = range.Unit;
                 foreach (var hex in S.Threat.Where(h => !range.Destinations.ContainsKey(h)))
                 {
                     <polygon class="threat" points="@L.Polygon(hex, 3)" />
@@ -68,21 +155,23 @@
                 foreach (var (hex, cost) in range.Destinations)
                 {
                     var (x, y) = L.Center(hex);
-                    <polygon class="move" points="@L.Polygon(hex, 3)" />
+                    var price = S.CostOf(mover, cost);
+                    <polygon class="move @MoveClass(price, cost)" points="@L.Polygon(hex, 3)" />
                     if (cost > 0)
                     {
-                        <g><text class="cost" x="@F(x)" y="@F(y + L.CornerRadius * 0.62)">@cost</text></g>
+                        <g><text class="cost @MoveClass(price, cost)" x="@F(x)" y="@F(y + L.CornerRadius * 0.62)">@price.Label</text></g>
                     }
                 }
-                foreach (var hex in range.Assaults.Keys)
+                foreach (var (hex, cost) in range.Assaults)
                 {
-                    <polygon class="assault" points="@L.Polygon(hex, 4)" />
+                    <polygon class="assault @MoveClass(S.CostOf(mover, cost), cost)" points="@L.Polygon(hex, 4)" />
                 }
                 foreach (var (hex, cost) in range.Embarks)
                 {
                     var (x, y) = L.Center(hex);
-                    <polygon class="embark" points="@L.Polygon(hex, 4)" />
-                    <g><text class="cost embark-cost" x="@F(x)" y="@F(y + L.CornerRadius * 0.62)">@cost</text></g>
+                    var price = S.CostOf(mover, cost);
+                    <polygon class="embark @MoveClass(price, cost)" points="@L.Polygon(hex, 4)" />
+                    <g><text class="cost embark-cost @MoveClass(price, cost)" x="@F(x)" y="@F(y + L.CornerRadius * 0.62)">@price.Label</text></g>
                 }
             }
 
@@ -148,6 +237,17 @@
                 }
             }
 
+            @* The latest moves: this turn's solid, the turn before dashed, in the team's colour, an arrowhead where each stopped. *@
+            @if (showTrails)
+            {
+                foreach (var trail in S.Trails)
+                {
+                    <polyline class="trail-casing" points="@TrailPoints(trail)" />
+                    <polyline class="trail team-@trail.Team.Value @(trail.ThisTurn ? "now" : "before") @(trail.Assault ? "assault" : "")"
+                              points="@TrailPoints(trail)" marker-end="url(#trail-head-@trail.Team.Value)" />
+                }
+            }
+
             @* Units *@
             @{ var pinned = S.Flow is null ? (IReadOnlySet<UnitId>)new HashSet<UnitId>() : S.Pinned; }
             @foreach (var unit in S.State.Units.Where(u => u.Hex is not null))
@@ -175,18 +275,43 @@
                         <rect class="body" x="@F(x - w / 2.0)" y="@F(y - h / 2.0)" width="@w" height="@h" rx="5" />
                     }
                     <text class="code" x="@F(x)" y="@F(y + 3.5)">@unit.Profile.ShortName</text>
-                    <circle class="hp" cx="@F(x + 14)" cy="@F(y - 11)" r="7" />
-                    <text class="hp-text" x="@F(x + 14)" y="@F(y - 8)">@unit.Health</text>
+                    @* Health inside a heart coloured by unit type: green Infantry, yellow light vehicle, red heavy vehicle, purple emplacement. *@
+                    <g class="hp"><title>Health @unit.Health of @unit.Stats.MaxHealth · @TypeName(unit.Type)</title>
+                        <image href="@HealthIcon(unit.Type)" x="@F(x + 4)" y="@F(y - 23)" width="22" height="22" />
+                        <text class="hp-text" x="@F(x + 15)" y="@F(y - 10)">@unit.Health</text>
+                    </g>
+                    @* One icon per attack die along the bottom edge: AI, AP, HE, Flame. *@
+                    @if (!unit.Stats.Attacks.IsEmpty)
+                    {
+                        var dice = unit.Stats.Attacks;
+                        var size = 12.0;
+                        var left = x - (dice.Length * (size + 1) - 1) / 2;
+                        var top = y + BodyHalfHeight(unit.Type) - 5;
+                        <g class="dice"><title>Attack: @AttackText(unit.Stats)</title>
+                            @for (var i = 0; i < dice.Length; i++)
+                            {
+                                <image class="die @(dice[i].Indirect ? "indirect" : "")" href="@DamageIcon(dice[i].Type)" x="@F(left + i * (size + 1))" y="@F(top)" width="@F(size)" height="@F(size)" />
+                            }
+                        </g>
+                    }
+                    @* Status along the top left: set up or not (units that must set up to fire), assaulting, pinned, retreating, camouflage, veteran. *@
+                    @{ var badges = Badges(unit, pinned.Contains(unit.Id)).ToList(); }
+                    @for (var i = 0; i < badges.Count; i++)
+                    {
+                        <g class="badge"><title>@badges[i].Title</title>
+                            <image href="@badges[i].Icon" x="@F(x - 25 + i * 13)" y="@F(y - 24)" width="13" height="13" />
+                        </g>
+                    }
                     @if (unit.Production is { } making)
                     {
                         <g class="producing"><title>Producing +1 @making (No Fire)</title>
-                            <circle class="res res-@making.ToString().ToLowerInvariant()" cx="@F(x - 14)" cy="@F(y - 11)" r="6" />
-                            <text class="res-label" x="@F(x - 14)" y="@F(y - 8.5)">@ResourceLetter(making)</text>
+                            <circle class="res res-@making.ToString().ToLowerInvariant()" cx="@F(x - 21)" cy="@F(y + 2)" r="6" />
+                            <text class="res-label" x="@F(x - 21)" y="@F(y + 4.5)">@ResourceLetter(making)</text>
                         </g>
                     }
                     @if (unit.Has(CommanderBonus.EliteArmor))
                     {
-                        <g class="elite"><title>Elite Vehicle: +1 Defense, no Speed Dice</title><text class="elite-mark" x="@F(x - 14)" y="@F(y - 7)">★</text></g>
+                        <g class="elite"><title>Elite Vehicle: +1 Defense, no Speed Dice</title><text class="elite-mark" x="@F(x - 21)" y="@F(y + 6)">★</text></g>
                     }
                 </g>
                 @if (S.State.PassengerOf(unit.Id) is { } passenger)
@@ -216,62 +341,7 @@
         </div>
     </div>
 
-    @if (S.Flow is { } match)
-    {
-        var at = match.Position;
-        var turn = Turn(at);
-        <div class="turn-banner @(turn is { } t ? $"team-{t.Team.Value}" : "") @(turn?.Yours == true ? "yours" : "")">
-            <div class="phase-bar">
-                <span class="round-no">Round @S.Game.Round</span>
-                @foreach (var (on, label) in PhaseChips(at))
-                {
-                    <span class="phase @(on ? "on" : "")">@label</span>
-                }
-            </div>
-            @if (turn is { } now)
-            {
-                <div class="whose-row">
-                    <span class="whose"><b>@S.TeamName(now.Team)</b>@(S.Human == now.Team ? " (you)" : S.AiTeams.Contains(now.Team) ? " (computer)" : "") · @now.What</span>
-                    @if (now.Cp is { } cp)
-                    {
-                        <span class="cp" title="Command Points left in this turn">
-                            @for (var i = 0; i < ManeuverPlanner.CpPerTurn; i++)
-                            {
-                                <span class="pip @(i < cp ? "full" : "")"></span>
-                            }
-                            <b>@cp</b>&nbsp;of @ManeuverPlanner.CpPerTurn CP left
-                        </span>
-                    }
-                </div>
-            }
-            else if (at.Step == MatchStep.Damage)
-            {
-                <div class="whose-row"><span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first" : "Step 2: every other unit") · @(S.AtTable ? "both teams assign their damage" : "assign your damage")</span></div>
-            }
-            @if (S.History.AtEnd && (S.Acting is not null && at.Step is MatchStep.Maneuver or MatchStep.FinalRetreats or MatchStep.Purchases || S.Undoable is not null))
-            {
-                <div class="buttons">
-                    @if (S.Acting is not null && at.Step == MatchStep.Maneuver && at.Begun)
-                    {
-                        <button class="primary" @onclick="S.EndHumanStep">End turn @at.Turn</button>
-                    }
-                    @if (S.Acting is not null && at.Step == MatchStep.FinalRetreats)
-                    {
-                        <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
-                    }
-                    @if (S.Acting is not null && at.Step == MatchStep.Purchases)
-                    {
-                        <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
-                    }
-                    @if (S.Undoable is { } last)
-                    {
-                        <button class="undo" title="Take back: @last.Text" @onclick="S.Undo">↶ Undo</button>
-                    }
-                </div>
-            }
-        </div>
-    }
-
+    <div class="side">
     <header class="controls">
         <div class="title-row">
             <h1>@S.State.Map.Name <span class="round">· Round @S.Game.Round</span></h1>
@@ -415,16 +485,45 @@
                     <button class="@(!S.BuyMode ? "on" : "")" @onclick="() => { S.BuyMode = false; S.Refresh(); }">Free placement</button>
                 </div>
             }
-            <div class="buttons picker">
+            <div class="buttons buy-head">
+                <button class="back" title="Stop buying and go back to selecting units" @onclick="() => { S.Tool = Tool.Select; S.Refresh(); }">← Back</button>
+                @{ var stock = S.EconomyOf(S.AddTeam).Stockpile; }
+                <span class="label">@S.TeamName(S.AddTeam) has</span>
+                @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
+                {
+                    <span class="stock" title="@type"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@stock[type]</span>
+                }
+            </div>
+            <div class="picker">
                 @foreach (var profile in S.Setup[S.AddTeam].Faction.Units.Concat(S.CommanderUnits(S.AddTeam)))
                 {
                     var locked = !Purchasing.IsUnlocked(S.Game, S.AddTeam, profile);
-                    <button class="@(S.PlaceProfile == profile ? "on" : "") @(locked ? "locked" : "")" title="@profile.Name (tier @profile.Tier, @profile.Cost)"
-                            @onclick="() => { S.PlaceProfile = profile; S.Refresh(); }">@(locked ? "🔒" : "")@profile.ShortName</button>
+                    var free = S.BuyMode && Purchasing.IsFreeStartingUnit(S.Game, S.AddTeam, profile);
+                    var lacking = S.BuyMode && !free && !locked && !Affordable(stock, profile.Cost);
+                    var tip = $"{profile.Name} (tier {profile.Tier}, {profile.Cost})" + (locked ? ": locked" : lacking ? ": not enough resources" : "");
+                    <button class="unit-choice @(S.PlaceProfile == profile ? "on" : "") @(locked ? "locked" : "") @(lacking ? "short" : "")"
+                            title="@tip"
+                            @onclick="() => { S.PlaceProfile = profile; S.Refresh(); }">
+                        <span class="choice-name">@(locked ? "🔒 " : "")@profile.Name</span>
+                        <span class="choice-cost">
+                            @if (free)
+                            {
+                                <span class="free-tag">free</span>
+                            }
+                            else
+                            {
+                                @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions }.Where(t => profile.Cost[t] > 0))
+                                {
+                                    <span class="cost-part @(stock[type] < profile.Cost[type] ? "missing" : "")"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@profile.Cost[type]</span>
+                                }
+                            }
+                        </span>
+                        <span class="choice-stats">@StatIcons(profile.BaseStats, profile.Type)</span>
+                    </button>
                 }
             </div>
             <p class="hint">
-                <b>@S.PlaceProfile.Name</b>, tier @S.PlaceProfile.Tier ·
+                <b>@S.PlaceProfile.Name</b>, tier @S.PlaceProfile.Tier @StatIcons(S.PlaceProfile.BaseStats, S.PlaceProfile.Type)@(TraitText(S.PlaceProfile.BaseStats) is { Length: > 0 } traits ? $" · {traits}" : "") ·
                 @if (!S.BuyMode)
                 {
                     <text>placed for free anywhere it can stand (to match the table).</text>
@@ -472,6 +571,7 @@
             {
                 <label class="check" title="Tools to place, move and adjust anything by hand (they bypass the match)"><input type="checkbox" @bind="sandbox" /> Sandbox tools</label>
             }
+            <label class="check" title="Arrows for the moves of this turn (solid) and the turn before (dashed)"><input type="checkbox" @bind="showTrails" /> Move arrows</label>
             <label class="check"><input type="checkbox" @bind="showImage" /> Printed map</label>
             @if (showImage)
             {
@@ -585,8 +685,8 @@
                 <p>
                     <b class="team-text-@u.Team.Value">@S.Describe(u)</b>
                     @(u.CarriedBy is { } carrier ? $"inside the {S.State[carrier].Profile.Name}, " : "")at @Position(S.State.LocationOf(u))<br />
-                    Health @u.Health/@u.Stats.MaxHealth · Sight @u.Stats.Sight · Range @RangeText(u.Stats)<br />
-                    Attack: @AttackText(u.Stats)@(u.Stats.DefenseDice > 0 ? $" · Defense +{u.Stats.DefenseDice}" : "")<br />
+                    @StatIcons(u.Stats, u.Type, u.Health)<br />
+                    Attack: @(u.Stats.Attacks.IsEmpty ? "none" : AttackText(u.Stats))@(u.Stats.DefenseDice > 0 ? $" · Defense +{u.Stats.DefenseDice}" : "")<br />
                     @if (TraitText(u.Stats) is { Length: > 0 } traits)
                     {
                         @traits<br />
@@ -597,6 +697,10 @@
                     }
                     Actions left @r.Budget (@(Math.Max(0, CommandPoints.Limit(u) - u.CpSpent)) CP + @CommandPoints.SpeedDiceLeft(u) speed@(u.Has(UnitStatus.Slowed) ? ", Slowed" : "")) ·
                     @(r.Destinations.Count - 1) hexes, @r.Assaults.Count assaults
+                    @if (S.TurnCpLimit(u) is { } turnCp && turnCp < Math.Max(0, CommandPoints.Limit(u) - u.CpSpent))
+                    {
+                        <br /><span class="turn-limit">Your turn has @turnCp CP left@(CommandPoints.SpeedDiceLeft(u) > 0 ? " (Speed Dice are free)" : ""): faded hexes are out of reach this turn.</span>
+                    }
                 </p>
 
                 @if (S.Flow is not null && S.CanCommand(u) && u.Team == S.Position?.Team && u.Type == UnitType.Infantry && S.History.AtEnd
@@ -780,7 +884,7 @@
                     </div>
                 </details>
                 }
-                <p class="hint">Green: can move there (number = CP). Blue ring: get into a transport. Orange ring: assault. Red: can attack this round. Tap a highlighted hex to move; tap a hex again to cycle between units there.</p>
+                <p class="hint">Green: can move there (number = CP; ⚡ = a free Speed Die, gold when it is all free). Faded: more CP than the turn has left. Blue ring: get into a transport. Orange ring: assault. Red: can attack this round. Tap a highlighted hex to move; tap a hex again to cycle between units there.</p>
             }
             else
             {
@@ -980,6 +1084,7 @@
             <span class="res res-fuel dot"></span> Fuel <span class="res res-victory dot"></span> Victory
         </div>
     </section>
+    </div>
 </div>
 
 @code {
@@ -992,6 +1097,7 @@
     private bool confirmRestart;
     private BoardLayout L => S.Layout;
     private bool showImage;
+    private bool showTrails = true;
     private double imageOpacity = 0.6;
     private double zoom = 1;
 
@@ -1070,6 +1176,158 @@
     private string? Why(GameAction action, string? rule) => rule ?? S.WhyNotNow(action);
 
     /// <summary>A commander's tiers: unlocked ones ticked (when <paramref name="state"/> is given), with what each does.</summary>
+    /// <summary>
+    /// One team's side of the header: its crest, name, stockpile with each Supply Phase's income in small type, XP and
+    /// VP; once its commander is complete, the trade of 2 XP for 1 resource (for a team the person plays). Team 2's side
+    /// is mirrored by the stylesheet.
+    /// </summary>
+    private RenderFragment HudTeam(TeamId id, TeamId? acting) => __builder =>
+    {
+        var team = S.Setup[id];
+        var e = S.EconomyOf(id);
+        var income = S.Income(id);
+        var commander = S.CommanderOf(id);
+        var trades = commander is { IsComplete: true } && (S.Flow is null || S.IsHuman(id));
+        <div class="hud-team team-@id.Value @(acting == id ? "active" : "")">
+            @if (FactionIcon(team.Faction) is { } crest)
+            {
+                <img class="crest" src="@crest" alt="" />
+            }
+            <div class="hud-team-body">
+                <div class="hud-name">
+                    <b>@team.Faction.Name</b>
+                    <small>@(S.Human == id ? "you" : S.AiTeams.Contains(id) ? "computer" : $"team {id.Value}")@(commander is { } c ? $" · {c.Commander.Name}" : "")</small>
+                </div>
+                <div class="resources" title="Stockpile, with the income each Supply Phase in small type">
+                    @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
+                    {
+                        <span class="stock @(e.Stockpile[type] < 0 ? "negative" : "")" title="@type"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@e.Stockpile[type]<small>+@income[type]</small></span>
+                    }
+                    <span class="stock" title="Experience">XP @e.Experience</span>
+                    <span class="stock vp" title="Victory points@(S.Game.FirstTeam is null ? "" : $" (the game ends at {S.Game.VictoryTarget})")">VP @S.Game.VictoryPoints(id)<small>+@income[ResourceType.Victory]</small></span>
+                    @if (trades)
+                    {
+                        <span class="trade" title="Every commander tier is unlocked: @CommanderRules.TradeCost XP buy 1 resource, at any time">
+                            @CommanderRules.TradeCost XP →
+                            @foreach (var resource in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
+                            {
+                                var bought = resource;
+                                var why = e.Experience < CommanderRules.TradeCost ? $"Trading needs {CommanderRules.TradeCost} XP." : S.WhyNotNow(new TradeExperience(id, bought));
+                                <button disabled="@(why is not null)" title="@(why ?? $"Trade {CommanderRules.TradeCost} XP for 1 {bought}")" @onclick="() => S.TradeExperience(id, bought)"><span class="res-dot res-@bought.ToString().ToLowerInvariant()"></span>1</button>
+                            }
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+    };
+
+    /// <summary>
+    /// A unit's stats as icons: health in its type's heart (current of max when <paramref name="health"/> is given), one
+    /// icon per attack die, range, sight, defense, speed and slow, then traits that have an icon.
+    /// </summary>
+    private RenderFragment StatIcons(UnitStats s, UnitType type, int? health = null) => __builder =>
+    {
+        <span class="stat-icons">
+            <span class="stat" title="Health (@TypeName(type))"><img src="@HealthIcon(type)" alt="Health" />@(health is { } h ? $"{h}/{s.MaxHealth}" : $"{s.MaxHealth}")</span>
+            @if (!s.Attacks.IsEmpty)
+            {
+                <span class="stat dice" title="Attack: @AttackText(s)">
+                    @foreach (var die in s.Attacks)
+                    {
+                        <img class="@(die.Indirect ? "indirect" : "")" src="@DamageIcon(die.Type)" alt="@DamageName(die.Type)" />
+                    }
+                </span>
+                <span class="stat" title="Range"><img src="icons/range.webp" alt="Range" />@RangeText(s)</span>
+            }
+            <span class="stat" title="Sight"><img src="icons/sight.webp" alt="Sight" />@s.Sight</span>
+            @if (s.DefenseDice > 0)
+            {
+                <span class="stat" title="Defense Dice"><img src="icons/defence.webp" alt="Defense" />+@s.DefenseDice</span>
+            }
+            @if (s.SpeedDice > 0)
+            {
+                <span class="stat" title="Speed Dice (free moves)"><img src="icons/speed.webp" alt="Speed" />@(s.SpeedDice > 1 ? $"×{s.SpeedDice}" : "")</span>
+            }
+            @if (s.Slow > 0)
+            {
+                <span class="stat" title="Slow"><img src="icons/slow.webp" alt="Slow" />@(s.Slow > 1 ? $"×{s.Slow}" : "")</span>
+            }
+            @foreach (var (trait, icon) in TraitIcons.Where(t => s.Has(t.Trait)))
+            {
+                <span class="stat" title="@trait"><img src="@icon" alt="@trait" /></span>
+            }
+        </span>
+    };
+
+    private static readonly (UnitTraits Trait, string Icon)[] TraitIcons =
+    [
+        (UnitTraits.Capture, "icons/capture.webp"),
+        (UnitTraits.Transport, "icons/transport.webp"),
+        (UnitTraits.Camouflage, "icons/camo.webp"),
+        (UnitTraits.Reinforce, "icons/medic.webp"),
+        (UnitTraits.HeroicSacrifice, "icons/heroic-sacrifice.webp"),
+    ];
+
+    /// <summary>The heart for the unit's type, which the unit's health is written in.</summary>
+    private static string HealthIcon(UnitType type) => type switch
+    {
+        UnitType.Infantry => "icons/health-infantry.webp",
+        UnitType.LightVehicle => "icons/health-light.webp",
+        UnitType.HeavyVehicle => "icons/health-heavy.webp",
+        _ => "icons/health-emplacement.webp",
+    };
+
+    private static string TypeName(UnitType type) => type switch
+    {
+        UnitType.Infantry => "Infantry",
+        UnitType.LightVehicle => "light vehicle",
+        UnitType.HeavyVehicle => "heavy vehicle",
+        _ => "emplacement",
+    };
+
+    /// <summary>The icon for one attack die's damage type.</summary>
+    private static string DamageIcon(DamageType type) => type switch
+    {
+        DamageType.AntiInfantry => "icons/damage-infantry.webp",
+        DamageType.ArmorPiercing => "icons/damage-armor.webp",
+        DamageType.HighExplosive => "icons/damage-explosive.webp",
+        _ => "icons/damage-flame.webp",
+    };
+
+    /// <summary>Half the height of the unit's body on the board (where its dice row sits).</summary>
+    private static double BodyHalfHeight(UnitType type) => type switch
+    {
+        UnitType.Infantry => 15,
+        UnitType.HeavyVehicle => 13,
+        UnitType.LightVehicle => 11,
+        _ => 16,
+    };
+
+    /// <summary>The status icons drawn on a unit, most important first.</summary>
+    private static IEnumerable<(string Icon, string Title)> Badges(Unit unit, bool pinnedNow)
+    {
+        if (unit.RequiresSetUp)
+            yield return unit.IsSetUp ? ("icons/ready.webp", "Set up: can fire") : ("icons/not-ready.webp", "Not set up: it must set up (1 action) to fire");
+        if (unit.Has(UnitStatus.Assaulting))
+            yield return ("icons/damage-assault.webp", "Assaulting");
+        if (unit.Has(UnitStatus.Pinned) || pinnedNow)
+            yield return ("icons/pinned.webp", "Pinned");
+        if (unit.Has(UnitStatus.Retreating))
+            yield return ("icons/retreat.webp", "Retreating");
+        if (unit.Stats.Has(UnitTraits.Camouflage))
+            yield return ("icons/camo.webp", "Camouflage");
+        if (unit.PurchasedUpgrades.Any(b => unit.Profile.Upgrades[b.Slot].Kind == UpgradeKind.Experience))
+            yield return ("icons/veteran.webp", "Veteran: has an XP upgrade");
+    }
+
+    /// <summary>The faction's crest in <c>icons/</c> (null: none drawn yet).</summary>
+    private static string? FactionIcon(Faction faction) => faction.Name switch
+    {
+        "US" or "Wehrmacht" or "Soviet" or "British" or "OKW" => $"icons/icon-{faction.Name.ToLowerInvariant()}.webp",
+        _ => null,
+    };
+
     private RenderFragment Tiers(Commander commander, CommanderState? state) => __builder =>
     {
         <ol class="tiers">
@@ -1327,6 +1585,26 @@
         HexDirection.SouthWest => "↙",
         _ => "↘",
     };
+
+    /// <summary>CSS for a reachable hex: faded beyond the turn's CP, gold when only Speed Dice pay for it.</summary>
+    private static string MoveClass(MoveCost price, int actions) =>
+        actions == 0 ? "" : !price.Affordable ? "later" : price.Cp == 0 ? "free" : "";
+
+    /// <summary>The trail's hexes, its last leg stopping short of the counter so the arrowhead shows.</summary>
+    private string TrailPoints(Trail trail)
+    {
+        var points = trail.Path.Select(h => L.Center(h)).Select(c => (X: c.X, Y: c.Y + 6)).ToList();
+        var (x2, y2) = points[^1];
+        var (x1, y1) = points[^2];
+        double dx = x2 - x1, dy = y2 - y1;
+        var length = Math.Sqrt(dx * dx + dy * dy);
+        if (length > 30)
+            points[^1] = (x2 - dx / length * 20, y2 - dy / length * 20);
+        return string.Join(" ", points.Select(p => $"{F(p.X)},{F(p.Y)}"));
+    }
+
+    private static bool Affordable(ResourceAmounts stock, ResourceAmounts cost) =>
+        stock.Manpower >= cost.Manpower && stock.Fuel >= cost.Fuel && stock.Munitions >= cost.Munitions;
 
     private static string RangeText(UnitStats s) => s.MinRange > 1 ? $"{s.MinRange}-{s.Range}" : $"{s.Range}";
 

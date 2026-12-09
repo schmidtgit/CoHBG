@@ -470,7 +470,12 @@ public sealed partial class BoardSession
     {
         var guns = Guns();
         var own = UnitsAt(hex).FirstOrDefault(u => IsHuman(u.Team) && guns.Any(g => g.Unit == u.Id));
-        if (own is not null && (Aiming is not { } current || !AimTargets.Contains(hex) || current.Unit == own.Id))
+        // An enemy on the aimed unit's own hex (an Assault) is a target: the tap places the shot, and only once it is
+        // placed there does tapping the hex again move on to the unit's next damage type. (The hex's defenses are not.)
+        var assaulterHere = Aiming is { } aiming && own is not null && aiming.Unit == own.Id
+            && !(Plan.TryGetValue(aiming, out var placed) && TargetHex(placed) == hex)
+            && State.UnitsOn(hex).Any(u => u.Team != own.Team && Combat.DiceAgainst(State, own, u, SeenBy(own.Team), aiming.Only).Count > 0);
+        if (own is not null && !assaulterHere && (Aiming is not { } current || !AimTargets.Contains(hex) || current.Unit == own.Id))
         {
             // Tapping a unit again moves on to its next damage type.
             var mine = guns.Where(g => g.Unit == own.Id).ToList();
@@ -514,6 +519,9 @@ public sealed partial class BoardSession
         shot.Target is { } id && State.TryGetUnit(id, out var target) ? $"{target.Profile.Name} at {HexText(target.Hex!.Value)}"
         : shot.Hex is { } hex ? (State.TryGetUnit(shot.Attacker, out var a) && Combat.HasSplash(a) ? $"HE Splash on {HexText(hex)}" : $"defenses at {HexText(hex)}")
         : "nothing";
+
+    private HexCoord? TargetHex(Assignment shot) =>
+        shot.Hex ?? (shot.Target is { } id && State.TryGetUnit(id, out var target) ? target.Hex : null);
 
     public static string HexText(HexCoord hex)
     {

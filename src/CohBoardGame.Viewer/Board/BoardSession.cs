@@ -553,6 +553,7 @@ public sealed partial class BoardSession
         Threat = Range is not null ? Attacks.ThreatRange(State, Range) : new HashSet<HexCoord>();
         SeenByTeam1 = Visibility.SeenByTeam(State, Team1);
         SeenByTeam2 = Visibility.SeenByTeam(State, Team2);
+        RefreshTrails();
         // A free commander unit waits to be placed only while its tier still has one (not after an undo, say).
         if (PlacingFree is { } placing && (!History.AtEnd || CommanderOf(placing.Team) is not { } c || !c.FreeUnits.Contains(placing.Tier)))
             PlacingFree = null;

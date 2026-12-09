@@ -122,3 +122,104 @@ public sealed class MapKnowledge
         return -dot;
     }
 }
+
+/// <summary>
+/// Steps to every flag as Infantry or as a vehicle walks them (vehicles stay out of buildings and printed tank traps),
+/// counting the battlefield defenses standing now: entering a hex whose wire or tank trap stops the unit costs
+/// <see cref="AiWeights.DefenseDetour"/> extra steps, for the round it takes to assault or shoot it clear. So a unit
+/// goes round a short wall but still heads for a gap it can blast open, and a vehicle parked behind a tank trap no
+/// longer believes the flag beyond it is next door (<see cref="MapKnowledge"/> ignores defenses and vehicles' terrain).
+/// Cached per map, set of defenses and detour, so the many positions a turn scores share them.
+/// </summary>
+public sealed class Routes
+{
+    private static readonly ConditionalWeakTable<GameMap, System.Collections.Concurrent.ConcurrentDictionary<string, Routes>> Cache = new();
+    private const int CacheLimit = 512;
+
+    private readonly GameMap _map;
+    private readonly IReadOnlyDictionary<HexCoord, HexState> _defenses;
+    private readonly int _detour;
+    private readonly Dictionary<HexCoord, int>[] _infantry;
+    private readonly Dictionary<HexCoord, int>[] _vehicle;
+
+    private Routes(GameMap map, IReadOnlyDictionary<HexCoord, HexState> defenses, int detour)
+    {
+        _map = map;
+        _defenses = defenses;
+        _detour = detour;
+        Flags = map.ControlPoints.Select(t => t.Coord).ToList();
+        _infantry = new Dictionary<HexCoord, int>[Flags.Count];
+        _vehicle = new Dictionary<HexCoord, int>[Flags.Count];
+    }
+
+    public IReadOnlyList<HexCoord> Flags { get; }
+
+    /// <summary>The routes with the defenses on the board now (leaving out <paramref name="cleared"/>, as if shot away).</summary>
+    public static Routes For(GameState state, AiWeights w, HexCoord? cleared = null)
+    {
+        var defenses = new SortedDictionary<HexCoord, HexState>(Comparer<HexCoord>.Create((a, b) => a.Q != b.Q ? a.Q.CompareTo(b.Q) : a.R.CompareTo(b.R)));
+        foreach (var (hex, h) in state.ChangedHexes)
+        {
+            if ((h.BarbedWire || h.TankTrap) && hex != cleared)
+                defenses[hex] = new HexState { BarbedWire = h.BarbedWire, TankTrap = h.TankTrap };
+        }
+        var detour = Math.Max(0, (int)Math.Round(w.DefenseDetour));
+        var key = new System.Text.StringBuilder().Append(detour);
+        foreach (var (hex, h) in defenses)
+            key.Append(';').Append(hex.Q).Append(',').Append(hex.R).Append(h.BarbedWire ? 'w' : '-').Append(h.TankTrap ? 't' : '-');
+        var byDefenses = Cache.GetValue(state.Map, _ => new());
+        if (byDefenses.Count > CacheLimit)
+            byDefenses.Clear();
+        return byDefenses.GetOrAdd(key.ToString(), _ => new Routes(state.Map, defenses, detour));
+    }
+
+    /// <summary>Steps a unit of this type at <paramref name="hex"/> needs to reach the flag (a large number if it cannot).</summary>
+    public int DistanceToFlag(HexCoord flag, HexCoord hex, UnitType type)
+    {
+        var index = IndexOf(flag);
+        var vehicle = type.IsVehicle();
+        var table = vehicle ? _vehicle : _infantry;
+        if (table[index] is not { } distances)
+        {
+            // Two threads may both work it out; either answer is the same.
+            table[index] = distances = Walk(flag, vehicle ? UnitType.LightVehicle : UnitType.Infantry);
+        }
+        return distances.GetValueOrDefault(hex, 99);
+    }
+
+    private int IndexOf(HexCoord flag)
+    {
+        for (var i = 0; i < Flags.Count; i++)
+        {
+            if (Flags[i] == flag)
+                return i;
+        }
+        throw new ArgumentException($"{flag} is not a flag.");
+    }
+
+    /// <summary>Cheapest steps from every hex onto the flag: each hex entered costs 1, plus the detour if its defenses stop the unit.</summary>
+    private Dictionary<HexCoord, int> Walk(HexCoord flag, UnitType type)
+    {
+        var terrain = new GameState(_map);
+        var distance = new Dictionary<HexCoord, int> { [flag] = 0 };
+        var queue = new PriorityQueue<HexCoord, int>();
+        queue.Enqueue(flag, 0);
+        while (queue.TryDequeue(out var hex, out var cost))
+        {
+            if (cost > distance[hex])
+                continue;
+            var enter = cost + 1 + (_defenses.TryGetValue(hex, out var d) && Defenses.Restricts(d, type) ? _detour : 0);
+            foreach (var direction in HexDirections.All)
+            {
+                var from = hex.Neighbor(direction);
+                if (distance.TryGetValue(from, out var known) && known <= enter)
+                    continue;
+                if (!_map.TryGetTile(from, out _) || !Movement.CanStep(terrain, type, from, direction.Opposite()))
+                    continue;
+                distance[from] = enter;
+                queue.Enqueue(from, enter);
+            }
+        }
+        return distance;
+    }
+}

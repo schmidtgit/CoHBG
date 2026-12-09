@@ -475,7 +475,8 @@ not the printed card's. Where the description left a detail open, the tool's cho
   against XP upgrades (saving XP for a good one), places the free units and uses every ability: 4 CP Infantry in its
   moves, No Fire production where the income beats the lost fire, paid heal and repair, Elite Vehicle once a vehicle
   is in position, the Command Panther and Panther Advance, and trades XP after tier 4. The viewer's Commanders card
-  picks and unlocks, lists the tiers and places free units; the selected unit shows each ability, allowed in the
+  picks and unlocks, lists the tiers and places free units, and both it and the team's side of the header trade XP
+  once every tier is unlocked; the selected unit shows each ability, allowed in the
   team's step of a match (Purchases or its Maneuver turn) and at any time on a free board.
   `[Owner · done · Content/Commanders, State/CommanderState, CommanderRules, Ai.MatchFlow.WhyNot, Ai.PurchasePlanner.Commanders, Ai.ManeuverPlanner.CommanderSteps, Ai.Evaluator "production", Viewer BoardSession.Commanders, BoardView "Commanders"]`
 

@@ -153,6 +153,74 @@ public class VersusComputerTests : BunitContext
     }
 
     [Fact]
+    public void The_person_targets_the_enemy_assaulting_their_unit()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var us = setup.Team1.Team;
+        var ger = setup.Team2.Team;
+        history.Do(new StartMatch(us));
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(2, 3)));
+        history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(3, 3)));
+        var grenadiers = history.Game.State.Units.Single(u => u.Team == ger).Id;
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                if (team == ger && turn == 1)
+                    history.Do(new MoveUnit(grenadiers, MapLibrary.At(2, 3))); // the Grenadiers assault the Riflemen
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        history.Do(new EndRetreats(us));
+        history.Do(new EndRetreats(ger));
+        Assert.Equal(grenadiers, history.Game.State.AssaulterAt(MapLibrary.At(2, 3))?.Id);
+
+        var session = new BoardSession(history, aiTeams: [ger]);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        Assert.Contains("Damage Phase, step 2", Step(cut));
+
+        // Tapping the Riflemen's hex aims them; tapping it again targets the Grenadiers assaulting them there.
+        TapHex(cut, 2, 3);
+        TapHex(cut, 2, 3);
+        Assert.Contains("→ Grenadiers at (2,3)", cut.Find(".card.damage").TextContent);
+        Button(cut, "Roll the dice");
+        Assert.Contains("Wehrmacht Grenadiers at (2,3)", history.Log.Single(l => l.Action is ResolveDamage).Text);
+    }
+
+    [Fact]
+    public void Tapping_the_aimed_unit_s_own_hex_never_shoots_its_own_defenses()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var us = setup.Team1.Team;
+        var ger = setup.Team2.Team;
+        history.Do(new StartMatch(us));
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(2, 3)));
+        history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(3, 3)));
+        history.Do(new SetSandbags(MapLibrary.At(2, 3), Model.Hexes.HexDirection.East));
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        history.Do(new EndRetreats(us));
+        history.Do(new EndRetreats(ger));
+
+        var session = new BoardSession(history, aiTeams: [ger]);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        TapHex(cut, 2, 3);
+        TapHex(cut, 2, 3);
+        Assert.Empty(session.Plan);
+        TapHex(cut, 3, 3);
+        Assert.Contains("→ Grenadiers at (3,3)", cut.Find(".card.damage").TextContent);
+    }
+
+    [Fact]
     public void Watching_the_computer_only_sandbox_tools_change_the_board()
     {
         var cut = Render<Home>();

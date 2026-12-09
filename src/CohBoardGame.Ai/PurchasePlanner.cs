@@ -165,7 +165,7 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
                     if (Purchasing.PassengerDisplacedBy(game, unit.Id, slot, option) is not null || CostsTheDiscountSeat(game, unit, upgrade.Options[option]))
                         continue;
                     var gain = UpgradeGain(board, unit, upgrade.Options[option]);
-                    var cost = upgrade.Cost * (xp ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth);
+                    var cost = upgrade.Cost * (xp ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth * board.Prices.Munitions);
                     yield return (w.UpgradePerCost * gain / Math.Max(0.5, cost), new BuyUpgrade(unit.Id, slot, option));
                 }
             }
@@ -300,7 +300,10 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
             : 0;
         lifetime *= 1 - Math.Min(1, w.EmplacementFragility) * risk;
 
-        var cost = free ? 1.5 : price is { } paid ? Math.Max(1.5, UnitValues.Of(paid)) : UnitValues.Of(profile);
+        // Paid in resources we have piled up, it costs less (ResourcePrices).
+        var cost = free ? 1.5
+            : price is { } paid ? Math.Max(1.5, UnitValues.Of(paid) * board.Prices.Share(paid))
+            : UnitValues.Of(profile) * board.Prices.Share(profile.Cost);
         var score = w.PowerPerCost * gain * lifetime / cost + 0.15 * stats.SpeedDice;
         // Flag takers when we need them; fast ones (Kubelwagen, Jeep) get to the flags sooner.
         var capturer = IsCapturer(profile);
@@ -635,6 +638,7 @@ internal sealed class BoardRead
         var capturers = Own.Count(u => !u.Profile.IsWeaponTeam && Evaluator.CouldCapture(u, game.Round));
         _needMine = ResourceNeeds.Of(game, team, w);
         _needTheirs = ResourceNeeds.Of(game, game.Other(team), w);
+        Prices = ResourcePrices.Of(game, team, w);
         var notHeld = flags.Count(f => state.FlagAt(f) != team);
         CaptureNeed = Math.Clamp((double)notHeld / (capturers + 1) / 2, 0, 1);
 
@@ -721,6 +725,9 @@ internal sealed class BoardRead
 
     /// <summary>How much we need each resource (multipliers on its income value).</summary>
     public ResourceNeeds Needs => _needMine;
+
+    /// <summary>What spending each resource costs us now: less for one we have piled up.</summary>
+    public ResourcePrices Prices { get; }
 
     /// <summary>What taking the flag is worth to us: its income at our needs, and for an enemy flag what losing it costs them.</summary>
     public double FlagWorth(HexCoord flag)

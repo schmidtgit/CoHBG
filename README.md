@@ -28,7 +28,7 @@ for the "Printed map" overlay; leave them out of a public site if you prefer.
 Pick the map, each team's faction and who plays them:
 
 - **Two people at the table**: both teams take turns on one device, and the board runs the rulebook's round
-  (`MatchFlow` with no AI). A banner (sticky on phones) shows the round, the phase (Setup, Maneuver, Damage,
+  (`MatchFlow` with no AI). The header across the top shows the round, the phase (Setup, Maneuver, Damage,
   Supply), whose turn it is with its 3 CP as pips, and the step's button: **End turn**, **Done retreating**, **Done
   buying**, plus **↶ Undo** for the last thing a person did. Moves outside a team's turn or over its 3 CP are refused
   with the reason. Both teams assign their damage (machine guns first), then **Roll the dice**. The Supply Phase runs
@@ -44,14 +44,28 @@ Pick the map, each team's faction and who plays them:
   Damage Phase you tap your unit, then its target (or **Suggest targets**, which fills in what the AI would pick);
   the card lists your guns with the expected damage and kill chance. Set-up machine guns fire first (**Fire machine
   guns**; pins are shown), then **Roll the dice**: the computer commits its targets before any die is rolled. Its
-  moves are highlighted (yellow ring) and listed under *Since your last move*; **Watch / Fast / Pause** set its pace
+  moves are highlighted (yellow ring), drawn as arrows and listed under *Since your last move*; **Watch / Fast / Pause** set its pace
   (*Pause* plays one step per **Next**). Moves outside your step are refused with the reason. *Sandbox tools* brings
   back the hand tools. Saved games remember which side the computer plays.
 - **Watch the computer play itself**: both teams are AIs.
 
-- **Select**: tap a unit to see its movement (green, CP cost), transports it can get into (blue ring), assaults
-  (orange) and what it can attack this round (red); tap a highlighted hex to move by the rules. Tap again to cycle
-  between units on a hex (vehicle / passenger).
+- **Select**: tap a unit to see its movement (green, CP cost; ⚡ marks a free Speed Die, gold when the move is all
+  free), transports it can get into (blue ring), assaults (orange) and what it can attack this round (red); in a
+  match, hexes that need more CP than the turn has left are faded. Tap a highlighted hex to move by the rules. Tap
+  again to cycle between units on a hex (vehicle / passenger). In the Damage Phase, tapping your aimed unit's hex
+  targets an enemy assaulting it there.
+- **Header**: a full-width bar over the board, as in an RTS: team 1 on the left and team 2 on the right (crest,
+  stockpiles with income, XP, VP; the team whose step it is lit up), the round, phase and step in the middle. Once a
+  team's commander is complete, its side offers **2 XP → 1** Manpower, Fuel or Munitions (CMD-2). Below it the map
+  fills the window and the controls scroll on the right; on phones the page scrolls under the header.
+- **Units** show their health inside a heart in their type's colour (green Infantry, yellow light vehicle, red heavy
+  vehicle, purple emplacement), one icon per attack die along the bottom (AI, AP, HE, Flame), and status icons top
+  left: ready / not ready for units that must set up to fire, assaulting, pinned, retreating, camouflage, veteran.
+  Icons are in `wwwroot/icons`. **Move arrows** show the moves of the turn now (solid) and the turn before (dashed),
+  in each team's colour.
+- **Buy unit** lists the faction's units with their price, board stats as icons (health, attack dice, range, sight,
+  defense, Speed Dice, slow, traits) and what the team has; locked tiers and prices the team cannot pay are marked.
+  **← Back** leaves it. The selected unit's card shows the same icons.
 - **Add unit**: pick the side and a unit. *Buy* follows the rules (highlighted spawn hexes, unlocked tier, pays; the
   first three Tier 1 infantry are free). *Free placement* puts it anywhere it can stand, to match the table.
 - **Economy** card: stockpiles with income per round, XP, built tier and "Build" for the next Tier Building; ± buttons
@@ -162,6 +176,10 @@ hex, every turn, dice) is too big to search, so it is cut down:
   hex. That is why the AI assaults (to save a flag from neutralizing, and to take one a round early), and why machine
   guns covering flags are valued: their Overwatch and pins deny the ground to Infantry. Other set-up weapons (mortars,
   AT guns, emplacements) covering flags count a little too, so mortars set up early where they can stay.
+- **Routes.** Distances to flags (`Routes`) follow the unit's terrain (vehicles go round buildings and printed tank
+  traps) and count built wire or tank traps that stop it as a few extra steps (`AiWeights.DefenseDetour`, about the
+  round it takes to shoot them away), so a vehicle parked behind a tank trap no longer thinks the flag beyond is next
+  door.
 - **Fast capturers.** Units count towards a flag by the rounds it takes them to get there at their moves per round
   (3 CP, at most 3 per unit, plus Speed Dice; passengers move with their transport), so a Kubelwagen or Jeep, faster
   still with its speed upgrade and with a squad inside, reaches flags far away. New units spawn on the hex from which
@@ -184,7 +202,9 @@ hex, every turn, dice) is too big to search, so it is cut down:
   units do not idle at the back.
 - **Presence.** Per flag, our share of the fighting power both teams can bring onto it next round (a unit more than a
   round's moves away counts 1/rounds² as much), times what the flag is worth to both teams: tanks and other units that
-  never take flags move up to the contested flags instead of waiting in the Spawn Area (`AiWeights.Presence`).
+  never take flags move up to the contested flags instead of waiting in the Spawn Area (`AiWeights.Presence`). A
+  unit's fighting power is its dice against the enemy army as it is, each unit type by its share of the army's value
+  (`ThreatMix`; 0 counts only dice against Infantry), so a tank destroyer facing tanks moves up as readily as a squad.
 - **The endgame.** `GamePhase` estimates the Supply Phases left from each team's VP, Victory flag income and expected
   kills. Over the last rounds resources lose their value (in the last round income, stockpiles and XP are worth
   nothing and the AI stops saving); in the round the game will likely end VP count double, a kill scores its full VP,
@@ -193,7 +213,8 @@ hex, every turn, dice) is too big to search, so it is cut down:
 - **Greedy targeting.** `Targeting` adds one assignment at a time by expected value (kills are worth the unit plus the
   VP, so focus fire comes naturally; MGs value pins; tanks split AI and AP for XP). HE Splash units consider every hex
   next to enemies and weigh everything in the blast, own units counting against. Spare dice clear enemy wire or tank
-  traps from a flag it wants or a hex it assaults (2 damage removes them).
+  traps from a flag it wants or a hex it assaults (2 damage removes them), and any that lengthen its units' way to
+  the flags it wants more than they slow the enemy (`AiWeights.RouteClearing`), such as a tank trap sealing a road.
 - **Purchases against the board.** One purchase at a time, alternating with the enemy, in the guide's order:
   upgrades and tiers first, units last (they reveal intent), a transport before the Infantry that can spawn into it.
   Units score by how much more of the enemy's current army they help deal with (diminishing once a target is covered;
@@ -205,7 +226,10 @@ hex, every turn, dice) is too big to search, so it is cut down:
   can reach them (they cannot move or retreat: easy VP for the enemy). The three starting Infantry get at most one
   weapon team; late in the game fast units and flag takers count more. A Tier Building counts less the more rounds of
   income its best unit would still need once the building is paid for (`TierWait`), and what an upgrade adds counts
-  less on a unit the enemy is likely to kill first (`UpgradeRisk`).
+  less on a unit the enemy is likely to kill first (`UpgradeRisk`). Prices follow the stockpile (`ResourcePrices`):
+  a resource that would last several times longer than the scarcest one (at the faction's usual mix of prices) costs
+  that many times less, at most 4 (`SurplusPricing`), so a team short of Manpower spends its spare Munitions on
+  upgrades and picks units that cost the Fuel it has.
 - **OKW Tier Buildings and the DAK half-track.** OKW builds a tier by converting a supply truck where it stands
   (`TierBuildings`): a site scores by the steps the tier's units save by spawning there (as long as the building
   is likely to stand), its guns, a flag under it, less the risk of losing it (truck, building and a VP) and a

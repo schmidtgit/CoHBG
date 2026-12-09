@@ -46,11 +46,14 @@ public readonly record struct ResourceNeeds(double Manpower, double Fuel, double
 
     private static readonly ConcurrentDictionary<Faction, (double Manpower, double Fuel, double Munitions)> Demand = new();
 
+    /// <summary>The share of each resource in what the faction buys, in resource points (cached).</summary>
+    internal static (double Manpower, double Fuel, double Munitions) DemandShares(Faction faction) => Demand.GetOrAdd(faction, DemandOf);
+
     public static ResourceNeeds Of(Game game, TeamId team, AiWeights w)
     {
         if (w.ResourceNeed <= 0)
             return None;
-        var demand = Demand.GetOrAdd(game.Setup[team].Faction, DemandOf);
+        var demand = DemandShares(game.Setup[team].Faction);
         var economy = game.EconomyOf(team);
         var income = game.Income(team);
 
@@ -98,4 +101,45 @@ public readonly record struct ResourceNeeds(double Manpower, double Fuel, double
         var total = m + f + u;
         return total <= 0 ? (1 / 3.0, 1 / 3.0, 1 / 3.0) : (m / total, f / total, u / total);
     }
+}
+
+/// <summary>
+/// What spending each resource costs a team, as multipliers on its worth (<see cref="UnitValues"/>). Each resource the
+/// team has to spend (its stockpile and next income) lasts some number of purchases at its faction's usual mix of
+/// prices; the one that runs out first holds the team back, and any other it has times more of is piling up, so
+/// spending it costs less (<see cref="AiWeights.SurplusPricing"/>: 0 never, 1 inversely, at most 4 times less). Never
+/// more than its worth: a scarce resource is guarded by what can be afforded, not by a higher price. A Soviet army with
+/// 1 Manpower and 19 Munitions then buys upgrades with them, and units that cost the Fuel it has rather than the
+/// Manpower it lacks.
+/// </summary>
+public readonly record struct ResourcePrices(double Manpower, double Fuel, double Munitions)
+{
+    public static ResourcePrices Full { get; } = new(1, 1, 1);
+
+    public static ResourcePrices Of(Game game, TeamId team, AiWeights w)
+    {
+        if (w.SurplusPricing <= 0)
+            return Full;
+        var demand = ResourceNeeds.DemandShares(game.Setup[team].Faction);
+        var stock = game.EconomyOf(team).Stockpile;
+        var income = game.Income(team);
+        static double Have(int stock, int perRound, double worth) => worth * (Math.Max(0, stock) + Math.Max(0, perRound));
+        var m = Have(stock.Manpower, income.Manpower, 1);
+        var f = Have(stock.Fuel, income.Fuel, UnitValues.FuelWorth);
+        var u = Have(stock.Munitions, income.Munitions, UnitValues.MunitionsWorth);
+        if (m + f + u <= 0)
+            return Full;
+        static double Lasts(double had, double wanted) => had / Math.Max(0.02, wanted);
+        var scarcest = Math.Min(Lasts(m, demand.Manpower), Math.Min(Lasts(f, demand.Fuel), Lasts(u, demand.Munitions)));
+        double Price(double had, double wanted) =>
+            Math.Pow(scarcest <= 0 ? 4 : Math.Clamp(Lasts(had, wanted) / scarcest, 1, 4), -w.SurplusPricing);
+        return new ResourcePrices(Price(m, demand.Manpower), Price(f, demand.Fuel), Price(u, demand.Munitions));
+    }
+
+    /// <summary>What paying <paramref name="cost"/> costs the team, in resource points.</summary>
+    public double Of(ResourceAmounts cost) =>
+        Manpower * cost.Manpower + Fuel * UnitValues.FuelWorth * cost.Fuel + Munitions * UnitValues.MunitionsWorth * cost.Munitions;
+
+    /// <summary>What paying <paramref name="cost"/> costs the team, as a share of its worth (1 for nothing to pay).</summary>
+    public double Share(ResourceAmounts cost) => UnitValues.Of(cost) is var worth and > 0 ? Of(cost) / worth : 1;
 }

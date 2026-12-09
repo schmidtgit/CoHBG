@@ -1,0 +1,168 @@
+using AngleSharp.Dom;
+using Bunit;
+using CohBoardGame.Model;
+using CohBoardGame.Model.Content;
+using CohBoardGame.Model.Hexes;
+using CohBoardGame.Model.Log;
+using CohBoardGame.Model.State;
+using CohBoardGame.Viewer.Board;
+using CohBoardGame.Viewer.Pages;
+
+namespace CohBoardGame.Viewer.Tests;
+
+/// <summary>
+/// What the board shows to help a player: both stockpiles in the banner, moves the turn's CP can (and cannot) pay
+/// for, free Speed Die moves, arrows for the latest moves, and the unit list when buying.
+/// </summary>
+public class BoardAidsTests : BunitContext
+{
+    public BoardAidsTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+
+    private static IElement Hex<T>(IRenderedComponent<T> cut, HexCoord hex) where T : Microsoft.AspNetCore.Components.IComponent
+    {
+        var (column, row) = MapLibrary.BoardPosition(hex);
+        return cut.FindAll("polygon.hex").Single(p => p.QuerySelector("title")!.TextContent.StartsWith($"column {column}, row {row} "));
+    }
+
+    private static void Button<T>(IRenderedComponent<T> cut, string text) where T : Microsoft.AspNetCore.Components.IComponent =>
+        cut.FindAll("button").First(b => b.TextContent.Trim() == text).Click();
+
+    /// <summary>The cost labels of the hexes the selected unit can move to, by CSS class ("" for normal).</summary>
+    private static List<(string Label, string Class)> Costs(IRenderedComponent<BoardView> cut) =>
+        cut.FindAll("text.cost").Select(t => (t.TextContent, t.ClassList.Contains("later") ? "later" : t.ClassList.Contains("free") ? "free" : "")).ToList();
+
+    [Fact]
+    public void The_banner_shows_stockpiles_moves_show_the_turn_s_cp_and_the_latest_moves_get_arrows()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var (us, ger) = (setup.Team1.Team, setup.Team2.Team);
+        history.Do(new StartMatch(us));
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(2, 3)));
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(2, 5)));
+        history.Do(new PlaceUnit(ger, "Kubelwagen", MapLibrary.At(10, 3)));
+        history.Do(new BeginTurn(us, 1));
+        var session = new BoardSession(history, table: true);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+
+        // The header: team 1 on the left, the phase in the middle, team 2 on the right, each with its crest and stockpile.
+        var header = cut.Find("header.hud.turn-banner");
+        var parts = header.Children.Select(c => c.ClassName ?? "").ToList();
+        Assert.Equal(3, parts.Count);
+        Assert.Contains("team-1", parts[0]);
+        Assert.Contains("hud-center", parts[1]);
+        Assert.Contains("team-2", parts[2]);
+        var left = header.QuerySelector(".hud-team.team-1")!;
+        Assert.Contains("US", left.TextContent);
+        Assert.Contains("XP", left.TextContent);
+        Assert.Contains("VP", left.TextContent);
+        Assert.Equal("icons/icon-us.webp", left.QuerySelector("img.crest")!.GetAttribute("src"));
+        Assert.Contains("Wehrmacht", header.QuerySelector(".hud-team.team-2")!.TextContent);
+        Assert.Contains("Maneuver", header.QuerySelector(".hud-center .phase.on")!.TextContent);
+
+        // With 3 CP left, every hex the Riflemen can reach is in reach this turn.
+        Hex(cut, MapLibrary.At(2, 3)).Click();
+        Assert.Contains(("3", ""), Costs(cut));
+        Assert.DoesNotContain(Costs(cut), c => c.Class == "later");
+
+        // Two CP spent: the other Riflemen still have 3 CP, but the turn only 1, so 2- and 3-hex moves are faded.
+        var two = session.Range!.Destinations.First(d => d.Value == 2).Key;
+        Hex(cut, two).Click();
+        Assert.Single(cut.FindAll("polyline.trail.now"));
+        Hex(cut, MapLibrary.At(2, 5)).Click();
+        Assert.Contains(("1", ""), Costs(cut));
+        Assert.Contains(("2", "later"), Costs(cut));
+        Assert.Contains(("3", "later"), Costs(cut));
+        Assert.Contains("Your turn has 1 CP left", cut.Find(".info").TextContent);
+
+        // Wehrmacht's turn: the Kubelwagen's first hex is a free Speed Die; the US move from the turn before is dashed.
+        Button(cut, "End turn 1");
+        Assert.Contains("Wehrmacht · turn 1", cut.Find(".turn-banner").TextContent.Replace(' ', ' '));
+        Assert.Single(cut.FindAll("polyline.trail.before"));
+        Assert.Empty(cut.FindAll("polyline.trail.now"));
+        Hex(cut, MapLibrary.At(10, 3)).Click();
+        Assert.Contains(("⚡", "free"), Costs(cut));
+        Assert.Contains(("⚡+1", ""), Costs(cut));
+
+        // The arrows can be switched off.
+        cut.FindAll("label.check").First(l => l.TextContent.Contains("Move arrows")).QuerySelector("input")!.Change(false);
+        Assert.Empty(cut.FindAll("polyline.trail"));
+    }
+
+    [Fact]
+    public void Buying_lists_each_unit_s_price_and_stats_and_back_leaves_it()
+    {
+        var cut = Render<Home>();
+        Button(cut, "Free board (sandbox)");
+        cut.Find("button.start").Click();
+        Button(cut, "Add unit");
+
+        var riflemen = cut.FindAll(".picker .unit-choice").First(b => b.QuerySelector(".choice-name")!.TextContent.Contains("Riflemen"));
+        var stats = riflemen.QuerySelector(".choice-stats")!;
+        Assert.NotNull(stats.QuerySelector("img[src='icons/health-infantry.webp']"));
+        Assert.NotEmpty(stats.QuerySelectorAll("img[src='icons/damage-infantry.webp']"));
+        Assert.NotNull(stats.QuerySelector("img[src='icons/range.webp']"));
+        Assert.NotNull(riflemen.QuerySelector(".choice-cost"));
+        Assert.Contains("has", cut.Find(".buy-head").TextContent);
+
+        cut.Find(".buy-head button.back").Click();
+        Assert.Empty(cut.FindAll(".picker"));
+        Assert.Contains("on", cut.FindAll(".tools button").First(b => b.TextContent.Trim() == "Select").ClassName);
+    }
+
+    [Fact]
+    public void Units_show_health_in_their_type_s_heart_a_die_icon_per_attack_and_whether_they_are_set_up()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var (us, ger) = (setup.Team1.Team, setup.Team2.Team);
+        history.Do(new PlaceUnit(us, UsForces.Riflemen.Name, MapLibrary.At(2, 3)));
+        history.Do(new PlaceUnit(ger, Wehrmacht.Mg42Team.Name, MapLibrary.At(10, 3)));
+        history.Do(new PlaceUnit(ger, Wehrmacht.PanzerIV.Name, MapLibrary.At(10, 5), HexDirection.West));
+        var session = new BoardSession(history);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+
+        IElement UnitOf(Model.Units.UnitProfile profile) =>
+            cut.FindAll("g.unit").Single(g => g.QuerySelector("text.code")!.TextContent == profile.ShortName);
+
+        var rifles = UnitOf(UsForces.Riflemen);
+        Assert.Equal("icons/health-infantry.webp", rifles.QuerySelector("g.hp image")!.GetAttribute("href"));
+        Assert.Equal(UsForces.Riflemen.BaseStats.MaxHealth.ToString(), rifles.QuerySelector("g.hp text")!.TextContent);
+        Assert.Equal(UsForces.Riflemen.BaseStats.Attacks.Length, rifles.QuerySelectorAll("g.dice image").Length);
+
+        var tank = UnitOf(Wehrmacht.PanzerIV);
+        Assert.Equal("icons/health-heavy.webp", tank.QuerySelector("g.hp image")!.GetAttribute("href"));
+        Assert.NotEmpty(tank.QuerySelectorAll("g.dice image[href='icons/damage-armor.webp']"));
+
+        // A machine gun placed packed shows "not ready"; set up, "ready".
+        Assert.NotNull(UnitOf(Wehrmacht.Mg42Team).QuerySelector("g.badge image[href='icons/not-ready.webp']"));
+        var mg = session.State.Units.Single(u => u.Profile == Wehrmacht.Mg42Team);
+        history.Do(new SetUpUnit(mg.Id, HexDirection.West));
+        session.Refresh();
+        cut.Render();
+        Assert.NotNull(UnitOf(Wehrmacht.Mg42Team).QuerySelector("g.badge image[href='icons/ready.webp']"));
+    }
+
+    [Fact]
+    public void With_every_commander_tier_unlocked_the_header_trades_2_xp_for_a_resource()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var (us, ger) = (setup.Team1.Team, setup.Team2.Team);
+        history.Do(new ChooseCommander(us, Commanders.InfantryDoctrine.Name));
+        history.Do(new AdjustExperience(us, 15));
+        foreach (var tier in Commanders.InfantryDoctrine.Tiers)
+            history.Do(new UnlockCommanderTier(us, tier.Number));
+        var session = new BoardSession(history);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+
+        Assert.Empty(cut.FindAll(".hud-team.team-2 .trade"));
+        var xp = session.EconomyOf(us).Experience;
+        var fuel = session.EconomyOf(us).Stockpile.Fuel;
+        cut.Find(".hud-team.team-1 .trade button[title='Trade 2 XP for 1 Fuel']").Click();
+
+        Assert.Equal(xp - 2, session.EconomyOf(us).Experience);
+        Assert.Equal(fuel + 1, session.EconomyOf(us).Stockpile.Fuel);
+        Assert.Contains("traded 2 XP for 1 Fuel", string.Join("\n", cut.FindAll(".log .entries li").Select(l => l.TextContent)));
+    }
+}

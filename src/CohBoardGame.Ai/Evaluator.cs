@@ -221,6 +221,7 @@ public static class Evaluator
         var state = game.State;
         var opp = game.Other(me);
         var knowledge = MapKnowledge.For(state.Map);
+        var routes = Routes.For(state, w);
         var turn = context?.Turn ?? TurnContext.Settled;
         var score = 0.0;
         void Add(string term, double value)
@@ -267,11 +268,11 @@ public static class Evaluator
             Add("production", w.ProductionValue * (Production(state, me, kills, needMine, w) - Production(state, opp, kills, needTheirs, w)));
         if (phase.Endgame > 0 && w.FlagMajority > 0)
             Add("majority", w.FlagMajority * phase.Endgame * Game.VictoryFlagBonus * w.VictoryPoint * Math.Clamp(victoryFlags, -1, 1));
-        Add("pressure", w.FlagPressure * (Pressure(game, me, knowledge, w, needMine, needTheirs) - Pressure(game, opp, knowledge, w, needTheirs, needMine)));
+        Add("pressure", w.FlagPressure * (Pressure(game, me, routes, w, needMine, needTheirs) - Pressure(game, opp, routes, w, needTheirs, needMine)));
         Add("fortification", Fortification(game, me, knowledge, w, needMine) - Fortification(game, opp, knowledge, w, needTheirs));
         Add("weapon cover", WeaponCover(game, me, w) - WeaponCover(game, opp, w));
         if (w.Presence > 0)
-            Add("presence", w.Presence * Presence(game, me, knowledge, w, needMine, needTheirs));
+            Add("presence", w.Presence * Presence(game, me, routes, w, needMine, needTheirs));
         if (w.Engagement > 0)
             Add("engagement", w.Engagement * (Engagement(state, me, w) - Engagement(state, opp, w)));
 
@@ -438,24 +439,33 @@ public static class Evaluator
     /// For each flag the team does not hold and has no unit on: its value times how close the team's nearest capturing
     /// unit is (1/2 one step away, 1/3 two steps, ...), where fast units are closer (<see cref="Slowness"/>). A flag the
     /// enemy holds is worth its value to us plus what losing it costs the enemy. Passengers count: they get out next to
-    /// the flag. Units on flags count in <see cref="ProjectedFlags"/>.
+    /// the flag. Units on flags count in <see cref="ProjectedFlags"/>, and so does a unit assaulting one (by the odds that
+    /// it takes the hex), so it adds no pull to the flag it assaults: standing on the hex is not holding it, and counting
+    /// it here made hopeless assaults on fortified flags look like a step onto them. Distances follow
+    /// <see cref="Routes"/>: around terrain the unit cannot cross, and slowed by defenses in the way.
     /// </summary>
-    private static double Pressure(Game game, TeamId team, MapKnowledge knowledge, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
+    private static double Pressure(Game game, TeamId team, Routes routes, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
     {
         var state = game.State;
         var capturers = state.Units
             .Where(u => u.Team == team && CouldCapture(u, game.Round))
-            .Select(u => (Hex: state.LocationOf(u), Weight: u.Profile.IsWeaponTeam ? w.WeaponTeamCapture : 1.0, Slowness: Slowness(state, u, w)))
+            .Select(u => (Hex: state.LocationOf(u), u.Type, Assaults: u.Has(UnitStatus.Assaulting) ? u.Hex : null,
+                Weight: u.Profile.IsWeaponTeam ? w.WeaponTeamCapture : 1.0, Slowness: Slowness(state, u, w)))
             .ToList();
         if (capturers.Count == 0)
             return 0;
         var pressure = 0.0;
-        foreach (var flag in knowledge.Flags)
+        foreach (var flag in routes.Flags)
         {
             var owner = state.FlagAt(flag);
             if (owner == team || state.HolderAt(flag)?.Team == team)
                 continue;
-            var pull = capturers.Max(c => c.Weight / (1 + c.Slowness * knowledge.DistanceToFlag(flag, c.Hex)));
+            var pull = 0.0;
+            foreach (var c in capturers)
+            {
+                if (c.Assaults != flag)
+                    pull = Math.Max(pull, c.Weight / (1 + c.Slowness * routes.DistanceToFlag(flag, c.Hex, c.Type)));
+            }
             var income = state.Map[flag].ControlPoint!.Income;
             var value = mine.ValueOf(income, w) + (owner is not null ? w.PressureDenial * theirs.ValueOf(income, w) : 0);
             pressure += value * pull;
@@ -465,22 +475,37 @@ public static class Evaluator
 
     /// <summary>
     /// For each flag, our share of the firepower both teams could bring onto it next round, from -1 (all theirs) to 1 (all
-    /// ours), times what the flag is worth to both (to us to hold, to them to lose). Units count by their value: fully if
+    /// ours), times what the flag is worth to both (to us to hold, to them to lose). Firepower is measured against the
+    /// Infantry that take flags and (<see cref="AiWeights.ThreatMix"/>) against the enemy army as it is: a tank destroyer
+    /// facing tanks counts for what it does to them. Units count by their value: fully if
     /// they can fire on the flag after a round's move (or already can), else by 1/rounds² for the rounds they need (an
     /// emplacement only where it stands). Contested flags draw the army in, and a unit left far behind, like a tank
     /// idling at its spawn, adds little until it moves up.
     /// </summary>
-    private static double Presence(Game game, TeamId me, MapKnowledge knowledge, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
+    private static double Presence(Game game, TeamId me, Routes routes, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
     {
         var state = game.State;
-        // What a unit threatens on a flag: its dice against the Infantry that would take it (machine guns also pin), by
-        // health. MGs and snipers covering a flag count as much as the squads on it.
-        double Threat(Unit u) => BoardRead.Capacity(u.Stats.Attacks, UnitType.Infantry)
-            * (u.Stats.Has(UnitTraits.MachineGun) ? 1 + w.ThreatPins : 1)
-            * (0.5 + 0.5 * u.Health / Math.Max(1.0, u.Stats.MaxHealth));
+        var opp = game.Other(me);
+        var armies = new Dictionary<TeamId, double[]> { [me] = ArmyMix(state, me), [opp] = ArmyMix(state, opp) };
+        // What a unit threatens on a flag: its dice against the Infantry that would take it, or (ThreatMix) against the
+        // enemy army as it is, so anti-tank units facing vehicles count; machine guns also pin; by health. MGs and
+        // snipers covering a flag count as much as the squads on it.
+        double Threat(Unit u)
+        {
+            var dice = u.Stats.Attacks;
+            var infantry = BoardRead.Capacity(dice, UnitType.Infantry);
+            var mix = Math.Clamp(w.ThreatMix, 0, 1);
+            var army = armies[u.Team == me ? opp : me];
+            var vsArmy = 0.0;
+            for (var t = 0; t < army.Length; t++)
+                vsArmy += army[t] * BoardRead.Capacity(dice, (UnitType)t);
+            var threat = army.Sum() > 0 ? (1 - mix) * infantry + mix * vsArmy : infantry;
+            return threat * (u.Stats.Has(UnitTraits.MachineGun) ? 1 + w.ThreatPins : 1)
+                * (0.5 + 0.5 * u.Health / Math.Max(1.0, u.Stats.MaxHealth));
+        }
         var fighters = state.Units
             .Where(u => !u.Stats.Attacks.IsEmpty && !u.Has(UnitStatus.Retreating))
-            .Select(u => (Mine: u.Team == me, At: state.LocationOf(u), u.Stats.Range, Pace: Pace(state, u), Value: Threat(u)))
+            .Select(u => (Mine: u.Team == me, At: state.LocationOf(u), u.Type, u.Stats.Range, Pace: Pace(state, u), Value: Threat(u)))
             .ToList();
         var total = 0.0;
         foreach (var tile in state.Map.ControlPoints)
@@ -493,7 +518,7 @@ public static class Evaluator
                 var reach = 1.0;
                 if (tile.Coord.DistanceTo(f.At) > f.Range)
                 {
-                    var steps = knowledge.DistanceToFlag(tile.Coord, f.At) - f.Range;
+                    var steps = routes.DistanceToFlag(tile.Coord, f.At, f.Type) - f.Range;
                     if (f.Pace <= 0)
                         continue;
                     var rounds = Math.Max(0, steps) / (double)f.Pace;
@@ -510,6 +535,21 @@ public static class Evaluator
             total += (mine.ValueOf(income, w) + theirs.ValueOf(income, w)) * (ours - enemy) / (ours + enemy);
         }
         return total;
+    }
+
+    /// <summary>Each unit type's share of the team's army by value (all 0 with no army), Retreating units left out.</summary>
+    private static double[] ArmyMix(GameState state, TeamId team)
+    {
+        var shares = new double[Enum.GetValues<UnitType>().Length];
+        foreach (var unit in state.Units)
+        {
+            if (unit.Team == team && !unit.Has(UnitStatus.Retreating))
+                shares[(int)unit.Type] += UnitValues.Of(unit);
+        }
+        var total = shares.Sum();
+        for (var t = 0; total > 0 && t < shares.Length; t++)
+            shares[t] /= total;
+        return shares;
     }
 
     /// <summary>

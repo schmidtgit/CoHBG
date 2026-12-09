@@ -187,12 +187,16 @@ public static class Targeting
     }
 
     /// <summary>
-    /// Enemy defenses worth 2 damage: wire or tank traps on a flag we do not hold that stop our flag takers, and any that
-    /// stop one of our assaults (it fails while they stand).
+    /// Wire and tank traps worth 2 damage: on a flag we do not hold that stop our flag takers; any that stop one of our
+    /// assaults (it fails while they stand); and any whose removal brings our units closer to the flags we want than it
+    /// brings the enemy's to theirs (<see cref="RouteGain"/>), such as a tank trap sealing the road our vehicles need.
+    /// Defenses on our own flags are left standing.
     /// </summary>
     private static Dictionary<HexCoord, double> DefensesWorthClearing(GameState state, TeamId team, AiWeights w)
     {
         var worth = new Dictionary<HexCoord, double>();
+        var enemy = state.Units.FirstOrDefault(u => u.Team != team)?.Team;
+        Routes? routes = null;
         foreach (var (hex, defenses) in state.ChangedHexes)
         {
             if (!defenses.BarbedWire && !defenses.TankTrap)
@@ -206,10 +210,47 @@ public static class Targeting
                 if (stopsUs)
                     value += w.DefenseRemoval * Evaluator.IncomeValue(flag.Income, w);
             }
+            if (w.RouteClearing > 0 && state.FlagAt(hex) != team)
+            {
+                routes ??= Routes.For(state, w);
+                var cleared = Routes.For(state, w, cleared: hex);
+                var gain = RouteGain(state, team, routes, cleared, w) - (enemy is { } other ? RouteGain(state, other, routes, cleared, w) : 0);
+                // In damage terms: the Evaluator weighs pull by FlagPressure and damage by ExpectedExchange.
+                value += w.RouteClearing * w.FlagPressure / Math.Max(0.01, w.ExpectedExchange) * Math.Max(0, gain);
+            }
             if (value > 0)
                 worth[hex] = value;
         }
         return worth;
+    }
+
+    /// <summary>
+    /// How much nearer the team's units get to the flags it does not hold with one hex's defenses gone: per flag, the
+    /// change in its nearest unit's pull (1 / (1 + slowness × steps), as in the Evaluator's pressure) times the flag's
+    /// income value.
+    /// </summary>
+    private static double RouteGain(GameState state, TeamId team, Routes before, Routes after, AiWeights w)
+    {
+        var movers = state.Units
+            .Where(u => u.Team == team && u.Type.CanMove() && !u.Has(UnitStatus.Retreating))
+            .Select(u => (At: state.LocationOf(u), u.Type, Slowness: Evaluator.Slowness(state, u, w)))
+            .ToList();
+        if (movers.Count == 0)
+            return 0;
+        var gain = 0.0;
+        foreach (var flag in before.Flags)
+        {
+            if (state.FlagAt(flag) == team)
+                continue;
+            double now = 0, then = 0;
+            foreach (var (at, type, slowness) in movers)
+            {
+                now = Math.Max(now, 1 / (1 + slowness * before.DistanceToFlag(flag, at, type)));
+                then = Math.Max(then, 1 / (1 + slowness * after.DistanceToFlag(flag, at, type)));
+            }
+            gain += (then - now) * Evaluator.IncomeValue(state.Map[flag].ControlPoint!.Income, w);
+        }
+        return gain;
     }
 
     /// <summary>

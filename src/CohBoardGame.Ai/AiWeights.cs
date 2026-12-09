@@ -139,7 +139,8 @@ public sealed record AiWeights
     public double ExposureKillVp { get; init; } = 1;
 
     /// <summary>
-    /// Our share of the threat both teams put on each flag (dice against the Infantry that would take it), by what the
+    /// Our share of the threat both teams put on each flag (dice against the Infantry that would take it, or the army
+    /// the enemy has: <see cref="ThreatMix"/>), by what the
     /// flag is worth to both: units with a flag in range (MGs, snipers, mortars covering Victory flags) make it hard for
     /// the enemy to take, and units far behind add little until they move up.
     /// </summary>
@@ -150,6 +151,13 @@ public sealed record AiWeights
 
     /// <summary>Extra threat of a machine gun on a flag (its pins and Overwatch stop Infantry taking it), as a share.</summary>
     public double ThreatPins { get; init; } = 0.5;
+
+    /// <summary>
+    /// How much a unit's threat on a flag follows the enemy army it faces (0: its dice against Infantry only, the units
+    /// that take flags; 1: against the enemy's units as they are, each type by its share of their value). An anti-tank
+    /// unit facing an army of vehicles then counts for what it can do to them, and moves up instead of idling at its spawn.
+    /// </summary>
+    public double ThreatMix { get; init; } = 1;
 
     /// <summary>
     /// The Victory flag bonus (3 VP to the team holding the most Victory flags when the game ends), as the endgame nears:
@@ -258,6 +266,19 @@ public sealed record AiWeights
 
     /// <summary>Value of clearing enemy wire or tank traps from a flag we want (per point of its income value), or from a hex we assault.</summary>
     public double DefenseRemoval { get; init; } = 0.4;
+
+    /// <summary>
+    /// Value of shooting away wire or tank traps that lengthen our units' way to the flags we want: per point of a
+    /// flag's income value, by how much closer our nearest unit gets to it, less what it opens up for the enemy. 1
+    /// values it as the Evaluator values that pull (<see cref="FlagPressure"/> against <see cref="ExpectedExchange"/>).
+    /// </summary>
+    public double RouteClearing { get; init; } = 1;
+
+    /// <summary>
+    /// Extra steps a hex with wire or a tank trap that stops the unit costs on its way to a flag (<see cref="Routes"/>):
+    /// about a round to assault or shoot it clear.
+    /// </summary>
+    public double DefenseDetour { get; init; } = 3;
 
     // --------------------------------------------------------------- moves (Maneuver)
 
@@ -373,6 +394,13 @@ public sealed record AiWeights
 
     /// <summary>Do not buy anything that scores below this; save instead.</summary>
     public double PurchaseThreshold { get; init; } = 2.5;
+
+    /// <summary>
+    /// How much cheaper a resource the team has piled up counts when buying (<see cref="ResourcePrices"/>; 0: always its
+    /// worth). A team short of Manpower but rich in Munitions then spends them on upgrades instead of hoarding them, and
+    /// picks the units that cost what it has spare.
+    /// </summary>
+    public double SurplusPricing { get; init; } = 1;
 
     /// <summary>Each unit of the same kind already owned makes another one less attractive by this factor.</summary>
     public double Variety { get; init; } = 0.85;
