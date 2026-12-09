@@ -488,6 +488,30 @@ public sealed record AiWeights
     /// <summary>Elite Vehicle Doctrine tier 4: value of Panther Advance per round with the Command Panther in play.</summary>
     public double AdvanceValue { get; init; } = 1;
 
+    /// <summary>Picking a commander: each later tier counts this much less than the one before (it comes later, if at all).</summary>
+    public double CommanderTierDecay { get; init; } = 0.8;
+
+    /// <summary>
+    /// Picking a commander: the share a tier counts while the Tier Building it needs is not up yet; also a free unit one
+    /// tier above what the team has built.
+    /// </summary>
+    public double CommanderWaiting { get; init; } = 0.5;
+
+    /// <summary>No Fire production: the share of the time an Infantry unit on a flag is expected to produce rather than fight.</summary>
+    public double ProductionShare { get; init; } = 0.5;
+
+    /// <summary>Paid healing and repair tiers: the share of the hurt units' healing the team is expected to buy.</summary>
+    public double PaidHealShare { get; init; } = 0.5;
+
+    /// <summary>
+    /// The Command Panther tier when the Panther cannot be paid for within two rounds, and Panther Advance without the
+    /// Panther in play: the share of their value that counts.
+    /// </summary>
+    public double CommanderLater { get; init; } = 0.3;
+
+    /// <summary>The Elite Vehicle swap for a vehicle without Speed Dice (it loses nothing): this share of its value.</summary>
+    public double EliteNoSpeedGain { get; init; } = 0.05;
+
     /// <summary>With every tier unlocked: weight of trading 2 XP for the resource the team needs most.</summary>
     public double ExperienceTrade { get; init; } = 1;
 

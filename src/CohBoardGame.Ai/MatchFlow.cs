@@ -358,11 +358,7 @@ public sealed class MatchFlow
                     return true;
                 }
                 _aiSteps++;
-                foreach (var action in step)
-                {
-                    if (!Try(team, action))
-                        break;
-                }
+                TryStep(team, step);
                 return true;
             }
 
@@ -659,6 +655,9 @@ public sealed class MatchFlow
             throw new InvalidOperationException("There is nothing of yours to undo.");
         History.Seek(History.Position - count);
         History.Truncate();
+        // A commitment belongs to the log position it was made at; the log may grow back to it with another board.
+        _machineGuns = null;
+        _machineGunsAt = -1;
     }
 
     /// <summary>Whether a person (not the computer, not the match itself) took this action.</summary>
@@ -782,8 +781,17 @@ public sealed class MatchFlow
 
     private void Log(GameAction action) => History.Do(action);
 
+    /// <summary>
+    /// Logs an AI's action if the table-play checks (<see cref="WhyNot"/>: whose step it is, the turn's CP) and the
+    /// rules allow it, as for a person; otherwise records the refusal.
+    /// </summary>
     private bool Try(TeamId team, GameAction action)
     {
+        if (WhyNot(action, team) is { } why)
+        {
+            _problems.Add($"Round {Game.Round}: {Name(team)} {action.GetType().Name} refused: {why}");
+            return false;
+        }
         try
         {
             History.Do(action);
@@ -794,5 +802,26 @@ public sealed class MatchFlow
             _problems.Add($"Round {Game.Round}: {Name(team)} {action.GetType().Name} refused: {e.Message}");
             return false;
         }
+    }
+
+    /// <summary>
+    /// Logs an AI's Maneuver step (a move with what goes with it, such as a Panther Advance and its move) all or
+    /// nothing: if any action is refused, the ones already logged are taken back.
+    /// </summary>
+    private bool TryStep(TeamId team, IReadOnlyList<GameAction> step)
+    {
+        var start = History.Position;
+        foreach (var action in step)
+        {
+            if (Try(team, action))
+                continue;
+            if (History.Position != start)
+            {
+                History.Seek(start);
+                History.Truncate();
+            }
+            return false;
+        }
+        return true;
     }
 }

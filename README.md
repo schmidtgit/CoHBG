@@ -233,7 +233,9 @@ stepping back and playing on works. `Match` runs it for two AIs and logs every a
 viewer can replay it.
 
 **Fair play.** The AI plans with odds (`Combat.Odds`), never with rolls. The match runner gives each AI a copy of the
-game, so the only way an AI changes the real game is by committing actions. Dice are rolled from the operating
+game, so the only way an AI changes the real game is by committing actions, and it checks them as it checks a person's
+(`MatchFlow.WhyNot`: whose step it is, the turn's 3 CP). A Maneuver step (a move with what goes with it, such as a
+Panther Advance) is logged all or nothing. Dice are rolled from the operating
 system's randomness only after both teams have committed their Damage Phase targets (`RandomDice`); `--dice-seed`
 exists only to reproduce a game while debugging (training seeds dice so candidates are compared on the same rolls).
 

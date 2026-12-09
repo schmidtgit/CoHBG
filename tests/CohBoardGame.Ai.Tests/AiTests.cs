@@ -669,4 +669,74 @@ public class MatchFlowTests
             new PantherAdvance(new UnitId(1)), new TradeExperience(human, ResourceType.Fuel),
         }, a => Assert.False(MatchFlow.IsSandbox(a)));
     }
+
+    /// <summary>The heuristic AI, except that its first Maneuver step ends with a move of a unit that does not exist.</summary>
+    private sealed class HalfIllegalAi(IGameAi honest) : IGameAi
+    {
+        public int Tried { get; private set; }
+        public GameAction? Planned { get; private set; }
+        public string Name => "half illegal";
+        public GameAction StartingUnit(Game game, TeamId team) => honest.StartingUnit(game, team);
+        public OperationSide PickOperation(Game game, TeamId team) => honest.PickOperation(game, team);
+        public void BeginTurn(Game game, TeamId team, TurnContext turn) => honest.BeginTurn(game, team, turn);
+        public IReadOnlyList<GameAction> FinalRetreats(Game game, TeamId team) => honest.FinalRetreats(game, team);
+        public IReadOnlyList<Assignment> MachineGunTargets(Game game, TeamId team) => honest.MachineGunTargets(game, team);
+        public IReadOnlyList<Assignment> Targets(Game game, TeamId team, IReadOnlySet<UnitId> pinned) => honest.Targets(game, team, pinned);
+        public GameAction? NextPurchase(Game game, TeamId team) => honest.NextPurchase(game, team);
+        public HexCoord RetreatAfterFailedAssault(Game game, TeamId team, UnitId unit, IReadOnlySet<HexCoord> options) =>
+            honest.RetreatAfterFailedAssault(game, team, unit, options);
+
+        public IReadOnlyList<GameAction>? NextManeuver(Game game, TeamId team, int cpLeft)
+        {
+            var step = honest.NextManeuver(game, team, cpLeft);
+            if (step is null || Tried > 0)
+                return step;
+            Tried++;
+            Planned = step[0];
+            return [.. step, new MoveUnit(new UnitId(999_999), default)];
+        }
+    }
+
+    [Fact]
+    public void An_ai_step_the_table_rules_refuse_is_taken_back_whole()
+    {
+        var setup = GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht);
+        var cheat = new HalfIllegalAi(new HeuristicAi(AiWeights.Default, 3));
+        var flow = new MatchFlow(new GameHistory(setup),
+            new Dictionary<TeamId, IGameAi> { [setup.Team1.Team] = cheat, [setup.Team2.Team] = new HeuristicAi(AiWeights.Default, 4) }, diceSeed: 3);
+
+        var before = 0;
+        for (var i = 0; i < 2000 && cheat.Tried == 0; i++)
+        {
+            before = flow.History.Log.Count;
+            Assert.True(flow.Advance());
+        }
+
+        Assert.Equal(1, cheat.Tried);
+        Assert.NotNull(cheat.Planned);
+        Assert.Equal(before, flow.History.Log.Count); // its legal first action was taken back too
+        Assert.Contains(flow.Problems, p => p.Contains("That unit is gone."));
+    }
+
+    [Fact]
+    public void Undo_drops_the_machine_gun_fire_committed_on_the_board_it_took_back()
+    {
+        var setup = GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht);
+        var flow = new MatchFlow(new GameHistory(setup), new Dictionary<TeamId, IGameAi>
+        {
+            [setup.Team1.Team] = new HeuristicAi(AiWeights.Default, 3), [setup.Team2.Team] = new HeuristicAi(AiWeights.Default, 4),
+        }, diceSeed: 3);
+        for (var i = 0; i < 2000 && flow.Position.Step != MatchStep.Damage; i++)
+            Assert.True(flow.Advance());
+        Assert.Equal(MatchStep.Damage, flow.Position.Step);
+        var us = setup.Team1.Team;
+
+        flow.History.Do(new AdjustExperience(us, 1));
+        flow.CommitMachineGuns([]);
+        Assert.NotNull(flow.CommittedMachineGuns);
+        flow.Undo();
+        flow.History.Do(new AdjustExperience(us, 2)); // the log is as long again, with another board
+
+        Assert.Null(flow.CommittedMachineGuns);
+    }
 }

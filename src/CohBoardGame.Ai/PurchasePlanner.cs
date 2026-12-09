@@ -433,9 +433,9 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
         {
             var at = state.LocationOf(own);
             var claim = targets.Where(f => knowledge.DistanceToFlag(f, at) <= BoardRead.Moves(own.Profile))
-                .OrderByDescending(board.FlagWorth).FirstOrDefault();
-            if (claim != default && targets.Count > 1)
-                targets.Remove(claim);
+                .OrderByDescending(board.FlagWorth).Select(f => (HexCoord?)f).FirstOrDefault(); // (0,0) is a real hex
+            if (claim is { } claimed && targets.Count > 1)
+                targets.Remove(claimed);
         }
         if (targets.Count == 0)
             targets = knowledge.Flags.ToList();

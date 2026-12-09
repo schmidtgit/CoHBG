@@ -53,7 +53,7 @@ public sealed partial class PurchasePlanner
             : Commanders.EliteVehicleDoctrine;
 
     private double CommanderWorth(BoardRead board, Commander commander) =>
-        commander.Tiers.Sum(t => TierValue(board, commander, t.Number, picking: true) / Math.Max(1, t.Cost) * Math.Pow(0.8, t.Number - 1));
+        commander.Tiers.Sum(t => TierValue(board, commander, t.Number, picking: true) / Math.Max(1, t.Cost) * Math.Pow(w.CommanderTierDecay, t.Number - 1));
 
     /// <summary>Unlocking, Elite Vehicles, paid healing and trading XP, each with its score (when the team can pay).</summary>
     private IEnumerable<(double Score, GameAction? Action)> CommanderOptions(BoardRead board)
@@ -129,7 +129,7 @@ public sealed partial class PurchasePlanner
         var infantry = board.Own.Where(u => u.Type == UnitType.Infantry && !u.Has(UnitStatus.Retreating)).ToList();
         var vehicles = board.Own.Where(u => u.Type.IsVehicle() && !u.Has(UnitStatus.Retreating)).ToList();
         var built = game.EconomyOf(board.Team).Tier;
-        var waiting = picking && commander.Tier(tier).RequiresBuilding > built ? 0.5 : 1;
+        var waiting = picking && commander.Tier(tier).RequiresBuilding > built ? w.CommanderWaiting : 1;
 
         if (commander == Commanders.InfantryDoctrine)
         {
@@ -138,12 +138,12 @@ public sealed partial class PurchasePlanner
                 // One more move a round for each Infantry unit, worth part of a Speed Die (no CP for the team).
                 1 => h * w.FourCpValue * infantry.Sum(u => UpgradeGain(board, u, new UpgradeEffect { Name = "4 CP", AddSpeedDice = 1 })),
                 // Producing on the flags we hold where our Infantry stands (or can step onto), half the time.
-                2 => h * w.ProductionValue * 0.5 * ProductionSites(board),
+                2 => h * w.ProductionValue * w.ProductionShare * ProductionSites(board),
                 // A Defense die for Infantry in cover where the enemy can reach it; a free Infantry unit.
                 3 => h * infantry.Where(u => InCover(state, u)).Sum(u => UpgradeGain(board, u, DefenseDie))
                     + w.FreeUnitValue * FreeUnitWorth(board, FreeUnitKind.Infantry, picking),
                 // Healing hurt Infantry for Munitions; a free Infantry unit with all its upgrades.
-                _ => h * w.HealValue * 0.5 * infantry.Where(u => u.Health < u.Stats.MaxHealth && !HealsAnyway(state, u)).Sum(u => HealGain(board, u))
+                _ => h * w.HealValue * w.PaidHealShare * infantry.Where(u => u.Health < u.Stats.MaxHealth && !HealsAnyway(state, u)).Sum(u => HealGain(board, u))
                     + w.FreeUnitValue * FreeUnitWorth(board, FreeUnitKind.UpgradedInfantry, picking),
             } * waiting;
         }
@@ -153,12 +153,12 @@ public sealed partial class PurchasePlanner
             // A Defense die for each vehicle once it is in position (and for those the faction can still field).
             1 => h * w.EliteSwap * (vehicles.Sum(v => Math.Max(0, SwapGain(board, v))) + (picking ? RosterVehicles(board) : 0)),
             // Repairs for Munitions; a free vehicle from the Tier 1 or 2 building.
-            2 => h * w.HealValue * 0.5 * vehicles.Where(v => v.Health < v.Stats.MaxHealth && !HealsAnyway(state, v)).Sum(v => HealGain(board, v))
+            2 => h * w.HealValue * w.PaidHealShare * vehicles.Where(v => v.Health < v.Stats.MaxHealth && !HealsAnyway(state, v)).Sum(v => HealGain(board, v))
                 + w.FreeUnitValue * FreeUnitWorth(board, FreeUnitKind.Vehicle, picking),
             // The Command Panther: worth having when it can be paid for soon.
-            3 => w.CommandPantherAccess * UnitValues.Of(Commanders.CommandPanther) * (AffordableSoon(board, Commanders.CommandPanther.Cost) ? 1 : 0.3),
+            3 => w.CommandPantherAccess * UnitValues.Of(Commanders.CommandPanther) * (AffordableSoon(board, Commanders.CommandPanther.Cost) ? 1 : w.CommanderLater),
             // Panther Advance: only with the Command Panther in play.
-            _ => h * w.AdvanceValue * (board.Own.Any(u => u.Profile == Commanders.CommandPanther) ? 1 : 0.3),
+            _ => h * w.AdvanceValue * (board.Own.Any(u => u.Profile == Commanders.CommandPanther) ? 1 : w.CommanderLater),
         } * waiting;
     }
 
@@ -203,7 +203,7 @@ public sealed partial class PurchasePlanner
 
     /// <summary>
     /// The price of the best free unit of this kind the team could place (its upgrades too for the fully upgraded one).
-    /// <paramref name="picking"/>: also units one tier up, at half.
+    /// <paramref name="picking"/>: also units one tier up, at <see cref="AiWeights.CommanderWaiting"/>.
     /// </summary>
     private static double FreeUnitWorth(BoardRead board, FreeUnitKind kind, bool picking)
     {
@@ -221,7 +221,7 @@ public sealed partial class PurchasePlanner
             {
                 value += profile.Upgrades.Sum(u => u.Cost * (u.Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth));
             }
-            best = Math.Max(best, profile.Tier > tier ? 0.5 * value : value);
+            best = Math.Max(best, profile.Tier > tier ? board.Weights.CommanderWaiting * value : value);
         }
         return best;
     }
@@ -244,7 +244,7 @@ public sealed partial class PurchasePlanner
         var lost = vehicle.Stats.SpeedDice;
         var gain = UpgradeGain(board, vehicle, DefenseDie);
         if (lost == 0)
-            return gain + 0.05 * UnitValues.Of(vehicle);
+            return gain + w.EliteNoSpeedGain * UnitValues.Of(vehicle);
         return gain - w.EliteMobilityLoss * UpgradeGain(board, vehicle, new UpgradeEffect { Name = "speed", AddSpeedDice = lost });
     }
 

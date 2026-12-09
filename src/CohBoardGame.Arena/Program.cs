@@ -176,7 +176,6 @@ static void Train(Options options)
         int generation, int batch, IReadOnlyList<Faction> testing, IReadOnlyDictionary<string, AiWeights> candidates)
     {
         var jobs = new List<(Faction F, Faction Opponent, bool Left, int Seed, string Who, MapEntry Map, AiWeights Theirs)>();
-        var seedBase = options.Seed * 10_000_000 + generation * 10_000 + batch * 4000; // slots < 4000; 8000+ is the checkpoint's
         var slot = 0;
         foreach (var f in testing)
         {
@@ -192,7 +191,7 @@ static void Train(Options options)
                     var theirs = rep % 2 == 1 ? pool[(generation + batch + rep / 2 + slot) % pool.Count] : champions[g.Name];
                     foreach (var left in new[] { true, false })
                     {
-                        var seed = seedBase + slot++;
+                        var seed = GameSeed(options.Seed, generation, batch, slot++);
                         if (g == f)
                         {
                             jobs.Add((f, g, left, seed, "mirror", map, champions[f.Name]));
@@ -241,7 +240,6 @@ static void Train(Options options)
     // checkpoint's fresh games. Score = share of points. Null if stopped.
     Dictionary<string, double>? Benchmark(IReadOnlyDictionary<string, AiWeights> weights, IReadOnlyList<Faction> testing, int set)
     {
-        var seedBase = set == 0 ? 900_000_000 : options.Seed * 10_000_000 + set * 10_000 + 8000;
         var jobs = new List<(Faction F, Faction Opponent, bool Left, int Seed, MapEntry Map)>();
         var index = 0;
         foreach (var f in factions)
@@ -252,7 +250,8 @@ static void Train(Options options)
                 {
                     // Seeds and maps depend only on the position in the full benchmark, so a subset plays the same games.
                     if (testing.Contains(f))
-                        jobs.Add((f, g, i % 2 == 0, seedBase + index, options.MapFor(index / 2)));
+                        // Set 0 is the same for every --seed (fixed); a checkpoint's fresh set depends on the run.
+                        jobs.Add((f, g, i % 2 == 0, GameSeed(set == 0 ? 0 : options.Seed, set, -1, index), options.MapFor(index / 2)));
                 }
             }
         }
@@ -517,6 +516,23 @@ static string WinTable(IReadOnlyList<Faction> factions, IEnumerable<(string Left
         table.Append($"  {(mine.Count == 0 ? 0 : 100.0 * mine.Count(x => x.Winner == f.Name) / mine.Count),5:0}%\n");
     }
     return table.ToString();
+}
+
+/// <summary>
+/// A training game's seed from its parts (run seed, generation or benchmark set, batch, slot): the same in every run,
+/// mixed in 64 bits (SplitMix64) and folded to a non-negative int, so no --seed overflows and runs do not share games.
+/// </summary>
+static int GameSeed(long run, long generation, long batch, long slot)
+{
+    var h = 0x9E3779B97F4A7C15UL;
+    foreach (var part in new[] { run, generation, batch, slot })
+    {
+        h = (h ^ (ulong)part) + 0x9E3779B97F4A7C15UL;
+        h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9UL;
+        h = (h ^ (h >> 27)) * 0x94D049BB133111EBUL;
+        h ^= h >> 31;
+    }
+    return (int)(h & 0x3FFF_FFFF);
 }
 
 static (string Line, Match Match, string? Winner) Fight(MapEntry map, Faction left, Faction right, AiWeights wLeft, AiWeights wRight, int seed, int maxRounds,
