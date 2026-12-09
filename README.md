@@ -59,13 +59,16 @@ Pick the map, each team's faction and who plays them:
   team's commander is complete, its side offers **2 XP → 1** Manpower, Fuel or Munitions (CMD-2). Below it the map
   fills the window and the controls scroll on the right; on phones the page scrolls under the header.
 - **Units** show their health inside a heart in their type's colour (green Infantry, yellow light vehicle, red heavy
-  vehicle, purple emplacement), one icon per attack die along the bottom (AI, AP, HE, Flame), and status icons top
-  left: ready / not ready for units that must set up to fire, assaulting, pinned, retreating, camouflage, veteran.
-  Icons are in `wwwroot/icons`. **Move arrows** show the moves of the turn now (solid) and the turn before (dashed),
-  in each team's colour.
+  vehicle, purple emplacement), one icon per attack die along the bottom (AI, AP, HE, Flame), status icons top
+  left (ready / not ready for units that must set up to fire, assaulting, pinned, retreating, camouflage, veteran),
+  and down the left their range when it is more than the usual 2 and HE Splash. Icons are in `wwwroot/icons`.
+- **Move arrows** show the round's moves in each team's colour, from a dot where the unit started to an arrowhead
+  where it stopped (a unit's moves one after another in a turn are one arrow): this turn's bold, earlier turns'
+  thin, dotted and faint, so the whole round reads at a glance without crowding the map.
 - **Buy unit** lists the faction's units with their price, board stats as icons (health, attack dice, range, sight,
   defense, Speed Dice, slow, traits) and what the team has; locked tiers and prices the team cannot pay are marked.
-  **← Back** leaves it. The selected unit's card shows the same icons.
+  **← Back** leaves it. The selected unit's card shows the same icons, and its upgrade buttons the icon of what
+  they add (splash, range, a die, health, sight...).
 - **Add unit**: pick the side and a unit. *Buy* follows the rules (highlighted spawn hexes, unlocked tier, pays; the
   first three Tier 1 infantry are free). *Free placement* puts it anywhere it can stand, to match the table.
 - **Economy** card: stockpiles with income per round, XP, built tier and "Build" for the next Tier Building; ± buttons

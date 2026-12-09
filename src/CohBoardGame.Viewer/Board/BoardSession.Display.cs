@@ -15,7 +15,10 @@ public readonly record struct MoveCost(int Cp, int Speed, bool Affordable)
     public string Label => Speed == 0 ? $"{Cp}" : Cp == 0 ? "⚡" : $"⚡+{Cp}";
 }
 
-/// <summary>A move on the board: the unit, the hexes from where it started to where it stopped, and whether it is this turn's.</summary>
+/// <summary>
+/// A move on the board: the unit, the hexes from where it started to where it stopped (a unit's moves one after another
+/// in one turn are joined), whether it ended in an assault, and whether it is this turn's or earlier in the round.
+/// </summary>
 public sealed record Trail(UnitId Unit, TeamId Team, IReadOnlyList<HexCoord> Path, bool Assault, bool ThisTurn);
 
 /// <summary>What the board draws on top of the game: move costs as the turn allows them, and the latest moves.</summary>
@@ -38,7 +41,10 @@ public sealed partial class BoardSession
         return new MoveCost(cp, speed, TurnCpLimit(unit) is not { } limit || cp <= limit);
     }
 
-    /// <summary>Moves (and retreats) in the latest two Maneuver turns of this round, up to the board's position: the turn now and the one before.</summary>
+    /// <summary>
+    /// Moves (and retreats) since this round's Maneuver Phase began, up to the board's position: the turn now's, and
+    /// every earlier turn's in the round.
+    /// </summary>
     public IReadOnlyList<Trail> Trails { get; private set; } = [];
 
     private (int Version, int Position) _trailsFor = (-1, -1);
@@ -57,23 +63,24 @@ public sealed partial class BoardSession
         var log = History.Log;
         var end = History.Position;
         var round = Game.Round;
-        int last = -1, before = -1;
+        int first = -1, last = -1;
         for (var i = end - 1; i >= 0 && log[i].Round == round; i--)
         {
             if (log[i].Action is not BeginTurn)
                 continue;
             if (last < 0)
                 last = i;
-            else
-            {
-                before = i;
-                break;
-            }
+            first = i;
         }
-        if (last < 0)
+        if (first < 0)
             return trails;
-        for (var i = before >= 0 ? before : last; i < end; i++)
+        // The trail each unit last made, and the turn it was in, to join a unit's moves one after another in one turn.
+        var latest = new Dictionary<UnitId, (int Trail, int Turn)>();
+        var turn = first;
+        for (var i = first; i < end; i++)
         {
+            if (log[i].Action is BeginTurn)
+                turn = i;
             (UnitId? Id, HexCoord To) move = log[i].Action switch
             {
                 MoveUnit m => (m.Unit, m.To),
@@ -103,6 +110,13 @@ public sealed partial class BoardSession
             }
             if (path[^1] != to)
                 path.Add(to);
+            if (latest.TryGetValue(unitId, out var before) && before.Turn == turn && trails[before.Trail] is var joined
+                && !joined.Assault && joined.Path[^1] == from)
+            {
+                trails[before.Trail] = joined with { Path = [.. joined.Path, .. path.Skip(1)], Assault = assault };
+                continue;
+            }
+            latest[unitId] = (trails.Count, turn);
             trails.Add(new Trail(unitId, unit.Team, path, assault, i >= last));
         }
         return trails;

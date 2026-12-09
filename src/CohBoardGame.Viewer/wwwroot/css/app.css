@@ -250,13 +250,19 @@ html, body {
 .assault.later, .embark.later { opacity: .35; }
 
 /* The latest moves: the turn now solid, the one before dashed; arrowheads where units stopped. */
-.trail, .trail-casing { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.trail { stroke-width: 5; opacity: .9; }
-.trail-casing { stroke: #fff; stroke-width: 9; opacity: .75; }
-.trail.team-1 { stroke: var(--team-1); }
-.trail.team-2 { stroke: var(--team-2); }
-.trail.before { stroke-dasharray: 10 7; }
-.trail.assault { stroke-width: 6; }
+/* Move arrows: this turn's bold with a light casing; earlier turns in the round thin, dotted and faint. */
+.trail { pointer-events: none; }
+.trail path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail.team-1 { --trail: var(--team-1); }
+.trail.team-2 { --trail: var(--team-2); }
+.trail .line { stroke: var(--trail); }
+.trail .origin { fill: var(--trail); }
+.trail.now .line { stroke-width: 3.5; }
+.trail.now .casing { stroke: #fff; stroke-width: 6.5; opacity: .8; }
+.trail.now .origin { stroke: #fff; stroke-width: 1.5; }
+.trail.now.assault .line { stroke-dasharray: 7 4; }
+.trail.earlier { opacity: .4; }
+.trail.earlier .line { stroke-width: 2; stroke-dasharray: .1 4.5; }
 .trail-head.team-1 path { fill: var(--team-1); }
 .trail-head.team-2 path { fill: var(--team-2); }
 
@@ -299,6 +305,7 @@ html, body {
 .unit.passenger.selected .body { stroke: #ffd400; stroke-width: 3; }
 .unit .hp-text { font-size: 11px; font-weight: 900; fill: #fff; stroke: #111; stroke-width: 2.2px; paint-order: stroke; text-anchor: middle; }
 .unit .die.indirect { opacity: .75; }
+.unit .reach image { filter: drop-shadow(0 0 .8px rgba(0, 0, 0, .9)); }
 .unit image { filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .9)); }
 
 .legend { font-size: .8rem; line-height: 1.7; }
@@ -527,3 +534,6 @@ html, body {
 .stat-icons img.indirect { opacity: .7; }
 .unit-choice .stat-icons { gap: .05rem .3rem; font-size: .78rem; }
 .unit-choice .stat-icons img { width: .9rem; height: .9rem; }
+.stat-icons img.range { width: 1.3rem; height: 1.3rem; }
+.unit-choice .stat-icons img.range { width: 1.1rem; height: 1.1rem; }
+.upgrade-icon { width: 1rem; height: 1rem; object-fit: contain; vertical-align: -.2rem; margin-right: .25rem; }

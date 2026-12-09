@@ -96,9 +96,9 @@
         <defs>
             @foreach (var team in S.Setup.Teams)
             {
-                <marker id="trail-head-@team.Team.Value" class="trail-head team-@team.Team.Value" viewBox="0 0 10 10" refX="6" refY="5"
-                        markerWidth="4" markerHeight="4" orient="auto-start-reverse">
-                    <path d="M 0 0 L 10 5 L 0 10 z" />
+                <marker id="trail-head-@team.Team.Value" class="trail-head team-@team.Team.Value" viewBox="0 0 12 10" refX="7" refY="5"
+                        markerWidth="3.6" markerHeight="3" orient="auto">
+                    <path d="M 0 0 L 12 5 L 0 10 L 3.5 5 z" />
                 </marker>
             }
         </defs>
@@ -237,14 +237,21 @@
                 }
             }
 
-            @* The latest moves: this turn's solid, the turn before dashed, in the team's colour, an arrowhead where each stopped. *@
+            @* The round's moves in the team's colour: earlier turns faint and thin underneath, this turn's bold on top, each
+               from a dot where it started, round at the corners, to an arrowhead where it stopped. *@
             @if (showTrails)
             {
-                foreach (var trail in S.Trails)
+                foreach (var trail in S.Trails.OrderBy(t => t.ThisTurn))
                 {
-                    <polyline class="trail-casing" points="@TrailPoints(trail)" />
-                    <polyline class="trail team-@trail.Team.Value @(trail.ThisTurn ? "now" : "before") @(trail.Assault ? "assault" : "")"
-                              points="@TrailPoints(trail)" marker-end="url(#trail-head-@trail.Team.Value)" />
+                    var (sx, sy) = TrailStart(trail);
+                    <g class="trail team-@trail.Team.Value @(trail.ThisTurn ? "now" : "earlier") @(trail.Assault ? "assault" : "")">
+                        @if (trail.ThisTurn)
+                        {
+                            <path class="casing" d="@TrailPath(trail)" />
+                        }
+                        <circle class="origin" cx="@F(sx)" cy="@F(sy)" r="@(trail.ThisTurn ? 3.5 : 2.5)" />
+                        <path class="line" d="@TrailPath(trail)" marker-end="url(#trail-head-@trail.Team.Value)" />
+                    </g>
                 }
             }
 
@@ -294,6 +301,14 @@
                             }
                         </g>
                     }
+                    @* Down the left: range when it is more than the usual 2, and HE Splash. *@
+                    @{ var reach = Reach(unit.Stats).ToList(); }
+                    @for (var i = 0; i < reach.Count; i++)
+                    {
+                        <g class="reach"><title>@reach[i].Title</title>
+                            <image href="@reach[i].Icon" x="@F(x - 33)" y="@F(y - 10 + i * 15)" width="15" height="15" />
+                        </g>
+                    }
                     @* Status along the top left: set up or not (units that must set up to fire), assaulting, pinned, retreating, camouflage, veteran. *@
                     @{ var badges = Badges(unit, pinned.Contains(unit.Id)).ToList(); }
                     @for (var i = 0; i < badges.Count; i++)
@@ -305,13 +320,13 @@
                     @if (unit.Production is { } making)
                     {
                         <g class="producing"><title>Producing +1 @making (No Fire)</title>
-                            <circle class="res res-@making.ToString().ToLowerInvariant()" cx="@F(x - 21)" cy="@F(y + 2)" r="6" />
-                            <text class="res-label" x="@F(x - 21)" y="@F(y + 4.5)">@ResourceLetter(making)</text>
+                            <circle class="res res-@making.ToString().ToLowerInvariant()" cx="@F(x + 23)" cy="@F(y + 4)" r="6" />
+                            <text class="res-label" x="@F(x + 23)" y="@F(y + 6.5)">@ResourceLetter(making)</text>
                         </g>
                     }
                     @if (unit.Has(CommanderBonus.EliteArmor))
                     {
-                        <g class="elite"><title>Elite Vehicle: +1 Defense, no Speed Dice</title><text class="elite-mark" x="@F(x - 21)" y="@F(y + 6)">★</text></g>
+                        <g class="elite"><title>Elite Vehicle: +1 Defense, no Speed Dice</title><text class="elite-mark" x="@F(x + 23)" y="@F(y + 8)">★</text></g>
                     }
                 </g>
                 @if (S.State.PassengerOf(unit.Id) is { } passenger)
@@ -571,7 +586,7 @@
             {
                 <label class="check" title="Tools to place, move and adjust anything by hand (they bypass the match)"><input type="checkbox" @bind="sandbox" /> Sandbox tools</label>
             }
-            <label class="check" title="Arrows for the moves of this turn (solid) and the turn before (dashed)"><input type="checkbox" @bind="showTrails" /> Move arrows</label>
+            <label class="check" title="Arrows for the moves of this round: this turn's bold, earlier turns faint"><input type="checkbox" @bind="showTrails" /> Move arrows</label>
             <label class="check"><input type="checkbox" @bind="showImage" /> Printed map</label>
             @if (showImage)
             {
@@ -612,7 +627,7 @@
                             @for (var option = 0; option < options.Length; option++)
                             {
                                 var j = option;
-                                <button class="@(placing.Options[i] == j ? "on" : "")" @onclick="() => S.PickFreeUnitOption(i, j)">@options[j].Name</button>
+                                <button class="@(placing.Options[i] == j ? "on" : "")" @onclick="() => S.PickFreeUnitOption(i, j)">@if (UpgradeIcon(options[j]) is { } icon){<img class="upgrade-icon" src="@icon" alt="" />}@options[j].Name</button>
                             }
                         </div>
                     }
@@ -854,7 +869,7 @@
                                 {
                                     var j = option;
                                     var has = u.HasPurchased(i) && bought.Option == j;
-                                    <button class="@(has ? "on" : "")" disabled="@(u.HasPurchased(i) || !S.CanCommand(u) || !CanBuyNow)" @onclick="() => S.Purchase(i, j)">@(has ? "✓ " : "")@upgrade.Options[j].Name</button>
+                                    <button class="@(has ? "on" : "")" disabled="@(u.HasPurchased(i) || !S.CanCommand(u) || !CanBuyNow)" @onclick="() => S.Purchase(i, j)">@(has ? "✓ " : "")@if (UpgradeIcon(upgrade.Options[j]) is { } icon){<img class="upgrade-icon" src="@icon" alt="" />}@upgrade.Options[j].Name</button>
                                 }
                             </div>
                         }
@@ -1238,7 +1253,14 @@
                         <img class="@(die.Indirect ? "indirect" : "")" src="@DamageIcon(die.Type)" alt="@DamageName(die.Type)" />
                     }
                 </span>
-                <span class="stat" title="Range"><img src="icons/range.webp" alt="Range" />@RangeText(s)</span>
+                @if (RangeIcon(s.Range) is { } ranged)
+                {
+                    <span class="stat" title="Range @RangeText(s)"><img class="range" src="@ranged" alt="Range @s.Range" />@(s.MinRange > 1 ? $"min {s.MinRange}" : "")</span>
+                }
+                else
+                {
+                    <span class="stat" title="Range"><img src="icons/range.webp" alt="Range" />@RangeText(s)</span>
+                }
             }
             <span class="stat" title="Sight"><img src="icons/sight.webp" alt="Sight" />@s.Sight</span>
             @if (s.DefenseDice > 0)
@@ -1267,7 +1289,32 @@
         (UnitTraits.Camouflage, "icons/camo.webp"),
         (UnitTraits.Reinforce, "icons/medic.webp"),
         (UnitTraits.HeroicSacrifice, "icons/heroic-sacrifice.webp"),
+        (UnitTraits.HeSplash, "icons/splash.webp"),
     ];
+
+    /// <summary>The range icon with the number on it (range 2 to 5; null: draw the plain icon and the number).</summary>
+    private static string? RangeIcon(int range) => range is >= 2 and <= 5 ? $"icons/range-{range}.webp" : null;
+
+    /// <summary>What the board draws down a unit's left side: its range when more than the usual 2, and HE Splash.</summary>
+    private static IEnumerable<(string Icon, string Title)> Reach(UnitStats s)
+    {
+        if (!s.Attacks.IsEmpty && s.Range > 2)
+            yield return (RangeIcon(s.Range) ?? "icons/range.webp", $"Range {RangeText(s)}");
+        if (s.Has(UnitTraits.HeSplash))
+            yield return ("icons/splash.webp", "HE Splash: HE dice also hit the hexes around the target");
+    }
+
+    /// <summary>The icon for what an upgrade adds (null: none fits).</summary>
+    private static string? UpgradeIcon(UpgradeEffect e) =>
+        e.AddTraits.HasFlag(UnitTraits.HeSplash) ? "icons/splash.webp"
+        : e.AddRange > 0 ? "icons/range.webp"
+        : !e.AddAttacks.IsEmpty ? DamageIcon(e.AddAttacks[0].Type)
+        : e.AddHealth is 1 or 2 ? $"icons/health+{e.AddHealth}.webp"
+        : e.AddSight > 0 ? "icons/sight.webp"
+        : e.AddDefenseDice > 0 ? "icons/defence.webp"
+        : e.AddSpeedDice > 0 ? "icons/speed.webp"
+        : e.AddSlow < 0 ? "icons/slow.webp"
+        : TraitIcons.Where(t => e.AddTraits.HasFlag(t.Trait)).Select(t => t.Icon).FirstOrDefault();
 
     /// <summary>The heart for the unit's type, which the unit's health is written in.</summary>
     private static string HealthIcon(UnitType type) => type switch
@@ -1590,17 +1637,43 @@
     private static string MoveClass(MoveCost price, int actions) =>
         actions == 0 ? "" : !price.Affordable ? "later" : price.Cp == 0 ? "free" : "";
 
-    /// <summary>The trail's hexes, its last leg stopping short of the counter so the arrowhead shows.</summary>
-    private string TrailPoints(Trail trail)
+    /// <summary>The trail's hexes as points, its last leg stopping short of the counter so the arrowhead shows.</summary>
+    private List<(double X, double Y)> TrailPoints(Trail trail)
     {
         var points = trail.Path.Select(h => L.Center(h)).Select(c => (X: c.X, Y: c.Y + 6)).ToList();
         var (x2, y2) = points[^1];
         var (x1, y1) = points[^2];
         double dx = x2 - x1, dy = y2 - y1;
         var length = Math.Sqrt(dx * dx + dy * dy);
-        if (length > 30)
-            points[^1] = (x2 - dx / length * 20, y2 - dy / length * 20);
-        return string.Join(" ", points.Select(p => $"{F(p.X)},{F(p.Y)}"));
+        if (length > 40)
+            points[^1] = (x2 - dx / length * 27, y2 - dy / length * 27);
+        return points;
+    }
+
+    private (double X, double Y) TrailStart(Trail trail) => TrailPoints(trail)[0];
+
+    /// <summary>The trail as a path with its corners rounded off: straight legs, a curve through each hex it turns on.</summary>
+    private string TrailPath(Trail trail)
+    {
+        var p = TrailPoints(trail);
+        var d = new System.Text.StringBuilder($"M {F(p[0].X)} {F(p[0].Y)}");
+        for (var i = 1; i < p.Count - 1; i++)
+        {
+            var (inX, inY) = Toward(p[i], p[i - 1]);
+            var (outX, outY) = Toward(p[i], p[i + 1]);
+            d.Append($" L {F(inX)} {F(inY)} Q {F(p[i].X)} {F(p[i].Y)} {F(outX)} {F(outY)}");
+        }
+        d.Append($" L {F(p[^1].X)} {F(p[^1].Y)}");
+        return d.ToString();
+
+        // A point from the corner towards a neighbour: far enough for a smooth turn, never past the leg's middle.
+        static (double X, double Y) Toward((double X, double Y) corner, (double X, double Y) to)
+        {
+            double dx = to.X - corner.X, dy = to.Y - corner.Y;
+            var length = Math.Sqrt(dx * dx + dy * dy);
+            var cut = Math.Min(length / 2, 18);
+            return length == 0 ? corner : (corner.X + dx / length * cut, corner.Y + dy / length * cut);
+        }
     }
 
     private static bool Affordable(ResourceAmounts stock, ResourceAmounts cost) =>

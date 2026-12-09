@@ -68,25 +68,40 @@ public class BoardAidsTests : BunitContext
         // Two CP spent: the other Riflemen still have 3 CP, but the turn only 1, so 2- and 3-hex moves are faded.
         var two = session.Range!.Destinations.First(d => d.Value == 2).Key;
         Hex(cut, two).Click();
-        Assert.Single(cut.FindAll("polyline.trail.now"));
+        Assert.Single(cut.FindAll("g.trail.now"));
         Hex(cut, MapLibrary.At(2, 5)).Click();
         Assert.Contains(("1", ""), Costs(cut));
         Assert.Contains(("2", "later"), Costs(cut));
         Assert.Contains(("3", "later"), Costs(cut));
         Assert.Contains("Your turn has 1 CP left", cut.Find(".info").TextContent);
 
-        // Wehrmacht's turn: the Kubelwagen's first hex is a free Speed Die; the US move from the turn before is dashed.
+        // The first Riflemen go one hex further: one arrow from where they started this turn.
+        Hex(cut, two).Click();
+        var further = session.Range!.Destinations.First(d => d.Value == 1 && d.Key != MapLibrary.At(2, 3)).Key;
+        Hex(cut, further).Click();
+        Assert.Single(cut.FindAll("g.trail.now"));
+        Assert.Equal(MapLibrary.At(2, 3), session.Trails.Single().Path[0]);
+        Assert.Equal(further, session.Trails.Single().Path[^1]);
+
+        // Wehrmacht's turn: the Kubelwagen's first hex is a free Speed Die; the US move from earlier in the round is faint.
         Button(cut, "End turn 1");
-        Assert.Contains("Wehrmacht · turn 1", cut.Find(".turn-banner").TextContent.Replace(' ', ' '));
-        Assert.Single(cut.FindAll("polyline.trail.before"));
-        Assert.Empty(cut.FindAll("polyline.trail.now"));
+        Assert.Contains("Wehrmacht · turn 1", cut.Find(".turn-banner").TextContent.Replace('\u00a0', ' '));
+        Assert.Single(cut.FindAll("g.trail.earlier"));
+        Assert.Empty(cut.FindAll("g.trail.now"));
         Hex(cut, MapLibrary.At(10, 3)).Click();
         Assert.Contains(("⚡", "free"), Costs(cut));
         Assert.Contains(("⚡+1", ""), Costs(cut));
+        Hex(cut, session.Range!.Destinations.First(d => d.Value == 1).Key).Click();
+        Assert.Single(cut.FindAll("g.trail.now"));
+
+        // US's turn 2: both moves of the round stay on the board, faint.
+        Button(cut, "End turn 1");
+        Assert.Equal(2, cut.FindAll("g.trail.earlier").Count);
+        Assert.Empty(cut.FindAll("g.trail.now"));
 
         // The arrows can be switched off.
         cut.FindAll("label.check").First(l => l.TextContent.Contains("Move arrows")).QuerySelector("input")!.Change(false);
-        Assert.Empty(cut.FindAll("polyline.trail"));
+        Assert.Empty(cut.FindAll("g.trail"));
     }
 
     [Fact]
@@ -101,7 +116,7 @@ public class BoardAidsTests : BunitContext
         var stats = riflemen.QuerySelector(".choice-stats")!;
         Assert.NotNull(stats.QuerySelector("img[src='icons/health-infantry.webp']"));
         Assert.NotEmpty(stats.QuerySelectorAll("img[src='icons/damage-infantry.webp']"));
-        Assert.NotNull(stats.QuerySelector("img[src='icons/range.webp']"));
+        Assert.NotNull(stats.QuerySelector($"img[src='icons/range-{UsForces.Riflemen.BaseStats.Range}.webp']"));
         Assert.NotNull(riflemen.QuerySelector(".choice-cost"));
         Assert.Contains("has", cut.Find(".buy-head").TextContent);
 
@@ -133,6 +148,10 @@ public class BoardAidsTests : BunitContext
         var tank = UnitOf(Wehrmacht.PanzerIV);
         Assert.Equal("icons/health-heavy.webp", tank.QuerySelector("g.hp image")!.GetAttribute("href"));
         Assert.NotEmpty(tank.QuerySelectorAll("g.dice image[href='icons/damage-armor.webp']"));
+
+        // Range is drawn when it is more than the usual 2 (the Panzer IV's 3; not the Riflemen's 2).
+        Assert.Empty(rifles.QuerySelectorAll("g.reach"));
+        Assert.Equal($"icons/range-{Wehrmacht.PanzerIV.BaseStats.Range}.webp", tank.QuerySelector("g.reach image")!.GetAttribute("href"));
 
         // A machine gun placed packed shows "not ready"; set up, "ready".
         Assert.NotNull(UnitOf(Wehrmacht.Mg42Team).QuerySelector("g.badge image[href='icons/not-ready.webp']"));
