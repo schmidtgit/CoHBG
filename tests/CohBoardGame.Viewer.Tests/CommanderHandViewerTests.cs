@@ -53,6 +53,32 @@ public class CommanderHandViewerTests : BunitContext
     }
 
     [Fact]
+    public void Against_the_computer_its_hand_is_dealt_and_can_be_read_and_the_person_draws_or_types_theirs()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var (me, ai) = (setup.Team1.Team, setup.Team2.Team);
+        var history = new GameHistory(setup);
+        var session = new BoardSession(history, aiTeams: [ai]);
+        for (var i = 0; i < 4 && history.Game.State.HandOf(ai) is null; i++)
+            session.Flow!.Advance();
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+
+        Assert.Null(history.Game.State.HandOf(me)); // the person draws ("Draw for me") or types the cards in
+        Assert.Equal(3, CommanderOf(cut, 1).QuerySelectorAll(".hand-entry select").Length);
+        Button(CommanderOf(cut, 1), "Draw for me").Click();
+        var mine = history.Game.State.HandOf(me)!;
+        Assert.Equal(mine.Cards.Select(c => $"Choose {c.Name}"),
+            CommanderOf(cut, 1).QuerySelectorAll("button").Select(b => b.TextContent.Trim()).Where(t => t.StartsWith("Choose")));
+
+        var theirs = history.Game.State.HandOf(ai)!;
+        Assert.All(theirs.Cards, c => Assert.True(c.IsModelled));
+        Assert.Equal(theirs.Cards.Select(c => c.Name),
+            CommanderOf(cut, 2).QuerySelectorAll("details.commander-option summary").Select(x => x.TextContent.Split(':')[0].Split(" · ")[0]));
+        Assert.Equal(12, CommanderOf(cut, 2).QuerySelectorAll(".tiers li").Length); // every tier of the three cards
+        Assert.DoesNotContain(CommanderOf(cut, 2).QuerySelectorAll("button"), b => b.TextContent.StartsWith("Choose"));
+    }
+
+    [Fact]
     public void A_table_only_tier_says_so_and_points_to_adjust()
     {
         var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);

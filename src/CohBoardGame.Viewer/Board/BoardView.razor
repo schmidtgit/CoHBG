@@ -1315,6 +1315,17 @@
                         @if (hand is not null)
                         {
                             <p class="hand-line">Hand@(hand.Drawn ? " (drawn by the tool)" : ""): @string.Join(", ", hand.Cards.Select(h => h.Name))</p>
+                            @if (!mayAct)
+                            {
+                                @* Hands are open: the other side's cards can be read in full. *@
+                                @foreach (var card in hand.Cards)
+                                {
+                                    <details class="commander-option">
+                                        <summary>@card.Name@(card.IsModelled ? "" : " · partly table-only"): <small>@card.Summary</small></summary>
+                                        @Tiers(card, null)
+                                    </details>
+                                }
+                            }
                         }
                         @if (mayAct)
                         {
@@ -1372,6 +1383,10 @@
                     }
                     else
                     {
+                        @if (S.HandOf(id) is { } drew)
+                        {
+                            <p class="hand-line">Picked from: @string.Join(", ", drew.Cards.Select(h => h.Name))</p>
+                        }
                         @Tiers(c.Commander, c)
                         @if (mayAct && c.Next is { } next)
                         {
