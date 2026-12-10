@@ -413,7 +413,10 @@ public sealed partial class PurchasePlanner
         {
             var expected = ability.Dice.Sum(d => UnitValues.DieAgainst(d.Type, u.Type));
             var stays = u.Type == UnitType.Emplacement || u.IsSetUp ? 1 : w.StrikeStayChance;
-            return stays * UnitValues.Of(u) * Math.Min(1, expected / Math.Max(1, u.Health));
+            var share = Math.Min(1, expected / Math.Max(1, u.Health));
+            // Its value lost to the damage, and (as likely as the damage is to finish it) the VP for a kill.
+            var vp = u.Stats.Has(UnitTraits.HeroicSacrifice) ? 0 : w.VictoryPoint * share * share;
+            return stays * (UnitValues.Of(u) * share + vp);
         });
         IReadOnlyList<HexCoord>? best = null;
         var bestValue = 0.0;

@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text;
 using CohBoardGame.Model.Log;
+using CohBoardGame.Model.Rules;
 
 // Headless AI fights. Every game played with "play" is saved as a log the viewer can load ("Load a game file" on its
 // setup screen) and step through.
@@ -15,7 +16,7 @@ using CohBoardGame.Model.Log;
 //           untrained defaults), both sides: how much better the trained AIs are.
 //   stats:  dotnet run --project src/CohBoardGame.Arena -c Release -- stats --out games
 //           Replays the logs in --out and counts what each faction did: units bought, transports and passengers firing
-//           out, machine guns, damage and kills by unit.
+//           out, machine guns, damage and kills by unit; and per commander: drawn, picked, won, tiers and abilities.
 //   bench:  dotnet run --project src/CohBoardGame.Arena -c Release -- bench --log games/game-001-....json --search deep
 //           Times the AI's Maneuver decisions at every turn start in a log.
 //   explain: dotnet run --project src/CohBoardGame.Arena -c Release -- explain --log games/game-001-....json --at 57
@@ -25,6 +26,8 @@ using CohBoardGame.Model.Log;
 // Options: --factions US,Wehrmacht,Soviet,British  --games N  --seed S  --out DIR  --weights-dir DIR (default
 // src/CohBoardGame.Ai/Weights; missing files use the built-in weights)  --max-rounds R  --parallel P  --dice-seed D
 // --first-game (4 turns a round, First Game Rules; default: the Operations Deck sets each round's turns)
+// --commander NAME (every side whose commander deck has it plays it, e.g. --commander "Spearhead Doctrine"; otherwise each
+// side is dealt a hand of 3 fully Modelled commanders from the game seed and picks one)
 // --mirrors  --generations G  --reps R  --spread X  --share X  --margin X  --vs-dir DIR  --with-defaults  --no-styles
 // --checkpoint N  --bench-games N  --bench-margin X  --reset-below X  --bench-search S (default turn) (training; see Train)
 // --search greedy|turn|deep (how hard the AI thinks about a Maneuver turn; default greedy)  --vs-search (league side B)
@@ -83,15 +86,18 @@ static void Play(Options options)
     Console.WriteLine($"{games.Count} games ({string.Join(", ", options.Factions.Select(f => f.Name))}) on {options.MapNames}, seed {options.Seed}, logs in {Path.GetFullPath(options.Out)}");
 
     var results = new ConcurrentDictionary<int, (string Line, Faction Left, Faction Right, string? Winner)>();
+    var records = new ConcurrentDictionary<int, string>();
     Parallel.For(0, games.Count, new ParallelOptions { MaxDegreeOfParallelism = options.Parallel }, i =>
     {
         var (left, right) = games[i];
         var seed = options.Seed * 1000 + i;
         var map = options.MapFor(i / 2); // a side-swapped pair on the same map
         var fight = Fight(map, left, right, weights[left.Name], weights[right.Name], seed, options.MaxRounds, options.DiceSeed + i, !options.FirstGame,
-            options.Search, options.Search);
+            options.Search, options.Search, options.Commander);
         var file = Path.Combine(options.Out, $"game-{i + 1:000}-{left.Name}-vs-{right.Name}-{map.Id}-seed{seed}.json".ToLowerInvariant());
-        File.WriteAllText(file, fight.Match.History.ToJson());
+        var json = fight.Match.History.ToJson();
+        File.WriteAllText(file, json);
+        records[i] = json;
         results[i] = ($"game {i + 1:000}: {fight.Line}", left, right, fight.Winner);
         Console.WriteLine(results[i].Line);
     });
@@ -102,9 +108,14 @@ static void Play(Options options)
         summary.AppendLine(r.Line);
     summary.AppendLine();
     summary.Append(WinTable(options.Factions, results.Values.Select(r => (r.Left.Name, r.Right.Name, r.Winner))));
+    var commanders = BehaviourStats.CommanderReport(records.OrderBy(r => r.Key).Select(r => GameRecord.FromJson(r.Value)));
+    summary.AppendLine();
+    summary.Append(commanders);
     File.WriteAllText(Path.Combine(options.Out, "summary.txt"), summary.ToString());
     Console.WriteLine();
     Console.Write(WinTable(options.Factions, results.Values.Select(r => (r.Left.Name, r.Right.Name, r.Winner))));
+    Console.WriteLine();
+    Console.Write(commanders);
     Console.WriteLine($"Summary written to {Path.Combine(options.Out, "summary.txt")}");
 }
 
@@ -650,15 +661,23 @@ static int GameSeed(long run, long generation, long batch, long slot)
 
 // A game between two AIs; Trouble says what went wrong, if anything (a crash scores as a draw).
 static (string Line, Match Match, string? Winner, Trouble? Trouble) Fight(MapEntry map, Faction left, Faction right, AiWeights wLeft, AiWeights wRight, int seed, int maxRounds,
-    int? diceSeed, bool operationsDeck, SearchLimits searchLeft, SearchLimits searchRight)
+    int? diceSeed, bool operationsDeck, SearchLimits searchLeft, SearchLimits searchRight, string? commander = null)
 {
     var setup = GameSetup.Create(map, left, right);
+    // Commander hands come from the game seed (CMD-1): in training the candidate and the champion are dealt the same
+    // hands, as they roll the same dice. Computer players are only dealt fully Modelled commanders.
+    var hands = setup.Teams.ToDictionary(t => t.Team, t => CommanderRules.Deal(t.Faction, new Random(seed * 31 + t.Team.Value), modelledOnly: true));
+    var forced = commander is null ? null : setup.Teams
+        .Where(t => Commanders.DeckFor(t.Faction).Any(c => c.Name.Equals(commander, StringComparison.OrdinalIgnoreCase)))
+        .ToDictionary(t => t.Team, t => Commanders.DeckFor(t.Faction).First(c => c.Name.Equals(commander, StringComparison.OrdinalIgnoreCase)));
     // Each side's turn search plays the other's replies with the weights it actually plays with.
     var match = new Match(setup, new HeuristicAi(wLeft, seed * 7 + 1, search: searchLeft, opponent: wRight),
         new HeuristicAi(wRight, seed * 7 + 2, search: searchRight, opponent: wLeft), diceSeed)
     {
         MaxRounds = maxRounds,
         OperationsDeck = operationsDeck,
+        Hands = hands,
+        Commanders = forced,
     };
     try
     {
@@ -702,6 +721,9 @@ internal sealed record Options(
     int? DiceSeed, bool Mirrors, int Generations, int Reps, double Spread, double Share, double Margin, bool WithDefaults = false,
     string? Log = null, int At = 0, int Top = 8, bool FirstGame = false)
 {
+    /// <summary>A commander every side whose deck has it plays (--commander NAME), to test a new one.</summary>
+    public string? Commander { get; init; }
+
     /// <summary>How hard the AI thinks about a Maneuver turn (--search greedy|turn|deep; default greedy, the fastest).</summary>
     public SearchLimits Search { get; init; } = SearchLimits.Greedy;
 
@@ -776,6 +798,7 @@ internal sealed record Options(
                 "--vs-search" => o with { VsSearch = SearchLimits.Named(Value()) },
                 "--bench-search" => o with { BenchSearch = SearchLimits.Named(Value()) },
                 "--first-game" => o with { FirstGame = true },
+                "--commander" => o with { Commander = Value() },
                 "--map" => o with { MapPool = ParseMaps(Value()) },
                 "--log" => o with { Log = Value() },
                 "--at" => o with { At = int.Parse(Value(), CultureInfo.InvariantCulture) },

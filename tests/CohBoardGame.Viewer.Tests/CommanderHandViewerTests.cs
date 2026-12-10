@@ -1,0 +1,72 @@
+using AngleSharp.Dom;
+using Bunit;
+using CohBoardGame.Model;
+using CohBoardGame.Model.Content;
+using CohBoardGame.Model.Log;
+using CohBoardGame.Model.State;
+using CohBoardGame.Viewer.Board;
+
+namespace CohBoardGame.Viewer.Tests;
+
+/// <summary>The commander hand in the viewer: entering the cards drawn from the physical deck, and Table-only tiers (CMD-1, CMD-3).</summary>
+public class CommanderHandViewerTests : BunitContext
+{
+    public CommanderHandViewerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+
+    private static IElement CommanderOf(IRenderedComponent<BoardView> cut, int team) => cut.FindAll(".commanders .team-commander")[team - 1];
+
+    private static IElement Button(IElement scope, string text) =>
+        scope.QuerySelectorAll("button").First(b => b.TextContent.Trim() == text);
+
+    [Fact]
+    public void A_player_enters_the_hand_they_drew_and_picks_from_it()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, new BoardSession(history)));
+
+        var selects = CommanderOf(cut, 1).QuerySelectorAll(".hand-entry select");
+        Assert.Equal(3, selects.Length);
+        Assert.Contains(selects[0].QuerySelectorAll("option"), o => o.TextContent == UsCommanders.Ranger.Name);
+        Assert.DoesNotContain(selects[0].QuerySelectorAll("option"), o => o.TextContent == WehrmachtCommanders.Festung.Name);
+        Assert.True(Button(CommanderOf(cut, 1), "Set hand").HasAttribute("disabled"));
+
+        var cards = new[] { UsCommanders.Ranger, UsCommanders.Armor, Commanders.EliteVehicleDoctrine };
+        for (var i = 0; i < cards.Length; i++)
+            CommanderOf(cut, 1).QuerySelectorAll(".hand-entry select")[i].Change(cards[i].Name);
+        Button(CommanderOf(cut, 1), "Set hand").Click();
+
+        Assert.Equal(cards, history.Game.State.HandOf(setup.Team1.Team)!.Cards);
+        Assert.Contains("US drew Ranger Company, Armor Company, Elite Vehicle Doctrine", string.Join("\n", cut.FindAll(".log .entries li").Select(l => l.TextContent)));
+        Assert.Empty(CommanderOf(cut, 1).QuerySelectorAll(".hand-entry select"));
+        var choices = CommanderOf(cut, 1).QuerySelectorAll("button").Where(b => b.TextContent.StartsWith("Choose")).Select(b => b.TextContent.Trim()).ToList();
+        Assert.Equal(cards.Select(c => $"Choose {c.Name}"), choices);
+
+        Button(CommanderOf(cut, 1), $"Choose {UsCommanders.Ranger.Name}").Click();
+        Assert.True(history.Game.State.CommanderOf(setup.Team1.Team)!.Is(UsCommanders.Ranger));
+
+        // The other team draws with the tool.
+        Button(CommanderOf(cut, 2), "Draw for me").Click();
+        var drawn = history.Game.State.HandOf(setup.Team2.Team)!;
+        Assert.True(drawn.Drawn);
+        Assert.All(drawn.Cards, c => Assert.Contains(c, Commanders.DeckFor(Factions.Wehrmacht)));
+    }
+
+    [Fact]
+    public void A_table_only_tier_says_so_and_points_to_adjust()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        history.Do(new ChooseCommander(setup.Team1.Team, UsCommanders.Armor.Name));
+        var cut = Render<BoardView>(p => p.Add(v => v.S, new BoardSession(history)));
+
+        var tiers = CommanderOf(cut, 1).QuerySelectorAll(".tiers li");
+        Assert.Equal(4, tiers.Length);
+        Assert.Empty(tiers[0].QuerySelectorAll(".tier-table-only"));
+        var smoke = Assert.Single(tiers[1].QuerySelectorAll(".tier-table-only"));
+        Assert.Contains("Adjust (sandbox)", smoke.TextContent);
+        Assert.Contains("smoke", smoke.TextContent);
+        Assert.Contains("Vehicles may pay 2 Munitions to deploy Smoke", tiers[1].TextContent);
+        Assert.Empty(tiers[2].QuerySelectorAll(".tier-table-only"));
+    }
+}

@@ -37,16 +37,28 @@ public sealed class Match(GameSetup setup, IGameAi team1, IGameAi team2, int? di
     /// <summary>Per-round progress messages (optional).</summary>
     public Action<string>? Progress { get; init; }
 
+    /// <summary>The commander hands to deal each team (CMD-1); a team with none is dealt one by <see cref="MatchFlow"/>.</summary>
+    public IReadOnlyDictionary<TeamId, IReadOnlyList<Model.Content.Commander>>? Hands { get; init; }
+
+    /// <summary>Commanders the teams must play (the arena's <c>--commander</c>): picked before the match starts (sandbox).</summary>
+    public IReadOnlyDictionary<TeamId, Model.Content.Commander>? Commanders { get; init; }
+
     public GameHistory History { get; } = new(setup);
 
     public MatchResult Play()
     {
         var clock = Stopwatch.StartNew();
+        foreach (var (team, commander) in Commanders ?? new Dictionary<TeamId, Model.Content.Commander>())
+        {
+            if (History.Game.State.CommanderOf(team) is null)
+                History.Do(new ChooseCommander(team, commander.Name, Sandbox: true));
+        }
         var flow = new MatchFlow(History, new Dictionary<TeamId, IGameAi> { [setup.Team1.Team] = team1, [setup.Team2.Team] = team2 }, diceSeed)
         {
             VictoryTarget = VictoryTarget,
             MaxRounds = MaxRounds,
             OperationsDeck = OperationsDeck,
+            Hands = Hands,
         };
         var round = History.Game.Round;
         while (flow.Advance())

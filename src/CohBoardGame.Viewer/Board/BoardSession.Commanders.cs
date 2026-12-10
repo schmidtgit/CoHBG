@@ -11,10 +11,11 @@ using CohBoardGame.Model.Units;
 namespace CohBoardGame.Viewer.Board;
 
 /// <summary>
-/// The universal commanders (docs/RULES.md CMD-5 to CMD-13): picking one, unlocking its tiers, placing the free units,
-/// and the abilities. In a match each is allowed only in its step (<see cref="MatchFlow.WhyNot"/>): picking and trading XP
-/// at any time; unlocking, Elite Vehicles and paid healing on the team's purchase pick; free units in the Supply Phase;
-/// production and Panther Advance in the team's Maneuver turn.
+/// Commanders (docs/RULES.md CMD-1 to CMD-5): the hand drawn from the physical deck (typed in, or drawn by the tool),
+/// picking one, unlocking its tiers, placing the free units, and the abilities. In a match each is allowed only in its
+/// step (<see cref="MatchFlow.WhyNot"/>): picking and trading XP at any time; unlocking, Elite Vehicles, paid healing and
+/// Supply Phase abilities on the team's purchase pick; free units in the Supply Phase; "start of the Maneuver Phase"
+/// abilities before the team's first CP; unit abilities in the team's Maneuver turn.
 /// </summary>
 public sealed partial class BoardSession
 {
@@ -36,8 +37,65 @@ public sealed partial class BoardSession
     /// <summary>Units the team can buy only through its commander (the Command Panther, Elite Vehicle Doctrine tier 3).</summary>
     public IEnumerable<UnitProfile> CommanderUnits(TeamId team) => CommanderRules.UnitsFor(State, team);
 
-    /// <summary>The team picks its commander (once; it cannot switch).</summary>
-    public void ChooseCommander(TeamId team, Commander commander) => Do(new ChooseCommander(team, commander.Name), select: false);
+    /// <summary>The team picks its commander (once; it cannot switch). <paramref name="sandbox"/>: any card of its deck, hand or not.</summary>
+    public void ChooseCommander(TeamId team, Commander commander, bool sandbox = false) =>
+        Do(new ChooseCommander(team, commander.Name, sandbox), select: false);
+
+    /// <summary>The commander cards the team drew (null: none entered).</summary>
+    public CommanderHand? HandOf(TeamId team) => State.HandOf(team);
+
+    /// <summary>The team's commander deck: its faction's commanders and the universal ones.</summary>
+    public IReadOnlyList<Commander> DeckOf(TeamId team) => Commanders.DeckFor(Setup[team].Faction);
+
+    /// <summary>The cards the player drew from the physical deck.</summary>
+    public void SetHand(TeamId team, IReadOnlyList<Commander> cards) =>
+        Do(new SetCommanderHand(team, [.. cards.Select(c => c.Name)]), select: false);
+
+    /// <summary>The tool draws the team's hand from its deck (the cards go into the log).</summary>
+    public void DrawHand(TeamId team) =>
+        Do(new DrawCommanderHand(team, [.. CommanderRules.Deal(Setup[team].Faction, Random.Shared, modelledOnly: false).Select(c => c.Name)]), select: false);
+
+    // ------------------------------------------------------------------ abilities
+
+    /// <summary>A strike or recon being aimed: the player taps the hexes (a line for a 3-hex strike).</summary>
+    public sealed record AbilityAim(TeamId Team, int Tier, int Needed, IReadOnlyList<HexCoord> Hexes);
+
+    /// <summary>The ability the next taps aim (null: none).</summary>
+    public AbilityAim? Aimed { get; private set; }
+
+    /// <summary>Uses a tier's ability: on a unit, or with a trade option; strikes and recon first ask for their hexes.</summary>
+    public void UseAbility(TeamId team, int tier, UnitId? unit = null, int option = 0)
+    {
+        if (CommanderRules.AbilityOf(State, team, tier) is { Kind: AbilityKind.Strike or AbilityKind.Recon } ability)
+        {
+            Aimed = new AbilityAim(team, tier, ability.Kind == AbilityKind.Recon ? 1 : ability.Hexes, []);
+            Message = ability.Kind == AbilityKind.Recon ? "Tap the hex for the EYE die." : $"Tap {Aimed.Needed} hex{(Aimed.Needed == 1 ? "" : "es in a line")} to strike.";
+            Refresh();
+            return;
+        }
+        Do(new UseCommanderAbility(team, tier, unit, null, option), select: unit is not null);
+    }
+
+    public void CancelAim()
+    {
+        Aimed = null;
+        Message = "Cancelled.";
+        Refresh();
+    }
+
+    /// <summary>A tap while aiming: adds the hex; with all of them, the ability is used.</summary>
+    private void Aim(AbilityAim aim, HexCoord hex)
+    {
+        var hexes = aim.Hexes.Contains(hex) ? [.. aim.Hexes.Where(h => h != hex)] : aim.Hexes.Append(hex).ToList();
+        if (hexes.Count < aim.Needed)
+        {
+            Aimed = aim with { Hexes = hexes };
+            Message = $"{hexes.Count} of {aim.Needed} hexes picked.";
+            return;
+        }
+        Aimed = null;
+        Do(new UseCommanderAbility(aim.Team, aim.Tier, Hexes: hexes), select: false);
+    }
 
     /// <summary>Unlocks the team's next commander tier for its XP; a tier with a free unit starts placing it.</summary>
     public void UnlockCommanderTier(TeamId team)
@@ -52,6 +110,9 @@ public sealed partial class BoardSession
             Message = $"{text} Pick the free unit and tap a highlighted spawn hex.";
         }
     }
+
+    /// <summary>The tiers with a free unit to place now (a tier with two appears twice; recurring ones while none is in play).</summary>
+    public IReadOnlyList<int> DueFreeUnits(TeamId team) => [.. CommanderRules.DueFreeUnits(Game, team).Select(d => d.Tier)];
 
     /// <summary>The units the team may pick for a tier's free unit now.</summary>
     public IReadOnlyList<UnitProfile> FreeUnitChoices(TeamId team, int tier) => CommanderRules.FreeUnitChoices(Game, team, tier).ToList();

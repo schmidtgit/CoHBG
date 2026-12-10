@@ -645,7 +645,7 @@ public sealed record AiWeights
     public double PurchaseDiscountValue { get; init; } = 1;
 
     /// <summary>What one team CP spent on an ability is worth (it is not spent on a move), in resource points.</summary>
-    public double AbilityCpWorth { get; init; } = 2;
+    public double AbilityCpWorth { get; init; } = 1;
 
     /// <summary>Share of a free commander unit's price that its tier counts.</summary>
     [Share]

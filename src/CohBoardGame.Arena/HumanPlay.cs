@@ -103,6 +103,9 @@ internal static class HumanPlay
             mg A>T ... | fire A>T ... (T: a unit id, or @C,R for a hex; A:AP to fire one damage type) | resolve C,R |
             suggest | range ID | targets ID | op top|bottom (pick the Operation when you go first) |
             repair M>T ... (each Wrench of mechanic M on target T, ends the round; end: each on the most damaged).
+            Commanders: hand NAME, NAME, NAME (the cards you drew) | deal (draw 3 for you) | commander NAME (pick) |
+            unlock | free TIER NAME C,R [DIR] | ability TIER [ID] [C,R ...] [option N] | heal ID | elite ID | advance ID |
+            produce ID [Manpower|Fuel|Munitions] | trade Manpower|Fuel|Munitions.
             Directions: E NE NW W SW SE. Hexes are printed board positions "column,row".
             """);
         return 1;
@@ -171,11 +174,50 @@ internal static class HumanPlay
             {
                 switch (words[0].ToLowerInvariant())
                 {
+                    case "hand":
+                        return Do(new SetCommanderHand(_me, Commanders(text)));
+                    case "deal":
+                        return Do(new DrawCommanderHand(_me, [.. CommanderRules.Deal(Game.Setup[_me].Faction, Random.Shared, modelledOnly: false).Select(c => c.Name)]));
+                    case "commander":
+                        return Do(new ChooseCommander(_me, Commanders(text).Single()));
+                    case "unlock":
+                        return Game.State.CommanderOf(_me)?.Next is { } nextTier ? Do(new UnlockCommanderTier(_me, nextTier.Number)) : "No tier left to unlock.";
+                    case "free":
+                    {
+                        var (name, rest) = NameAndRest(words[2..]);
+                        var facing = rest.Length > 1 ? Direction(rest[1]) : (HexDirection?)null;
+                        return Do(new SpawnCommanderUnit(_me, int.Parse(words[1], CultureInfo.InvariantCulture), Profile(name).Name, Hex(rest[0]), facing));
+                    }
+                    case "ability":
+                    {
+                        UnitId? user = null;
+                        var hexes = new List<HexCoord>();
+                        var option = 0;
+                        for (var i = 2; i < words.Length; i++)
+                        {
+                            if (words[i].Equals("option", StringComparison.OrdinalIgnoreCase))
+                                option = int.Parse(words[++i], CultureInfo.InvariantCulture) - 1;
+                            else if (words[i].Contains(','))
+                                hexes.Add(Hex(words[i]));
+                            else
+                                user = Id(words[i]);
+                        }
+                        return Do(new UseCommanderAbility(_me, int.Parse(words[1], CultureInfo.InvariantCulture), user, hexes.Count > 0 ? hexes : null, option));
+                    }
+                    case "heal":
+                        return Do(new CommanderHeal(Id(words[1])));
+                    case "elite":
+                        return Do(new MakeEliteVehicle(Id(words[1])));
+                    case "advance":
+                        return Do(new PantherAdvance(Id(words[1])));
+                    case "produce":
+                        return Do(new ToggleProduction(Id(words[1]), words.Length > 2 ? Enum.Parse<ResourceType>(words[2], ignoreCase: true) : null));
+                    case "trade":
+                        return Do(new TradeExperience(_me, Enum.Parse<ResourceType>(words[1], ignoreCase: true)));
                     case "place" or "buy":
                     {
                         var (name, rest) = NameAndRest(words[1..]);
-                        var profile = Game.Setup[_me].Faction.Units.FirstOrDefault(u => u.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
-                            ?? throw new ArgumentException($"No unit called {name}.");
+                        var profile = Profile(name);
                         var facing = rest.Length > 1 ? Direction(rest[1]) : Sandbox.StartFacing(Game.State.Map, _me, profile);
                         return Do(new BuyUnit(_me, profile.Name, Hex(rest[0]), facing));
                     }
@@ -295,6 +337,20 @@ internal static class HumanPlay
             return null;
         }
 
+        /// <summary>A unit of our faction, or one our commander gives access to, by name (any case).</summary>
+        private UnitProfile Profile(string name) =>
+            Game.Setup[_me].Faction.Units.Concat(CohBoardGame.Model.Content.Commanders.DeckFor(Game.Setup[_me].Faction).SelectMany(c => c.Units))
+                .FirstOrDefault(u => u.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+            ?? throw new ArgumentException($"No unit called {name}.");
+
+        /// <summary>Commanders named after the command word, separated by commas (any case).</summary>
+        private static IReadOnlyList<string> Commanders(string text) =>
+        [
+            .. text[(text.IndexOf(' ') + 1)..].Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(n => CohBoardGame.Model.Content.Commanders.All.FirstOrDefault(c => c.Name.Equals(n, StringComparison.OrdinalIgnoreCase))?.Name
+                    ?? throw new ArgumentException($"No commander called {n}.")),
+        ];
+
         private static (string Name, string[] Tail) NameAndRest(string[] words)
         {
             var hex = Array.FindIndex(words, w => w.Contains(',', StringComparison.Ordinal));
@@ -397,6 +453,16 @@ internal static class HumanPlay
                 text.AppendLine($"{(team.Team == _me ? "YOU" : "AI ")} {team.Faction.Name} ({(team.Team == game.Setup.Team1.Team ? "a" : "b")}): "
                     + $"{economy.Stockpile.Victory} VP, {economy.Stockpile.Manpower}M {economy.Stockpile.Fuel}F {economy.Stockpile.Munitions}U {economy.Experience}XP, "
                     + $"income +{income.Victory}VP {income.Manpower}M {income.Fuel}F {income.Munitions}U, tier {economy.Tier}");
+                if (state.HandOf(team.Team) is { } hand && state.CommanderOf(team.Team) is null)
+                    text.AppendLine($"  hand: {string.Join(", ", hand.Cards.Select(c => c.Name))}");
+                if (state.CommanderOf(team.Team) is { } commander)
+                {
+                    text.AppendLine($"  commander: {commander.Commander.Name}, {commander.Unlocked} of {commander.Commander.Tiers.Length} tiers" +
+                        (commander.Next is { } next ? $", next: tier {next.Number} {next.Name} ({next.Cost} XP{(next.Support == SupportLevel.TableOnly ? ", table-only" : "")})" : "") +
+                        (commander.FreeUnits.Length > 0 ? $", free units to place from tiers {string.Join(",", commander.FreeUnits)}" : ""));
+                    foreach (var (tier, _, ability) in commander.Active<Ability>())
+                        text.AppendLine($"    ability (tier {tier}): {ability.Kind} {ability.Units?.Text} for {ability.Cost}{(commander.UsedThisRound.Contains(tier) ? " (used this round)" : "")}");
+                }
                 foreach (var u in state.Units.Where(u => u.Team == team.Team).OrderBy(u => u.Id.Value))
                 {
                     var where = u.CarriedBy is { } carrier ? $"in #{carrier.Value}" : Pos(u.Hex!.Value);
