@@ -1,0 +1,4006 @@
+{
+  "format": "coh-board-game-log",
+  "version": 1,
+  "map": "trois-ponts",
+  "team1": "Soviet",
+  "team2": "DAK",
+  "actions": [
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: DAK goes first in round 1.",
+      "action": {
+        "type": "startMatch",
+        "firstTeam": 2,
+        "victoryPoints": 21,
+        "operationsDeck": true
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (9,0) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (2,0) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "2,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (5,0) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "5,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK placed Assault Grenadiers at (3,10) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Assault Grenadiers",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK placed Assault Grenadiers at (11,10) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Assault Grenadiers",
+        "hex": "11,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK placed Assault Grenadiers at (9,10) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Assault Grenadiers",
+        "hex": "9,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1: DAK draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (11,10) → (12,6) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (3,10) → (3,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (9,10) → (9,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (9,0) → (12,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (2,0) → (3,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (5,0) → (5,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (9,9) → (9,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (3,9) → (2,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "2,8"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (3,2) → (4,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (5,1) → (5,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (2,8) → (1,9) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts built barbed wire at (12,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (5,3) → (4,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,4"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts built barbed wire at (4,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Damage phase: no attacks. XP Soviet +1, DAK +1. Defenses destroyed at (4,3).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 1,
+            "hex": "12,1"
+          },
+          {
+            "attacker": 2,
+            "hex": "4,3"
+          },
+          {
+            "attacker": 3,
+            "hex": "4,3"
+          }
+        ],
+        "dice": ""
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet Conscripts (U1) captures (12,1).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet Conscripts (U2) captures (4,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: DAK Assault Grenadiers (U5) captures (12,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: DAK Assault Grenadiers (U6) captures (9,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: DAK Assault Grenadiers (U4) captures (1,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 2). Stockpile 9 Manpower, 6 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet collects 3 Manpower, 1 Fuel and 2 Munitions and scores 1 VP (now 1). Stockpile 9 Manpower, 5 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: VP Soviet 1 – DAK 2; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Support Kampaneye (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK built the DAK Mechanized Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Armor Kampaneye (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK bought 8-Rad at (3,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "8-Rad",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK bought SdKfz 250 Half-track at (6,10) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SdKfz 250 Half-track",
+        "hex": "6,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet bought Sniper Squad at (8,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK bought Assault Grenadiers at (6,10) in the SdKfz 250 Half-track for 2 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Assault Grenadiers",
+        "hex": "6,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet bought Sniper Squad at (9,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Round 1 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2: Soviet draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (4,3) → (0,4) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (4,4) → (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built a tank trap at (12,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK SdKfz 250 Half-track moved (6,10) → (5,6) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (9,7) → (8,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (1,9) → (1,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (12,6) → (12,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "12,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK 8-Rad moved (3,10) → (4,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "4,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Sniper Squad moved (8,0) → (8,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK 8-Rad moved (4,9) → (6,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing SouthWest at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Sniper Squad moved (9,0) → (9,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (8,7) → (7,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (12,5) → (11,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts assaults (11,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (1,8) → (3,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts assaults (3,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (7,5) → (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers got out at (7,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Sniper Squad retreats (8,3) → (4,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 9,
+        "to": "4,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: Soviet Conscripts at (11,4) −2 from Assault Grenadiers; Soviet Conscripts at (3,5) −1 from Assault Grenadiers; DAK Assault Grenadiers at (3,5) −1 from Conscripts; DAK Assault Grenadiers at (11,4) −1 from Conscripts; DAK Assault Grenadiers at (8,5) −1 from Sniper Squad, 1 of 2 defense blocked. XP Soviet +4, DAK +3.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 1,
+            "target": 5
+          },
+          {
+            "attacker": 3,
+            "target": 4
+          },
+          {
+            "attacker": 11,
+            "target": 6
+          },
+          {
+            "attacker": 5,
+            "target": 1
+          },
+          {
+            "attacker": 4,
+            "target": 3
+          }
+        ],
+        "dice": "FP"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts's assault failed: retreated to (11,3).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 1,
+        "retreatTo": "11,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts's assault failed: retreated to (2,4).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 3,
+        "retreatTo": "2,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Soviet Conscripts (U2) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: DAK Assault Grenadiers (U6) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Soviet collects 3 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 3). Stockpile 4 Manpower, 2 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 5). Stockpile 4 Manpower, 3 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP Soviet 3 – DAK 5; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought Sniper Squad at (9,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK SdKfz 250 Half-track: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK bought 8-Rad at (5,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "8-Rad",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Round 2 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3: DAK draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers got into the SdKfz 250 Half-track at (5,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (11,4) → (11,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "11,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (7,4) → (8,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK SdKfz 250 Half-track moved (5,6) → (4,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "4,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK 8-Rad moved (5,10) → (6,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "6,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (3,5) → (3,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "3,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (11,3) → (12,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (2,4) → (2,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (0,4) → (2,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (3,4) → (5,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "5,1"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK 8-Rad moved (6,7) → (6,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "6,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad moved (4,0) → (3,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (11,2) → (10,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK SdKfz 250 Half-track moved (4,6) → (4,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "4,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad moved (9,2) → (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: Soviet Conscripts at (2,4) −1 from Assault Grenadiers; DAK Assault Grenadiers at (5,1) −2 from Sniper Squad; DAK SdKfz 250 Half-track at (4,4) −1 from Conscripts, 1 of 1 defense blocked; DAK Assault Grenadiers at (8,3) −1 from Sniper Squad, 1 of 2 defense blocked. Neutralized (8,5), (12,6). XP Soviet +4, DAK +2.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 9,
+            "target": 4
+          },
+          {
+            "attacker": 2,
+            "target": 8
+          },
+          {
+            "attacker": 12,
+            "target": 10
+          },
+          {
+            "attacker": 5,
+            "hex": "12,1"
+          },
+          {
+            "attacker": 6,
+            "target": 2
+          }
+        ],
+        "dice": "PIS"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: DAK Assault Grenadiers (U10) captures (8,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet Sniper Squad (U11) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet Conscripts (U1) captures (12,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 3 Munitions and scores 1 VP (now 6). Stockpile 5 Manpower, 2 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet collects 3 Manpower, 3 Fuel and 2 Munitions and scores 4 VP (now 7). Stockpile 4 Manpower, 5 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP Soviet 7 – DAK 6; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad: +1 AP for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK bought SdKfz 250 Half-track at (12,10) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SdKfz 250 Half-track",
+        "hex": "12,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK SdKfz 250 Half-track: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet bought SU-85 Tank Destroyer at (8,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-85 Tank Destroyer",
+        "hex": "8,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK bought Assault Grenadiers at (12,10) in the SdKfz 250 Half-track for 2 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Assault Grenadiers",
+        "hex": "12,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet bought M3A1 Scout Car at (7,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M3A1 Scout Car",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: DAK Assault Grenadiers +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4: Soviet draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 4,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (2,5) → (1,9) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet M3A1 Scout Car moved (7,0) → (8,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "8,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built a tank trap at (12,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing East at (2,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers assaults (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (5,1) → (3,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (10,2) → (10,0) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK SdKfz 250 Half-track moved (4,4) → (5,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK SdKfz 250 Half-track moved (12,10) → (12,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "12,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 8-Rad moved (6,10) → (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad moved (8,5) → (5,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 8-Rad moved (5,10) → (2,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "2,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 8-Rad moved (6,6) → (6,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "6,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet SU-85 Tank Destroyer moved (8,0) → (7,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "7,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad moved (9,0) → (9,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts retreats (1,9) → (0,6).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "0,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK SdKfz 250 Half-track assaults (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (10,0) → (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (2,4) → (4,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad got into the M3A1 Scout Car at (8,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "8,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (3,2) → (4,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "4,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (10,1) → (9,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet M3A1 Scout Car moved (8,1) → (10,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "10,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK SdKfz 250 Half-track assaults (12,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: Soviet Conscripts at (12,6) −1 from Assault Grenadiers; Soviet Conscripts at (4,5) −3 from 8-Rad, Assault Grenadiers, DESTROYED; DAK Assault Grenadiers at (4,4) −2 from Conscripts, DESTROYED; DAK Assault Grenadiers at (9,1) −2 from M3A1 Scout Car; DAK SdKfz 250 Half-track at (5,5) −1 from Sniper Squad, 1 of 2 defense blocked; DAK Assault Grenadiers at (8,5) −4 from Sniper Squad, Sniper Squad, 1 of 1 defense blocked, DESTROYED; Soviet Sniper Squad at (5,5) −3 from Assault Grenadiers, DESTROYED; DAK SdKfz 250 Half-track at (12,6) −1 from Conscripts, 1 of 1 defense blocked; Soviet M3A1 Scout Car at (10,3) −0 from Assault Grenadiers, 1 of 1 defense blocked. XP Soviet +8, DAK +7. VP Soviet +2, DAK +2. Defenses destroyed at (5,5), (12,6). DAK SdKfz 250 Half-track took (5,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 11,
+            "target": 10
+          },
+          {
+            "attacker": 12,
+            "target": 10
+          },
+          {
+            "attacker": 9,
+            "target": 8
+          },
+          {
+            "attacker": 17,
+            "target": 5
+          },
+          {
+            "attacker": 1,
+            "target": 14
+          },
+          {
+            "attacker": 4,
+            "target": 11
+          },
+          {
+            "attacker": 16,
+            "target": 1
+          },
+          {
+            "attacker": 7,
+            "target": 2
+          },
+          {
+            "attacker": 6,
+            "target": 2
+          },
+          {
+            "attacker": 5,
+            "target": 17
+          }
+        ],
+        "dice": "FPPHH"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK SdKfz 250 Half-track's assault failed: retreated to (12,7).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 14,
+        "retreatTo": "12,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Soviet collects 3 Manpower, 3 Fuel and 2 Munitions and scores 4 VP (now 13). Stockpile 3 Manpower, 3 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 3 Munitions and scores 1 VP (now 9). Stockpile 3 Manpower, 4 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP Soviet 13 – DAK 9; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet SU-85 Tank Destroyer: +1 fixed AP for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet SU-85 Tank Destroyer: +1 Sight for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 8-Rad: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet bought Sniper Squad at (1,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "1,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK bought 8-Rad at (3,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "8-Rad",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5: DAK draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK SdKfz 250 Half-track moved (5,5) → (2,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers assaults (12,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers got out at (0,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad moved (2,10) → (2,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "2,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad switched to capturing (no fire).",
+      "action": {
+        "type": "toggleCapture",
+        "unit": 7
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (9,1) → (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (12,6) → (10,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "10,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts assaults (2,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet M3A1 Scout Car moved (10,3) → (10,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad moved (6,5) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad moved (2,8) → (3,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK SdKfz 250 Half-track moved (12,7) → (12,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "12,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet SU-85 Tank Destroyer moved (7,1) → (8,2), facing SouthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "8,2",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet M3A1 Scout Car moved (10,4) → (11,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (10,1) → (11,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Sniper Squad moved (3,3) → (5,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad moved (8,5) → (7,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK SdKfz 250 Half-track moved (12,8) → (12,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "12,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (11,4) → (11,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (10,6) → (9,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "9,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (9,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers retreats (11,5) → (7,10).",
+      "action": {
+        "type": "retreat",
+        "unit": 5,
+        "to": "7,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: Soviet Conscripts at (2,4) −2 from 8-Rad, DESTROYED; DAK SdKfz 250 Half-track at (2,4) −1 from Conscripts, 1 of 1 defense blocked, DESTROYED; DAK 8-Rad at (3,7) −2 from Sniper Squad, 0 of 2 defense blocked; DAK Assault Grenadiers at (12,6) −2 from Sniper Squad. Neutralized (0,4). XP Soviet +5, DAK +3. VP Soviet +1, DAK +1. Defenses destroyed at (2,4). DAK Assault Grenadiers took (12,6).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 3,
+            "target": 8
+          },
+          {
+            "attacker": 12,
+            "target": 16
+          },
+          {
+            "attacker": 9,
+            "target": 13
+          },
+          {
+            "attacker": 13,
+            "target": 3
+          }
+        ],
+        "dice": "PFS"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: DAK Assault Grenadiers (U6) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet Sniper Squad (U9) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: DAK Assault Grenadiers (U16) captures (12,6) from Soviet.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: DAK collects 3 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 13). Stockpile 4 Manpower, 5 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet collects 3 Manpower, 1 Fuel and 2 Munitions and scores 3 VP (now 17). Stockpile 3 Manpower, 4 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP Soviet 17 – DAK 13; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK built the DAK Panzerarmee Kommand (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK SdKfz 250 Half-track: Mortar Half-track (no more Transport) for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet placed a free Sniper Squad at (2,0) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 3,
+        "unit": "Sniper Squad",
+        "hex": "2,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet bought Sniper Squad at (0,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "0,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK bought Panzer III at (10,10) for 3 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Panzer III",
+        "hex": "10,10",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: DAK Assault Grenadiers +1, DAK Assault Grenadiers +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6: Soviet draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 4,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet picks the short Operation (2–4 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Top"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer moved (8,2) → (8,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "8,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (9,4) → (11,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad moved (7,5) → (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (12,6) → (11,2) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "11,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK SdKfz 250 Half-track set up facing NorthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 14,
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad moved (3,7) → (3,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (0,4) → (1,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "1,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (7,10) → (6,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "6,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Panzer III moved (10,10) → (10,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "10,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad moved (3,10) → (3,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "3,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad got out at (12,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (11,3) → (10,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "10,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Panzer III moved (10,9) → (8,6), facing West (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "8,6",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad moved (1,0) → (3,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (1,4) → (4,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "4,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad moved (5,5) → (2,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (4,4) → (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad moved (3,5) → (2,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad retreats (2,6) → (1,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 9,
+        "to": "1,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: Soviet Conscripts at (11,4) −0 from SdKfz 250 Half-track, HE rolled 2, 2 of 3 defense blocked; DAK Assault Grenadiers at (5,5) −2 from Sniper Squad; DAK 8-Rad at (8,5) −4 from SU-85 Tank Destroyer, DESTROYED; Soviet SU-85 Tank Destroyer at (8,4) −0 from Panzer III, 1 of 2 defense blocked; DAK Assault Grenadiers at (11,2) −2 from Conscripts, M3A1 Scout Car, 2 of 3 defense blocked. Neutralized (5,5), (8,5), (12,6). XP Soviet +4, DAK +4. VP Soviet +1. Defenses destroyed at (12,1).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 15,
+            "target": 7
+          },
+          {
+            "attacker": 18,
+            "target": 6
+          },
+          {
+            "attacker": 1,
+            "target": 16
+          },
+          {
+            "attacker": 17,
+            "target": 16
+          },
+          {
+            "attacker": 16,
+            "hex": "12,1"
+          },
+          {
+            "attacker": 14,
+            "target": 1
+          },
+          {
+            "attacker": 22,
+            "target": 15,
+            "only": "ArmorPiercing"
+          }
+        ],
+        "dice": "APIAPPHIPF"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: DAK Assault Grenadiers (U6) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Soviet Sniper Squad (U12) captures (12,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Soviet collects 3 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 20). Stockpile 3 Manpower, 6 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 16). Stockpile 3 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP Soviet 20 – DAK 16; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet placed a free Sniper Squad with +1 Health, +1 AP at (4,0) (commander tier 4).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 4,
+        "unit": "Sniper Squad",
+        "hex": "4,0",
+        "options": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts healed +1 for 2 Munitions (now 2/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK placed a free Assault Grenadiers at (12,10) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 3,
+        "unit": "Assault Grenadiers",
+        "hex": "12,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts healed +1 for 2 Munitions (now 3/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK bought Panzer III at (10,10) for 3 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Panzer III",
+        "hex": "10,10",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet traded 2 XP for 1 Fuel.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 1,
+        "resource": "Fuel"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought SU-85 Tank Destroyer at (3,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-85 Tank Destroyer",
+        "hex": "3,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: DAK Assault Grenadiers +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7: DAK draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 3,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Panzer III moved (8,6) → (9,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "9,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (5,5) → (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (12,10) → (12,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "12,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK 8-Rad moved (2,7) → (2,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "2,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (6,10) → (7,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "7,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Panzer III moved (10,10) → (9,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "9,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (3,3) → (5,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (10,2) → (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "10,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (11,4) → (12,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (7,9) → (5,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK 8-Rad moved (2,8) → (3,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers retreats (11,2) → (12,8).",
+      "action": {
+        "type": "retreat",
+        "unit": 16,
+        "to": "12,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-85 Tank Destroyer assaults (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (12,4) → (11,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK 8-Rad moved (3,7) → (2,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-85 Tank Destroyer moved (3,0) → (2,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 26,
+        "to": "2,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (0,0) → (1,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers assaults (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (8,5) → (7,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (12,9) → (11,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "11,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK 8-Rad moved (3,8) → (2,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (1,1) → (0,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad retreats (5,5) → (3,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 18,
+        "to": "3,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: Soviet Conscripts at (11,6) −0 from Assault Grenadiers, 1 of 2 defense blocked; DAK 8-Rad at (2,4) −3 from SU-85 Tank Destroyer, DESTROYED; Soviet SU-85 Tank Destroyer at (8,5) −1 from Panzer III; DAK Assault Grenadiers at (12,8) −1 from Conscripts, 1 of 2 defense blocked, DESTROYED; DAK 8-Rad at (2,7) −0 from Sniper Squad, 2 of 2 defense blocked. Neutralized (0,4). XP Soviet +4, DAK +5. VP Soviet +2. DAK Assault Grenadiers took (5,5). Soviet SU-85 Tank Destroyer took (8,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 26,
+            "target": 13
+          },
+          {
+            "attacker": 1,
+            "target": 16
+          },
+          {
+            "attacker": 21,
+            "target": 19
+          },
+          {
+            "attacker": 22,
+            "target": 15,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 24,
+            "target": 1
+          }
+        ],
+        "dice": "PFHFIA"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet Sniper Squad (U21) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 18). Stockpile 3 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet collects 3 Manpower, 3 Fuel and 2 Munitions and scores 3 VP (now 25). Stockpile 4 Manpower, 6 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: VP Soviet 28 – DAK 18 (+3 VP to Soviet for the most Victory flags). GAME OVER: Soviet wins.",
+      "action": {
+        "type": "checkVictory"
+      }
+    }
+  ]
+}

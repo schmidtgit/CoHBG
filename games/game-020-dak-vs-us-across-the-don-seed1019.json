@@ -1,0 +1,3502 @@
+{
+  "format": "coh-board-game-log",
+  "version": 1,
+  "map": "across-the-don",
+  "team1": "DAK",
+  "team2": "US",
+  "actions": [
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: DAK goes first in round 1.",
+      "action": {
+        "type": "startMatch",
+        "firstTeam": 1,
+        "victoryPoints": 21,
+        "operationsDeck": true
+      }
+    },
+    {
+      "round": 1,
+      "text": "US placed Riflemen at (12,1) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Riflemen",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US placed Riflemen at (12,9) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Riflemen",
+        "hex": "12,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US placed Riflemen at (12,3) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Riflemen",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK placed Assault Grenadiers at (0,5) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Assault Grenadiers",
+        "hex": "0,5"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK placed Assault Grenadiers at (0,9) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Assault Grenadiers",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK placed Assault Grenadiers at (0,7) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Assault Grenadiers",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1: DAK draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 4,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK picks the short Operation (2–4 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Top"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (0,5) → (4,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (0,9) → (1,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (0,7) → (1,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "1,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "US Riflemen moved (12,1) → (9,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (1,9) → (3,9) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (1,7) → (2,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "US Riflemen moved (12,3) → (9,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers moved (2,7) → (3,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "US Riflemen moved (12,9) → (9,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Damage phase: no attacks. XP DAK +1, US +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [],
+        "dice": ""
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: US Riflemen (U1) captures (9,1).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: US Riflemen (U3) captures (9,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: DAK Assault Grenadiers (U4) captures (4,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,5"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: DAK Assault Grenadiers (U6) captures (3,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "3,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: DAK Assault Grenadiers (U5) captures (3,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "3,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: US Riflemen (U2) captures (9,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: DAK collects 3 Manpower, 4 Fuel and 1 Munitions and scores 1 VP (now 1). Stockpile 9 Manpower, 10 Fuel, 7 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: US collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 9 Manpower, 9 Fuel, 9 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: VP DAK 1 – US 0; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "US built the Company Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK built the DAK Mechanized Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "US built the Battalion Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK built the DAK Panzerarmee Kommand (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "US bought M4A3 Sherman at (12,9) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M4A3 Sherman",
+        "hex": "12,9",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK bought SdKfz 250 Half-track at (0,1) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SdKfz 250 Half-track",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US M4A3 Sherman: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK bought Assault Grenadiers at (0,1) in the SdKfz 250 Half-track for 2 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Assault Grenadiers",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US bought Major at (12,7) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Major",
+        "hex": "12,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK bought Command Tiger at (0,3) for 2 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Command Tiger",
+        "hex": "0,3",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Round 1 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2: US draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 2,
+      "text": "US picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen moved (9,1) → (6,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M4A3 Sherman moved (12,9) → (11,9), facing SouthWest (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "11,9",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK SdKfz 250 Half-track moved (0,1) → (4,1) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "4,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (3,9) → (4,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "4,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (3,7) → (4,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen moved (9,9) → (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (4,9) → (5,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Command Tiger moved (0,3) → (1,3), facing NorthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "1,3",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen moved (9,3) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Major moved (12,7) → (11,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "11,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Command Tiger moved (1,3) → (3,3), facing NorthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,3",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M4A3 Sherman moved (11,9) → (9,7), facing East (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "9,7",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (4,5) → (5,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: no attacks. XP DAK +1, US +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [],
+        "dice": ""
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U1) captures (6,0).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: DAK Assault Grenadiers (U4) captures (5,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U3) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U2) captures (7,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: DAK Assault Grenadiers (U5) captures (5,10).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 3). Stockpile 6 Manpower, 4 Fuel, 13 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: DAK collects 4 Manpower, 4 Fuel and 2 Munitions and scores 3 VP (now 4). Stockpile 4 Manpower, 4 Fuel, 9 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP DAK 4 – US 3; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US bought M10 Wolverine at (12,3) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M10 Wolverine",
+        "hex": "12,3",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M10 Wolverine: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK bought 88mm Flak 36 AT Gun at (0,7) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "88mm Flak 36 AT Gun",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US bought Willys Jeep at (12,5) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Willys Jeep",
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Round 2 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3: DAK draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK SdKfz 250 Half-track moved (4,1) → (7,1) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "7,1"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK 88mm Flak 36 AT Gun set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 13,
+        "facing": "East"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (5,10) → (4,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (5,3) → (5,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen moved (7,7) → (5,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M10 Wolverine moved (12,3) → (10,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Willys Jeep moved (12,5) → (11,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M4A3 Sherman turned left to face NorthEast.",
+      "action": {
+        "type": "rotate",
+        "unit": 7,
+        "ticks": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (5,4) → (6,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "6,1"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (4,7) → (5,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen moved (6,0) → (5,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (5,7) → (5,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M10 Wolverine moved (10,4) → (8,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers assaults (5,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen assaults (5,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Command Tiger moved (3,3) → (4,1), facing SouthWest (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "4,1",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Major moved (11,7) → (8,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen retreats (5,3) → (9,5).",
+      "action": {
+        "type": "retreat",
+        "unit": 1,
+        "to": "9,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: US Riflemen at (5,10) −1 from Assault Grenadiers; US Riflemen at (5,4) −4 from Assault Grenadiers, Assault Grenadiers, Major (incl. HE Splash), HE rolled 1, DESTROYED; DAK Assault Grenadiers at (4,10) −0 from Riflemen, 1 of 2 defense blocked; DAK Assault Grenadiers at (5,4) −2 from Major, Riflemen (incl. HE Splash), HE rolled 1; DAK SdKfz 250 Half-track at (7,1) −2 from M10 Wolverine, DESTROYED. Neutralized (5,10). XP DAK +4, US +5. VP DAK +1, US +1. DAK Assault Grenadiers took (5,3).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 9,
+            "target": 3
+          },
+          {
+            "attacker": 5,
+            "target": 2
+          },
+          {
+            "attacker": 6,
+            "target": 3
+          },
+          {
+            "attacker": 12,
+            "target": 8
+          },
+          {
+            "attacker": 10,
+            "hex": "6,4"
+          },
+          {
+            "attacker": 3,
+            "target": 6
+          },
+          {
+            "attacker": 2,
+            "target": 5
+          }
+        ],
+        "dice": "PSAS"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: US Riflemen (U2) captures (5,10).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: DAK collects 3 Manpower, 4 Fuel and 2 Munitions and scores 2 VP (now 7). Stockpile 3 Manpower, 8 Fuel, 8 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: US collects 5 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 8). Stockpile 7 Manpower, 4 Fuel, 14 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP DAK 7 – US 8; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "US chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US bought M8 Greyhound at (12,5) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M8 Greyhound",
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "US bought Willys Jeep at (12,7) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Willys Jeep",
+        "hex": "12,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M4A3 Sherman: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "US bought .50 Cal MG Team at (12,7) in the Willys Jeep for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": ".50 Cal MG Team",
+        "hex": "12,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK bought Panzer III at (0,1) for 3 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer III",
+        "hex": "0,1",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4: US draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 4,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 4,
+      "text": "US picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "US .50 Cal MG Team got out at (10,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US .50 Cal MG Team set up facing West.",
+      "action": {
+        "type": "setUp",
+        "unit": 17,
+        "facing": "West"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine moved (8,3) → (6,3), facing SouthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "6,3",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Willys Jeep moved (11,6) → (10,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "10,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M8 Greyhound moved (12,5) → (11,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Willys Jeep moved (12,7) → (11,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "11,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M4A3 Sherman turned right to face East.",
+      "action": {
+        "type": "rotate",
+        "unit": 7,
+        "ticks": -1
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Command Tiger moved (4,1) → (4,3), facing East (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "4,3",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (5,4) → (7,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (6,1) → (6,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers took a No Fire die: +1 Munitions production.",
+      "action": {
+        "type": "toggleProduction",
+        "unit": 9,
+        "resource": "Munitions"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen moved (5,10) → (3,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers assaults (3,9) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 88mm Flak 36 AT Gun packed up.",
+      "action": {
+        "type": "packUp",
+        "unit": 13
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 88mm Flak 36 AT Gun moved (0,7) → (1,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "1,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 88mm Flak 36 AT Gun set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 13,
+        "facing": "East"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine moved (6,3) → (7,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "7,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Major got into the Willys Jeep at (10,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "10,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (7,5) → (6,8) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "6,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Panzer III moved (0,1) → (1,1), facing SouthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "1,1",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Willys Jeep moved (10,6) → (8,8) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (5,3) → (8,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M4A3 Sherman moved (9,7) → (8,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Command Tiger moved (4,3) → (5,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Panzer III moved (1,1) → (2,3), facing SouthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "2,3",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen retreats (3,9) → (8,10).",
+      "action": {
+        "type": "retreat",
+        "unit": 2,
+        "to": "8,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers retreats (6,8) → (0,8).",
+      "action": {
+        "type": "retreat",
+        "unit": 6,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: DAK Assault Grenadiers at (8,3) −0 from Riflemen, 1 of 2 defense blocked; DAK Command Tiger at (5,3) −0 from M10 Wolverine, 2 of 2 defense blocked; US M10 Wolverine at (7,3) −3 from Command Tiger, DESTROYED. Neutralized (6,0). XP DAK +2, US +4. VP DAK +1. DAK Assault Grenadiers took (3,9).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 11,
+            "target": 12,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 12,
+            "target": 11
+          },
+          {
+            "attacker": 1,
+            "target": 9
+          }
+        ],
+        "dice": "PIHH"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: DAK Assault Grenadiers (U4) captures (6,0).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 11). Stockpile 4 Manpower, 4 Fuel, 15 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: DAK collects 4 Manpower, 4 Fuel and 2 Munitions and scores 3 VP (now 11). Stockpile 4 Manpower, 10 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP DAK 11 – US 11; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M8 Greyhound: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Willys Jeep: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK bought 88mm Flak 36 AT Gun at (0,1) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "88mm Flak 36 AT Gun",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M8 Greyhound: +1 HE for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "US bought M10 Wolverine at (12,1) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M10 Wolverine",
+        "hex": "12,1",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Willys Jeep: +1 AI for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US bought Willys Jeep at (12,3) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Willys Jeep",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine: +1 AP for 3 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5: DAK draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (3,9) → (5,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers took a No Fire die: +1 Manpower production.",
+      "action": {
+        "type": "toggleProduction",
+        "unit": 4,
+        "resource": "Manpower"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 88mm Flak 36 AT Gun moved (0,1) → (1,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers dropped its No Fire die and can fire again.",
+      "action": {
+        "type": "toggleProduction",
+        "unit": 9
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Panzer III moved (2,3) → (3,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M4A3 Sherman assaults (5,10) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M8 Greyhound moved (11,4) → (10,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (12,1) → (11,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep moved (8,8) → (7,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "7,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep moved (12,3) → (11,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "11,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep moved (11,7) → (10,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (8,3) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 88mm Flak 36 AT Gun set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 19,
+        "facing": "East"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep moved (7,8) → (5,8) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "5,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 88mm Flak 36 AT Gun packed up.",
+      "action": {
+        "type": "packUp",
+        "unit": 13
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 88mm Flak 36 AT Gun moved (1,7) → (1,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "1,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 88mm Flak 36 AT Gun set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 13,
+        "facing": "East"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (5,10) → (4,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Major got out at (3,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Command Tiger moved (5,3) → (7,4), facing East (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "7,4",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (11,3) → (8,3), facing SouthWest (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "8,3",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (6,0) → (9,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep assaults (9,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen retreats (9,5) → (12,1).",
+      "action": {
+        "type": "retreat",
+        "unit": 1,
+        "to": "12,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: DAK Assault Grenadiers at (9,1) −4 from M8 Greyhound, Willys Jeep, HE rolled 1; DAK Assault Grenadiers at (4,10) −5 from Major, M4A3 Sherman, Willys Jeep (incl. HE Splash), HE rolled 2, 3 of 4 defense blocked, DESTROYED; US M4A3 Sherman at (5,10) −1 from Major (incl. HE Splash), HE rolled 2, 1 of 1 defense blocked; DAK Assault Grenadiers at (8,5) −0 from .50 Cal MG Team, 1 of 3 defense blocked; US Major at (3,9) −1 from Assault Grenadiers; DAK Command Tiger at (7,4) −3 from M10 Wolverine; US Willys Jeep at (5,8) −3 from 88mm Flak 36 AT Gun, DESTROYED; US M10 Wolverine at (8,3) −1 from Command Tiger, 2 of 2 defense blocked. Neutralized (8,5), (3,9). XP DAK +5, US +6. VP DAK +1, US +1. US M4A3 Sherman took (5,10).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 17,
+            "target": 9
+          },
+          {
+            "attacker": 13,
+            "target": 14
+          },
+          {
+            "attacker": 11,
+            "target": 20,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 5,
+            "target": 10
+          },
+          {
+            "attacker": 20,
+            "target": 11
+          },
+          {
+            "attacker": 15,
+            "target": 4
+          },
+          {
+            "attacker": 21,
+            "target": 4
+          },
+          {
+            "attacker": 10,
+            "target": 5
+          },
+          {
+            "attacker": 7,
+            "target": 5,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 14,
+            "target": 5
+          },
+          {
+            "attacker": 7,
+            "target": 5,
+            "only": "ArmorPiercing"
+          }
+        ],
+        "dice": "HSAASPIHFPIHA"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep's assault failed: retreated to (10,1).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 21,
+        "retreatTo": "10,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: DAK Assault Grenadiers (U4) captures (9,1) from US.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: DAK Assault Grenadiers (U9) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: US Major (U10) captures (3,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "3,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: DAK collects 5 Manpower, 5 Fuel and 2 Munitions and scores 4 VP (now 16). Stockpile 5 Manpower, 15 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: US collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 14). Stockpile 4 Manpower, 3 Fuel, 10 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP DAK 16 – US 14; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "US .50 Cal MG Team: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK placed a free Assault Grenadiers at (0,9) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 3,
+        "unit": "Assault Grenadiers",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 88mm Flak 36 AT Gun: +1 Health, remove Slow for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK bought Panzer III at (0,1) for 3 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer III",
+        "hex": "0,1",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Major: Spawn point (spawns get Slow) for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK bought 8-Rad at (0,7) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "8-Rad",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen: +1 AP for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen: +1 AP for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Major: +2 Sight, spots Camo for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US bought M10 Wolverine at (12,5) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M10 Wolverine",
+        "hex": "12,5",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6: US draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 6,
+      "text": "US picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (10,1) → (6,0) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (10,8) → (11,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "11,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Major retreats (3,9) → (8,9).",
+      "action": {
+        "type": "retreat",
+        "unit": 10,
+        "to": "8,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M4A3 Sherman moved (5,10) → (6,9), facing NorthWest (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "6,9",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine turned left to face SouthWest.",
+      "action": {
+        "type": "rotate",
+        "unit": 25,
+        "ticks": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Command Tiger moved (7,4) → (5,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "5,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (9,1) → (9,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "9,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (8,5) → (7,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine assaults (5,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "5,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Riflemen moved (12,1) → (11,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (11,9) → (12,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "12,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (10,4) → (10,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "10,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Panzer III moved (3,3) → (4,0), facing SouthEast (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "4,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers retreats (9,0) → (3,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 4,
+        "to": "3,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Panzer III moved (0,1) → (1,1), facing NorthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "1,1",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "US .50 Cal MG Team packed up.",
+      "action": {
+        "type": "packUp",
+        "unit": 17
+      }
+    },
+    {
+      "round": 6,
+      "text": "US .50 Cal MG Team moved (10,7) → (8,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US .50 Cal MG Team set up facing NorthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 17,
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (7,5) → (7,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (0,9) → (0,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "0,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (10,5) → (8,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (0,10) → (3,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Riflemen moved (11,0) → (8,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "8,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (7,2) → (6,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (3,10) → (4,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad moved (0,7) → (2,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: DAK Assault Grenadiers at (6,2) −3 from M8 Greyhound, Willys Jeep, HE rolled 0; DAK Command Tiger at (5,2) −3 from M10 Wolverine, DESTROYED; US M10 Wolverine at (5,2) −3 from Command Tiger, DESTROYED; US Willys Jeep at (6,0) −3 from Panzer III, Assault Grenadiers, Command Tiger, 1 of 3 defense blocked, DESTROYED; DAK Assault Grenadiers at (4,10) −0 from M4A3 Sherman, 4 of 5 defense blocked. Neutralized (6,0). XP DAK +4, US +6. VP DAK +2, US +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 11,
+            "target": 20,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 18,
+            "target": 21,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 9,
+            "target": 21
+          },
+          {
+            "attacker": 11,
+            "target": 21,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 18,
+            "target": 21,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 20,
+            "target": 11
+          },
+          {
+            "attacker": 15,
+            "target": 9
+          },
+          {
+            "attacker": 21,
+            "target": 9
+          },
+          {
+            "attacker": 7,
+            "target": 22,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 7,
+            "target": 22,
+            "only": "ArmorPiercing"
+          }
+        ],
+        "dice": "FFPSPPSHP"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: US collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 17). Stockpile 6 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: DAK collects 3 Manpower, 5 Fuel and 2 Munitions and scores 3 VP (now 21). Stockpile 3 Manpower, 15 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP DAK 24 – US 17 (+3 VP to DAK for the most Victory flags). GAME OVER: DAK wins.",
+      "action": {
+        "type": "checkVictory"
+      }
+    }
+  ]
+}

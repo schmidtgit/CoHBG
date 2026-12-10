@@ -1,0 +1,3900 @@
+{
+  "format": "coh-board-game-log",
+  "version": 1,
+  "map": "moro-river",
+  "team1": "Wehrmacht",
+  "team2": "British",
+  "actions": [
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: British goes first in round 1.",
+      "action": {
+        "type": "startMatch",
+        "firstTeam": 2,
+        "victoryPoints": 21,
+        "operationsDeck": true
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (4,0) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Grenadiers",
+        "hex": "4,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (10,0) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Grenadiers",
+        "hex": "10,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (7,0) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Grenadiers",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (7,10) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "7,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (0,10) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "0,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (4,10) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "4,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 4,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 1,
+      "text": "British picks the short Operation (2–4 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Top"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (4,10) → (6,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (4,0) → (4,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (0,10) → (1,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "1,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (10,0) → (11,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (7,10) → (8,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (7,0) → (6,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Damage phase: no attacks. XP Wehrmacht +1, British +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [],
+        "dice": ""
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht Grenadiers (U1) captures (4,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht Grenadiers (U2) captures (11,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: British Infantry Section (U5) captures (1,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: British Infantry Section (U4) captures (8,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: British collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 9 Manpower, 8 Fuel, 8 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 9 Manpower, 8 Fuel, 8 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: VP Wehrmacht 0 – British 0; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht built the Panzergrenadier Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 Sight & Range for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht built the Panzer Korps (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Universal Carrier at (5,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Infantry Section at (5,10) in the Universal Carrier for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht bought SdKfz 222 at (8,0) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SdKfz 222",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Universal Carrier at (4,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "4,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht bought Panzer Grenadiers at (6,0) for 5 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer Grenadiers",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Round 1 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 2,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (4,3) → (1,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222 moved (8,0) → (9,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (1,7) → (0,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (5,10) → (5,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "5,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (4,10) → (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (11,3) → (11,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (8,7) → (10,8) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (6,3) → (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Panzer Grenadiers moved (6,0) → (6,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "6,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (6,7) → (7,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section built sandbags facing NorthWest at (7,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Panzer Grenadiers moved (6,1) → (7,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222 moved (9,1) → (8,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (5,9) → (4,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (5,10) → (5,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: Wehrmacht Grenadiers at (1,2) −1 from Infantry Section; Wehrmacht Grenadiers at (11,6) −1 from Infantry Section, 1 of 1 defense blocked; Wehrmacht Grenadiers at (5,5) −3 from Infantry Section, Universal Carrier, Infantry Section; British Infantry Section at (10,8) −2 from Grenadiers, HE rolled 1; British Infantry Section at (0,4) −1 from Grenadiers; British Infantry Section at (7,5) −2 from SdKfz 222, Panzer Grenadiers, 2 of 2 defense blocked; British Universal Carrier at (4,7) −0 from Grenadiers, HE rolled 1, 2 of 2 defense blocked. XP Wehrmacht +5, British +4. Defenses destroyed at (7,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 3,
+            "target": 7
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 9,
+            "target": 6
+          },
+          {
+            "attacker": 11,
+            "target": 6
+          },
+          {
+            "attacker": 1,
+            "target": 5
+          },
+          {
+            "attacker": 4,
+            "target": 2
+          },
+          {
+            "attacker": 6,
+            "target": 3
+          },
+          {
+            "attacker": 7,
+            "target": 3
+          },
+          {
+            "attacker": 8,
+            "target": 3
+          },
+          {
+            "attacker": 5,
+            "target": 1
+          }
+        ],
+        "dice": "PIHAPHH"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht Grenadiers (U1) captures (1,2).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht Panzer Grenadiers (U11) captures (7,2).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British Infantry Section (U5) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht Grenadiers (U3) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British Infantry Section (U6) captures (7,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht Grenadiers (U2) captures (11,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British Universal Carrier (U7) captures (4,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British Infantry Section (U4) captures (10,8).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 3). Stockpile 4 Manpower, 4 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 3). Stockpile 5 Manpower, 10 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP Wehrmacht 3 – British 3; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Elite Vehicle Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British unlocked Elite Vehicle Doctrine tier 1 (Speed for Defense) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 10
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222: +1 Defense for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht bought Panzer IV at (6,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer IV",
+        "hex": "6,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 7
+      }
+    },
+    {
+      "round": 2,
+      "text": "British bought Universal Carrier at (7,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "7,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Round 2 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 3,
+      "text": "British picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier assaults (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built barbed wire at (10,8).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (7,10) → (8,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "8,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer Grenadiers assaults (7,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222 moved (8,2) → (8,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (5,9) → (6,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built barbed wire at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer IV moved (6,0) → (6,3), facing SouthWest (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "6,3",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section got out at (5,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section moved (7,5) → (8,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (5,5) → (5,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222 moved (8,3) → (7,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers built barbed wire at (1,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section assaults (5,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built a tank trap at (10,8).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (5,6) → (4,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers built barbed wire at (11,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (8,9) → (10,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers built a tank trap at (11,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222 moved (7,4) → (9,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "9,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: British Infantry Section at (10,8) −3 from Grenadiers, SdKfz 222, HE rolled 1, 1 of 1 defense blocked, DESTROYED; British Infantry Section at (0,4) −1 from Grenadiers; British Universal Carrier at (5,5) −1 from Panzer IV, 2 of 3 defense blocked; Wehrmacht SdKfz 222 at (9,5) −0 from Universal Carrier, 1 of 2 defense blocked; British Universal Carrier at (6,7) −2 from Panzer Grenadiers, Grenadiers, HE rolled 0, 2 of 4 defense blocked, DESTROYED; Wehrmacht Panzer Grenadiers at (7,5) −5 from Universal Carrier, Infantry Section, Universal Carrier, DESTROYED. Neutralized (4,7). XP Wehrmacht +6, British +5. VP Wehrmacht +2, British +1. Defenses destroyed at (11,6), (10,8). British Universal Carrier took (5,5). British Infantry Section took (5,6).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 11,
+            "target": 10
+          },
+          {
+            "attacker": 9,
+            "target": 4
+          },
+          {
+            "attacker": 1,
+            "target": 5
+          },
+          {
+            "attacker": 3,
+            "target": 10
+          },
+          {
+            "attacker": 12,
+            "target": 7,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 12,
+            "target": 7,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 10,
+            "target": 11
+          },
+          {
+            "attacker": 4,
+            "hex": "11,6"
+          },
+          {
+            "attacker": 5,
+            "hex": "1,2"
+          },
+          {
+            "attacker": 6,
+            "target": 11
+          },
+          {
+            "attacker": 7,
+            "target": 11
+          },
+          {
+            "attacker": 13,
+            "target": 9
+          }
+        ],
+        "dice": "IHSHIHSSHFIS"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British Universal Carrier (U7) captures (5,5) from Wehrmacht.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Wehrmacht Grenadiers (U3) captures (4,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British collects 4 Manpower, 3 Fuel and 4 Munitions and scores 4 VP (now 8). Stockpile 7 Manpower, 12 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 5 Fuel and 4 Munitions and scores 2 VP (now 7). Stockpile 6 Manpower, 5 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP Wehrmacht 7 – British 8; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer IV: +1 fixed AI for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British built the Platoon Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht bought Panzer IV at (4,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer IV",
+        "hex": "4,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British unlocked Elite Vehicle Doctrine tier 2 (Paid Repair) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer IV: +1 fixed AI for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British placed a free Universal Carrier at (6,10) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 2,
+        "unit": "Universal Carrier",
+        "hex": "6,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 15
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht bought Kubelwagen at (6,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Kubelwagen",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Kubelwagen: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British built the Company Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "British bought Churchill at (5,10) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Churchill",
+        "hex": "5,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Churchill became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 17
+      }
+    },
+    {
+      "round": 3,
+      "text": "British bought Mortar Emplacement at (1,4) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Mortar Emplacement",
+        "hex": "1,4",
+        "builder": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: British Universal Carrier +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 4,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers moved (11,6) → (10,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer IV moved (4,0) → (4,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "4,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier moved (6,10) → (8,8) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier assaults (10,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht SdKfz 222 moved (9,5) → (9,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "9,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer IV moved (6,3) → (7,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Churchill moved (5,10) → (6,8), facing East (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "6,8",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Mortar Emplacement set up facing SouthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 18,
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer IV moved (4,1) → (2,2), facing SouthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "2,2",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers built a tank trap at (1,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section assaults (4,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section built a tank trap at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers moved (4,7) → (3,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (8,6) → (11,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Kubelwagen moved (6,0) → (3,2) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (0,4) → (0,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "0,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers retreats (1,2) → (4,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 1,
+        "to": "4,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: British Infantry Section at (11,6) −1 from Grenadiers, HE rolled 0; Wehrmacht SdKfz 222 at (9,6) −1 from Universal Carrier, Infantry Section, Universal Carrier, 3 of 4 defense blocked; Wehrmacht Panzer IV at (7,5) −2 from Churchill; British Universal Carrier at (8,8) −2 from Panzer IV, SdKfz 222, 2 of 2 defense blocked, DESTROYED; British Mortar Emplacement at (1,4) −1 from Grenadiers, Panzer IV, HE rolled 0, 4 of 5 defense blocked. Neutralized (7,5), (11,6). XP Wehrmacht +4, British +4. VP Wehrmacht +1. British Infantry Section took (4,7).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 2,
+            "target": 6
+          },
+          {
+            "attacker": 12,
+            "target": 15,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 9,
+            "target": 15
+          },
+          {
+            "attacker": 3,
+            "target": 18
+          },
+          {
+            "attacker": 14,
+            "target": 18,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 14,
+            "target": 18,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 17,
+            "target": 12,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 15,
+            "target": 9
+          },
+          {
+            "attacker": 6,
+            "target": 9
+          },
+          {
+            "attacker": 13,
+            "target": 9
+          },
+          {
+            "attacker": 5,
+            "hex": "1,2"
+          }
+        ],
+        "dice": "SIAFIHASAHFII"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier's assault failed: retreated to (9,8).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 13,
+        "retreatTo": "9,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: British Infantry Section (U6) captures (11,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: British Infantry Section (U8) captures (4,7) from Wehrmacht.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Wehrmacht Grenadiers (U2) captures (10,8) from British.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Wehrmacht collects 5 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 10). Stockpile 7 Manpower, 3 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: British collects 3 Manpower, 5 Fuel and 4 Munitions and scores 3 VP (now 11). Stockpile 4 Manpower, 5 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP Wehrmacht 10 – British 11; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer IV: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Kubelwagen: Speed Die for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht bought Kubelwagen at (7,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Kubelwagen",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer IV: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British bought Churchill at (3,10) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Churchill",
+        "hex": "3,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Kubelwagen: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Churchill became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 20
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht bought Panzer Grenadiers at (7,0) in the Kubelwagen for 5 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer Grenadiers",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British bought Universal Carrier at (4,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "4,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 5,
+      "text": "British picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section moved (11,6) → (11,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier moved (9,8) → (10,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier moved (4,10) → (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers moved (10,8) → (11,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Kubelwagen moved (3,2) → (2,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht SdKfz 222 moved (9,6) → (10,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "10,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier moved (10,7) → (10,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section got into the Universal Carrier at (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer IV moved (7,5) → (9,5), facing East (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "9,5",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Kubelwagen moved (7,0) → (7,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "7,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section built a tank trap at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Churchill moved (3,10) → (3,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "3,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht SdKfz 222 assaults (10,8) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Churchill moved (6,8) → (8,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier moved (10,8) → (10,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "10,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Kubelwagen moved (7,1) → (9,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section retreats (11,3) → (6,6).",
+      "action": {
+        "type": "retreat",
+        "unit": 6,
+        "to": "6,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: British Universal Carrier at (5,5) −0 from Grenadiers, HE rolled 1, 2 of 4 defense blocked; Wehrmacht SdKfz 222 at (10,8) −1 from Churchill, Universal Carrier, 3 of 3 defense blocked; British Universal Carrier at (10,9) −2 from SdKfz 222, 0 of 1 defense blocked, DESTROYED; British Mortar Emplacement at (1,4) −3 from Panzer IV, Kubelwagen, 0 of 3 defense blocked, DESTROYED. Neutralized (11,6). XP Wehrmacht +4, British +4. VP Wehrmacht +2. Defenses destroyed at (0,4), (5,5). Wehrmacht SdKfz 222 took (10,8).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 14,
+            "only": "ArmorPiercing",
+            "hex": "0,4"
+          },
+          {
+            "attacker": 3,
+            "target": 7
+          },
+          {
+            "attacker": 9,
+            "target": 13
+          },
+          {
+            "attacker": 14,
+            "target": 18,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 16,
+            "target": 18
+          },
+          {
+            "attacker": 17,
+            "target": 9,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 13,
+            "target": 9
+          },
+          {
+            "attacker": 17,
+            "target": 9,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 5,
+            "hex": "1,2"
+          }
+        ],
+        "dice": "IAAAFPPPSFSF"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Wehrmacht Grenadiers (U2) captures (11,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: British collects 3 Manpower, 4 Fuel and 4 Munitions and scores 2 VP (now 13). Stockpile 3 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Wehrmacht collects 5 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 15). Stockpile 5 Manpower, 6 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP Wehrmacht 15 – British 13; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British unlocked Elite Vehicle Doctrine tier 3 (Command Panther) for 5 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "British unlocked Elite Vehicle Doctrine tier 4 (Panther Advance) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht placed a free Panzer Grenadiers at (8,0) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 3,
+        "unit": "Panzer Grenadiers",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Kubelwagen: Speed Die for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Churchill: +1 fixed AI for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht bought Panzer Grenadiers at (9,0) for 5 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer Grenadiers",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Mortar Emplacement at (5,4) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Mortar Emplacement",
+        "hex": "5,4",
+        "builder": 8
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Kubelwagen moved (2,4) → (0,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer IV moved (9,5) → (7,3), facing West (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "7,3",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Kubelwagen moved (9,3) → (10,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "10,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 25,
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section built barbed wire at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section built a tank trap at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 8,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer IV moved (2,2) → (4,2), facing SouthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "4,2",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer IV turned left to face SouthEast.",
+      "action": {
+        "type": "rotate",
+        "unit": 14,
+        "ticks": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Kubelwagen moved (10,3) → (11,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section moved (6,6) → (8,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer Grenadiers moved (8,0) → (6,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "6,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht SdKfz 222 moved (10,8) → (11,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "11,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Churchill moved (8,7) → (9,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "9,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section got out at (4,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht SdKfz 222 moved (11,9) → (12,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "12,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers moved (3,4) → (4,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section moved (0,2) → (3,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers retreats (4,3) → (5,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "5,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: Wehrmacht Panzer IV at (7,3) −0 from Mortar Emplacement, HE rolled 1, 1 of 2 defense blocked; British Mortar Emplacement at (5,4) −3 from Panzer IV, Panzer IV, Panzer Grenadiers, 7 of 10 defense blocked, DESTROYED. Neutralized (0,4). XP Wehrmacht +2, British +3. VP Wehrmacht +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 12,
+            "target": 25,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 12,
+            "target": 25,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 14,
+            "target": 25,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 14,
+            "target": 25,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 23,
+            "target": 25
+          },
+          {
+            "attacker": 25,
+            "target": 12
+          },
+          {
+            "attacker": 5,
+            "hex": "1,2"
+          }
+        ],
+        "dice": "SAAAFSIIAISIHA"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Wehrmacht Kubelwagen (U16) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Wehrmacht collects 5 Manpower, 5 Fuel and 3 Munitions and scores 4 VP (now 20). Stockpile 5 Manpower, 11 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: British collects 3 Manpower, 3 Fuel and 4 Munitions and scores 1 VP (now 14). Stockpile 4 Manpower, 4 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP Wehrmacht 20 – British 14; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British traded 2 XP for 1 Fuel.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 2,
+        "resource": "Fuel"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht bought Sturmpanzer Brummbar at (8,0) for 1 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sturmpanzer Brummbar",
+        "hex": "8,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht bought Sturmpanzer Brummbar at (6,0) for 1 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sturmpanzer Brummbar",
+        "hex": "6,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British bought Command Panther at (7,10) for 3 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Command Panther",
+        "hex": "7,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht bought Kubelwagen at (7,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Kubelwagen",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Command Panther became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 28
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Kubelwagen: Speed Die for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 29,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1, Wehrmacht SdKfz 222 +1, Wehrmacht Panzer IV +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 7,
+      "text": "British picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Command Panther advances: a Speed Die each this round, for 2 Munitions.",
+      "action": {
+        "type": "pantherAdvance",
+        "unit": 28
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Command Panther moved (7,10) → (10,8) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 28,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Panzer Grenadiers assaults (5,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Kubelwagen moved (11,3) → (9,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht SdKfz 222 moved (12,7) → (11,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "11,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (5,10) → (5,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Churchill moved (3,8) → (4,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht SdKfz 222 moved (11,7) → (11,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Churchill moved (9,8) → (10,6), facing East (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "10,6",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (5,5) → (4,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "4,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Grenadiers moved (11,6) → (12,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "12,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: British Infantry Section at (4,5) −1 from Panzer IV, 1 of 3 defense blocked; British Universal Carrier at (5,7) −1 from Panzer Grenadiers, 2 of 2 defense blocked; Wehrmacht Panzer Grenadiers at (5,5) −6 from Universal Carrier, Infantry Section, Universal Carrier, Churchill, 0 of 1 defense blocked, DESTROYED; British Command Panther at (10,8) −0 from Grenadiers, HE rolled 1, 1 of 2 defense blocked. Neutralized (10,8). XP Wehrmacht +5, British +2. VP British +1. Defenses destroyed at (5,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 14,
+            "only": "ArmorPiercing",
+            "hex": "5,5"
+          },
+          {
+            "attacker": 23,
+            "target": 22
+          },
+          {
+            "attacker": 14,
+            "target": 8,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 2,
+            "target": 28
+          },
+          {
+            "attacker": 5,
+            "hex": "1,2"
+          },
+          {
+            "attacker": 22,
+            "target": 23
+          },
+          {
+            "attacker": 8,
+            "target": 23
+          },
+          {
+            "attacker": 7,
+            "target": 23
+          },
+          {
+            "attacker": 20,
+            "target": 23,
+            "only": "AntiInfantry"
+          }
+        ],
+        "dice": "PFFAPSASA"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: British collects 3 Manpower, 3 Fuel and 4 Munitions and scores 1 VP (now 16). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 5 Fuel and 3 Munitions and scores 3 VP (now 23). Stockpile 5 Manpower, 5 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: VP Wehrmacht 26 – British 16 (+3 VP to Wehrmacht for the most Victory flags). GAME OVER: Wehrmacht wins.",
+      "action": {
+        "type": "checkVictory"
+      }
+    }
+  ]
+}
