@@ -476,6 +476,9 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **CMD-1** Each player draws 3 commanders of their faction and may pick one at any time; they cannot switch later.
   Tournament play: draw 4, ban 1 of the opponent's.
   `[R 8.2 · partial (picking at any time and no switching are done for the universal commanders, CMD-5; faction commanders, drawing and banning are not modelled) · CommanderRules.Choose, ChooseCommander]`
+  Setup option "Core Commanders" (on by default, logged in `StartMatch.CoreCommanders`): off, only the universal
+  commanders are dealt. No core (faction) commander is modelled yet, so for now both settings offer the same list.
+  `[user · done · Commanders.For, CommanderRules.Available, Game.CoreCommanders]`
 - **CMD-2** Commander tiers unlock left to right by spending XP; some need a Tier Building. After tier 4, 2 XP may be
   traded for 1 Manpower, Fuel or Munitions at any time.
   `[R 8.0 · done (XP may go negative, P-1) · CommanderRules.Unlock, CommanderRules.TradeExperience]`

@@ -37,8 +37,7 @@ public class VersusComputerTests : BunitContext
 
     private IRenderedComponent<Home> StartAgainstComputer()
     {
-        var cut = Render<Home>();
-        Button(cut, "Me against the computer");
+        var cut = Render<Home>(); // a person (team 1) against the computer (team 2) is the default
         cut.Find("button.start").Click();
         Button(cut, "Fast");
         return cut;
@@ -49,7 +48,7 @@ public class VersusComputerTests : BunitContext
     {
         var cut = Render<Home>();
         cut.FindAll(".teams > div")[1].QuerySelectorAll("button.choice").First(b => b.TextContent == "OKW").Click();
-        Button(cut, "Watch the computer play itself");
+        cut.FindAll(".teams > div")[0].QuerySelector("button.seg.computer")!.Click();
         cut.FindAll(".teams > div")[0].QuerySelectorAll("button.choice").First(b => b.TextContent == "DAK").Click();
 
         foreach (var team in cut.FindAll(".teams > div"))
@@ -695,7 +694,7 @@ public class VersusComputerTests : BunitContext
     public void Watching_the_computer_only_sandbox_tools_change_the_board()
     {
         var cut = Render<Home>();
-        Button(cut, "Watch the computer play itself");
+        cut.FindAll(".teams > div")[0].QuerySelector("button.seg.computer")!.Click();
         cut.Find("button.start").Click();
         Button(cut, "Pause");
         var session = cut.FindComponent<BoardView>().Instance.S;

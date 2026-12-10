@@ -64,7 +64,7 @@ public sealed partial class BoardSession
     /// <summary>The person did something: the units the computer changed before are no longer news.</summary>
     private void PersonActed() => Recent = new HashSet<UnitId>();
 
-    private void StartFlow(IReadOnlyCollection<TeamId>? aiTeams, bool operationsDeck, bool table)
+    private void StartFlow(IReadOnlyCollection<TeamId>? aiTeams, bool operationsDeck, bool table, bool coreCommanders)
     {
         AiTeams = Setup.Teams.Select(t => t.Team).Where(t => aiTeams?.Contains(t) == true).ToList();
         Humans = Setup.Teams.Select(t => t.Team).Where(IsHuman).ToList();
@@ -74,6 +74,7 @@ public sealed partial class BoardSession
             (IGameAi)new HeuristicAi(AiWeights.ForFaction(Setup[t].Faction.Name), Random.Shared.Next(), search: AiSearch)))
         {
             OperationsDeck = operationsDeck,
+            CoreCommanders = coreCommanders,
         };
         Human = Humans.Count == 1 && AiTeams.Count == 1 ? Humans[0] : null;
         if (Human is { } me)

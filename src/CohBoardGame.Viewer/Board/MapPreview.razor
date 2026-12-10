@@ -1,0 +1,82 @@
+@using CohBoardGame.Model.Content
+@using CohBoardGame.Model.Hexes
+@using CohBoardGame.Model.Map
+@using static CohBoardGame.Viewer.Board.BoardLayout
+
+@* A map drawn from its data the way the board draws it (terrain, buildings, cover, red lines, flags, spawns), without
+   the printed image and without anything to click: the setup screen's picture of the map. *@
+<svg class="board map-preview" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMid meet" role="img" aria-label="@Map.Name">
+    @foreach (var tile in M.Tiles)
+    {
+        <polygon class="hex @TerrainClass(tile)" points="@L.Polygon(tile.Coord)" />
+    }
+    @foreach (var tile in M.Tiles)
+    {
+        foreach (var side in HexDirections.All)
+        {
+            var cover = tile.Edges.Cover(side);
+            if (cover != CoverLevel.None)
+            {
+                var (x1, y1, x2, y2) = L.Side(tile.Coord, side, 3.5);
+                <line class="cover-@cover.ToString().ToLowerInvariant()" x1="@F(x1)" y1="@F(y1)" x2="@F(x2)" y2="@F(y2)" />
+            }
+            if (tile.Edges.IsImpassable(side))
+            {
+                var (x1, y1, x2, y2) = L.Side(tile.Coord, side, 0);
+                <line class="impassable" x1="@F(x1)" y1="@F(y1)" x2="@F(x2)" y2="@F(y2)" />
+            }
+        }
+        if (tile.Structure != StructureKind.None)
+        {
+            <polygon class="structure building" points="@L.Polygon(tile.Coord, 2.5)" />
+        }
+    }
+    @foreach (var tile in M.Tiles)
+    {
+        var (x, y) = L.Center(tile.Coord);
+        if (tile.PermanentTankTrap)
+        {
+            <g><text class="tank-trap" x="@F(x + 18)" y="@F(y + 14)">✱</text></g>
+        }
+        if (tile.SpawnArea is { } team)
+        {
+            <g><text class="spawn team-@team.Value" x="@F(x)" y="@F(y - L.CornerRadius * 0.45)">@team.Value</text></g>
+        }
+        if (tile.ControlPoint is { } cp)
+        {
+            var icons = Icons(cp.Income).ToList();
+            var left = x - (icons.Count - 1) * 8;
+            <rect class="flag neutral" x="@F(left - 11)" y="@F(y - 29)" width="@F(icons.Count * 16 + 6)" height="22" rx="11" />
+            for (var i = 0; i < icons.Count; i++)
+            {
+                <circle class="res res-@icons[i].ToString().ToLowerInvariant()" cx="@F(left + i * 16)" cy="@F(y - 18)" r="7" />
+            }
+        }
+    }
+</svg>
+
+@code {
+    [Parameter, EditorRequired] public MapEntry Map { get; set; } = null!;
+
+    private MapEntry? _drawn;
+    private GameMap M = null!;
+    private BoardLayout L = null!;
+
+    protected override void OnParametersSet()
+    {
+        if (_drawn == Map)
+            return;
+        _drawn = Map;
+        M = Map.Create();
+        L = BoardLayout.For(Map);
+    }
+
+    private static string TerrainClass(Tile tile) => tile.Terrain switch
+    {
+        Terrain.Water => "water",
+        _ => tile.SpawnArea is { } team ? $"spawn-{team.Value}" : "open",
+    };
+
+    private static IEnumerable<ResourceType> Icons(ResourceAmounts income) =>
+        Enum.GetValues<ResourceType>().SelectMany(t => Enumerable.Repeat(t, income[t]));
+}

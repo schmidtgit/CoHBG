@@ -27,6 +27,9 @@ public sealed partial class BoardSession
 
     public CommanderState? CommanderOf(TeamId team) => State.CommanderOf(team);
 
+    /// <summary>The commanders the team may pick in this game (the core ones only if the match deals them).</summary>
+    public IEnumerable<Commander> AvailableCommanders(TeamId team) => CommanderRules.Available(Game, team);
+
     /// <summary>
     /// Why the action may not be taken now (null: it may): in a match, the step it belongs to; on a free board, anything
     /// the rules allow. Used to enable the commander's buttons in the right phase only.

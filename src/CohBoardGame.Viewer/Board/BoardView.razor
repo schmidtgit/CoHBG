@@ -1295,7 +1295,7 @@
                     {
                         @if (mayAct)
                         {
-                            @foreach (var commander in Commanders.Universal)
+                            @foreach (var commander in S.AvailableCommanders(id))
                             {
                                 var pick = commander;
                                 var why = S.WhyNotNow(new ChooseCommander(id, pick.Name));
@@ -1804,7 +1804,7 @@
     }
 
     /// <summary>The faction's crest in <c>icons/</c> (null: none drawn yet).</summary>
-    private static string? FactionIcon(Faction faction) => faction.Name switch
+    public static string? FactionIcon(Faction faction) => faction.Name switch
     {
         "US" or "Wehrmacht" or "Soviet" or "British" or "OKW" => $"icons/icon-{faction.Name.ToLowerInvariant()}.webp",
         _ => null,

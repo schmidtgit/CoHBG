@@ -52,8 +52,9 @@ public sealed partial class BoardSession
     /// <param name="aiTeams">Teams the computer plays (none: two people, at the table or on a free board).</param>
     /// <param name="operationsDeck">Each round's turns come from the Operations Deck (else 4).</param>
     /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
-    public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false)
-        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table)
+    /// <param name="coreCommanders">The factions' core commanders are dealt as well as the universal ones.</param>
+    public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true)
+        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table, coreCommanders: coreCommanders)
     {
     }
 
@@ -61,7 +62,8 @@ public sealed partial class BoardSession
     /// <param name="aiTeams">Teams the computer plays (none: two people, at the table or on a free board).</param>
     /// <param name="operationsDeck">For a new match (a saved one already says).</param>
     /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
-    public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false)
+    /// <param name="coreCommanders">For a new match: the factions' core commanders are dealt (a saved one already says).</param>
+    public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true)
     {
         History = history;
         Setup = history.Setup;
@@ -69,7 +71,7 @@ public sealed partial class BoardSession
         _addTeam = Setup.Team1.Team;
         PlaceProfile = Setup.Team1.Faction.Units[0];
         Message = message;
-        StartFlow(aiTeams, operationsDeck, table);
+        StartFlow(aiTeams, operationsDeck, table, coreCommanders);
         Refresh();
     }
 

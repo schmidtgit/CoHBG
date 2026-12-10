@@ -141,6 +141,15 @@ public static class Commanders
     /// <summary>Commanders every faction may pick.</summary>
     public static readonly IReadOnlyList<Commander> Universal = [InfantryDoctrine, EliteVehicleDoctrine];
 
+    /// <summary>
+    /// The faction's core commanders (its own deck, CMD-1). None is modelled yet: they are played with the sandbox (CMD-3).
+    /// </summary>
+    public static IReadOnlyList<Commander> Core(Faction faction) => [];
+
+    /// <summary>The commanders a faction may pick: the universal ones, and its core ones unless they are left out.</summary>
+    public static IEnumerable<Commander> For(Faction faction, bool core) =>
+        core ? Universal.Concat(Core(faction)) : Universal;
+
     /// <summary>Units that only commanders give access to.</summary>
     public static IEnumerable<UnitProfile> Units => Universal.SelectMany(c => c.Units);
 

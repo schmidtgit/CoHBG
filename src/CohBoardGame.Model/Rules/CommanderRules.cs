@@ -44,12 +44,18 @@ public static class CommanderRules
 
     // ------------------------------------------------------------------ picking and unlocking
 
+    /// <summary>The commanders the team may pick in this game (CMD-1): the universal ones, and its core ones if they are dealt.</summary>
+    public static IEnumerable<Commander> Available(Game game, TeamId team) =>
+        Commanders.For(game.Setup[team].Faction, game.CoreCommanders);
+
     /// <summary>The team picks its commander. Once picked it cannot switch (CMD-1).</summary>
     public static CommanderState Choose(Game game, TeamId team, Commander commander)
     {
         _ = game.Setup[team];
-        if (!Commanders.Universal.Contains(commander))
+        if (!Commanders.Universal.Contains(commander) && !Commanders.Core(game.Setup[team].Faction).Contains(commander))
             throw new InvalidOperationException($"{commander.Name} is not a commander this tool knows.");
+        if (!Available(game, team).Contains(commander))
+            throw new InvalidOperationException($"{commander.Name} is a core commander, and this game deals only the universal commanders.");
         if (game.State.CommanderOf(team) is { } current)
         {
             throw new InvalidOperationException(current.Is(commander)

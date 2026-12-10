@@ -44,8 +44,8 @@ public class TableMatchTests : BunitContext
     public void Two_people_at_the_table_play_the_match_and_a_free_board_does_not()
     {
         var cut = Render<Home>();
-        Button(cut, "Two people at the table");
-        Button(cut, "Always 4");
+        cut.FindAll(".teams > div")[1].QuerySelector("button.seg.human")!.Click();
+        cut.FindAll(".settings label.check").First(l => l.TextContent.Contains("Operations Deck")).QuerySelector("input")!.Change(false);
         cut.Find("button.start").Click();
 
         Assert.Contains("Setup", cut.Find(".turn-banner .phase.on").TextContent);
@@ -60,7 +60,7 @@ public class TableMatchTests : BunitContext
         Assert.Contains("places starting infantry", Banner(loaded));
 
         var free = Render<Home>();
-        Button(free, "Free board (sandbox)");
+        free.FindAll(".settings label.check").First(l => l.TextContent.Contains("Free board")).QuerySelector("input")!.Change(true);
         free.Find("button.start").Click();
         Assert.Empty(free.FindAll(".turn-banner"));
         Assert.Contains(free.FindAll("button"), b => b.TextContent.Trim() == "End round");

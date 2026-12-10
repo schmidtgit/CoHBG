@@ -114,6 +114,9 @@ public sealed class MatchFlow
     /// <summary>Whether a new match draws each round's turns from the Operations Deck (Full Game Rules) rather than playing 4 (First Game Rules).</summary>
     public bool OperationsDeck { get; init; } = true;
 
+    /// <summary>Whether a new match deals the factions' core commanders as well as the universal ones.</summary>
+    public bool CoreCommanders { get; init; } = true;
+
     /// <summary>AI actions the rules refused (skipped), and other things that went wrong.</summary>
     public IReadOnlyList<string> Problems => _problems;
 
@@ -304,7 +307,8 @@ public sealed class MatchFlow
             {
                 // A wiped board starts again with the same settings.
                 var before = History.Log.Take(History.Position).Select(l => l.Action).OfType<StartMatch>().LastOrDefault();
-                Log(new StartMatch(RollForFirstTurn(), before?.VictoryPoints ?? VictoryTarget, before?.OperationsDeck ?? OperationsDeck));
+                Log(new StartMatch(RollForFirstTurn(), before?.VictoryPoints ?? VictoryTarget, before?.OperationsDeck ?? OperationsDeck,
+                    before?.CoreCommanders ?? CoreCommanders));
                 return true;
             }
 

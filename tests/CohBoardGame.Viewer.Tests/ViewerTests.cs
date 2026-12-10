@@ -19,7 +19,7 @@ public class ViewerTests : BunitContext
     private IRenderedComponent<Home> StartGame(string team2 = "Wehrmacht", string team1 = "US")
     {
         var cut = Render<Home>();
-        cut.FindAll("button.choice").First(b => b.TextContent == "Free board (sandbox)").Click();
+        cut.FindAll(".settings label.check").First(l => l.TextContent.Contains("Free board")).QuerySelector("input")!.Change(true);
         cut.FindAll(".teams > div")[0].QuerySelectorAll("button.choice").First(b => b.TextContent == team1).Click();
         cut.FindAll(".teams > div")[1].QuerySelectorAll("button.choice").First(b => b.TextContent == team2).Click();
         cut.Find("button.start").Click();
@@ -94,6 +94,7 @@ public class ViewerTests : BunitContext
     {
         var cut = Render<Home>();
         cut.FindAll("button.choice").First(b => b.TextContent == "Moro River").Click();
+        cut.FindAll(".teams > div")[1].QuerySelector("button.seg.human")!.Click();
         Assert.Contains("spawns top", cut.FindAll(".teams h2")[0].TextContent);
         Assert.Contains("spawns bottom", cut.FindAll(".teams h2")[1].TextContent);
         cut.Find("button.start").Click();
@@ -110,6 +111,7 @@ public class ViewerTests : BunitContext
     {
         var cut = Render<Home>();
         cut.FindAll("button.choice").First(b => b.TextContent == "Trois Ponts").Click();
+        cut.FindAll(".teams > div")[1].QuerySelector("button.seg.human")!.Click();
         Assert.Contains("spawns top", cut.FindAll(".teams h2")[0].TextContent);
         Assert.Contains("spawns bottom", cut.FindAll(".teams h2")[1].TextContent);
         cut.Find("button.start").Click();

@@ -311,14 +311,15 @@ public sealed record RetreatUnit(UnitId Unit, HexCoord To) : GameAction
 
 /// <summary>
 /// Starts a full game: who goes first in round 1, the VP that end it, and whether the Operations Deck sets each round's
-/// number of turns (Full Game Rules; otherwise 4, First Game Rules).
+/// number of turns (Full Game Rules; otherwise 4, First Game Rules), and whether the factions' core commanders are dealt
+/// as well as the universal ones (saved games from before this setting have them).
 /// </summary>
-public sealed record StartMatch(TeamId FirstTeam, int VictoryPoints = Game.DefaultVictoryTarget, bool OperationsDeck = false) : GameAction
+public sealed record StartMatch(TeamId FirstTeam, int VictoryPoints = Game.DefaultVictoryTarget, bool OperationsDeck = false, bool CoreCommanders = true) : GameAction
 {
     public override ActionOutcome Apply(Game game)
     {
-        game.StartMatch(FirstTeam, VictoryPoints, OperationsDeck);
-        return new($"Match to {VictoryPoints} VP{(OperationsDeck ? " with the Operations Deck" : "")}: {LogText.Team(game, FirstTeam)} goes first in round 1.");
+        game.StartMatch(FirstTeam, VictoryPoints, OperationsDeck, CoreCommanders);
+        return new($"Match to {VictoryPoints} VP{(OperationsDeck ? " with the Operations Deck" : "")}{(CoreCommanders ? "" : ", universal commanders only")}: {LogText.Team(game, FirstTeam)} goes first in round 1.");
     }
 }
 

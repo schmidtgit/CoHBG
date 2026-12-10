@@ -40,6 +40,7 @@ public sealed class Game
         VictoryTarget = match.VictoryTarget;
         Winner = match.Winner;
         UsesOperations = match.UsesOperations;
+        CoreCommanders = match.CoreCommanders;
         Operation = match.Operation;
         _operationsDiscard = [.. match._operationsDiscard];
     }
@@ -70,6 +71,12 @@ public sealed class Game
     /// <summary>Whether each round's number of turns comes from the Operations Deck (Full Game Rules, FLOW-4).</summary>
     public bool UsesOperations { get; private set; }
 
+    /// <summary>
+    /// Whether the teams may pick their faction's core commanders as well as the universal ones (CMD-1); off, only the
+    /// universal commanders are dealt. On until a match says otherwise.
+    /// </summary>
+    public bool CoreCommanders { get; private set; } = true;
+
     /// <summary>This round's Operations card, once the team going first has drawn it; null before (and without the deck).</summary>
     public OperationDraw? Operation { get; private set; }
 
@@ -85,13 +92,15 @@ public sealed class Game
     /// <summary>
     /// Starts a full game with turn order: <paramref name="firstTeam"/> goes first in round 1. With
     /// <paramref name="operationsDeck"/> each round's turns come from the Operations Deck (else 4, First Game Rules).
+    /// Without <paramref name="coreCommanders"/> only the universal commanders may be picked.
     /// </summary>
-    public void StartMatch(TeamId firstTeam, int victoryTarget = DefaultVictoryTarget, bool operationsDeck = false)
+    public void StartMatch(TeamId firstTeam, int victoryTarget = DefaultVictoryTarget, bool operationsDeck = false, bool coreCommanders = true)
     {
         _ = Setup[firstTeam];
         FirstTeam = firstTeam;
         VictoryTarget = victoryTarget;
         UsesOperations = operationsDeck;
+        CoreCommanders = coreCommanders;
         Operation = null;
         _operationsDiscard.Clear();
         Winner = null;

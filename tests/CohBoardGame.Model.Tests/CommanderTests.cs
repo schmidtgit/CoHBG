@@ -398,4 +398,33 @@ public class CommanderTests
         var economies = game.Setup.Teams.Select(t => game.EconomyOf(t.Team).ToString());
         return string.Join("\n", [.. units, .. commanders, .. economies]);
     }
+
+    [Fact]
+    public void Without_core_commanders_only_the_universal_ones_are_dealt_and_the_choice_is_logged()
+    {
+        var history = new GameHistory(GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht));
+        history.Do(new StartMatch(Us, CoreCommanders: false));
+        Assert.False(history.Game.CoreCommanders);
+        Assert.Equal(Commanders.Universal, CommanderRules.Available(history.Game, Us));
+
+        var json = history.ToJson();
+        Assert.Contains("\"coreCommanders\": false", json);
+        Assert.False(GameHistory.FromJson(json, out _).Game.CoreCommanders);
+
+        history.Do(new ChooseCommander(Us, Commanders.InfantryDoctrine.Name));
+        Assert.True(history.Game.State.CommanderOf(Us)!.Is(Commanders.InfantryDoctrine));
+    }
+
+    [Fact]
+    public void A_match_saved_before_the_core_commander_setting_deals_them()
+    {
+        var history = new GameHistory(GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht));
+        history.Do(new StartMatch(Us));
+        var json = history.ToJson();
+        Assert.Contains("\"coreCommanders\": true", json);
+
+        var old = GameHistory.FromJson(json.Replace(",\n      \"coreCommanders\": true", "").Replace("\"coreCommanders\": true,", ""), out var problem);
+        Assert.Null(problem);
+        Assert.True(old.Game.CoreCommanders);
+    }
 }

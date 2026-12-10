@@ -9,91 +9,70 @@
 
 @if (session is null)
 {
-    <PageTitle>CoH Board Game · New game</PageTitle>
+    <PageTitle>Company of Heroes · Board Game Tactical Assistant</PageTitle>
 
     <main class="setup">
-        <h1>Company of Heroes · board game</h1>
-        <p class="hint">Pick the map, the factions and who plays them: two people at a table taking turns on this device, you against the computer, the computer against itself, or a free board to copy a table onto by hand.</p>
+        <header class="logo">
+            <h1><span class="big">Company</span> <span class="of">of</span> <span class="big">Heroes</span></h1>
+            <p class="tagline">Board Game Tactical Assistant</p>
+        </header>
 
-        <section class="players">
-            <h2>Players</h2>
-            <div class="choices">
-                <button class="choice @(mode == Mode.Table ? "on" : "")" @onclick="() => SetMode(Mode.Table)">Two people at the table</button>
-                <button class="choice @(mode == Mode.VersusComputer ? "on" : "")" @onclick="() => SetMode(Mode.VersusComputer)">Me against the computer</button>
-                <button class="choice @(mode == Mode.Watch ? "on" : "")" @onclick="() => SetMode(Mode.Watch)">Watch the computer play itself</button>
-                <button class="choice @(mode == Mode.Sandbox ? "on" : "")" title="No turns or phases: place, move and adjust anything, End round by hand" @onclick="() => SetMode(Mode.Sandbox)">Free board (sandbox)</button>
+        <section class="map-pick" aria-label="Map">
+            <div class="map-frame">
+                <button class="map-step prev" title="Previous map" aria-label="Previous map" @onclick="() => StepMap(-1)">‹</button>
+                <MapPreview Map="selectedMap" />
+                <button class="map-step next" title="Next map" aria-label="Next map" @onclick="() => StepMap(1)">›</button>
             </div>
-            @if (mode == Mode.VersusComputer)
-            {
-                <div class="choices side">
-                    <span class="label">I play</span>
-                    <button class="choice @(humanTeam == 1 ? "on" : "")" @onclick="() => SetHuman(1)"><span class="team-text-1">Team 1</span> (@team1.Name)</button>
-                    <button class="choice @(humanTeam == 2 ? "on" : "")" @onclick="() => SetHuman(2)"><span class="team-text-2">Team 2</span> (@team2.Name)</button>
-                </div>
-            }
-            @if (mode != Mode.Sandbox)
-            {
-                <div class="choices side">
-                    <span class="label">Turns per round</span>
-                    <button class="choice @(operationsDeck ? "on" : "")" title="Full Game Rules: the team going first draws an Operations card and picks 2–4 or 3–5 turns; the other team only knows which" @onclick="() => operationsDeck = true">Operations Deck (2–5)</button>
-                    <button class="choice @(operationsDeck ? "" : "on")" title="First Game Rules: always 4 turns" @onclick="() => operationsDeck = false">Always 4</button>
-                </div>
-                <p class="hint">@(mode == Mode.Table ? "The board runs the rulebook's round and says whose turn it is" : $"The computer plays {string.Join(", ", HeuristicAi.Factions.Select(f => f.Name))}. It follows the rulebook's round"): @(operationsDeck ? "the team going first draws an Operations card and picks the number of Maneuver turns (the other team only learns short 2–4 or long 3–5)" : "four Maneuver turns each"), 3 CP per turn, the Damage Phase (machine guns first), supply (flags captured, income, VP), then purchases one at a time.</p>
-            }
-        </section>
-
-        <section>
-            <h2>Map</h2>
-            <div class="choices">
+            <div class="map-tabs" role="tablist">
                 @foreach (var map in Maps.All)
                 {
-                    <button class="choice @(map == selectedMap ? "on" : "")" @onclick="() => selectedMap = map">@map.Name</button>
+                    <button class="choice map @(map == selectedMap ? "on" : "")" role="tab" aria-selected="@(map == selectedMap ? "true" : "false")" @onclick="() => selectedMap = map">@map.Name</button>
                 }
             </div>
+            <p class="map-meta">@MapSummary()</p>
         </section>
 
-        <section class="teams">
-            <div>
-                <h2><span class="team-text-1">Team 1</span> · spawns @SpawnSide(1)@(IsComputer(1) ? " · computer" : "")</h2>
-                <div class="choices">
-                    @foreach (var faction in Factions.All)
-                    {
-                        <button class="choice @(faction == team1 ? "on" : "")" disabled="@(IsComputer(1) && !HeuristicAi.Plays(faction))"
-                                title="@(IsComputer(1) && !HeuristicAi.Plays(faction) ? $"The computer does not play {faction.Name} yet" : "")" @onclick="() => team1 = faction">@faction.Name</button>
-                    }
-                </div>
-            </div>
-            <div>
-                <h2><span class="team-text-2">Team 2</span> · spawns @SpawnSide(2)@(IsComputer(2) ? " · computer" : "")</h2>
-                <div class="choices">
-                    @foreach (var faction in Factions.All)
-                    {
-                        <button class="choice @(faction == team2 ? "on" : "")" disabled="@(IsComputer(2) && !HeuristicAi.Plays(faction))"
-                                title="@(IsComputer(2) && !HeuristicAi.Plays(faction) ? $"The computer does not play {faction.Name} yet" : "")" @onclick="() => team2 = faction">@faction.Name</button>
-                    }
-                </div>
-            </div>
+        <section class="teams" aria-label="Teams">
+            @TeamCard(1)
+            <span class="vs">vs</span>
+            @TeamCard(2)
         </section>
 
-        <button class="start" @onclick="Start">Start</button>
+        <section class="settings">
+            <h2>Settings</h2>
+            <label class="check" title="Full Game Rules: the team going first draws an Operations card and picks 2–4 or 3–5 turns; the other team only learns which. Off: always 4 turns (First Game Rules).">
+                <input type="checkbox" @bind="operationsDeck" disabled="@sandbox" />
+                <span>Operations Deck <small>@(operationsDeck ? "2–5 turns a round" : "always 4 turns")</small></span>
+            </label>
+            <label class="check" title="On: each faction's own commanders as well as the universal ones. Off: only the universal (all-faction) commanders.">
+                <input type="checkbox" @bind="coreCommanders" disabled="@sandbox" />
+                <span>Core Commanders <small>@(coreCommanders ? "faction and universal commanders" : "universal commanders only")</small></span>
+            </label>
+            <label class="check" title="No turns or phases: place, move and adjust anything, and end the round by hand. Two people, no computer.">
+                <input type="checkbox" @bind="sandbox" @bind:after="KeepComputerFactions" />
+                <span>Free board <small>sandbox: no turns or phases, copy a table by hand</small></span>
+            </label>
+        </section>
 
-        <section class="saved">
-            <h2>Saved games</h2>
-            @if (autosave is { } last)
-            {
-                <button class="continue" @onclick="Continue">Continue last game</button>
-                <span class="hint">@last.Team1 vs @last.Team2@(Opponent(last)) · round @(last.Actions.Count > 0 ? last.Actions[^1].Round : 1) · @Actions(last.Actions.Count)</span>
-            }
-            <label class="load">
-                Load a game file
+        @if (autosave is { } last)
+        {
+            <button class="continue" @onclick="Continue">
+                <b>Continue last game</b>
+                <small>@last.Team1 vs @last.Team2@(Opponent(last)) · round @(last.Actions.Count > 0 ? last.Actions[^1].Round : 1) · @Actions(last.Actions.Count)</small>
+            </button>
+        }
+
+        <div class="actions">
+            <label class="load" title="Open a saved game file and play on from it">
+                Load
                 <InputFile OnChange="LoadFile" accept=".json,application/json" />
             </label>
-            @if (loadProblem is not null)
-            {
-                <p class="message">@loadProblem</p>
-            }
-            <p class="hint">A loaded game can be stepped through action by action in its log, and played on from any point.</p>
-        </section>
+            <button class="start" @onclick="Start">Play</button>
+        </div>
+        @if (loadProblem is not null)
+        {
+            <p class="message">@loadProblem</p>
+        }
     </main>
 }
 else
@@ -108,30 +87,88 @@ else
     private Faction team2 = Factions.Wehrmacht;
 
     private GameRecord? autosave;
-
-    private static string Actions(int count) => count == 1 ? "1 action" : $"{count} actions";
     private string? loadProblem;
 
-    private enum Mode { Table, VersusComputer, Watch, Sandbox }
+    /// <summary>Which teams the computer plays: by default a person (team 1) against the computer (team 2).</summary>
+    private readonly bool[] computer = [false, false, true];
 
-    private Mode mode = Mode.Table;
-    private int humanTeam = 1;
     private bool operationsDeck = true;
+    private bool coreCommanders = true;
+    private bool sandbox;
 
-    private bool IsComputer(int team) => mode == Mode.Watch || (mode == Mode.VersusComputer && team != humanTeam);
+    private static string Actions(int count) => count == 1 ? "1 action" : $"{count} actions";
+
+    private bool IsComputer(int team) => !sandbox && computer[team];
+
+    private Faction FactionOf(int team) => team == 1 ? team1 : team2;
 
     /// <summary>"left", "top", ...: where the team spawns on the selected map.</summary>
     private string SpawnSide(int team) => selectedMap.Create().SpawnSide(new TeamId(team)).ToString().ToLowerInvariant();
 
-    private void SetMode(Mode value)
+    private string MapSummary()
     {
-        mode = value;
-        KeepComputerFactions();
+        var map = selectedMap.Create();
+        var flags = map.Tiles.Count(t => t.ControlPoint is not null);
+        return $"{flags} flags · team 1 {SpawnSide(1)}, team 2 {SpawnSide(2)}";
     }
 
-    private void SetHuman(int team)
+    private void StepMap(int by)
     {
-        humanTeam = team;
+        var i = Maps.All.ToList().IndexOf(selectedMap);
+        selectedMap = Maps.All[(i + by + Maps.All.Count) % Maps.All.Count];
+    }
+
+    private RenderFragment TeamCard(int team) => __builder =>
+    {
+        var faction = FactionOf(team);
+        var ai = IsComputer(team);
+        <div class="team team-@team">
+            <h2><span class="team-text-@team">Team @team</span> · spawns @SpawnSide(team)@(ai ? " · computer" : "")</h2>
+            <div class="crest-tile">
+                @Crest(faction, "crest-big")
+                <b class="faction-name">@faction.Name</b>
+            </div>
+            <div class="factions" role="radiogroup" aria-label="Team @team faction">
+                @foreach (var option in Factions.All)
+                {
+                    var pick = option;
+                    var unplayable = ai && !HeuristicAi.Plays(pick);
+                    <button class="choice faction @(pick == faction ? "on" : "")" role="radio" aria-checked="@(pick == faction ? "true" : "false")"
+                            disabled="@unplayable" title="@(unplayable ? $"The computer does not play {pick.Name} yet" : pick.Name)"
+                            @onclick="() => SetFaction(team, pick)">@Crest(pick, "crest-small")<span class="name">@pick.Name</span></button>
+                }
+            </div>
+            <div class="player" role="radiogroup" aria-label="Team @team player">
+                <button class="seg human @(ai ? "" : "on")" role="radio" aria-checked="@(ai ? "false" : "true")" @onclick="() => SetComputer(team, false)">Human</button>
+                <button class="seg computer @(ai ? "on" : "")" role="radio" aria-checked="@(ai ? "true" : "false")" disabled="@sandbox"
+                        title="@(sandbox ? "The free board has no computer player" : "")" @onclick="() => SetComputer(team, true)">Computer</button>
+            </div>
+        </div>
+    };
+
+    private static RenderFragment Crest(Faction faction, string size) => __builder =>
+    {
+        if (BoardView.FactionIcon(faction) is { } icon)
+        {
+            <img class="crest @size" src="@icon" alt="" />
+        }
+        else
+        {
+            <span class="crest @size lettered" data-letters="@faction.Name" aria-hidden="true"></span>
+        }
+    };
+
+    private void SetFaction(int team, Faction faction)
+    {
+        if (team == 1)
+            team1 = faction;
+        else
+            team2 = faction;
+    }
+
+    private void SetComputer(int team, bool value)
+    {
+        computer[team] = value;
         KeepComputerFactions();
     }
 
@@ -147,12 +184,12 @@ else
     private void Start()
     {
         var setup = GameSetup.Create(selectedMap, team1, team2);
-        var computer = new List<TeamId>();
+        var ais = new List<TeamId>();
         if (IsComputer(1))
-            computer.Add(setup.Team1.Team);
+            ais.Add(setup.Team1.Team);
         if (IsComputer(2))
-            computer.Add(setup.Team2.Team);
-        session = new BoardSession(setup, computer, operationsDeck, table: mode == Mode.Table);
+            ais.Add(setup.Team2.Team);
+        session = new BoardSession(setup, ais, operationsDeck, table: !sandbox, coreCommanders: coreCommanders);
     }
 
     private static string Opponent(GameRecord record) => record.AiTeams switch
