@@ -47,6 +47,6 @@ menu, free units, stat changes) and the player applies the rest with *Adjust (sa
 | `SituationalDefense` | extra Defense dice for the team's units of a kind in a situation (in cover, next to a heavy vehicle, near an own point, assaulting) | Hold the Line |
 | `Production` | a toggle: a unit on an own resource point takes No Fire to raise its income by 1 | Assault Tactics |
 | `SpawnOption` | the team's units of a kind may also spawn elsewhere (any visible hex, next to a building), at a price, Slowed, a limit per round | Paratroopers |
-| `Ability` | a paid ability: a cost (CP, Munitions, Fuel, Health), when it may be used, and one of: Heal, SpeedBoost, GroupMove, Strike, Recon, RoundBuff, Prone, Exchange, PurchaseDiscount | Recon Sweep |
+| `Ability` | a paid ability (a group move's Speed Dice are gone at the end of the turn; strikes hit both sides, owner): a cost (CP, Munitions, Fuel, Health), when it may be used, and one of: Heal, SpeedBoost, GroupMove, Strike, Recon, RoundBuff, Prone, Exchange, PurchaseDiscount | Recon Sweep |
 | `Special` | a named rule with its own code (Elite Vehicle, Panther Advance) | Elite Vehicle Doctrine |
 | `TableOnly` | text the tool only shows (smoke, ramming, ...) | Defensive Smoke |

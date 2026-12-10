@@ -109,5 +109,3 @@ Units:
 2. LeFH 18: are its HE dice direct (it cannot fire over buildings)?
 3. Veteran Pak 43: is the boxed AP icon a 4th AP die, and is the olive "4" its Manpower cost?
 4. StG44 Volksgrenadiers: same cost and upgrades as Volksgrenadiers?
-5. GroupMove (Breakthrough Tactics, Grand Assault): the tool gives every unit of the kind a Speed Die this round; the
-   player moves them at once in reading order. Is that right?

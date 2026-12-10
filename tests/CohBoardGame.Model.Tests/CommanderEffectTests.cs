@@ -290,10 +290,11 @@ public class CommanderEffectTests
     }
 
     [Fact]
-    public void A_strike_hits_the_enemy_on_its_hexes_in_the_damage_phase_with_no_xp_and_no_frontal_armor()
+    public void A_strike_hits_every_unit_on_its_hexes_in_the_damage_phase_with_no_xp_and_no_frontal_armor()
     {
         var game = NewGame(Factions.Dak, Factions.Us);
         var tank = Add(game, T2, UsForces.Sherman, MapLibrary.At(6, 5), HexDirection.West);
+        var own = Add(game, T1, Dak.PanzerIII, MapLibrary.At(7, 5), HexDirection.West); // friendly fire (owner)
         Command(game, T1, DakCommanders.ArmoredAirpower, 3);
         var line = new[] { MapLibrary.At(5, 5), MapLibrary.At(6, 5), MapLibrary.At(7, 5) };
         Assert.True(CommanderRules.InLine(line));
@@ -311,8 +312,47 @@ public class CommanderEffectTests
         var report = DamagePhase.Resolve(game, [], new RecordedDice("")); // nothing to roll: no cover, no Frontal Armor
 
         Assert.Equal(UsForces.Sherman.BaseStats.MaxHealth - 2, game.State[tank.Id].Health);
-        Assert.Equal(1, report.Experience[T1]); // the round's 1 XP only
+        Assert.Equal(Dak.PanzerIII.BaseStats.MaxHealth - 2, game.State[own.Id].Health); // hit too
+        Assert.Equal(1, report.Experience[T1]); // the round's 1 XP only: none for the strike
         Assert.Empty(game.State.Strikes);
+    }
+
+    [Fact]
+    public void A_group_move_s_speed_dice_are_gone_at_the_end_of_the_turn_a_speed_boost_s_last_the_round()
+    {
+        var h = new GameHistory(GameSetup.Create(Maps.AcrossTheDon, Factions.Okw, Factions.Us));
+        var volks = h.Do(new PlaceUnit(T1, Okw.Volksgrenadiers.Name, MapLibrary.At(3, 5))).Unit!.Value;
+        h.Do(new ChooseCommander(T1, OkwCommanders.Breakthrough.Name));
+        h.Do(new AdjustExperience(T1, 7));
+        for (var tier = 1; tier <= 3; tier++)
+            h.Do(new UnlockCommanderTier(T1, tier));
+        var fusiliers = h.Do(new PlaceUnit(T1, OkwCommanders.Panzerfusilier.Name, MapLibrary.At(3, 7))).Unit!.Value; // a Speed Die of its own
+        h.Do(new UseCommanderAbility(T1, 3)); // a group move: a Speed Die for every infantry unit
+        foreach (var id in new[] { volks, fusiliers })
+            h.Do(new MoveUnit(id, Movement.RangeOf(h.Game.State, h.Game.State[id]).Destinations.First(d => d.Value == 1).Key));
+        Assert.Equal(1, CommandPoints.SpeedDiceLeft(h.Game.State[fusiliers]));
+
+        var end = h.Do(new EndTurn(T1, 1));
+
+        Assert.Equal((0, 0), (h.Game.State[volks].GrantedSpeedDice, CommandPoints.SpeedDiceLeft(h.Game.State[volks])));
+        Assert.Equal(1, CommandPoints.SpeedDiceLeft(h.Game.State[fusiliers])); // its own Speed Die stays for the round (given ones count as used first)
+        Assert.DoesNotContain("gone", end.Text); // both used the one they were given
+        Assert.NotNull(CommanderRules.WhyCannotUse(h.Game, T1, 3)); // once a round
+        // An unused one is lost at the end of the turn.
+        var game = NewGame(Factions.Okw, Factions.Us);
+        var idle = Add(game, T1, Okw.Volksgrenadiers, MapLibrary.At(3, 5));
+        Command(game, T1, OkwCommanders.Breakthrough, 3);
+        new UseCommanderAbility(T1, 3).Apply(game);
+        Assert.Contains("1 unused group-move Speed Die is gone", new EndTurn(T1, 1).Apply(game).Text);
+        Assert.Equal(0, CommandPoints.SpeedDiceLeft(game.State[idle.Id]));
+
+        // A speed boost's die (Emergency War Speed) lasts the round.
+        var brits = NewGame(Factions.British, Factions.Us);
+        var carrier = Add(brits, T1, British.UniversalCarrier, MapLibrary.At(3, 5));
+        Command(brits, T1, BritishCommanders.RoyalEngineer, 4);
+        new UseCommanderAbility(T1, 4, carrier.Id).Apply(brits);
+        Assert.DoesNotContain("gone", new EndTurn(T1, 1).Apply(brits).Text);
+        Assert.Equal(1, brits.State[carrier.Id].GrantedSpeedDice);
     }
 
     [Fact]

@@ -72,9 +72,9 @@ public static class DamagePhase
     };
 
     /// <summary>
-    /// Commander strikes placed this round (CMD-3): their dice land on every enemy unit on the hex, camouflaged or not,
-    /// with no vision needed, no XP, only building cover and no Frontal Armor; on an empty hex they hit its defenses.
-    /// UNVERIFIED: own units on the hex are not hit.
+    /// Commander strikes placed this round (CMD-3, CMD-22): their dice land on every unit on the hex, camouflaged or not,
+    /// the striking team's own too (owner: friendly fire), with no vision needed, no XP, only building cover and no Frontal
+    /// Armor; on an empty hex they hit its defenses. An own unit destroyed only by its own strike scores no VP (as splash).
     /// </summary>
     private static void PlaceStrikes(Game game, List<Placed> placed, List<DefenseShot> onDefenses)
     {
@@ -87,7 +87,7 @@ public static class DamagePhase
                 Id = new UnitId(id--), Owner = game.Setup[strike.Team].Player, Team = strike.Team, Profile = OffMapStrike,
                 Stats = OffMapStrike.BaseStats, Health = 1, Hex = strike.Hex,
             };
-            var victims = state.UnitsOn(strike.Hex).Where(u => u.Team != strike.Team).ToList();
+            var victims = state.UnitsOn(strike.Hex).ToList();
             foreach (var victim in victims)
                 placed.Add(new Placed(striker, victim, strike.Dice, OffMap: true));
             if (victims.Count == 0 && state.HexAt(strike.Hex).HasBattlefieldDefenses)

@@ -590,15 +590,18 @@ team's units of a kind (a `UnitFilter`: a type, weapon teams, named units, or a 
   once a round per unit before it spent a CP; Supply Phase ones as purchases. On a free board any time.
   `[Card · done · Ability, CommanderRules.Use, CommanderRules.WhyCannotUse, Ai.MatchFlow.WhyNotAbility]`
 - **CMD-22** Strikes: the targeted hexes (1, or 3 in a line) each take the card's dice in the Damage Phase, on every
-  enemy unit there, camouflaged or not (UNVERIFIED: own units are not hit), with no vision needed, no XP, only building
-  cover and no Frontal Armor (CMD-3); a kill scores VP; on an empty hex they hit its battlefield defenses. The strike's
-  dice join the target's other damage: one roll per target.
-  `[Card · done · AbilityKind.Strike, GameState.Strikes, DamagePhase.PlaceStrikes, Hit.OffMap]`
+  unit there, camouflaged or not, the striking team's own too (owner: hex-targeted off-map artillery causes friendly
+  fire), with no vision needed, no XP, only building cover and no Frontal Armor (CMD-3); killing an enemy scores VP, an
+  own unit destroyed only by its own strike gives no VP (as HE Splash, ruling 23); on an empty hex they hit its
+  battlefield defenses. The strike's dice join the target's other damage: one roll per target.
+  `[Card, Owner · done · AbilityKind.Strike, GameState.Strikes, DamagePhase.PlaceStrikes, Hit.OffMap]`
 - **CMD-23** Recon: the EYE die's hex and its neighbours are seen by the team this round, and camouflage there is
   spotted. `[Card · done · AbilityKind.Recon, GameState.Recon, Visibility.SeenByTeam, Combat.IsSpotted]`
-- **CMD-24** Moves and protection: a group move gives every unit of the kind a Speed Die for the round, to move at once
-  (the tool does not force "at once" or reading order: the player moves them); a speed boost gives one unit a Speed Die
-  (paid in Munitions or its Health); a round buff gives the units of the kind Defense dice or Camouflage until the round
+- **CMD-24** Moves and protection: a group move ("all Infantry make an immediate free Move") gives every unit of the
+  kind a Speed Die that must be used in that turn, before or after the unit's CP: it is gone at the end of the team's
+  turn (owner; `EndTurn` notes unused ones in the log; it counts as used before the unit's own Speed Dice). A speed
+  boost gives one unit (paid in Munitions or its Health), and Panther Advance the Panther and the Infantry next to it, a
+  Speed Die for the round. Each is once a round per unit. A round buff gives the units of the kind Defense dice or Camouflage until the round
   ends; going prone costs 1 CP and gives heavy cover from every side (even assaulted, not in a building), no more CP,
   moves or retreats this round. Exchanges trade resources; production toggles No Fire for income (CMD-7).
   `[Card · done · AbilityKind, Unit.GrantedSpeedDice, Unit.RoundBonus, UnitStatus.Prone, Production]`
@@ -721,8 +724,6 @@ These settle questions the rulebook leaves open. They are folded into the rules 
 
 Commanders (CMD-1 to CMD-63), each implemented as stated until the owner answers (also in docs/commanders/*.md):
 
-- Strikes (CMD-22): are own units on a targeted hex hit too (the tool: no)? Does a kill by a strike score VP (the tool: yes)?
-- Group moves (CMD-24): the tool gives a Speed Die for the round; is the player bound to move them at once, in reading order?
 - Free recurring units (West Point Reserves, Counter Offensive): placed in any purchase step while none is in play?
 - "When purchased" upgrade changes (Elite Troops tier 1, Recon Support tier 1): also for units that bought it earlier (the tool: yes)?
 - Paratroopers: does the free Paratrooper count towards the one-a-round limit (the tool: when dropped outside the Spawn Area)?

@@ -175,10 +175,23 @@ public sealed record Unit
     public ResourceType? Production { get; init; }
 
     /// <summary>
-    /// Speed Dice a commander ability gave it for this round only (Elite Vehicle Doctrine tier 4: the Command Panther's
-    /// advance). Used like printed Speed Dice; gone when the round ends.
+    /// Speed Dice a commander ability gave it (the Command Panther's advance, a speed boost, a group move). Used like
+    /// printed Speed Dice; gone when the round ends, those of a group move already at the end of the team's turn
+    /// (<see cref="ExpiringSpeedDice"/>).
     /// </summary>
     public int GrantedSpeedDice { get; init; }
+
+    /// <summary>
+    /// A commander ability gave it a Speed Die this round (Panther Advance, a speed boost, a group move): each is once a
+    /// round, even after the die itself expired at the end of the turn.
+    /// </summary>
+    public bool SpeedBoosted { get; init; }
+
+    /// <summary>
+    /// Of <see cref="GrantedSpeedDice"/>, those a group move gave ("all Infantry make an immediate free Move"): used in
+    /// that turn, before or after CP, or gone at the end of the team's turn (owner).
+    /// </summary>
+    public int ExpiringSpeedDice { get; init; }
 
     public bool Has(CommanderBonus bonus) => (Bonuses & bonus) == bonus;
 

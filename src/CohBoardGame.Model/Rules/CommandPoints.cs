@@ -35,5 +35,23 @@ public static class CommandPoints
     }
 
     /// <summary>The unit at the start of a new round: all CP and Speed Dice back (Speed Dice given for a round are gone).</summary>
-    public static Unit Refresh(Unit unit) => unit with { CpSpent = 0, SpeedDiceUsed = 0, ConstructionsThisRound = 0, GrantedSpeedDice = 0 };
+    public static Unit Refresh(Unit unit) =>
+        unit with { CpSpent = 0, SpeedDiceUsed = 0, ConstructionsThisRound = 0, GrantedSpeedDice = 0, ExpiringSpeedDice = 0, SpeedBoosted = false };
+
+    /// <summary>
+    /// The unit at the end of its team's Maneuver turn: Speed Dice a group move gave it are gone, used or not (owner); its
+    /// other Speed Dice used so far stay used (the expiring ones count as used first).
+    /// </summary>
+    public static Unit EndTurn(Unit unit)
+    {
+        if (unit.ExpiringSpeedDice == 0)
+            return unit;
+        var used = Math.Min(unit.ExpiringSpeedDice, unit.SpeedDiceUsed);
+        return unit with
+        {
+            GrantedSpeedDice = Math.Max(0, unit.GrantedSpeedDice - unit.ExpiringSpeedDice),
+            SpeedDiceUsed = unit.SpeedDiceUsed - used,
+            ExpiringSpeedDice = 0,
+        };
+    }
 }

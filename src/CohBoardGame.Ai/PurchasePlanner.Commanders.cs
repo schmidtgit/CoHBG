@@ -403,21 +403,22 @@ public sealed partial class PurchasePlanner
     }
 
     /// <summary>
-    /// The hexes a strike should target: the line (or hex) where its dice are expected to take the most enemy value. A
-    /// unit that cannot move away (an emplacement, a set-up weapon team) counts in full, others by
-    /// <see cref="AiWeights.StrikeStayChance"/>.
+    /// The hexes a strike should target: the line (or hex) where its dice are expected to take the most enemy value, less
+    /// what they would take of ours (strikes hit both sides). A unit that cannot move away (an emplacement, a set-up weapon
+    /// team) counts in full, others by <see cref="AiWeights.StrikeStayChance"/>.
     /// </summary>
     internal (IReadOnlyList<HexCoord>? Hexes, double Value) StrikeTarget(GameState state, TeamId team, Ability ability)
     {
-        double ValueAt(HexCoord hex) => state.UnitsOn(hex).Where(u => u.Team != team).Sum(u =>
+        double ValueAt(HexCoord hex) => state.UnitsOn(hex).Sum(u => (u.Team == team ? -1 : 1) * Loss(u));
+        double Loss(Unit u)
         {
             var expected = ability.Dice.Sum(d => UnitValues.DieAgainst(d.Type, u.Type));
             var stays = u.Type == UnitType.Emplacement || u.IsSetUp ? 1 : w.StrikeStayChance;
             var share = Math.Min(1, expected / Math.Max(1, u.Health));
             // Its value lost to the damage, and (as likely as the damage is to finish it) the VP for a kill.
             var vp = u.Stats.Has(UnitTraits.HeroicSacrifice) ? 0 : w.VictoryPoint * share * share;
-            return stays * (UnitValues.Of(u) * share + vp);
-        });
+            return stays * (UnitValues.Of(u) * share + (u.Team == team ? 0 : vp));
+        }
         IReadOnlyList<HexCoord>? best = null;
         var bestValue = 0.0;
         foreach (var enemy in state.Units.Where(u => u.Team != team && u.Hex is not null))

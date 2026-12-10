@@ -595,7 +595,7 @@ public static class CommanderRules
             return $"Needs tier 4 of the {Commanders.EliteVehicleDoctrine.Name}.";
         if (unit.Hex is null || unit.Has(UnitStatus.Retreating) || unit.Has(UnitStatus.Assaulting))
             return $"The {unit.Profile.Name} cannot advance now.";
-        if (unit.GrantedSpeedDice > 0)
+        if (unit.SpeedBoosted)
             return $"The {unit.Profile.Name} has already advanced this round.";
         return null;
     }
@@ -621,7 +621,7 @@ public static class CommanderRules
         var panther = game.State[id];
         if (WhyCannotAdvance(game.State, panther) is { } why)
             throw new InvalidOperationException(why);
-        var group = AdvanceGroup(game.State, panther).Select(u => u with { GrantedSpeedDice = u.GrantedSpeedDice + 1 }).ToList();
+        var group = AdvanceGroup(game.State, panther).Select(u => u with { GrantedSpeedDice = u.GrantedSpeedDice + 1, SpeedBoosted = true }).ToList();
         foreach (var unit in group)
             game.State.Put(unit);
         game.UpdateEconomy(panther.Team, e => e with { Stockpile = e.Stockpile - ResourceAmounts.Of(ResourceType.Munitions, AdvanceCost) });
@@ -686,8 +686,8 @@ public static class CommanderRules
                     return $"The {unit.Profile.Name} cannot move now.";
                 if (unit.CpSpent > 0)
                     return $"Only before the {unit.Profile.Name} spends its first CP this round.";
-                if (unit.GrantedSpeedDice > 0)
-                    return $"The {unit.Profile.Name} already moves again this round.";
+                if (unit.SpeedBoosted)
+                    return $"The {unit.Profile.Name} already moved again this round.";
                 if (ability.Cost.Health > 0 && unit.Health <= ability.Cost.Health)
                     return $"The {unit.Profile.Name} has too little Health left.";
                 return null;
@@ -745,7 +745,7 @@ public static class CommanderRules
             case AbilityKind.SpeedBoost:
             {
                 var unit = state[unitId!.Value];
-                state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, Health = unit.Health - ability.Cost.Health });
+                state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, SpeedBoosted = true, Health = unit.Health - ability.Cost.Health });
                 done = $"the {unit.Profile.Name} moves again for free this round";
                 break;
             }
@@ -760,8 +760,8 @@ public static class CommanderRules
             {
                 var units = AbilityUnits(state, team, ability);
                 foreach (var unit in units)
-                    state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1 });
-                done = $"{units.Count} {ability.Units?.Text ?? "units"} get a free move now";
+                    state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, ExpiringSpeedDice = unit.ExpiringSpeedDice + 1, SpeedBoosted = true });
+                done = $"{units.Count} {ability.Units?.Text ?? "units"} get a free move to use this turn";
                 break;
             }
             case AbilityKind.RoundBuff:
@@ -838,7 +838,22 @@ public static class CommanderRules
             RoundBonus = null,
         };
 
-    // ------------------------------------------------------------------ the end of the round
+    // ------------------------------------------------------------------ the end of a turn and of the round
+
+    /// <summary>
+    /// The end of the team's Maneuver turn: Speed Dice a group move gave are gone (<see cref="CommandPoints.EndTurn"/>).
+    /// Returns how many were left unused.
+    /// </summary>
+    public static int EndTurn(GameState state, TeamId team)
+    {
+        var lost = 0;
+        foreach (var unit in state.Units.Where(u => u.Team == team && u.ExpiringSpeedDice > 0).ToList())
+        {
+            lost += unit.ExpiringSpeedDice - Math.Min(unit.ExpiringSpeedDice, unit.SpeedDiceUsed);
+            state.Put(CommandPoints.EndTurn(unit));
+        }
+        return lost;
+    }
 
     /// <summary>
     /// The end of the round for commanders: abilities and spawn options are back, recon and strikes are gone, units lose

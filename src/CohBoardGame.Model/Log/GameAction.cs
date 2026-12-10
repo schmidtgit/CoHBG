@@ -369,6 +369,8 @@ public sealed record EndTurn(TeamId Team, int Turn) : GameAction
     public override ActionOutcome Apply(Game game)
     {
         var text = $"{LogText.Team(game, Team)} ends turn {Turn}.";
+        if (CommanderRules.EndTurn(game.State, Team) is > 0 and var lost)
+            text += $" {lost} unused group-move Speed Di{(lost == 1 ? "e is" : "ce are")} gone.";
         if (game.Operation is { Turns: { } turns } op && Turn >= turns && Team != op.Team)
             text += $" That was the last turn: the Operations card shows {op.Card.Top} turns (top) and {op.Card.Bottom} (bottom).";
         return new(text);
