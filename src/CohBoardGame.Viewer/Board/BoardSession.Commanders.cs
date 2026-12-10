@@ -44,7 +44,7 @@ public sealed partial class BoardSession
     {
         if (CommanderOf(team)?.Next is not { } next)
             return;
-        if (Do(new UnlockCommanderTier(team, next.Number), select: false) && next.FreeUnit is not null
+        if (Do(new UnlockCommanderTier(team, next.Number), select: false) && next.FreeUnits.Any()
             && CommanderRules.FreeUnitChoices(Game, team, next.Number).FirstOrDefault() is { } first)
         {
             var text = Message;
@@ -86,7 +86,7 @@ public sealed partial class BoardSession
 
     /// <summary>Whether the free unit comes with all its upgrades (the player picks each "OR").</summary>
     public bool FreeUnitUpgraded(FreeUnitPlacement placing) =>
-        CommanderOf(placing.Team)?.Commander.Tier(placing.Tier).FreeUnit == FreeUnitKind.UpgradedInfantry;
+        CommanderOf(placing.Team)?.Commander.Tier(placing.Tier).FreeUnits.Any(f => f.AllUpgrades) == true;
 
     private void PlaceFreeUnit(FreeUnitPlacement placing, HexCoord hex)
     {

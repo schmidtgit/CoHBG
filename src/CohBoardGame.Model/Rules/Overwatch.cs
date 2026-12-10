@@ -48,7 +48,7 @@ public static class Overwatch
     }
 
     private static bool IsCamoSpotted(GameState state, TeamId team, HexCoord hex) =>
-        state.Units.Any(u => u.Team == team && !u.Has(UnitStatus.Retreating)
+        state.ReconSees(team, hex) || state.Units.Any(u => u.Team == team && !u.Has(UnitStatus.Retreating)
             && (state.LocationOf(u).DistanceTo(hex) <= 1
                 || (u.Stats.Has(UnitTraits.SpotsCamo) && Visibility.SeenBy(state, u).Contains(hex))));
 }

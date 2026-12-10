@@ -14,8 +14,11 @@ namespace CohBoardGame.Model.Rules;
 /// </summary>
 public sealed record Assignment(UnitId Attacker, UnitId? Target = null, DamageType? Only = null, HexCoord? Hex = null);
 
-/// <summary>Dice one attacker places on a target. <see cref="Splash"/>: HE Splash, which hits everything around its centre.</summary>
-public readonly record struct Hit(Unit Attacker, IReadOnlyList<AttackDie> Dice, bool Splash = false);
+/// <summary>
+/// Dice one attacker places on a target. <see cref="Splash"/>: HE Splash, which hits everything around its centre.
+/// <see cref="OffMap"/>: a commander's off-map strike on the target's hex (CMD-3: only building cover, no Frontal Armor).
+/// </summary>
+public readonly record struct Hit(Unit Attacker, IReadOnlyList<AttackDie> Dice, bool Splash = false, bool OffMap = false);
 
 /// <summary>
 /// Everything that decides how much damage a target takes, before dice are rolled (rulebook 5.2-5.7).
@@ -51,7 +54,7 @@ public static class Combat
     {
         if (target.Hex is not { } hex || !seenByTeam.Contains(hex))
             return false;
-        if (!target.Stats.Has(UnitTraits.Camouflage))
+        if (!target.Stats.Has(UnitTraits.Camouflage) || state.ReconSees(by, hex))
             return true;
         return state.Units.Any(u => u.Team == by && !u.Has(UnitStatus.Retreating)
             && (state.LocationOf(u).DistanceTo(hex) <= 1
@@ -175,7 +178,7 @@ public static class Combat
         var frontal = false;
         var any = false;
         var to = target.Hex ?? throw new InvalidOperationException($"{target.Profile.Name} is carried and cannot be attacked.");
-        foreach (var (attacker, dice, splash) in attacks)
+        foreach (var (attacker, dice, splash, offMap) in attacks)
         {
             if (dice.Count == 0)
                 continue;
@@ -196,7 +199,7 @@ public static class Combat
                             resisted++;
                         break;
                 }
-                if (die.Type == DamageType.ArmorPiercing && target.Type.HasFrontalArmor() && target.Facing is { } facing
+                if (!offMap && die.Type == DamageType.ArmorPiercing && target.Type.HasFrontalArmor() && target.Facing is { } facing
                     && FiringArc.FrontalArmorApplies(to, facing, from))
                 {
                     frontal = true;
@@ -204,7 +207,9 @@ public static class Combat
             }
             if (target.Type.BenefitsFromCover() && !target.Has(UnitStatus.Assaulting))
             {
-                var dice2 = splash
+                var dice2 = offMap
+                    ? (state.BuildingAt(to) is not null ? state.StructureAt(to).CoverDice() : 0)
+                    : splash
                     ? (attacker.Team != target.Team ? LineOfSight.BuildingCoverDice(state, to, from) : 0)
                     : CoverDice(state, to, from);
                 cover = Math.Max(cover, dice2);
@@ -213,9 +218,13 @@ public static class Combat
         if (!any)
             return default;
         var heResisted = DefenseMatrix.For(target.Type, DamageType.HighExplosive) == Resistance.Resistant;
-        // Infantry Doctrine tier 3: one more die whenever cover applies (CMD-8).
-        var doctrine = cover > 0 && target.Has(CommanderBonus.CoverDefense) ? 1 : 0;
-        var statics = cover + doctrine + (frontal ? DefenseMatrix.FrontalArmorDice : 0) + target.Stats.DefenseDice;
+        // Dropped to the ground (a commander's Defensive Stance): heavy cover from every side, even when assaulted.
+        if (target.Has(UnitStatus.Prone))
+            cover = Math.Max(cover, (int)CoverLevel.Heavy);
+        // The commander's situational dice: some add to cover (Infantry Doctrine tier 3, CMD-8), some count as cover.
+        var (extra, asCover) = CommanderRules.SituationalDefense(state, target, cover);
+        cover = Math.Max(cover, asCover);
+        var statics = cover + extra + (frontal ? DefenseMatrix.FrontalArmorDice : 0) + target.Stats.DefenseDice;
         return new DefensePool(flame, direct, he, heResisted, resisted, statics);
     }
 

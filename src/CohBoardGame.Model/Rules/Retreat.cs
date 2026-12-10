@@ -40,11 +40,12 @@ public static class Retreat
     }
 
     /// <summary>
-    /// Whether the unit may start a (full) retreat now: Infantry on the board, not assaulting, and not already
-    /// retreating this round (a retreat moves it once, up to six hexes).
+    /// Whether the unit may start a (full) retreat now: Infantry on the board, not assaulting, not dropped to the ground
+    /// (a commander's Defensive Stance), and not already retreating this round (a retreat moves it once, up to six hexes).
     /// </summary>
     public static bool CanRetreat(Unit unit) =>
-        unit.Type == UnitType.Infantry && unit.Hex is not null && !unit.Has(UnitStatus.Assaulting) && !unit.Has(UnitStatus.Retreating);
+        unit.Type == UnitType.Infantry && unit.Hex is not null && !unit.Has(UnitStatus.Assaulting) && !unit.Has(UnitStatus.Retreating)
+        && !unit.Has(UnitStatus.Prone);
 
     /// <summary>
     /// A full retreat (RET-2, owner): the empty hexes the unit can reach in up to six legal steps (it may pass through

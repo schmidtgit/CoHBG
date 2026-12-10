@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using CohBoardGame.Model.Content;
 using CohBoardGame.Model.Hexes;
 using CohBoardGame.Model.Map;
@@ -7,16 +8,17 @@ using CohBoardGame.Model.Units;
 namespace CohBoardGame.Model.Rules;
 
 /// <summary>
-/// Universal commanders (docs/RULES.md CMD-5 to CMD-13): picking one, unlocking its tiers with XP, the free units, and
-/// each ability. Prices are paid even into negative stockpiles (P-1); what the rules forbid throws
-/// <see cref="InvalidOperationException"/>.
+/// Commanders (docs/RULES.md CMD-1 to CMD-13 and the per-commander entries): the hand, picking one, unlocking its tiers
+/// with XP, and what each kind of <see cref="CommanderEffect"/> does. Nothing here knows a particular commander, except
+/// the two named special rules (<see cref="SpecialRule"/>). Prices are paid even into negative stockpiles (P-1); what the
+/// rules forbid throws <see cref="InvalidOperationException"/>.
 /// </summary>
 public static class CommanderRules
 {
-    /// <summary>Bonuses a team's commander gives all its units of a type (as opposed to per-unit ones).</summary>
+    /// <summary>Bonuses a team's commander stamps on all its units of a kind (as opposed to per-unit ones).</summary>
     public const CommanderBonus TeamWide = CommanderBonus.FourCp | CommanderBonus.CoverDefense;
 
-    /// <summary>Munitions per Health healed (Infantry Doctrine tier 4) or repaired (Elite Vehicle Doctrine tier 2).</summary>
+    /// <summary>Munitions per Health healed or repaired by the universal commanders (their Heal abilities).</summary>
     public const int HealCost = 2;
 
     /// <summary>Munitions for the Command Panther's advance (Elite Vehicle Doctrine tier 4).</summary>
@@ -25,36 +27,79 @@ public static class CommanderRules
     /// <summary>XP per resource once every tier is unlocked (CMD-2).</summary>
     public const int TradeCost = 2;
 
-    /// <summary>The team-wide bonuses the commander gives a unit of this type (Infantry Doctrine tiers 1 and 3).</summary>
-    public static CommanderBonus TeamBonuses(CommanderState? commander, UnitType type)
-    {
-        if (commander is null || type != UnitType.Infantry || !commander.Is(Commanders.InfantryDoctrine))
-            return CommanderBonus.None;
-        var bonuses = CommanderBonus.None;
-        if (commander.Has(1))
-            bonuses |= CommanderBonus.FourCp;
-        if (commander.Has(3))
-            bonuses |= CommanderBonus.CoverDefense;
-        return bonuses;
-    }
+    /// <summary>Commander cards a player draws (CMD-1).</summary>
+    public const int HandSize = 3;
 
     /// <summary>Whether the team has unlocked this tier of this commander.</summary>
     public static bool Has(GameState state, TeamId team, Commander commander, int tier) =>
         state.CommanderOf(team) is { } c && c.Is(commander) && c.Has(tier);
 
-    // ------------------------------------------------------------------ picking and unlocking
+    private static bool Has(GameState state, TeamId team, SpecialRule rule) =>
+        state.CommanderOf(team) is { } c && c.Active<Special>().Any(s => s.Effect.Rule == rule);
 
-    /// <summary>The team picks its commander. Once picked it cannot switch (CMD-1).</summary>
-    public static CommanderState Choose(Game game, TeamId team, Commander commander)
+    // ------------------------------------------------------------------ the hand and the pick
+
+    /// <summary>
+    /// The team's hand (CMD-1): the cards it drew from its faction's deck (<see cref="Commanders.DeckFor"/>), all
+    /// different. Set before the pick: once picked, it cannot switch.
+    /// </summary>
+    public static CommanderHand SetHand(Game game, TeamId team, IReadOnlyList<Commander> cards, bool drawn)
     {
-        _ = game.Setup[team];
-        if (!Commanders.Universal.Contains(commander))
+        var faction = game.Setup[team].Faction;
+        if (game.State.CommanderOf(team) is { } picked)
+            throw new InvalidOperationException($"{faction.Name} already picked {picked.Commander.Name}.");
+        if (cards.Count != HandSize)
+            throw new InvalidOperationException($"A hand has {HandSize} commander cards, not {cards.Count}.");
+        if (cards.Distinct().Count() != cards.Count)
+            throw new InvalidOperationException("The deck has each commander once.");
+        var deck = Commanders.DeckFor(faction);
+        if (cards.FirstOrDefault(c => !deck.Contains(c)) is { } stranger)
+            throw new InvalidOperationException($"{stranger.Name} is not in the {faction.Name} commander deck.");
+        var hand = new CommanderHand([.. cards], drawn);
+        game.State.SetHand(team, hand);
+        return hand;
+    }
+
+    /// <summary>
+    /// Deals a hand from the faction's deck: <paramref name="random"/> picks the cards; with
+    /// <paramref name="modelledOnly"/> only fully Modelled commanders (what a computer player is dealt). Changes nothing:
+    /// the cards go into a logged action.
+    /// </summary>
+    public static IReadOnlyList<Commander> Deal(Faction faction, Random random, bool modelledOnly)
+    {
+        var deck = Commanders.DeckFor(faction).Where(c => !modelledOnly || c.IsModelled).ToList();
+        var hand = new List<Commander>();
+        while (hand.Count < HandSize && deck.Count > 0)
+        {
+            var i = random.Next(deck.Count);
+            hand.Add(deck[i]);
+            deck.RemoveAt(i);
+        }
+        return hand;
+    }
+
+    /// <summary>
+    /// The team picks its commander. Once picked it cannot switch (CMD-1). With a hand it must be one of its cards; without
+    /// one (old saved games, a free board) any commander of its faction's deck. <paramref name="sandbox"/> overrides both
+    /// (P-1).
+    /// </summary>
+    public static CommanderState Choose(Game game, TeamId team, Commander commander, bool sandbox = false)
+    {
+        var faction = game.Setup[team].Faction;
+        if (!Commanders.All.Contains(commander))
             throw new InvalidOperationException($"{commander.Name} is not a commander this tool knows.");
         if (game.State.CommanderOf(team) is { } current)
         {
             throw new InvalidOperationException(current.Is(commander)
-                ? $"{game.Setup[team].Faction.Name} already commands with {commander.Name}."
-                : $"{game.Setup[team].Faction.Name} picked {current.Commander.Name} and cannot switch.");
+                ? $"{faction.Name} already commands with {commander.Name}."
+                : $"{faction.Name} picked {current.Commander.Name} and cannot switch.");
+        }
+        if (!sandbox)
+        {
+            if (game.State.HandOf(team) is { } hand && !hand.Contains(commander))
+                throw new InvalidOperationException($"{commander.Name} is not in {faction.Name}'s hand ({string.Join(", ", hand.Cards.Select(c => c.Name))}).");
+            if (!Commanders.DeckFor(faction).Contains(commander))
+                throw new InvalidOperationException($"{commander.Name} is not in the {faction.Name} commander deck.");
         }
         var state = new CommanderState(commander);
         game.State.SetCommander(team, state);
@@ -74,8 +119,8 @@ public static class CommanderRules
     }
 
     /// <summary>
-    /// Unlocks the commander's next tier (left to right) for its XP. A tier with a free unit leaves it to be placed with
-    /// <see cref="SpawnFreeUnit"/>.
+    /// Unlocks the commander's next tier (left to right) for its XP. Its free units wait to be placed with
+    /// <see cref="SpawnFreeUnit"/>; its lasting changes reach the team's units at once.
     /// </summary>
     public static CommanderTier Unlock(Game game, TeamId team, int tier)
     {
@@ -85,90 +130,329 @@ public static class CommanderRules
         var next = commander.Next!;
         if (tier != next.Number)
             throw new InvalidOperationException($"Unlock tier {next.Number} first: tiers are unlocked left to right.");
-        game.State.SetCommander(team, commander with
-        {
-            Unlocked = tier,
-            FreeUnits = next.FreeUnit is null ? commander.FreeUnits : commander.FreeUnits.Add(tier),
-        });
+        var due = next.Effects.Select((e, i) => (e, i)).Where(x => x.e is FreeUnit { Recurring: false }).Select(x => new FreeUnitDue(tier, x.i));
+        game.State.SetCommander(team, commander with { Unlocked = tier, DueUnits = commander.DueUnits.AddRange(due) });
         game.UpdateEconomy(team, e => e with { Experience = e.Experience - next.Cost });
         return next;
     }
 
-    // ------------------------------------------------------------------ free units
+    // ------------------------------------------------------------------ what the commander changes on each unit
 
     /// <summary>
-    /// Whether the unit can be a tier's free unit: from the team's faction and a Tier Building it has built (UNVERIFIED
-    /// for Infantry Doctrine), Infantry for the Infantry Doctrine, a Tier 1 or 2 vehicle for the Elite Vehicle Doctrine.
+    /// The unit with what its team's commander changes on it: lasting stat changes and free upgrades (each applied once,
+    /// remembered in <see cref="Unit.CommanderEffects"/>; those for new units only when it is <paramref name="spawning"/>),
+    /// the upgrades it may buy (printed ones changed, extra ones added), and the team-wide bonus flags.
     /// </summary>
-    public static bool IsFreeUnitChoice(Game game, TeamId team, FreeUnitKind kind, UnitProfile profile) =>
-        game.Setup[team].Faction.Units.Contains(profile) && Purchasing.IsUnlocked(game, team, profile) && kind switch
-        {
-            FreeUnitKind.Vehicle => profile.Type.IsVehicle() && profile.Tier <= 2,
-            _ => profile.Type == UnitType.Infantry,
-        };
-
-    /// <summary>The units the team may pick for the free unit of <paramref name="tier"/> now (within the in-play limits).</summary>
-    public static IEnumerable<UnitProfile> FreeUnitChoices(Game game, TeamId team, int tier)
+    public static Unit Stamp(CommanderState? commander, Unit unit, bool spawning)
     {
-        if (game.State.CommanderOf(team) is not { } commander || !commander.FreeUnits.Contains(tier)
-            || commander.Commander.Tier(tier).FreeUnit is not { } kind)
+        if (commander is null)
+            return unit.Bonuses == (unit.Bonuses & ~TeamWide) ? unit : unit with { Bonuses = unit.Bonuses & ~TeamWide };
+
+        var bonuses = unit.Bonuses & ~TeamWide;
+        var keys = unit.CommanderEffects;
+        var slots = unit.Profile.Upgrades.ToBuilder();
+        foreach (var (_, _, change) in commander.Active<UpgradeChange>())
         {
-            return [];
+            if (change.Units.Matches(unit.Profile) && change.Slot < slots.Count)
+                slots[change.Slot] = Changed(slots[change.Slot], change);
         }
-        return game.Setup[team].Faction.Units.Where(p => IsFreeUnitChoice(game, team, kind, p) && Purchasing.WithinLimits(game, team, p));
+
+        var stamped = unit;
+        foreach (var (tier, index, effect) in commander.Active<CommanderEffect>())
+        {
+            var key = tier * 32 + index;
+            switch (effect)
+            {
+                case StatChange change when change.Units.Matches(unit):
+                    if (change.Change.AddCp > 0)
+                        bonuses |= CommanderBonus.FourCp;
+                    if (!keys.Contains(key) && (spawning || !change.NewOnly))
+                    {
+                        stamped = WithCommanderStat(stamped, change.Change);
+                        keys = keys.Add(key);
+                    }
+                    break;
+                case SituationalDefense { When: DefenseSituation.InCover } defense when defense.Units.Matches(unit):
+                    bonuses |= CommanderBonus.CoverDefense;
+                    break;
+                case FreeUpgrade free when free.Units.Matches(unit):
+                    if (keys.Contains(key) || (free.NewOnly && !spawning))
+                        break;
+                    foreach (var grant in Grants(free, unit.Profile).Where(g => g.Slot < slots.Count && g.Option < slots[g.Slot].Options.Length))
+                    {
+                        var option = slots[grant.Slot].Options[grant.Option];
+                        if (free.OthersBuyable)
+                        {
+                            if (!stamped.PurchasedUpgrades.Any(p => p.Slot == grant.Slot && p.Option == grant.Option))
+                                stamped = WithCommanderStat(stamped, option);
+                        }
+                        else if (!stamped.HasPurchased(grant.Slot))
+                        {
+                            stamped = stamped.Gain(grant.Slot, grant.Option, option);
+                        }
+                    }
+                    keys = keys.Add(key);
+                    break;
+                case UpgradeChange { Adds: { } adds } change when change.Units.Matches(unit) && !keys.Contains(key):
+                    // Units that bought the upgrade before get what it now gives too (UNVERIFIED: "when purchased").
+                    var plain = unit.Profile.Upgrades.ElementAtOrDefault(change.Slot);
+                    if (stamped.PurchasedUpgrades.Any(p => p.Slot == change.Slot && (change.Option is null || p.Option == change.Option)
+                        && plain is not null && p.Option < plain.Options.Length && (p.Effect is null || p.Effect == plain.Options[p.Option])))
+                    {
+                        stamped = WithCommanderStat(stamped, adds);
+                        keys = keys.Add(key);
+                    }
+                    break;
+            }
+        }
+
+        // An option given for free while the others stay on sale is no longer on sale.
+        foreach (var (_, _, free) in commander.Active<FreeUpgrade>())
+        {
+            if (!free.OthersBuyable || !free.Units.Matches(unit))
+                continue;
+            foreach (var grant in Grants(free, unit.Profile).Where(g => g.Slot < slots.Count && !stamped.HasPurchased(g.Slot)))
+            {
+                var slot = slots[grant.Slot];
+                if (grant.Option < slot.Options.Length && slot.Options.Length > 1)
+                    slots[grant.Slot] = slot with { Options = slot.Options.RemoveAt(grant.Option) };
+            }
+        }
+        foreach (var (_, _, extra) in commander.Active<ExtraUpgrade>())
+        {
+            if (extra.Units.Matches(unit.Profile))
+                slots.Add(extra.Upgrade with { Excludes = extra.ExcludesSlot });
+        }
+
+        var upgrades = slots.ToImmutable();
+        return stamped with
+        {
+            Bonuses = bonuses,
+            CommanderEffects = keys,
+            Upgrades = upgrades.SequenceEqual(unit.Profile.Upgrades) ? unit.Profile.Upgrades : upgrades,
+        };
+    }
+
+    private static IEnumerable<PurchasedUpgrade> Grants(FreeUpgrade free, UnitProfile profile) =>
+        free.All ? Enumerable.Range(0, profile.Upgrades.Length).Select(s => new PurchasedUpgrade(s, 0)) : free.Upgrades;
+
+    private static UnitUpgrade Changed(UnitUpgrade slot, UpgradeChange change) => slot with
+    {
+        Cost = Math.Max(0, slot.Cost + change.CostDelta),
+        Options = change.Adds is not { } adds
+            ? slot.Options
+            : [.. slot.Options.Select((o, i) => change.Option is null || change.Option == i ? o.Plus(adds) : o)],
+    };
+
+    /// <summary>The unit with a commander's stat change applied (and remembered for its board stats).</summary>
+    private static Unit WithCommanderStat(Unit unit, UpgradeEffect change)
+    {
+        var stats = change.ApplyTo(unit.Stats);
+        var changed = unit with
+        {
+            Stats = unit.Has(CommanderBonus.EliteArmor) ? stats with { SpeedDice = 0 } : stats,
+            Health = Math.Clamp(unit.Health + change.AddHealth, 0, stats.MaxHealth),
+            CommanderStats = unit.CommanderStats.Add(change),
+        };
+        return changed.RequiresSetUp && !unit.RequiresSetUp ? changed.With(UnitStatus.NoFire, true) : changed;
     }
 
     /// <summary>
-    /// Places the free unit of an unlocked tier, for free, on a hex where it could be bought (<see cref="Purchasing.SpawnHexes"/>).
-    /// The Infantry Doctrine's tier 4 unit comes with all its upgrades: <paramref name="options"/> picks the option of
-    /// each "OR" upgrade, by slot (default: the first).
+    /// Defense dice the target's commander gives it here against this attack, beyond its own: <c>Extra</c> dice that add
+    /// to cover, and <c>Cover</c> dice that count as cover (the better of them and other cover counts, also while
+    /// assaulting or assaulted).
+    /// </summary>
+    public static (int Extra, int Cover) SituationalDefense(GameState state, Unit target, int cover)
+    {
+        if (state.CommanderOf(target.Team) is not { } commander || target.Hex is not { } hex)
+            return (0, 0);
+        var assaulting = target.Has(UnitStatus.Assaulting);
+        int extra = 0, asCover = 0;
+        foreach (var (_, _, defense) in commander.Active<SituationalDefense>())
+        {
+            if (!defense.Units.Matches(target) || (defense.NotInBuildings && state.StructureAt(hex) != StructureKind.None))
+                continue;
+            var applies = defense.When switch
+            {
+                DefenseSituation.InCover => cover > 0 && !assaulting,
+                DefenseSituation.NextToOwnHeavyVehicle => state.Units.Any(u => u.Team == target.Team && u.Id != target.Id
+                    && u.Type == UnitType.HeavyVehicle && u.Hex is { } at && at.DistanceTo(hex) == 1),
+                DefenseSituation.NearOwnPoint => state.Map.ControlPoints.Any(t => state.FlagAt(t.Coord) == target.Team && t.Coord.DistanceTo(hex) <= 1),
+                _ => assaulting,
+            };
+            if (!applies)
+                continue;
+            if (defense.StacksWithCover)
+                extra += defense.Dice;
+            else
+                asCover = Math.Max(asCover, defense.Dice);
+        }
+        return (extra, asCover);
+    }
+
+    // ------------------------------------------------------------------ free units
+
+    /// <summary>The units a free-unit effect may be: the faction's and the commander's units that fit its filter.</summary>
+    private static IEnumerable<UnitProfile> Candidates(Game game, TeamId team, CommanderState commander, FreeUnit free) =>
+        game.Setup[team].Faction.Units.Concat(commander.Commander.Units).Where(free.Units.Matches);
+
+    /// <summary>
+    /// Free units the team may place now: those still due, and a recurring one ("whenever you do not have a Major in
+    /// play") while none of it is in play.
+    /// </summary>
+    public static IReadOnlyList<FreeUnitDue> DueFreeUnits(Game game, TeamId team)
+    {
+        if (game.State.CommanderOf(team) is not { } commander)
+            return [];
+        var due = commander.DueUnits.ToList();
+        foreach (var (tier, index, free) in commander.Active<FreeUnit>().Where(f => f.Effect.Recurring))
+        {
+            if (!game.State.Units.Any(u => u.Team == team && free.Units.Matches(u.Profile)) && !due.Any(d => d.Tier == tier && d.Effect == index))
+                due.Add(new FreeUnitDue(tier, index));
+        }
+        return due;
+    }
+
+    private static FreeUnit? EffectOf(CommanderState commander, FreeUnitDue due) =>
+        commander.Commander.Tier(due.Tier).Effects.ElementAtOrDefault(due.Effect) as FreeUnit;
+
+    /// <summary>Whether <paramref name="profile"/> may be the unit for this due free unit (ignoring limits and spawn hexes).</summary>
+    private static bool Fits(Game game, TeamId team, CommanderState commander, FreeUnitDue due, UnitProfile profile) =>
+        Purchasing.IsUnlocked(game, team, profile) && (due.Unit is { } exact
+            ? exact == profile
+            : EffectOf(commander, due) is { } free && Candidates(game, team, commander, free).Contains(profile));
+
+    /// <summary>The units the team may pick for a free unit of <paramref name="tier"/> now (within the in-play limits).</summary>
+    public static IEnumerable<UnitProfile> FreeUnitChoices(Game game, TeamId team, int tier)
+    {
+        if (game.State.CommanderOf(team) is not { } commander)
+            return [];
+        var units = game.Setup[team].Faction.Units.Concat(commander.Commander.Units).Distinct();
+        var due = DueFreeUnits(game, team).Where(d => d.Tier == tier).ToList();
+        return units.Where(p => due.Any(d => Fits(game, team, commander, d, p)) && Purchasing.WithinLimits(game, team, p)).ToList();
+    }
+
+    /// <summary>
+    /// Places a free unit of an unlocked tier, for free, on a hex where it could be bought (<see cref="Purchasing.SpawnHexes"/>).
+    /// A unit that comes with all its upgrades takes <paramref name="options"/> for each "OR" upgrade, by slot (default: the first).
     /// </summary>
     public static Unit SpawnFreeUnit(Game game, TeamId team, int tier, UnitProfile profile, HexCoord hex,
         HexDirection? facing = null, IReadOnlyList<int>? options = null)
     {
-        if (game.State.CommanderOf(team) is not { } commander || !commander.FreeUnits.Contains(tier))
+        if (game.State.CommanderOf(team) is not { } commander || DueFreeUnits(game, team).All(d => d.Tier != tier))
             throw new InvalidOperationException($"There is no free unit of a tier {tier} to place.");
-        var kind = commander.Commander.Tier(tier).FreeUnit!.Value;
-        if (!IsFreeUnitChoice(game, team, kind, profile))
+        var due = DueFreeUnits(game, team).Where(d => d.Tier == tier).FirstOrDefault(d => Fits(game, team, commander, d, profile));
+        if (due is null)
         {
-            throw new InvalidOperationException(kind == FreeUnitKind.Vehicle
-                ? $"The free unit must be a vehicle from your Tier 1 or Tier 2 building, not the {profile.Name}."
-                : $"The free unit must be infantry from a Tier Building you have built, not the {profile.Name}.");
+            var what = DueFreeUnits(game, team).Where(d => d.Tier == tier)
+                .Select(d => d.Unit?.Name ?? EffectOf(commander, d)?.Units.Text ?? "?").Distinct();
+            throw new InvalidOperationException($"The free unit must be {string.Join(" or ", what)} from a Tier Building you have built, not the {profile.Name}.");
         }
-        var upgrades = kind == FreeUnitKind.UpgradedInfantry ? profile.Upgrades.Length : 0;
-        for (var slot = 0; slot < upgrades; slot++)
+        var free = due.Unit is null ? EffectOf(commander, due) : null;
+        // The upgrades it will have once spawned (its commander's extra ones included).
+        var upgrades = Stamp(commander, new Unit
+        {
+            Id = default, Owner = game.Setup[team].Player, Team = team, Profile = profile, Stats = profile.BaseStats,
+            Health = profile.BaseStats.MaxHealth, Hex = hex,
+        }, spawning: true).Upgrades;
+        var slots = free is null ? [] : free.AllUpgrades ? Enumerable.Range(0, upgrades.Length).ToList() : [.. free.Slots];
+        foreach (var slot in slots)
         {
             var option = options is not null && slot < options.Count ? options[slot] : 0;
-            if (option < 0 || option >= profile.Upgrades[slot].Options.Length)
+            if (slot >= upgrades.Length || option < 0 || option >= upgrades[slot].Options.Length)
                 throw new InvalidOperationException($"The {profile.Name}'s upgrade {slot + 1} has no option {option + 1}.");
         }
 
         // Spawned like a purchase (faction, built tier, limits, spawn hexes), then the price is given back: it is free.
         var economy = game.EconomyOf(team);
-        var unit = Purchasing.Spawn(game, team, profile, hex, facing ?? Sandbox.StartFacing(game.State.Map, team, profile));
-        game.SetEconomy(team, economy);
-        for (var slot = 0; slot < upgrades; slot++)
+        var unit = Purchasing.Spawn(game, team, profile, hex, facing ?? Sandbox.StartFacing(game.State.Map, team, profile), pairs: false);
+        game.UpdateEconomy(team, e => e with { Stockpile = economy.Stockpile });
+        foreach (var slot in slots.Where(s => !unit.HasPurchased(s)))
             unit = unit.Purchase(slot, options is not null && slot < options.Count ? options[slot] : 0);
+        if (free?.Adds is { } adds)
+            unit = WithCommanderStat(unit, adds);
         game.State.Put(unit);
-        game.State.SetCommander(team, commander with { FreeUnits = commander.FreeUnits.Remove(tier) });
+        var now = game.State.CommanderOf(team)!;
+        if (now.DueUnits.IndexOf(due) is var at and >= 0)
+            game.State.SetCommander(team, now with { DueUnits = now.DueUnits.RemoveAt(at) });
         return game.State[unit.Id];
     }
 
-    // ------------------------------------------------------------------ commander units
+    /// <summary>After buying a unit that comes as a pair, its second squad waits to be placed like a free unit.</summary>
+    internal static void AddPairedSquad(GameState state, TeamId team, UnitProfile profile)
+    {
+        if (state.CommanderOf(team) is not { } commander)
+            return;
+        var tier = commander.Active<UnitAccess>().FirstOrDefault(a => a.Effect.Units.Contains(profile)).Tier;
+        state.SetCommander(team, commander with { DueUnits = commander.DueUnits.Add(new FreeUnitDue(Math.Max(1, tier), -1, profile)) });
+    }
 
-    /// <summary>Units the team may buy through its commander: the Command Panther from Elite Vehicle Doctrine tier 3.</summary>
+    // ------------------------------------------------------------------ units, prices and spawning
+
+    /// <summary>Units the team may buy through its commander (the unlocked tiers' <see cref="UnitAccess"/>).</summary>
     public static IEnumerable<UnitProfile> UnitsFor(GameState state, TeamId team) =>
-        state.CommanderOf(team) is { } commander && commander.Has(commander.Commander.UnitsTier) ? commander.Commander.Units : [];
+        state.CommanderOf(team) is { } commander ? commander.Active<UnitAccess>().SelectMany(a => a.Effect.Units).Distinct() : [];
 
-    // ------------------------------------------------------------------ Infantry Doctrine tier 2: No Fire production
+    /// <summary>
+    /// What the team's commander changes on the price of a unit: lasting price changes, and this Supply Phase's discounts
+    /// (<see cref="AbilityKind.PurchaseDiscount"/>). Negative: cheaper.
+    /// </summary>
+    public static ResourceAmounts PriceChange(GameState state, TeamId team, UnitProfile profile)
+    {
+        if (state.CommanderOf(team) is not { } commander)
+            return default;
+        var delta = default(ResourceAmounts);
+        foreach (var (_, _, change) in commander.Active<PriceChange>())
+        {
+            if (change.BuildingTier is null && change.Units?.Matches(profile) == true)
+                delta += change.Delta;
+        }
+        foreach (var (tier, _, ability) in commander.Active<Ability>())
+        {
+            if (ability.Kind == AbilityKind.PurchaseDiscount && commander.UsedThisRound.Contains(tier) && ability.Units?.Matches(profile) == true)
+                delta -= ability.Discount;
+        }
+        return delta;
+    }
+
+    /// <summary>What the team's commander changes on a Tier Building's price (negative: cheaper).</summary>
+    public static ResourceAmounts BuildingPriceChange(GameState state, TeamId team, int tier) =>
+        state.CommanderOf(team) is not { } commander
+            ? default
+            : commander.Active<PriceChange>().Where(c => c.Effect.BuildingTier == tier)
+                .Aggregate(default(ResourceAmounts), (sum, c) => sum + c.Effect.Delta);
+
+    /// <summary>The team's ways to spawn this unit elsewhere (<see cref="SpawnOption"/>), with their tier.</summary>
+    public static IEnumerable<(int Tier, SpawnOption Option)> SpawnOptions(GameState state, TeamId team, UnitProfile profile) =>
+        state.CommanderOf(team) is { } commander
+            ? commander.Active<SpawnOption>().Where(o => o.Effect.Units.Matches(profile)).Select(o => (o.Tier, o.Effect))
+            : [];
+
+    /// <summary>How many times the team used the spawn option of this tier this round.</summary>
+    public static int SpawnsThisRound(GameState state, TeamId team, int tier) =>
+        state.CommanderOf(team)?.UsedThisRound.Count(t => t == tier) ?? 0;
+
+    internal static void CountSpawn(GameState state, TeamId team, int tier)
+    {
+        if (state.CommanderOf(team) is { } commander)
+            state.SetCommander(team, commander with { UsedThisRound = commander.UsedThisRound.Add(tier) });
+    }
+
+    // ------------------------------------------------------------------ No Fire production
+
+    private static Production? ProductionFor(GameState state, Unit unit) =>
+        state.CommanderOf(unit.Team)?.Active<Production>().Select(p => p.Effect).FirstOrDefault(p => p.Units.Matches(unit));
 
     /// <summary>Why the unit cannot take or drop its No Fire production die now, or null.</summary>
     public static string? WhyCannotToggleProduction(GameState state, Unit unit)
     {
-        if (!Has(state, unit.Team, Commanders.InfantryDoctrine, 2))
-            return $"No Fire production needs tier 2 of {Commanders.InfantryDoctrine.Name}.";
-        if (unit.Type != UnitType.Infantry)
-            return "Only infantry can take a No Fire die for production.";
+        if (ProductionFor(state, unit) is null)
+        {
+            return state.CommanderOf(unit.Team)?.Commander.Tiers.SelectMany(t => t.Effects.OfType<Production>().Select(p => (t, p)))
+                .FirstOrDefault(x => x.p.Units.Matches(unit)) is { t: not null } locked
+                ? $"No Fire production needs tier {locked.t.Number} of {state.CommanderOf(unit.Team)!.Commander.Name}."
+                : $"The {unit.Profile.Name} cannot take a No Fire die for production.";
+        }
         if (unit.Hex is null)
             return "Get out of the transport first.";
         if (unit.Has(UnitStatus.Retreating) || unit.Has(UnitStatus.Assaulting))
@@ -234,12 +518,12 @@ public static class CommanderRules
         return total;
     }
 
-    // ------------------------------------------------------------------ Elite Vehicle Doctrine tier 1: Speed for Defense
+    // ------------------------------------------------------------------ Elite Vehicle (special rule)
 
     /// <summary>Why the vehicle cannot swap its Speed Dice for a Defense die, or null.</summary>
     public static string? WhyCannotMakeElite(GameState state, Unit unit)
     {
-        if (!Has(state, unit.Team, Commanders.EliteVehicleDoctrine, 1))
+        if (!Has(state, unit.Team, SpecialRule.EliteVehicle))
             return $"Needs tier 1 of the {Commanders.EliteVehicleDoctrine.Name}.";
         if (!unit.Type.IsVehicle())
             return "Only vehicles can do that.";
@@ -259,24 +543,26 @@ public static class CommanderRules
         return elite;
     }
 
-    // ------------------------------------------------------------------ paid healing (Infantry tier 4) and repair (Elite tier 2)
+    // ------------------------------------------------------------------ paid healing and repair (Heal abilities)
+
+    /// <summary>The team's unlocked Heal ability for this unit, if any.</summary>
+    public static Ability? HealFor(GameState state, Unit unit) =>
+        state.CommanderOf(unit.Team)?.Active<Ability>().Select(a => a.Effect)
+            .FirstOrDefault(a => a.Kind == AbilityKind.Heal && a.Units?.Matches(unit) != false);
 
     /// <summary>Why the unit cannot be healed for Munitions now, or null.</summary>
     public static string? WhyCannotHeal(GameState state, Unit unit)
     {
-        if (unit.Type == UnitType.Infantry)
+        if (HealFor(state, unit) is null)
         {
-            if (!Has(state, unit.Team, Commanders.InfantryDoctrine, 4))
-                return $"Healing infantry needs tier 4 of {Commanders.InfantryDoctrine.Name}.";
-        }
-        else if (unit.Type.IsVehicle())
-        {
-            if (!Has(state, unit.Team, Commanders.EliteVehicleDoctrine, 2))
-                return $"Repairing vehicles needs tier 2 of the {Commanders.EliteVehicleDoctrine.Name}.";
-        }
-        else
-        {
-            return "Only infantry (Infantry Doctrine) and vehicles (Elite Vehicle Doctrine) are healed this way.";
+            // The tier that would heal it: of the team's commander, or (before the pick) of the first one that has it.
+            var candidates = state.CommanderOf(unit.Team) is { } picked ? [picked.Commander] : Commanders.Universal.Concat(Commanders.All);
+            foreach (var commander in candidates)
+            {
+                if (commander.Tiers.FirstOrDefault(t => t.Effects.OfType<Ability>().Any(a => a.Kind == AbilityKind.Heal && a.Units?.Matches(unit) != false)) is { } tier)
+                    return $"Healing the {unit.Profile.Name} needs tier {tier.Number} of {commander.Name}.";
+            }
+            return $"Your commander does not heal or repair the {unit.Profile.Name}.";
         }
         if (unit.Health >= unit.Stats.MaxHealth)
             return $"The {unit.Profile.Name} is at full health.";
@@ -285,26 +571,27 @@ public static class CommanderRules
         return null;
     }
 
-    /// <summary>Pays <see cref="HealCost"/> Munitions to heal (or repair) 1 Health.</summary>
+    /// <summary>Pays the Heal ability's price (2 Munitions) to heal (or repair) 1 Health.</summary>
     public static Unit Heal(Game game, UnitId id)
     {
         var unit = game.State[id];
         if (WhyCannotHeal(game.State, unit) is { } why)
             throw new InvalidOperationException(why);
+        var cost = HealFor(game.State, unit)!.Cost;
         var healed = unit with { Health = unit.Health + 1 };
         game.State.Put(healed);
-        game.UpdateEconomy(unit.Team, e => e with { Stockpile = e.Stockpile - ResourceAmounts.Of(ResourceType.Munitions, HealCost) });
+        game.UpdateEconomy(unit.Team, e => e with { Stockpile = e.Stockpile - cost.Resources });
         return healed;
     }
 
-    // ------------------------------------------------------------------ Elite Vehicle Doctrine tier 4: the Panther's advance
+    // ------------------------------------------------------------------ Panther Advance (special rule)
 
     /// <summary>Why the unit cannot lead an advance now, or null.</summary>
     public static string? WhyCannotAdvance(GameState state, Unit unit)
     {
         if (unit.Profile != Commanders.CommandPanther)
             return "Only the Command Panther leads an advance.";
-        if (!Has(state, unit.Team, Commanders.EliteVehicleDoctrine, 4))
+        if (!Has(state, unit.Team, SpecialRule.PantherAdvance))
             return $"Needs tier 4 of the {Commanders.EliteVehicleDoctrine.Name}.";
         if (unit.Hex is null || unit.Has(UnitStatus.Retreating) || unit.Has(UnitStatus.Assaulting))
             return $"The {unit.Profile.Name} cannot advance now.";
@@ -339,6 +626,235 @@ public static class CommanderRules
             game.State.Put(unit);
         game.UpdateEconomy(panther.Team, e => e with { Stockpile = e.Stockpile - ResourceAmounts.Of(ResourceType.Munitions, AdvanceCost) });
         return group;
+    }
+
+    // ------------------------------------------------------------------ paid abilities (UseCommanderAbility)
+
+    /// <summary>The paid ability of an unlocked tier of the team's commander, or null.</summary>
+    public static Ability? AbilityOf(GameState state, TeamId team, int tier) =>
+        state.CommanderOf(team) is { } c && c.Has(tier) && tier >= 1 && tier <= c.Commander.Tiers.Length ? c.Commander.Tier(tier).Ability : null;
+
+    /// <summary>Whether two or three hexes are consecutive: each next to the one before, in a straight line.</summary>
+    public static bool InLine(IReadOnlyList<HexCoord> hexes)
+    {
+        if (hexes.Count <= 1)
+            return true;
+        if (hexes[0].DirectionTo(hexes[1]) is not { } direction)
+            return false;
+        for (var i = 1; i < hexes.Count; i++)
+        {
+            if (hexes[i - 1].Neighbor(direction) != hexes[i])
+                return false;
+        }
+        return true;
+    }
+
+    /// <summary>The units a team-wide ability (GroupMove, RoundBuff) reaches now.</summary>
+    public static IReadOnlyList<Unit> AbilityUnits(GameState state, TeamId team, Ability ability) =>
+        [.. state.Units.Where(u => u.Team == team && ability.Units?.Matches(u) != false && !u.Has(UnitStatus.Retreating))
+            .OrderBy(u => u.Id.Value)];
+
+    /// <summary>
+    /// Why the team cannot use the ability of this tier now (with this unit, these hexes, this option), or null. When it
+    /// may be used in a match (the very first CP, the purchase step) is the match's to check (Ai.MatchFlow).
+    /// </summary>
+    public static string? WhyCannotUse(Game game, TeamId team, int tier, UnitId? unitId = null, IReadOnlyList<HexCoord>? hexes = null, int option = 0)
+    {
+        var state = game.State;
+        if (state.CommanderOf(team) is not { } commander)
+            return "Choose a commander first.";
+        if (tier < 1 || tier > commander.Commander.Tiers.Length || commander.Commander.Tier(tier).Ability is not { } ability)
+            return $"{commander.Commander.Name} has no ability on tier {tier}.";
+        if (!commander.Has(tier))
+            return $"Unlock tier {tier} of {commander.Commander.Name} first.";
+        Unit? unit = null;
+        if (ability.Kind is AbilityKind.Heal or AbilityKind.SpeedBoost or AbilityKind.Prone)
+        {
+            if (unitId is not { } id || !state.TryGetUnit(id, out unit))
+                return "Pick the unit.";
+            if (unit.Team != team)
+                return "Pick one of your own units.";
+            if (ability.Units?.Matches(unit) == false)
+                return $"{ability.Units.Text} only, not the {unit.Profile.Name}.";
+        }
+        switch (ability.Kind)
+        {
+            case AbilityKind.Heal:
+                return WhyCannotHeal(state, unit!);
+            case AbilityKind.SpeedBoost:
+                if (unit!.Hex is null || unit.Has(UnitStatus.Retreating) || unit.Has(UnitStatus.Assaulting))
+                    return $"The {unit.Profile.Name} cannot move now.";
+                if (unit.CpSpent > 0)
+                    return $"Only before the {unit.Profile.Name} spends its first CP this round.";
+                if (unit.GrantedSpeedDice > 0)
+                    return $"The {unit.Profile.Name} already moves again this round.";
+                if (ability.Cost.Health > 0 && unit.Health <= ability.Cost.Health)
+                    return $"The {unit.Profile.Name} has too little Health left.";
+                return null;
+            case AbilityKind.Prone:
+                if (unit!.Hex is not { } at || unit.Has(UnitStatus.Retreating) || unit.Has(UnitStatus.Prone))
+                    return $"The {unit.Profile.Name} cannot drop to the ground now.";
+                if (state.StructureAt(at) != StructureKind.None)
+                    return "Not in a building.";
+                return CommandPoints.Available(unit) < ability.Cost.Cp ? $"The {unit.Profile.Name} has no CP left." : null;
+            case AbilityKind.Strike:
+                if (hexes is null || hexes.Count != ability.Hexes)
+                    return $"Pick {ability.Hexes} hex{(ability.Hexes == 1 ? "" : "es")}.";
+                if (hexes.Any(h => !state.Map.Contains(h)))
+                    return "Pick hexes on the map.";
+                if (!InLine(hexes) || hexes.Distinct().Count() != hexes.Count)
+                    return "The hexes must be consecutive, in a line.";
+                return OnceARound(commander, tier);
+            case AbilityKind.Recon:
+                if (hexes is not { Count: 1 } || !state.Map.Contains(hexes[0]))
+                    return "Pick one hex for the EYE die.";
+                return OnceARound(commander, tier);
+            case AbilityKind.GroupMove or AbilityKind.RoundBuff:
+                return OnceARound(commander, tier);
+            case AbilityKind.Exchange:
+                return option < 0 || option >= ability.Trades.Length ? $"Pick a trade (1 to {ability.Trades.Length})." : null;
+            case AbilityKind.PurchaseDiscount:
+                return OnceARound(commander, tier);
+            default:
+                return null;
+        }
+    }
+
+    private static string? OnceARound(CommanderState commander, int tier) =>
+        commander.UsedThisRound.Contains(tier) ? $"{commander.Commander.Tier(tier).Name} was used this round." : null;
+
+    /// <summary>
+    /// Uses the ability of an unlocked tier: pays its cost (team CP are counted in <see cref="CommanderState.AbilityCp"/>,
+    /// resources even into a negative stockpile, Health from the unit) and does it. Returns what it did, for the log.
+    /// </summary>
+    public static string Use(Game game, TeamId team, int tier, UnitId? unitId = null, IReadOnlyList<HexCoord>? hexes = null, int option = 0)
+    {
+        if (WhyCannotUse(game, team, tier, unitId, hexes, option) is { } why)
+            throw new InvalidOperationException(why);
+        var state = game.State;
+        var ability = AbilityOf(state, team, tier)!;
+        var name = state.CommanderOf(team)!.Commander.Tier(tier).Name;
+        string done;
+        switch (ability.Kind)
+        {
+            case AbilityKind.Heal:
+            {
+                var healed = Heal(game, unitId!.Value);
+                return $"{name}: the {healed.Profile.Name} healed +1 (now {healed.Health}/{healed.Stats.MaxHealth}).";
+            }
+            case AbilityKind.SpeedBoost:
+            {
+                var unit = state[unitId!.Value];
+                state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, Health = unit.Health - ability.Cost.Health });
+                done = $"the {unit.Profile.Name} moves again for free this round";
+                break;
+            }
+            case AbilityKind.Prone:
+            {
+                var unit = CommandPoints.Spend(state[unitId!.Value], ability.Cost.Cp).With(UnitStatus.Prone, true);
+                state.Put(unit);
+                done = $"the {unit.Profile.Name} drops to the ground (heavy cover, no more CP this round)";
+                break;
+            }
+            case AbilityKind.GroupMove:
+            {
+                var units = AbilityUnits(state, team, ability);
+                foreach (var unit in units)
+                    state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1 });
+                done = $"{units.Count} {ability.Units?.Text ?? "units"} get a free move now";
+                break;
+            }
+            case AbilityKind.RoundBuff:
+            {
+                var units = AbilityUnits(state, team, ability);
+                foreach (var unit in units)
+                    state.Put(WithRoundBonus(unit, ability.Buff!));
+                done = $"{units.Count} {ability.Units?.Text ?? "units"} gain {ability.Buff!.Name} this round";
+                break;
+            }
+            case AbilityKind.Strike:
+                foreach (var hex in hexes!)
+                    state.AddStrike(new PendingStrike(team, hex, ability.Dice, name));
+                done = $"{string.Join(", ", hexes.Select(Show))} take {ability.Dice.Length} {string.Join("/", ability.Dice.Select(d => d.Type).Distinct())} each in the Damage Phase";
+                break;
+            case AbilityKind.Recon:
+                state.AddRecon(team, hexes![0]);
+                done = $"{Show(hexes[0])} and the hexes around it are seen this round";
+                break;
+            case AbilityKind.Exchange:
+            {
+                var trade = ability.Trades[option];
+                game.UpdateEconomy(team, e => e with { Stockpile = e.Stockpile - trade.Give + trade.Get });
+                return $"{name}: {trade}.";
+            }
+            case AbilityKind.PurchaseDiscount:
+                done = $"{ability.Units?.Text ?? "units"} cost {ResourcesText(ability.Discount)} less this Supply Phase";
+                break;
+            default:
+                throw new InvalidOperationException($"{ability.Kind} is not an ability the tool can use.");
+        }
+
+        var commander = state.CommanderOf(team)!;
+        state.SetCommander(team, commander with
+        {
+            UsedThisRound = ability.When == AbilityTiming.ManeuverStart || ability.Kind == AbilityKind.PurchaseDiscount
+                ? commander.UsedThisRound.Add(tier)
+                : commander.UsedThisRound,
+            AbilityCp = commander.AbilityCp + (ability.Kind == AbilityKind.Prone ? 0 : ability.Cost.Cp),
+        });
+        game.UpdateEconomy(team, e => e with { Stockpile = e.Stockpile - ability.Cost.Resources });
+        return $"{name} ({ability.Cost}): {done}.";
+    }
+
+    private static string Show(HexCoord hex)
+    {
+        var (column, row) = MapLibrary.BoardPosition(hex);
+        return $"({column},{row})";
+    }
+
+    private static string ResourcesText(ResourceAmounts r) => new ResourceTrade(r, default).ToString().Replace(" for ", "");
+
+    /// <summary>The unit with a round-long bonus: only what it adds (a trait it already has is not removed later).</summary>
+    private static Unit WithRoundBonus(Unit unit, UpgradeEffect buff)
+    {
+        var added = buff with { AddTraits = buff.AddTraits & ~unit.Stats.Traits };
+        var previous = unit.RoundBonus;
+        var plain = previous is null ? unit : WithoutRoundBonus(unit);
+        var bonus = previous is null ? added : previous.Plus(added);
+        return plain with { Stats = bonus.ApplyTo(plain.Stats), RoundBonus = bonus };
+    }
+
+    /// <summary>The unit with this round's bonus taken off (Defense dice and traits it gave).</summary>
+    public static Unit WithoutRoundBonus(Unit unit) => unit.RoundBonus is not { } bonus
+        ? unit
+        : unit with
+        {
+            Stats = unit.Stats with
+            {
+                DefenseDice = Math.Max(0, unit.Stats.DefenseDice - bonus.AddDefenseDice),
+                Traits = unit.Stats.Traits & ~bonus.AddTraits,
+                Sight = unit.Stats.Sight - bonus.AddSight,
+            },
+            RoundBonus = null,
+        };
+
+    // ------------------------------------------------------------------ the end of the round
+
+    /// <summary>
+    /// The end of the round for commanders: abilities and spawn options are back, recon and strikes are gone, units lose
+    /// their round bonus and get up from the ground.
+    /// </summary>
+    public static void NewRound(GameState state, IEnumerable<TeamId> teams)
+    {
+        foreach (var team in teams)
+        {
+            if (state.CommanderOf(team) is { } commander)
+                state.SetCommander(team, commander.NewRound());
+        }
+        state.ClearRecon();
+        state.ClearStrikes();
+        foreach (var unit in state.Units.Where(u => u.RoundBonus is not null || u.Has(UnitStatus.Prone)).ToList())
+            state.Put(WithoutRoundBonus(unit).With(UnitStatus.Prone, false));
     }
 
     // ------------------------------------------------------------------ a full commander: XP for resources

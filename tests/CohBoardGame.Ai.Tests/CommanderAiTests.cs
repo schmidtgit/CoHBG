@@ -73,7 +73,7 @@ public class CommanderAiTests
 
         Assert.Equal(Commanders.EliteVehicleDoctrine, new PurchasePlanner(Quiet, new Random(1)).PickCommander(game, Ger));
         Assert.Equal(Commanders.InfantryDoctrine,
-            new PurchasePlanner(Quiet with { EliteDoctrine = 0.01 }, new Random(1)).PickCommander(game, Ger)); // a knob training can turn
+            new PurchasePlanner(Quiet with { EliteSwap = 0.01, CommanderUnitAccess = 0.01 }, new Random(1)).PickCommander(game, Ger)); // a knob training can turn
     }
 
     [Fact]

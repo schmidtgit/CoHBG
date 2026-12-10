@@ -58,8 +58,9 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
         // Inconspicuous first: upgrades and commander tiers never compete with units for resources; a tier only if the
         // best unit stays affordable.
         var quiet = worth.FirstOrDefault(o => o.Action is BuyUpgrade or UnlockCommanderTier or MakeEliteVehicle or CommanderHeal or TradeExperience
+                or UseCommanderAbility
             || (o.Action is BuildTier tier && (bestUnit.Action is null || o.Score >= bestUnit.Score
-                || StillAffordable(board, game.Setup[team].Faction.Building(tier.Tier).Cost, (BuyUnit)bestUnit.Action!))));
+                || StillAffordable(board, Purchasing.BuildingPrice(game, team, game.Setup[team].Faction.Building(tier.Tier)), (BuyUnit)bestUnit.Action!))));
         if (quiet.Action is not null)
             return quiet.Action;
         if (bestUnit.Action is not BuyUnit unit)
@@ -82,7 +83,7 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
         game.Setup[team].Faction.Units.FirstOrDefault(p => p.Name == name) ?? CommanderRules.UnitsFor(game.State, team).First(p => p.Name == name);
 
     private static bool IsExperienceUpgrade(Game game, BuyUpgrade upgrade) =>
-        game.State.TryGetUnit(upgrade.Unit, out var unit) && unit.Profile.Upgrades[upgrade.Slot].Kind == UpgradeKind.Experience;
+        game.State.TryGetUnit(upgrade.Unit, out var unit) && upgrade.Slot < unit.Upgrades.Length && unit.Upgrades[upgrade.Slot].Kind == UpgradeKind.Experience;
 
     /// <summary>
     /// Whether the unit is still affordable after first paying <paramref name="cost"/> (for a transport whose passengers
@@ -142,8 +143,8 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
         if (freeOnly)
             yield break;
 
-        if (Purchasing.NextBuilding(game, team) is { Emplacement: null } next && Affordable(economy.Stockpile, next.Cost))
-            yield return (TierScore(board, next.Tier, next.Cost), new BuildTier(team, next.Tier));
+        if (Purchasing.NextBuilding(game, team) is { Emplacement: null } next && Affordable(economy.Stockpile, Purchasing.BuildingPrice(game, team, next)))
+            yield return (TierScore(board, next.Tier, Purchasing.BuildingPrice(game, team, next)), new BuildTier(team, next.Tier));
         foreach (var conversion in TruckConversions(board))
         {
             if (Affordable(economy.Stockpile, conversion.Building.Cost))
@@ -152,11 +153,11 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
 
         foreach (var unit in board.Own)
         {
-            for (var slot = 0; slot < unit.Profile.Upgrades.Length; slot++)
+            for (var slot = 0; slot < unit.Upgrades.Length; slot++)
             {
-                if (unit.HasPurchased(slot))
+                if (unit.WhyCannotPurchase(slot) is not null)
                     continue;
-                var upgrade = unit.Profile.Upgrades[slot];
+                var upgrade = unit.Upgrades[slot];
                 var xp = upgrade.Kind == UpgradeKind.Experience;
                 if ((xp ? economy.Experience : economy.Stockpile.Munitions) < upgrade.Cost)
                     continue;
@@ -604,10 +605,11 @@ internal sealed class BoardRead
 
     public static int Moves(UnitProfile profile) => Moves(profile.Type, profile.BaseStats, profile.RequiresSetUp);
 
-    /// <summary>A unit we could buy: one more move for Infantry while our commander gives 4 CP Infantry (CMD-6).</summary>
+    /// <summary>A unit we could buy: more moves while our commander raises its CP limit or gives it a Speed Die (CMD-6).</summary>
     public int OwnMoves(UnitProfile profile) =>
-        Moves(profile) + (profile.Type != UnitType.Emplacement
-            && (CommanderRules.TeamBonuses(Game.State.CommanderOf(Team), profile.Type) & CommanderBonus.FourCp) != 0 ? 1 : 0);
+        Moves(profile) + (profile.Type == UnitType.Emplacement ? 0
+            : Game.State.CommanderOf(Team)?.Active<StatChange>().Where(s => s.Effect.Units.Matches(profile))
+                .Sum(s => s.Effect.Change.AddCp + s.Effect.Change.AddSpeedDice - s.Effect.Change.AddSlow) ?? 0);
 
     /// <summary>
     /// How sure a unit is to fire at a target next round: already in range (neither has to move), in range after its

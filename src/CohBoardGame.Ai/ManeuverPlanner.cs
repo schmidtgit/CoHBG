@@ -37,7 +37,26 @@ public sealed partial class ManeuverPlanner(AiWeights w, Random random)
     /// whole turns, the next step of the best turn.
     /// </summary>
     public IReadOnlyList<GameAction>? Next(Game game, TeamId team, int cpLeft, EvalContext context) =>
-        Search.PlansTurns ? NextPlanned(game, team, cpLeft, context) : NextStep(game, team, cpLeft, context);
+        Opening(game, team, cpLeft) is { } ability ? [ability]
+        : Search.PlansTurns ? NextPlanned(game, team, cpLeft, context) : NextStep(game, team, cpLeft, context);
+
+    /// <summary>For commander abilities used at the start of the Maneuver Phase (strikes, recon, group moves, round buffs).</summary>
+    private PurchasePlanner? _commander;
+
+    /// <summary>
+    /// A commander ability paid with the team's very first CP of the round (before any unit spent one), if one is worth
+    /// its cost now: <see cref="PurchasePlanner.OpeningAbility"/>.
+    /// </summary>
+    private UseCommanderAbility? Opening(Game game, TeamId team, int cpLeft)
+    {
+        if (game.State.CommanderOf(team) is not { } commander || commander.AbilityCp > 0 || CpSpent(game, team) > 0
+            || !commander.Active<Ability>().Any(a => a.Effect.When == AbilityTiming.ManeuverStart && !commander.UsedThisRound.Contains(a.Tier)))
+        {
+            return null;
+        }
+        _commander ??= new PurchasePlanner(w, random);
+        return _commander.OpeningAbility(game, team, cpLeft);
+    }
 
     private IReadOnlyList<GameAction>? NextStep(Game game, TeamId team, int cpLeft, EvalContext context)
     {
@@ -163,6 +182,7 @@ public sealed partial class ManeuverPlanner(AiWeights w, Random random)
         RetreatUnit a => a.Unit,
         ToggleProduction a => a.Unit,
         PantherAdvance a => a.Unit,
+        UseCommanderAbility a => a.Unit,
         _ => null,
     };
 
@@ -310,19 +330,23 @@ public sealed partial class ManeuverPlanner(AiWeights w, Random random)
     }
 
     /// <summary>
-    /// Commander abilities in the Maneuver Phase:
+    /// Commander abilities in the Maneuver Phase, by effect type:
     /// <list type="bullet">
-    /// <item>Infantry Doctrine tier 2 (CMD-7): take a No Fire die to produce on a flag we hold (where the unit stands, or
-    /// after stepping onto one), for each resource the flag gives; drop it to fire or move on. The evaluator weighs the
-    /// resource against the fire given up and the flags it could neutralize instead.</item>
-    /// <item>Elite Vehicle Doctrine tier 4 (CMD-13): Panther Advance (2 Munitions) with a move of the Command Panther or of
-    /// one of the Infantry next to it, each on the Speed Die the advance gives.</item>
+    /// <item>No Fire production: take a No Fire die to produce on a flag we hold (where the unit stands, or after stepping
+    /// onto one), for each resource the flag gives; drop it to fire or move on. The evaluator weighs the resource against
+    /// the fire given up and the flags it could neutralize instead.</item>
+    /// <item>SpeedBoost (before the unit's first CP): pay, then move on the Speed Die it gives.</item>
+    /// <item>Prone: drop to the ground where the enemy can hit it (the evaluator sees the heavy cover).</item>
+    /// <item>The Panther Advance special rule: with a move of the Command Panther or of one of the Infantry next to it, each
+    /// on the Speed Die the advance gives.</item>
     /// </list>
     /// </summary>
     private static IEnumerable<IReadOnlyList<GameAction>> CommanderSteps(Game game, Unit unit, int actions)
     {
         var state = game.State;
-        if (actions >= 1 && unit.Type == UnitType.Infantry && CommanderRules.WhyCannotToggleProduction(state, unit) is null)
+        if (state.CommanderOf(unit.Team) is not { } commander)
+            yield break;
+        if (actions >= 1 && CommanderRules.WhyCannotToggleProduction(state, unit) is null)
         {
             if (unit.Production is not null)
             {
@@ -342,6 +366,29 @@ public sealed partial class ManeuverPlanner(AiWeights w, Random random)
                             yield return [new MoveUnit(unit.Id, hex), new ToggleProduction(unit.Id, resource)];
                     }
                 }
+            }
+        }
+
+        foreach (var (tier, _, ability) in commander.Active<Ability>())
+        {
+            if (ability.Units?.Matches(unit) == false || !PurchasePlanner.Affordable(game.EconomyOf(unit.Team).Stockpile, ability.Cost.Resources))
+                continue;
+            if (ability.Kind == AbilityKind.SpeedBoost && actions >= 1 && CommanderRules.WhyCannotUse(game, unit.Team, tier, unit.Id) is null)
+            {
+                var use = new UseCommanderAbility(unit.Team, tier, unit.Id);
+                var boosted = unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, Health = unit.Health - ability.Cost.Health };
+                var shadow = state.Clone();
+                shadow.Put(boosted);
+                foreach (var (hex, cost) in Movement.RangeOf(shadow, boosted).Destinations)
+                {
+                    if (cost > CommandPoints.SpeedDiceLeft(unit) && cost <= actions + 1)
+                        yield return [use, new MoveUnit(unit.Id, hex)];
+                }
+            }
+            else if (ability.Kind == AbilityKind.Prone && actions >= ability.Cost.Cp && unit.CpSpent > 0
+                && CommanderRules.WhyCannotUse(game, unit.Team, tier, unit.Id) is null)
+            {
+                yield return [new UseCommanderAbility(unit.Team, tier, unit.Id)];
             }
         }
 

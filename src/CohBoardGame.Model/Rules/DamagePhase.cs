@@ -59,8 +59,42 @@ public static class DamagePhase
             .Select(a => a.Target!.Value)
             .ToHashSet();
 
-    /// <summary>Dice placed on one unit; <see cref="Splash"/> indexes the HE Splash shot it comes from.</summary>
-    private sealed record Placed(Unit Attacker, Unit Target, IReadOnlyList<AttackDie> Dice, int Splash = -1);
+    /// <summary>
+    /// Dice placed on one unit; <see cref="Splash"/> indexes the HE Splash shot it comes from; <see cref="OffMap"/>: a
+    /// commander's strike (its attacker stands in for the strike and is not on the board).
+    /// </summary>
+    private sealed record Placed(Unit Attacker, Unit Target, IReadOnlyList<AttackDie> Dice, int Splash = -1, bool OffMap = false);
+
+    /// <summary>What a commander's off-map strike is, as an attacker.</summary>
+    private static readonly UnitProfile OffMapStrike = new()
+    {
+        Name = "Off-map strike", Type = UnitType.Emplacement, BaseStats = new UnitStats { MaxHealth = 1, Range = 0 },
+    };
+
+    /// <summary>
+    /// Commander strikes placed this round (CMD-3): their dice land on every enemy unit on the hex, camouflaged or not,
+    /// with no vision needed, no XP, only building cover and no Frontal Armor; on an empty hex they hit its defenses.
+    /// UNVERIFIED: own units on the hex are not hit.
+    /// </summary>
+    private static void PlaceStrikes(Game game, List<Placed> placed, List<DefenseShot> onDefenses)
+    {
+        var state = game.State;
+        var id = -1;
+        foreach (var strike in state.Strikes)
+        {
+            var striker = new Unit
+            {
+                Id = new UnitId(id--), Owner = game.Setup[strike.Team].Player, Team = strike.Team, Profile = OffMapStrike,
+                Stats = OffMapStrike.BaseStats, Health = 1, Hex = strike.Hex,
+            };
+            var victims = state.UnitsOn(strike.Hex).Where(u => u.Team != strike.Team).ToList();
+            foreach (var victim in victims)
+                placed.Add(new Placed(striker, victim, strike.Dice, OffMap: true));
+            if (victims.Count == 0 && state.HexAt(strike.Hex).HasBattlefieldDefenses)
+                onDefenses.Add(new DefenseShot(striker, strike.Hex, strike.Dice));
+        }
+        state.ClearStrikes();
+    }
 
     /// <summary>Dice placed on a hex's battlefield defenses (no unit hit, no XP).</summary>
     private sealed record DefenseShot(Unit Attacker, HexCoord Hex, IReadOnlyList<AttackDie> Dice);
@@ -103,9 +137,10 @@ public static class DamagePhase
         var neutralized = Flags.Neutralize(state);
         foreach (var a in assignments.Where(a => !mgStep.Contains(a)))
             Place(state, a, seen, placed, shots, onDefenses);
+        PlaceStrikes(game, placed, onDefenses);
 
         var experience = game.Setup.Teams.ToDictionary(t => t.Team, t => 1 + placed
-            .Where(p => p.Attacker.Team == t.Team && p.Target.Team != t.Team && p.Dice.Any(d => Combat.IsRelevant(p.Target, d)))
+            .Where(p => !p.OffMap && p.Attacker.Team == t.Team && p.Target.Team != t.Team && p.Dice.Any(d => Combat.IsRelevant(p.Target, d)))
             .Select(p => p.Target.Id).Distinct().Count());
 
         // HE Splash is rolled first, once per die, and lands on every unit in its area.
@@ -122,14 +157,14 @@ public static class DamagePhase
         {
             var target = state[group.Key];
             var hits = group.OrderBy(p => p.Splash < 0 ? 1 : 0).ToList(); // splash first: its HE is already rolled
-            var pool = Combat.PoolAgainst(state, target, hits.Select(p => new Hit(p.Attacker, p.Dice, p.Splash >= 0)));
+            var pool = Combat.PoolAgainst(state, target, hits.Select(p => new Hit(p.Attacker, p.Dice, p.Splash >= 0, p.OffMap)));
             var splash = hits.Where(p => p.Splash >= 0).SelectMany(p => shots[p.Splash].Results).ToList();
             var roll = Combat.Roll(pool, dice, splash);
             var hit = target with { Health = Math.Max(0, target.Health - roll.Damage) };
             state.Put(hit);
             if (group.Any(p => p.Attacker.Team != target.Team))
                 hitByEnemy.Add(target.Id);
-            results.Add(new TargetResult(hit, group.Select(p => p.Attacker).DistinctBy(a => a.Id).ToList(), pool, roll,
+            results.Add(new TargetResult(hit, group.Where(p => !p.OffMap).Select(p => p.Attacker).DistinctBy(a => a.Id).ToList(), pool, roll,
                 pinned.Any(p => p.Id == hit.Id), hit.IsDestroyed, group.Any(p => p.Splash >= 0)));
         }
 

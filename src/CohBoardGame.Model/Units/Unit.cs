@@ -41,6 +41,24 @@ public sealed record UnitProfile
     public string Notes { get; init; } = "";
 
     /// <summary>
+    /// A commander unit's printed rule the engine does not apply (the player applies it with Adjust); empty when every
+    /// printed rule is modelled. Makes the tier giving the unit Table-only (CMD-3).
+    /// </summary>
+    public string TableOnlyRule { get; init; } = "";
+
+    /// <summary>
+    /// Vehicles that share a chassis share the vehicle limit ("Uses the Sherman Chassis"); empty: its own. See
+    /// <see cref="Rules.Purchasing.VehicleLimit"/>.
+    /// </summary>
+    public string Chassis { get; init; } = "";
+
+    /// <summary>Buying one spawns two separate squads (Osttruppen): the second is placed like a commander's free unit.</summary>
+    public bool Pair { get; init; }
+
+    /// <summary>Where the card came from (commander units: the card image), for the owner's checks.</summary>
+    public string Source { get; init; } = "";
+
+    /// <summary>
     /// Mortar, MG and AT gun teams: Infantry that spawn packed up and must set up (1 CP) to fire,
     /// and pack up (1 CP) to move.
     /// </summary>
@@ -67,6 +85,10 @@ public enum UnitStatus : byte
     Assaulting = 1 << 4,
     /// <summary>Slow for its first round, e.g. after spawning next to a veteran US Major (one CP less).</summary>
     Slowed = 1 << 3,
+    /// <summary>Double Slow for its first round (a commander's paradrop: two CP less).</summary>
+    DoubleSlowed = 1 << 5,
+    /// <summary>Dropped to the ground this round (Defensive Stance, Hit the Dirt): heavy cover, no CP, no moves or retreats.</summary>
+    Prone = 1 << 6,
 }
 
 /// <summary>
@@ -115,8 +137,29 @@ public sealed record Unit
     /// <summary>The round it was spawned in (0 when placed outside a <see cref="State.Game"/>).</summary>
     public int SpawnedInRound { get; init; }
 
-    /// <summary>Upgrades bought for this unit (already applied to <see cref="Stats"/>).</summary>
+    /// <summary>Upgrades bought for this unit (already applied to <see cref="Stats"/>), and those its commander gave it.</summary>
     public ImmutableArray<PurchasedUpgrade> PurchasedUpgrades { get; init; } = [];
+
+    private readonly ImmutableArray<UnitUpgrade> _upgrades;
+
+    /// <summary>
+    /// The upgrades it may buy: its profile's, as its team's commander changed them (cheaper, giving more, an option given
+    /// away), then the commander's extra ones. Stamped by <see cref="Rules.CommanderRules.Stamp"/>.
+    /// </summary>
+    public ImmutableArray<UnitUpgrade> Upgrades
+    {
+        get => _upgrades.IsDefault ? Profile.Upgrades : _upgrades;
+        init => _upgrades = value;
+    }
+
+    /// <summary>Keys of the commander effects already applied to this unit (so each applies once).</summary>
+    public ImmutableArray<int> CommanderEffects { get; init; } = [];
+
+    /// <summary>Stat changes its commander made (already in <see cref="Stats"/>; kept for <see cref="UnitUpgrades.BoardStats"/>).</summary>
+    public ImmutableArray<UpgradeEffect> CommanderStats { get; init; } = [];
+
+    /// <summary>A commander ability's change for this round only (in <see cref="Stats"/> until the round ends).</summary>
+    public UpgradeEffect? RoundBonus { get; init; }
 
     /// <summary>
     /// Commander effects on this unit. Team-wide tiers are stamped on every unit they apply to (and on units spawned

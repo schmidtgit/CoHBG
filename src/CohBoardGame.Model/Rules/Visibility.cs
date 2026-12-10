@@ -23,7 +23,18 @@ public static class Visibility
         }
     }
 
-    /// <summary>Every hex any unit of the team sees. Allies spot for each other, so this is what the team can target.</summary>
-    public static IReadOnlySet<HexCoord> SeenByTeam(GameState state, TeamId team) =>
-        state.Units.Where(u => u.Team == team).SelectMany(u => SeenBy(state, u)).ToHashSet();
+    /// <summary>
+    /// Every hex any unit of the team sees, and what its commander's recon (EYE die) shows this round. Allies spot for
+    /// each other, so this is what the team can target.
+    /// </summary>
+    public static IReadOnlySet<HexCoord> SeenByTeam(GameState state, TeamId team)
+    {
+        var seen = state.Units.Where(u => u.Team == team).SelectMany(u => SeenBy(state, u)).ToHashSet();
+        foreach (var (by, hex) in state.Recon)
+        {
+            if (by == team)
+                seen.UnionWith(hex.Within(1).Where(state.Map.Contains));
+        }
+        return seen;
+    }
 }

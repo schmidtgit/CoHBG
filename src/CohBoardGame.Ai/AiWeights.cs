@@ -565,13 +565,7 @@ public sealed record AiWeights
     /// </summary>
     public double SpawnDiscount { get; init; } = 1;
 
-    // --------------------------------------------------------------- universal commanders (CMD-5 to CMD-13)
-
-    /// <summary>Picking a commander: weight on what Chris's Infantry Doctrine's tiers are worth to the army.</summary>
-    public double InfantryDoctrine { get; init; } = 1;
-
-    /// <summary>Picking a commander: weight on what the Elite Vehicle Doctrine's tiers are worth to the army.</summary>
-    public double EliteDoctrine { get; init; } = 1;
+    // --------------------------------------------------------------- commanders (CMD-1 to CMD-5): one knob per effect type
 
     /// <summary>
     /// Picking a commander: how much the units the faction can still buy count next to those on the board (each vehicle
@@ -593,22 +587,71 @@ public sealed record AiWeights
     public double CommanderSaving { get; init; } = 1;
 
     /// <summary>
-    /// Infantry Doctrine tier 1 (4 CP Infantry): what a 4th CP a round is worth to an Infantry unit, as a share of a
-    /// Speed Die's mobility (it adds no CP to the team's turns).
+    /// A stat change that raises a unit's CP limit (4 CP Infantry, Ranger Endurance Training): what an extra CP a round is
+    /// worth to the unit, as a share of a Speed Die's mobility (it adds no CP to the team's turns).
     /// </summary>
     public double FourCpValue { get; init; } = 0.6;
 
     /// <summary>
-    /// Infantry Doctrine tier 2: value of a producing unit's extra resource this Supply Phase (per point of its income
-    /// value), against the fire it gives up and the flags it could neutralize instead.
+    /// No Fire production (a <c>Production</c> effect): value of a producing unit's extra resource this Supply Phase (per
+    /// point of its income value), against the fire it gives up and the flags it could neutralize instead.
     /// </summary>
     public double ProductionValue { get; init; } = 1;
+
+    /// <summary>Lasting stat changes and free upgrades (<c>StatChange</c>, <c>FreeUpgrade</c>): weight of what they do for the units.</summary>
+    public double CommanderStatValue { get; init; } = 1;
+
+    /// <summary>New and changed upgrades (<c>ExtraUpgrade</c>, <c>UpgradeChange</c>): weight of what they offer the units on the board.</summary>
+    public double CommanderUpgradeValue { get; init; } = 0.5;
+
+    /// <summary>Cheaper units and Tier Buildings (<c>PriceChange</c>): weight of the expected saving.</summary>
+    public double CommanderPriceValue { get; init; } = 1;
+
+    /// <summary>Situational Defense dice (<c>SituationalDefense</c>): weight of the dice for the units in that situation now.</summary>
+    public double CommanderDefenseValue { get; init; } = 1;
+
+    /// <summary>Access to commander units (<c>UnitAccess</c>), as a share of the best one's price, when it can be paid for soon.</summary>
+    public double CommanderUnitAccess { get; init; } = 0.4;
+
+    /// <summary>Spawning elsewhere (<c>SpawnOption</c>, e.g. paratroopers), as a share of the best unit's price.</summary>
+    public double CommanderSpawnValue { get; init; } = 0.3;
+
+    /// <summary>Paid ability <c>SpeedBoost</c>: weight of the move it gives a unit (its two best uses a round).</summary>
+    public double SpeedBoostValue { get; init; } = 1;
+
+    /// <summary>Paid ability <c>GroupMove</c>: weight of the move it gives every unit of the kind.</summary>
+    public double GroupMoveValue { get; init; } = 1;
+
+    /// <summary>Paid ability <c>Strike</c>: weight of the enemy value its dice are expected to take.</summary>
+    public double StrikeValue { get; init; } = 1;
+
+    /// <summary>Strikes: the chance a unit that can move is still on the targeted hex in the Damage Phase.</summary>
+    [Share]
+    public double StrikeStayChance { get; init; } = 0.4;
+
+    /// <summary>Paid ability <c>Recon</c>: weight of the hidden enemy value it reveals to units that can reach it.</summary>
+    public double ReconValue { get; init; } = 1;
+
+    /// <summary>Paid ability <c>RoundBuff</c>: weight of the Defense and Camouflage it gives the units of the kind for the round.</summary>
+    public double RoundBuffValue { get; init; } = 1;
+
+    /// <summary>Paid ability <c>Prone</c>: weight of the heavy cover for units in danger.</summary>
+    public double ProneValue { get; init; } = 1;
+
+    /// <summary>Paid ability <c>Exchange</c>: weight of a trade's gain by the team's resource needs.</summary>
+    public double ExchangeValue { get; init; } = 1;
+
+    /// <summary>Paid ability <c>PurchaseDiscount</c>: weight of the expected saving on this Supply Phase's purchases.</summary>
+    public double PurchaseDiscountValue { get; init; } = 1;
+
+    /// <summary>What one team CP spent on an ability is worth (it is not spent on a move), in resource points.</summary>
+    public double AbilityCpWorth { get; init; } = 2;
 
     /// <summary>Share of a free commander unit's price that its tier counts.</summary>
     [Share]
     public double FreeUnitValue { get; init; } = 0.8;
 
-    /// <summary>Weight of paid healing and repair (2 Munitions for 1 Health), against Munitions upgrades.</summary>
+    /// <summary>Paid ability <c>Heal</c> (healing and repair for Munitions): weight against Munitions upgrades.</summary>
     public double HealValue { get; init; } = 1;
 
     /// <summary>
@@ -626,7 +669,7 @@ public sealed record AiWeights
     [Bounds(0, 3)]
     public double RepairThreat { get; init; } = 1;
 
-    /// <summary>Elite Vehicle Doctrine tier 1: weight of the Defense die a vehicle gains for its Speed Dice.</summary>
+    /// <summary>Special rule Elite Vehicle (Elite Vehicle Doctrine tier 1): weight of the Defense die a vehicle gains for its Speed Dice.</summary>
     public double EliteSwap { get; init; } = 1;
 
     /// <summary>
@@ -635,10 +678,7 @@ public sealed record AiWeights
     /// </summary>
     public double EliteMobilityLoss { get; init; } = 1;
 
-    /// <summary>Elite Vehicle Doctrine tier 3: access to the Command Panther, as a share of its price, when it can be paid for soon.</summary>
-    public double CommandPantherAccess { get; init; } = 0.4;
-
-    /// <summary>Elite Vehicle Doctrine tier 4: value of Panther Advance per round with the Command Panther in play.</summary>
+    /// <summary>Special rule Panther Advance (Elite Vehicle Doctrine tier 4): value per round with the Command Panther in play.</summary>
     public double AdvanceValue { get; init; } = 1;
 
     /// <summary>Picking a commander: each later tier counts this much less than the one before (it comes later, if at all).</summary>
@@ -661,8 +701,8 @@ public sealed record AiWeights
     public double PaidHealShare { get; init; } = 0.5;
 
     /// <summary>
-    /// The Command Panther tier when the Panther cannot be paid for within two rounds, and Panther Advance without the
-    /// Panther in play: the share of their value that counts.
+    /// Unit access when the unit cannot be paid for within two rounds, and Panther Advance without the Command Panther in
+    /// play: the share of their value that counts.
     /// </summary>
     [Share]
     public double CommanderLater { get; init; } = 0.3;
