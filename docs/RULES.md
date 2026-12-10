@@ -111,7 +111,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 | wrench | build defenses / emplacements, repair | `Wrenches` |
 | runner (Speed) | Speed Die: a free action each round | `SpeedDice` (a count) |
 | turtle (Slow) | −1 CP limit per icon; "Remove Slow" upgrades cancel one | `Slow` |
-| veteran chevrons | an upgrade whose ability has no dice icon of its own (e.g. Reinforce, Major spawn point) | named `UpgradeEffect` |
+| veteran chevrons | an upgrade whose ability has no dice icon of its own (e.g. Reinforce, Major spawn point); the viewer marks a unit that bought one with the chevrons | named `UpgradeEffect`; Viewer `BoardView.IsSpecial` |
 | OR between upgrade icons | choose one option | `UnitUpgrade.Options` |
 | an upgrade printed twice | it can be bought twice | two upgrade slots |
 | plane-target icon | anti-aircraft (only matters against commander air abilities) | `UnitTraits.AntiAircraft` |
@@ -135,7 +135,9 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   may keep building new ones as long as they can pay, one per wrench per round like any emplacement.
   `[Owner · done · Okw.FlakGun]`
 - **FAC-6** US Major: only one at a time. Retreat Point and Reinforce. XP upgrade: Infantry may spawn adjacent to him
-  with Slow for their first round. `[Board · done (spawn, limit) · UsForces.Major]`
+  with Slow for their first round. The limit holds for purchases, the AI and commander free units; the viewer's buy
+  list shows each limited unit's "in play / limit" and greys it out at the limit.
+  `[Board · done (spawn, limit) · UsForces.Major, Purchasing.WithinLimits, Viewer BoardView "in-play"]`
 - **FAC-7** SdKfz 250: Infantry spawned into it in the round it spawned cost 2 Manpower less (the half-track must
   itself have spawned that round: "on the round it spawns" on the board, "spawned within the half-track that round"
   per the owner). The AI buys the half-track first and the Infantry into it in the same Supply Phase.
@@ -201,7 +203,11 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **MOV-4** Barbed wire stops Infantry. Tank traps (built or printed) stop all vehicles. A unit already on such a hex
   may leave it. `[R 4.1.1 · done]`
 - **MOV-5** Heavy vehicles face a flat side. For 1 CP they may: move forward or back then rotate one tick; rotate one
-  tick then move; move without rotating; or rotate in place. `[R 4.1.7 · done · Movement.HeavyVehicleSteps]`
+  tick then move; move without rotating; or rotate in place. One tick per step, before or after moving, never both.
+  A move may name the facing the vehicle ends with, among those its cheapest way there allows (its way of travel or a
+  tick either side; the viewer shows an arrow for each); turning further is a rotation in place, 1 CP a tick. Without
+  one it ends as its cheapest way there leaves it.
+  `[R 4.1.7 · done · Movement.HeavyVehicleSteps, MovementRange.FacingsAt, MoveUnit.Facing]`
 - **MOV-6** Emplacements never move. Set-up Weapon Teams (and SetsUp vehicles) must pack up before moving.
   `[R 4.1.2 · done]`
 - **MOV-7** Entering a hex destroys its barbed wire and sandbags if the unit is a heavy vehicle. On an assaulted hex
@@ -231,9 +237,10 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   sides, but cover does not stack. A heavy vehicle that enters destroys them. `[R 4.1.1, Owner · done · Defenses.SandbagSides]`
 - **DEF-5** All battlefield defenses on a hex share 2 "flat" health. If 2 or more damage is assigned to anything on
   that hex in one Damage Phase (HE misses included), they are all removed at the end of that phase (before Assaults
-  resolve). 1 damage does nothing. Any unit may target a hex with defenses directly (no XP). Damage counts once per
-  attacker per hex (an HE Splash die counts once for each hex it covers).
-  `[R 4.1.1 · done · DamagePhase.Resolve, Defenses.FlatHealth]`
+  resolve). 1 damage does nothing. Any unit may target a hex with defenses directly (no XP), its own hex included
+  (Owner; in the viewer, tap the aimed unit's hex again). Damage counts once per attacker per hex (an HE Splash die
+  counts once for each hex it covers).
+  `[R 4.1.1, Owner · done · DamagePhase.Resolve, Defenses.FlatHealth, Viewer BoardSession.DefensesTargetable]`
 
 ### Emplacements
 
@@ -298,7 +305,9 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   simultaneous; for disputes, follow turn order. Failed Assaults still wait for the player (ASL-6).
   `[R 5.0 · done · DamagePhase.Resolve, ResolveDamage]`
 - **DMG-2** Each unit assigns all its damage dice to one target in sight and range. Heavy vehicles may assign each
-  damage type to a different target. `[R 5.0.1, 5.0.2 · done · Assignment, Combat.DiceAgainst]`
+  damage type to a different target. A heavy vehicle with HE Splash that splits shells with its HE only; its other
+  types are aimed like anyone's, at a unit or a hex's defenses. `[R 5.0.1, 5.0.2 · done · Assignment,
+  Combat.DiceAgainst, Combat.Shells]`
 - **DMG-3** A unit needs sight of its target, its own or an ally's (*spotting*). Default sight is 2. Sight and range
   are separate stats. `[R 5.1 · done · Visibility]`
 - **DMG-4** Camouflaged units can only be targeted if an enemy is adjacent, or if a Spots-Camo unit (up to 4 hexes)
@@ -306,6 +315,11 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **DMG-5** Smoke (commanders) blocks sight through and out of the smoked hex, except to adjacent hexes.
   `[R 5.1 · todo]`
 - **DMG-6** All damage is simultaneous: a destroyed unit still deals its damage that phase. `[R 5.0.3 · done · DamagePhase.Resolve]`
+- **DMG-7** A unit may not target a unit that is immune to all the damage it would place (for a heavy vehicle that
+  splits, the type it aims): a unit with only AI dice, or a heavy vehicle aiming only its Flame, cannot shoot a heavy
+  vehicle. Dice of an immune type in a mixed pool still go with the others and do nothing. This keeps harmless shots
+  from farming XP (XP-1).
+  `[Owner · done · Combat.DiceAgainst, Combat.IsImmune]`
 
 ### Line of sight
 
@@ -362,7 +376,9 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   It is rolled once and applied to each. It does not trigger non-building cover. Friendly splash does not trigger
   building cover for allies. Vehicles keep their matrix resistance. A splash unit may target a unit or any hex it
   sees in range and arc. VP only when the enemy kills: a unit destroyed only by its own side's splash scores no VP.
-  `[R 5.3.1 · done (units; damage to buildings and battlefield defenses is todo) · Combat.SplashVictims, DamagePhase]`
+  Owner: enemy units in the blast are hit only where the attacking side could target them (DMG-3, DMG-4: in its
+  sight, and camouflaged ones only when spotted); its own units always.
+  `[R 5.3.1, Owner · done (units; damage to buildings and battlefield defenses is todo) · Combat.SplashVictims, DamagePhase]`
 - **DFN-9** Ice tiles: when damage is assigned to a unit on ice, it rolls the Ice Matrix dice for the highest-rated
   type assigned. Any red result destroys it (the attacker gets VP, the owner gets XP). If HE Splash covers several ice
   hexes, each unit rolls on its own. `[R 10.4 · partial (matrix only) · DefenseMatrix.IceCheckDice]`
@@ -399,7 +415,10 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
     if every neighbour is taken or blocked, the nearest empty hexes.
   - The assaulter was destroyed: it is removed.
 
-  `[R 6.0, Owner · done/user (player picks the hex) · Movement.ResolveAssault, Retreat.AfterFailedAssault]`
+  An Assault on an empty hex with wire or tank traps is won by destroying them: the assaulter may shoot the defenses
+  of the hex it assaults (DEF-5; in the viewer, tap its hex once it is aimed). In a match the viewer marks the unit
+  that falls back (ring, "Retreats" label, arrows to the one-hex choices) and names the hex in the header.
+  `[R 6.0, Owner · done/user (player picks the hex) · Movement.ResolveAssault, Retreat.AfterFailedAssault, Viewer BoardSession.DefensesTargetable, BoardSession.RetreatingFromAssault]`
 - **ASL-6** The tool takes the hex automatically at End round when the target is gone. A failed Assault stays pending
   until the player presses "Failed: retreat…" and picks the hex, because the tool cannot tell a failed Assault from an
   unresolved one. `[Owner · user]`
@@ -439,9 +458,15 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 
   A unit never reinforces itself, Retreating units are not reinforced, and nothing heals past full health.
   `[R 7.6, Owner · done · Supply.ReinforceAndRepair]`
-- **SUP-12** Repair: each wrench repairs one adjacent allied vehicle or emplacement by 1, not the transport the
-  repairer rides in. The tool gives each wrench to the most damaged target; correct by hand if the player wants
-  otherwise. `[R 7.6, Owner · done · Supply.ReinforceAndRepair]`
+- **SUP-12** Repair: for each Wrench on its card, a unit repairs one adjacent allied Light Vehicle, Heavy Vehicle or
+  Emplacement by 1 health. Two Wrenches repair two different units by 1 each, or one unit by 2. A unit repairs from
+  inside a building or a transport, but not the transport it rides in; building an emplacement that round does not
+  stop it repairing. (Unlike Reinforce, SUP-11, which heals every adjacent allied Infantry.) Where the Wrenches can
+  heal in more than one way, the player chooses: in a match the round ends with a **Repairs** step (a list with one
+  choice per Wrench, filled in with the AI's pick, Next ends the round); the AI picks where 1 health is worth the most,
+  more on units the enemy can reach; on a free board each Wrench goes to the most damaged unit. The choices are logged
+  in `FinishRound`; games logged before put each Wrench on the most damaged unit.
+  `[R 7.6, Owner · done · Supply.ReinforceAndRepair, Supply.HasRepairChoice, MatchFlow.CloseRepairs, RepairPlanner, Viewer BoardSession.Repairs]`
 - **SUP-13** Healing never crosses a red line. `[R 4.1 · done]`
 
 ---
@@ -475,7 +500,8 @@ not the printed card's. Where the description left a detail open, the tool's cho
   against XP upgrades (saving XP for a good one), places the free units and uses every ability: 4 CP Infantry in its
   moves, No Fire production where the income beats the lost fire, paid heal and repair, Elite Vehicle once a vehicle
   is in position, the Command Panther and Panther Advance, and trades XP after tier 4. The viewer's Commanders card
-  picks and unlocks, lists the tiers and places free units; the selected unit shows each ability, allowed in the
+  picks and unlocks, lists the tiers and places free units, and both it and the team's side of the header trade XP
+  once every tier is unlocked; the selected unit shows each ability, allowed in the
   team's step of a match (Purchases or its Maneuver turn) and at any time on a free board.
   `[Owner · done · Content/Commanders, State/CommanderState, CommanderRules, Ai.MatchFlow.WhyNot, Ai.PurchasePlanner.Commanders, Ai.ManeuverPlanner.CommanderSteps, Ai.Evaluator "production", Viewer BoardSession.Commanders, BoardView "Commanders"]`
 

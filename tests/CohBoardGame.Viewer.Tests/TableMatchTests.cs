@@ -119,6 +119,35 @@ public class TableMatchTests : BunitContext
     }
 
     [Fact]
+    public void In_their_purchase_pick_units_with_an_upgrade_left_are_marked()
+    {
+        var (history, us, ger) = NewMatch();
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(0, 1)));
+        history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(12, 1)));
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        history.Do(new EndRetreats(us));
+        history.Do(new EndRetreats(ger));
+
+        var session = new BoardSession(history, table: true); // too far apart to shoot: on to the purchases
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        Assert.Equal(Ai.MatchStep.Purchases, session.Position?.Step);
+        var buyer = session.Position!.Value.Team!.Value;
+        var marked = Assert.Single(cut.FindAll("g.upgrade-left"));
+        Assert.Contains(buyer == us ? "unit team-1" : "unit team-2", marked.ParentElement!.ClassName);
+        Assert.Contains("upgrade", marked.QuerySelector("title")!.TextContent);
+
+        Button(cut, "Done buying"); // the other team's pick: its unit is marked instead
+        Assert.Contains(buyer == us ? "unit team-2" : "unit team-1", Assert.Single(cut.FindAll("g.upgrade-left")).ParentElement!.ClassName);
+    }
+
+    [Fact]
     public void The_supply_phase_captures_flags_collects_income_and_scores_step_by_step()
     {
         var (history, us, ger) = NewMatch();
@@ -137,10 +166,10 @@ public class TableMatchTests : BunitContext
 
         var session = new BoardSession(history, table: true);
         var cut = Render<BoardView>(p => p.Add(v => v.S, session));
-        Assert.Contains("Damage", cut.Find(".turn-banner .phase.on").TextContent);
-        Assert.Contains("assign their damage", Banner(cut));
 
-        Button(cut, "Roll the dice");
+        // Nobody had anything to shoot at, so the Damage Phase rolled by itself.
+        Assert.Contains("No unit had anything to shoot at", cut.Find(".message").TextContent);
+        Assert.Single(history.Log, l => l.Action is ResolveDamage);
 
         // The Supply Phase ran by itself, one logged step at a time; purchases wait for the people.
         Assert.Contains("Supply", cut.Find(".turn-banner .phase.on").TextContent);
@@ -150,15 +179,11 @@ public class TableMatchTests : BunitContext
         Assert.Contains("Supply: US collects", log);
         Assert.Contains("Supply: Wehrmacht collects", log);
         Assert.Contains("Supply: VP US", log);
-        var report = cut.Find(".supply-report").TextContent;
-        Assert.Contains("captures", report);
-        Assert.Contains("collects", report);
         Assert.Contains("buys, one pick at a time", Banner(cut));
-        Assert.DoesNotContain(cut.FindAll(".match-card .moves li"), l => l.TextContent.StartsWith("Supply:")); // listed once, in the report
+        Assert.Empty(cut.FindAll(".supply-report")); // the log has it; the header says whose pick it is
 
         Button(cut, "Done buying");
-        Assert.Contains("is done buying", cut.Find(".match-card .step").TextContent); // the other team buys on alone
-        Assert.Contains("captures", cut.Find(".supply-report").TextContent);
+        Assert.Contains("is done buying", cut.Find(".hud-center").GetAttribute("title")); // the other team buys on alone
         Button(cut, "Done buying");
 
         Assert.Contains("Round 2", Banner(cut));

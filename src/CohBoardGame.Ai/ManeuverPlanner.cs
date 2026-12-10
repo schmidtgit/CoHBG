@@ -9,7 +9,7 @@ namespace CohBoardGame.Ai;
 /// <see cref="Evaluator"/>; the best one is played if it beats doing nothing. This keeps the search small: it never looks
 /// at combinations of units, and the evaluator's damage forecast stands in for looking ahead.
 /// </summary>
-public sealed class ManeuverPlanner(AiWeights w, Random random)
+public sealed partial class ManeuverPlanner(AiWeights w, Random random)
 {
     /// <summary>CP each player may spend per turn (rulebook 4.1; the number of turns comes from the Operation, or is 4).</summary>
     public const int CpPerTurn = 3;
@@ -28,12 +28,38 @@ public sealed class ManeuverPlanner(AiWeights w, Random random)
         return (Evaluator.Score(game, team, w, context), ranked.OrderByDescending(r => r.Score).ToList());
     }
 
-    /// <summary>The best next step for the team, or null to end its turn.</summary>
-    public IReadOnlyList<GameAction>? Next(Game game, TeamId team, int cpLeft, EvalContext context)
+    private AiWeights W => w;
+
+    private Random Rng => random;
+
+    /// <summary>
+    /// The next step for the team, or null to end its turn: the best single step, or with <see cref="Search"/> planning
+    /// whole turns, the next step of the best turn.
+    /// </summary>
+    public IReadOnlyList<GameAction>? Next(Game game, TeamId team, int cpLeft, EvalContext context) =>
+        Search.PlansTurns ? NextPlanned(game, team, cpLeft, context) : NextStep(game, team, cpLeft, context);
+
+    private IReadOnlyList<GameAction>? NextStep(Game game, TeamId team, int cpLeft, EvalContext context)
     {
-        var baseline = Evaluator.Score(game, team, w, context);
-        IReadOnlyList<GameAction>? best = null;
-        var bestScore = baseline + w.MinimumGain;
+        var choice = new StepChoice();
+        foreach (var _ in ChooseStep(game, team, cpLeft, context, choice))
+        {
+        }
+        return choice.Best;
+    }
+
+    private sealed class StepChoice
+    {
+        public IReadOnlyList<GameAction>? Best { get; set; }
+    }
+
+    /// <summary>
+    /// The best single step (into <paramref name="choice"/>), if it beats doing nothing by <see cref="AiWeights.MinimumGain"/>;
+    /// a little at a time: each item is one candidate scored.
+    /// </summary>
+    private IEnumerable<bool> ChooseStep(Game game, TeamId team, int cpLeft, EvalContext context, StepChoice choice)
+    {
+        var bestScore = Evaluator.Score(game, team, w, context) + w.MinimumGain;
         foreach (var step in Candidates(game, team, cpLeft, context.Threat))
         {
             var trial = game.Clone();
@@ -44,10 +70,10 @@ public sealed class ManeuverPlanner(AiWeights w, Random random)
             if (score > bestScore)
             {
                 bestScore = score;
-                best = step;
+                choice.Best = step;
             }
+            yield return false;
         }
-        return best;
     }
 
     /// <summary>
@@ -251,10 +277,23 @@ public sealed class ManeuverPlanner(AiWeights w, Random random)
             }
 
             var range = Movement.RangeOf(state, unit);
+            var heavy = unit.Type.HasPermanentFacing();
             foreach (var (hex, cost) in range.Destinations.Concat(range.Embarks))
             {
-                if (cost > 0 && cost <= actions)
-                    yield return [new MoveUnit(unit.Id, hex)];
+                if (cost <= 0 || cost > actions)
+                    continue;
+                yield return [new MoveUnit(unit.Id, hex)];
+                if (heavy && range.Destinations.ContainsKey(hex))
+                {
+                    // MOV-5: the step may end with a turn for the same CP, so Frontal Armor and the fixed guns can face
+                    // where they should without a separate rotation.
+                    var cheapest = range.FacingAt(hex);
+                    foreach (var (facing, price) in range.FacingsAt(hex))
+                    {
+                        if (price == cost && facing != cheapest)
+                            yield return [new MoveUnit(unit.Id, hex, facing)];
+                    }
+                }
             }
             // Assaults: fight and take the hex in the same round, and stop the defender neutralizing our flag.
             foreach (var (hex, cost) in range.Assaults)

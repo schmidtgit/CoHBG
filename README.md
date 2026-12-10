@@ -19,6 +19,12 @@ dotnet run --project src/CohBoardGame.Viewer      # http://localhost:5280
 dotnet publish src/CohBoardGame.Viewer -c Release -o publish   # static site in publish/wwwroot
 ```
 
+`dotnet publish` compiles the viewer to WebAssembly ahead of time (AOT): the computer opponent thinks about 7 times
+faster than in `dotnet run`, which interprets .NET in the browser, for twice the download (about 6 MB compressed). It
+needs the build tools once: `dotnet workload install wasm-tools` (without `sudo`: this SDK keeps workloads per user;
+if the build still says the workload is missing, `dotnet workload repair`). Publish with `-p:RunAOTCompilation=false`
+to skip it. Builds, tests and `dotnet run` are unaffected.
+
 To host under a sub-path (e.g. GitHub Pages `/repo/`), change `<base href="/">` in `wwwroot/index.html`.
 `wwwroot/maps/across-the-don.png`, `moro-river.webp` and `trois-ponts.webp` are pictures of the printed boards, used only
 for the "Printed map" overlay; leave them out of a public site if you prefer.
@@ -28,30 +34,80 @@ for the "Printed map" overlay; leave them out of a public site if you prefer.
 Pick the map, each team's faction and who plays them:
 
 - **Two people at the table**: both teams take turns on one device, and the board runs the rulebook's round
-  (`MatchFlow` with no AI). A banner (sticky on phones) shows the round, the phase (Setup, Maneuver, Damage,
-  Supply), whose turn it is with its 3 CP as pips, and the step's button: **End turn**, **Done retreating**, **Done
-  buying**, plus **↶ Undo** for the last thing a person did. Moves outside a team's turn or over its 3 CP are refused
-  with the reason. Both teams assign their damage (machine guns first), then **Roll the dice**. The Supply Phase runs
-  by itself, one logged line per step (flags captured, each team's income, the VP check), then the teams buy one
-  pick at a time. *Sandbox tools* brings back the hand tools.
+  (`MatchFlow` with no AI). The header across the top shows the round, the phase (Setup, Maneuver, Damage,
+  Supply), the Operation picked, whose turn it is with its 3 CP as pips (hover for the step in full), and the step's
+  buttons: the Operations
+  card's **Top** / **Bottom**, **End turn**, **Done retreating**, **Next** in the Damage Phase, **Done buying**, plus
+  **↶ Undo** for the last thing a person did. Moves outside a team's turn or over its 3 CP are refused with the
+  reason. Tapping a destination for a heavy vehicle shows an arrow for each way it can end facing there: straight on
+  or turned one tick either side, as each step may turn once, before or after it moves, for the same CP (turning
+  further is **Turn left** / **Turn right**, 1 CP a tick); tapping the hex again takes the cheapest way. A heavy
+  vehicle's turret fires all round but its fixed guns only into its front arc: the unit card says which dice are which
+  (framed dice are fixed), and with it selected that arc is hatched on the board, turned to show where it would point
+  while the pointer is on an arrow or a turn button. Both teams assign their damage (machine guns first), then **Next** rolls; a step where no unit has anything
+  to shoot at rolls by itself. The dice sit next to the units, as on the table: the attack dice placed on a unit and
+  the defense dice it rolls, then (for the rest of the round, with *Round history*) the damage it took and the
+  defense dice that blocked. The Supply Phase runs by itself, one log line per step (flags captured, each team's
+  income, the VP check), then the teams buy one pick at a time: **Buy unit** lists the units by tier under their
+  Tier Building (with its **Build** button), and a yellow die with a question mark marks each unit with an upgrade
+  left to buy. *Sandbox tools* brings back the hand tools.
 - **Free board (sandbox)**: no turns or phases. Copy the table onto the board while you play; normal actions follow
   the rules, but you can also set up situations the rules model can't produce yet (e.g. faction commander abilities), and
   **End round** collects income by hand.
 - **Me against the computer**: you play one team, the AI the other (any of the six factions). The match
   runs the rulebook's round (`MatchFlow`): turn order, your free starting Infantry, four Maneuver turns each with
   3 CP per turn (the card shows what is left; **End turn**), final retreats (**Retreat…** on your Infantry, **Done
-  retreating**), the Damage Phase, supply, purchases one at a time (**Done buying**) and the end of the round. In the
-  Damage Phase you tap your unit, then its target (or **Suggest targets**, which fills in what the AI would pick);
-  the card lists your guns with the expected damage and kill chance. Set-up machine guns fire first (**Fire machine
-  guns**; pins are shown), then **Roll the dice**: the computer commits its targets before any die is rolled. Its
-  moves are highlighted (yellow ring) and listed under *Since your last move*; **Watch / Fast / Pause** set its pace
-  (*Pause* plays one step per **Next**). Moves outside your step are refused with the reason. *Sandbox tools* brings
-  back the hand tools. Saved games remember which side the computer plays.
+  retreating**), the Damage Phase, supply, purchases one at a time (**Done buying**) and the end of the round, where
+  your Wrenches repair (when they could go more than one way, a **Repairs** card lists each Wrench with the damaged
+  vehicles and emplacements next to it, filled in with the AI's pick and marked 🔧+1 on the board; **Next** ends the
+  round). In the
+  Damage Phase you tap your unit (one with nothing it can hit is greyed out in the list), then its target (while it is aimed, a hex it can't shoot at shows a blocked pointer
+  and a tap there does nothing), or **Suggest targets** for the units still without one: the AI's targeting with the
+  standard weights, searching harder than in play (groups of shots that make a sure kill, each damage type moved to
+  where it works best), on top of what you already assigned and the machine guns' fire. The card lists your guns with the expected damage and kill chance,
+  and **Kill odds** (on by default) puts a small dot in the tray of dice placed on each unit: green, it survives whatever is
+  rolled; yellow, orange, red as its chance to be destroyed grows; a red cross, destroyed whatever is rolled (hover
+  for the percentage). Only damage already assigned counts, never a shot you are still aiming. HE Splash puts its dice on
+  every unit the blast hits (your own too; enemies only where your side can see them, camouflaged ones only when
+  spotted), and its area is outlined. A unit immune to all of a gun's damage can't be its target (DMG-7: no
+  Riflemen at a tank). A heavy vehicle aims each damage type on its
+  own (tap it again for the next one): the list tags each *turret* or *fixed · front arc*, a fixed die is framed on
+  the board, and aiming a fixed gun shades its front arc. Set-up machine guns fire first (**Next**; pins
+  are shown). Then **Next** locks your other targets in and the computer shows its own (its shots in its colour, its
+  dice next to your units, the kill chances in the card); **Next** again rolls the dice. Your targets are assigned for
+  you when none of your units has anything to shoot at, and the roll happens at once when nobody fires. Its moves are highlighted (yellow ring) and drawn as arrows;
+  **Watch / Fast / Pause** set its pace
+  (*Pause* plays one step per **Next**). In each Maneuver turn the computer thinks for up to a minute and a half
+  (*thinking… 12s*), in the background, so the page stays usable; undoing or moving something by hand meanwhile
+  makes it think again. Moves outside your step are refused with the reason. *Sandbox tools* brings back the hand
+  tools. Saved games remember which side the computer plays.
 - **Watch the computer play itself**: both teams are AIs.
 
-- **Select**: tap a unit to see its movement (green, CP cost), transports it can get into (blue ring), assaults
-  (orange) and what it can attack this round (red); tap a highlighted hex to move by the rules. Tap again to cycle
-  between units on a hex (vehicle / passenger).
+- **Select**: tap a unit to see its movement (green, CP cost; ⚡ marks a free Speed Die, gold when the move is all
+  free), transports it can get into (blue ring), assaults (orange) and what it can attack this round (red); in a
+  match, hexes that need more CP than the turn has left are faded. Tap a highlighted hex to move by the rules. Tap
+  again to cycle between units on a hex (vehicle / passenger). In the Damage Phase, tapping your aimed unit's hex
+  targets the enemy it shares the hex with in an Assault, or the wire or tank traps of the hex it assaults. When an
+  assault fails, the unit that falls back is ringed and labelled "Retreats", with arrows to the hexes one step back.
+- **Header**: a full-width bar over the board, as in an RTS: team 1 on the left and team 2 on the right (crest,
+  stockpiles with income, XP, VP; the team whose step it is lit up), the round, phase and step in the middle. Once a
+  team's commander is complete, its side offers **2 XP → 1** Manpower, Fuel or Munitions (CMD-2). Below it the map
+  fills the window and the controls scroll on the right; on phones the page scrolls under the header.
+- **Units** show their health inside a heart in their type's colour (green Infantry, yellow light vehicle, red heavy
+  vehicle, purple emplacement), one icon per attack die along the bottom (AI, AP, HE, Flame), status icons top
+  left (ready / not ready for units that must set up to fire, assaulting, pinned, retreating, camouflage, veteran),
+  and down the left their range when it is more than the usual 2 and HE Splash. Icons are in `wwwroot/icons`.
+- **Move arrows** show the round's moves in each team's colour, from a dot where the unit started to an arrowhead
+  where it stopped (a unit's moves one after another in a turn are one arrow): this turn's bold, earlier turns'
+  thin, dotted and faint, so the whole round reads at a glance without crowding the map. In the same style, a
+  crossed-out counter (the unit's shape, in its team colour) at the top of a hex marks a unit destroyed there, and a
+  struck-through assault icon on the edge it fell back across marks a failed assault; the hex's tooltip names them.
+  *Round history* switches all of it off.
+- **Buy unit** lists the faction's units with their price, board stats as icons (health, attack dice, range, sight,
+  defense, Speed Dice, slow, traits) and what the team has; locked tiers, prices the team cannot pay and units at
+  their in-play limit (shown as "in play / limit", e.g. the US Major's 1/1) are marked.
+  **← Back** leaves it. The selected unit's card shows the same icons, and its upgrade buttons the icon of what
+  they add (splash, range, a die, health, sight...).
 - **Add unit**: pick the side and a unit. *Buy* follows the rules (highlighted spawn hexes, unlocked tier, pays; the
   first three Tier 1 infantry are free). *Free placement* puts it anywhere it can stand, to match the table.
 - **Economy** card: stockpiles with income per round, XP, built tier and "Build" for the next Tier Building; ± buttons
@@ -105,7 +161,8 @@ the white die in `DamageDie`.
 - `unit.Purchase(slot, option)`: buys an upgrade once and applies it to the unit's stats.
 - `Game`: setup + board + round + each team's `Economy` (stockpiles, XP, built tier, free starting spawns).
   `EndRound` collects income (1 Manpower/Fuel/Munitions + flags), heals (`Supply.ReinforceAndRepair`: infantry in
-  their spawn area or next to Reinforce, vehicles and emplacements next to a wrench) and restores CP.
+  their spawn area or next to Reinforce, vehicles and emplacements next to a wrench, one per Wrench, as the
+  `FinishRound` action's repairs say or each to the most damaged) and restores CP.
 - `Purchasing`: three free Tier 1 Infantry in the first round, then units cost their price; spawn in the Spawn Area
   (infantry also into an own empty transport there, or next to a veteran Major, Slowed for their first round);
   Tier Buildings in order unlock units; upgrades cost XP or Munitions. Stockpiles may go negative.
@@ -146,22 +203,39 @@ Not an LLM: a heuristic player with tunable weights (`AiWeights`, all in resourc
 (all six: US, Wehrmacht, Soviet, British, OKW and DAK). The search space (every unit, every
 hex, every turn, dice) is too big to search, so it is cut down:
 
-- **One unit-step at a time.** In each Maneuver turn (3 CP) the `ManeuverPlanner` tries every single step for one
-  unit (a move; an assault; move and set up; pack up, move, set up; set up or turn an emplacement; turn; build wire,
-  a tank trap or sandbags; switch a T-70 to capturing; retreat), applies it to a copy of the game, and plays the best
-  if it beats doing nothing. It never searches combinations of units.
+- **Steps.** In each Maneuver turn (3 CP) the `ManeuverPlanner` lists every single step for one unit (a move; an
+  assault; move and set up; pack up, move, set up; set up or turn an emplacement; turn; build wire, a tank trap or
+  sandbags; switch a T-70 to capturing; retreat) and applies each to a copy of the game.
+- **How hard it thinks** (`SearchLimits`, not a weight). *Greedy* plays the best single step while one beats doing
+  nothing (the fastest: training). *Turn* searches whole turns: a beam of the best partial turns, plus each unit's
+  best, carried step by step (up to 4 steps, then planned again), so one unit can make way or screen for another.
+  *Deep* (play against people) also plays the best twelve turns against the enemy's likely reply, its next turn as
+  the AI would play its faction, and weighs the position after it half as much as the position after ours. The reply
+  is what makes the difference: in the arena, with the same weights, *deep* with six replies won 59–68% of its games
+  against *greedy* (three leagues, 360 games), while *turn* alone won 43–49% (planning harder on the forecast alone
+  mostly finds its blind spots); twelve replies won 57% against six (216 games), while weighing the reply more or
+  adding our own counter-turn did not help. A plan is played
+  step by step and made again when the board is not what it expected. With a time limit (the viewer: 90 seconds a
+  turn) the search is anytime: half the time for planning, the rest for replies, best plan first, then single steps.
 - **A forecast instead of look-ahead.** The `Evaluator` scores a position by VP, unit value (by health), the Damage
   Phase if it came now (machine guns pin first; exact odds from `Combat.Odds`), who holds each flag after this
   round's Supply Phase, pull towards other flags, exposure to what the enemy can still reach, and cover.
 - **Turn awareness.** An enemy with turns left can still dodge, flank or close in: damage we expect to deal to units
   that can still move counts less, and the threat map allows each enemy turn 3 CP. An enemy with no turns left cannot
   move at all, so the last turn of the round can safely pick off what is in range. Unspent actions that can still be
-  used this round have a little value (split moves, keep options open).
+  used this round have a little value (split moves, keep options open), and while more turns follow, CP poured into
+  one unit cost a little (`Spread`): many units moved a little can each still follow up, and give the enemy more to
+  answer. A step must gain `MinimumGain`, capped at 0.5: self-play pushed the Wehrmacht's to 1.9, and against people
+  it then passed its turns with its reserves at home.
 - **Flags as the Supply Phase will see them.** A unit on an enemy flag neutralizes it (even if it then dies) unless
   the hex is assaulted or the unit is pinned, survivors capture, and an assaulter that destroys the defender takes the
   hex. That is why the AI assaults (to save a flag from neutralizing, and to take one a round early), and why machine
   guns covering flags are valued: their Overwatch and pins deny the ground to Infantry. Other set-up weapons (mortars,
   AT guns, emplacements) covering flags count a little too, so mortars set up early where they can stay.
+- **Routes.** Distances to flags (`Routes`) follow the unit's terrain (vehicles go round buildings and printed tank
+  traps) and count built wire or tank traps that stop it as a few extra steps (`AiWeights.DefenseDetour`, about the
+  round it takes to shoot them away), so a vehicle parked behind a tank trap no longer thinks the flag beyond is next
+  door.
 - **Fast capturers.** Units count towards a flag by the rounds it takes them to get there at their moves per round
   (3 CP, at most 3 per unit, plus Speed Dice; passengers move with their transport), so a Kubelwagen or Jeep, faster
   still with its speed upgrade and with a squad inside, reaches flags far away. New units spawn on the hex from which
@@ -182,30 +256,57 @@ hex, every turn, dice) is too big to search, so it is cut down:
   Infantry more when an empty transport waits in the Spawn Area.
 - **Engagement.** A small pull towards having every unit able to reach something worth shooting next round, so
   units do not idle at the back.
+- **Frontal Armor.** A heavy vehicle's moves include each facing it can end with for the same CP (MOV-5), and the
+  threat map takes its Frontal Armor off the danger from enemies with AP dice in its front arc (no more than their
+  damage: the enemy may fire with its flankers alone). Enemies that must move to fire count `FrontFromMovers` as much,
+  as they may drive round to the flank; the Damage Phase forecast already used each unit's real facing. Fixed guns
+  fire only into the front arc (the turret all round): an enemy's fixed guns count outside it only as a move (it
+  must turn first), and enemies inside our own fixed guns' arc and range pull their front round (`FixedGunArc`).
 - **Presence.** Per flag, our share of the fighting power both teams can bring onto it next round (a unit more than a
   round's moves away counts 1/rounds² as much), times what the flag is worth to both teams: tanks and other units that
-  never take flags move up to the contested flags instead of waiting in the Spawn Area (`AiWeights.Presence`).
+  never take flags move up to the contested flags instead of waiting in the Spawn Area (`AiWeights.Presence`). A
+  unit's fighting power is its dice against the enemy army as it is, each unit type by its share of the army's value
+  (`ThreatMix`; 0 counts only dice against Infantry), so a tank destroyer facing tanks moves up as readily as a squad.
 - **The endgame.** `GamePhase` estimates the Supply Phases left from each team's VP, Victory flag income and expected
   kills. Over the last rounds resources lose their value (in the last round income, stockpiles and XP are worth
-  nothing and the AI stops saving); in the round the game will likely end VP count double, a kill scores its full VP,
-  units count less for themselves, and an exposed unit also risks the VP the enemy would score for it, so units are
-  only risked for a better VP trade.
+  nothing and the AI stops saving); in the round the game will likely end VP count double, units count less for
+  themselves, and an exposed unit also risks the VP the enemy would score for it, so units are only risked for a
+  better VP trade.
+- **One value per VP.** Every VP is worth `VictoryPoint`, however it comes: a kill (ours or the enemy's, outside the
+  weight of the damage exchange), the Victory flag bonus, or a Victory flag's income, which is worth
+  the VP it scores at the coming Supply Phase plus those of the rounds left, each counted `FlagHold` times as much as
+  the one before (the chance the flag is still ours): 1.5 VP early on, 1 VP in the last round. Weights saved when a
+  Victory flag had its own value (`VictoryIncome`) load with the VP valued so that their flags keep that worth.
+- **Sure kills and the score.** A kill the target cannot avoid (it has no move or retreat left and cannot survive the
+  dice) counts on top of the expected exchange as the unit off the board plus its VP (`SureKill`), scaled by the kill
+  chance squared: a sure kill counts in full, a coin flip a quarter. Units of ours that would surely die count against.
+  Caution follows the score (`LeadCaution`): ahead, exposure and losses weigh more; behind, less, more so as the
+  leader nears the VP target.
 - **Greedy targeting.** `Targeting` adds one assignment at a time by expected value (kills are worth the unit plus the
-  VP, so focus fire comes naturally; MGs value pins; tanks split AI and AP for XP). HE Splash units consider every hex
-  next to enemies and weigh everything in the blast, own units counting against. Spare dice clear enemy wire or tank
-  traps from a flag it wants or a hex it assaults (2 damage removes them).
+  VP, so focus fire comes naturally; MGs value pins; heavy vehicles aim each damage type on its own, for XP or where
+  it counts). HE Splash units consider every hex next to enemies and weigh everything in the blast, own units
+  counting against; a heavy one (Sturmtiger, StuG III D) shells with its HE and aims its other dice elsewhere. Spare dice clear enemy wire or tank
+  traps from a flag it wants or a hex it assaults (2 damage removes them), and any that lengthen its units' way to
+  the flags it wants more than they slow the enemy (`AiWeights.RouteClearing`), such as a tank trap sealing a road.
 - **Purchases against the board.** One purchase at a time, alternating with the enemy, in the guide's order:
   upgrades and tiers first, units last (they reveal intent), a transport before the Infantry that can spawn into it.
   Units score by how much more of the enemy's current army they help deal with (diminishing once a target is covered;
-  vehicles the enemy could field soon count a little), how long they would last against the enemy's dice, the need
-  for flag takers, and for machine guns the share of enemy Infantry. Upgrades score by what they do next round: new
+  vehicles the enemy could field soon count a little), how long they would last against the enemy's dice (longer for
+  units that outrange much of the enemy army, such as snipers and mortars: `Standoff`; longer for a type the enemy can
+  hurt much less than Infantry, even with the best unit it can afford by next round, such as a tank before it has
+  anti-tank weapons: `Unanswered`), the need for flag takers, for
+  machine guns the share of enemy Infantry, and for units that see further than most (a sniper's Sight 3) the fire of
+  ours that needs a spotter, such as mortars shooting past their own sight (`SpotterValue`). Upgrades score by what they do next round: new
   dice against enemies by how sure they are to meet (in range now, after our move, only if both move, further), health,
   defense or camouflage only where the enemy can hit the unit, speed when it is far from the action. British
   emplacements go next to a wrench unit on the hex that covers most, best on a flag, and count less where the enemy
   can reach them (they cannot move or retreat: easy VP for the enemy). The three starting Infantry get at most one
   weapon team; late in the game fast units and flag takers count more. A Tier Building counts less the more rounds of
   income its best unit would still need once the building is paid for (`TierWait`), and what an upgrade adds counts
-  less on a unit the enemy is likely to kill first (`UpgradeRisk`).
+  less on a unit the enemy is likely to kill first (`UpgradeRisk`). Prices follow the stockpile (`ResourcePrices`):
+  a resource that would last several times longer than the scarcest one (at the faction's usual mix of prices) costs
+  that many times less, at most 4 (`SurplusPricing`), so a team short of Manpower spends its spare Munitions on
+  upgrades and picks units that cost the Fuel it has.
 - **OKW Tier Buildings and the DAK half-track.** OKW builds a tier by converting a supply truck where it stands
   (`TierBuildings`): a site scores by the steps the tier's units save by spawning there (as long as the building
   is likely to stand), its guns, a flag under it, less the risk of losing it (truck, building and a VP) and a
@@ -220,7 +321,10 @@ hex, every turn, dice) is too big to search, so it is cut down:
   (`CommanderTier`, `CommanderHorizon`), and a good tier it cannot yet afford holds back cheaper XP upgrades
   (`CommanderSaving`). Free units are picked and placed like purchases. In its moves, Infantry count the 4th CP; a
   squad on a point it can produce on takes the No Fire die when the income (`ProductionValue`, scored by the
-  `Evaluator`) beats its lost fire; paid heal and repair go to units that would not heal anyway; a vehicle becomes an
+  `Evaluator`) beats its lost fire; paid heal and repair go to units that would not heal anyway; free repairs
+  (`RepairPlanner`) put each Wrench where 1 health brings back the most value, more on units the enemy can reach
+  (`RepairThreat`), and the `Evaluator` counts the repairs to come (`RepairValue`), so engineers and damaged vehicles
+  end the round side by side; a vehicle becomes an
   Elite Vehicle once its Speed Dice matter less than the Defense die where it stands; the Command Panther advances
   with the infantry next to it; after tier 4 spare XP is traded for the resource it needs most.
 
@@ -248,20 +352,33 @@ overall instead of good against one. A single game is mostly luck, so the run gu
   fresh seeds and replaces the champion only if it clears the margin again. Step sizes grow after a success and
   shrink slowly after a failure.
 - **Fixed opponents.** Every other rep is against an *anchor* of the opponent faction (the weights the run started
-  from, then its past bests; `--with-defaults` adds the untrained defaults) instead of its current champion, so the
-  factions cannot just adapt to each other's drift.
+  from, the opponent styles, then its past bests; `--with-defaults` adds the untrained defaults) instead of its current
+  champion, so the factions cannot just adapt to each other's drift.
+- **Opponent styles.** `AiStyles` are the untrained defaults with one leaning each: a *hunter* that goes for kills and
+  closes in on what cannot get away, a *cautious* player that keeps out of reach, and a *rusher* that races for the
+  flags. They are anchors and take turns with the starting weights in the benchmark (`--no-styles` leaves them out),
+  so a faction cannot keep a habit no AI of its own kind punishes (the trained Soviets ignored danger).
 - **Best checkpoint, not the last.** Every `--checkpoint` generations (25) the champions play a fixed benchmark
-  against every faction's starting weights, `--bench-games` per pairing (12). Games replay exactly from their seeds,
+  against every faction's starting weights and the styles, `--bench-games` per pairing (12), each style on every map
+  in turn, thinking at `--bench-search` (default *turn*: the generations play greedy for speed, but the weights kept are
+  the ones that play best with a turn search, as people face). Games replay exactly from their seeds,
   so the benchmark is the same games every time and an unchanged champion ties its best exactly. A champion that beats
   its best by `--bench-margin` (0.03) then plays fresh benchmark games, and so does the best; if it wins those by the
   margin too it becomes the best: saved to `--weights-dir` and `OUT/weights`, and added to the anchors. A champion that
   falls `--reset-below` (0.15) under its best goes back to the best. The saved weights are never the result of drift,
   and a run never ends worse than it started.
 
-The current champions are in `OUT/current`, the log in `OUT/training.txt`. Ctrl+C stops gracefully (the generation
+The current champions are in `OUT/current`, the log in `OUT/training.txt`. Games that crash (scored as draws), have AI
+actions refused or do not replay the same are counted after each generation and benchmark, with the first few named
+(map, factions, seed), so a bug cannot quietly skew a long run. Ctrl+C stops gracefully (the generation
 being played is dropped). Trained weights are saved in `src/CohBoardGame.Ai/Weights/` and embedded in the AI library
 (`AiWeights.ForFaction`); `league` measures them against the defaults or another set. A knob missing from a saved
-file (added after it was saved) keeps its default.
+file (added after it was saved) keeps its default. Knobs are held within bounds when weights are loaded and after
+every mutation: a share, a chance or a fading factor (`[Share]`, such as `Variety`, `Evasion` and `Stockpile`) to 0..1,
+since past 1 its formula turns upside down (a `Variety` of 11.6 made each Conscript the Soviets owned make the next
+one more attractive, so they bought nothing else); a knob with `[Bounds]` to those (the lifetime bonuses such as
+`CamouflageLife` to 0..3: at 72 camouflage was worth 70 times a unit's price); every other knob to a tenth to ten
+times its default (`AiWeights.DefaultRange`). A knob set to exactly 0 stays 0: the term is switched off.
 
 **Maps.** `play`, `train` and `league` rotate through every map in `Maps.All` by default, so the weights are not tuned
 to one board. Both sides of a pairing play the same map, and in training the candidate and the incumbent always play
@@ -283,7 +400,16 @@ dotnet run --project src/CohBoardGame.Arena -c Release -- league --games 8 --vs-
 dotnet run --project src/CohBoardGame.Arena -c Release -- stats --out games
 # Why the AI did something: the position before action 120 of a log, the best steps and how each score term changed
 dotnet run --project src/CohBoardGame.Arena -c Release -- explain --log games/game-001.json --at 120 --top 8
+# How long the AI thinks: every Maneuver turn of a log played again at a search level, timed and compared with greedy
+dotnet run --project src/CohBoardGame.Arena -c Release -- bench --log games/game-001.json --search deep
+# Search levels against each other (--search for side A, --vs-search for B): greedy, turn, deep or beam,per-unit,replies
+dotnet run --project src/CohBoardGame.Arena -c Release -- league --games 4 --search deep --vs-search greedy --out tuning
 ```
+
+`play`, `train` and `league` think at `--search greedy` unless told otherwise (deep games take about ten times as
+long; training's benchmark thinks at `--bench-search`, default *turn*); `human` plays *deep*. In the arena a turn
+search plays the enemy's replies with the weights the enemy actually plays with; in the viewer and `human`, with
+that faction's trained weights.
 
 **Playing the AI from the command line.** `human` plays by correspondence: the game lives in a file the viewer can
 load, and every command runs the same `MatchFlow` as the viewer (after your commands the AI plays until it is your

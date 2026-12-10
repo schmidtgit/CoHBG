@@ -149,6 +149,28 @@ public class MovementRangeTests
     }
 
     [Fact]
+    public void A_heavy_vehicle_can_end_its_step_facing_either_way_and_a_move_can_name_the_facing()
+    {
+        var s = new GameState(Hexagon(4).Build());
+        var tank = s.AddUnit(Sherman, P1, Team1, H(0, 0), HexDirection.East); // Slow: 2 CP
+        var range = Movement.RangeOf(s, tank);
+
+        // Forward, then straight on or a tick either way: 1 CP (MOV-5). Never any direction: turning further is a
+        // rotation of its own, not part of the move.
+        Assert.Equal(new Dictionary<HexDirection, int> { [HexDirection.East] = 1, [HexDirection.NorthEast] = 1, [HexDirection.SouthEast] = 1 },
+            range.FacingsAt(H(1, 0)));
+        // Turned a tick first, then forward: it can't turn again after.
+        Assert.Equal([HexDirection.NorthEast], range.FacingsAt(H(1, -1)).Keys);
+        // Two steps: each may turn one tick, so it ends along its way of travel or a tick either side.
+        Assert.Equal([HexDirection.East, HexDirection.NorthEast, HexDirection.SouthEast], range.FacingsAt(H(2, 0)).Keys.Order());
+        Assert.Empty(range.FacingsAt(H(4, 0))); // out of reach
+        Assert.Throws<ArgumentException>(() => range.CostTo(H(1, 0), HexDirection.West));
+
+        var moved = Movement.Move(s, range, H(1, 0), HexDirection.SouthEast);
+        Assert.Equal((H(1, 0), HexDirection.SouthEast, 1), (moved.Hex!.Value, moved.Facing!.Value, moved.CpSpent));
+    }
+
+    [Fact]
     public void Speed_die_gives_a_free_move_first()
     {
         var s = new GameState(Hexagon(5).Build());

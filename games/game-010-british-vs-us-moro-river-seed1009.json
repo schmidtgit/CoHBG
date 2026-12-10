@@ -1,0 +1,3558 @@
+{
+  "format": "coh-board-game-log",
+  "version": 1,
+  "map": "moro-river",
+  "team1": "British",
+  "team2": "US",
+  "actions": [
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: US goes first in round 1.",
+      "action": {
+        "type": "startMatch",
+        "firstTeam": 2,
+        "victoryPoints": 21,
+        "operationsDeck": true
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (4,0) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "4,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (10,0) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "10,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (7,0) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US placed Riflemen at (2,10) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Riflemen",
+        "hex": "2,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US placed Riflemen at (7,10) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Riflemen",
+        "hex": "7,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US placed Riflemen at (4,10) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Riflemen",
+        "hex": "4,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1: US draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 1,
+      "text": "US picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "US Riflemen moved (7,10) → (8,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (4,0) → (4,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "US Riflemen moved (2,10) → (1,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (10,0) → (11,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "US Riflemen moved (4,10) → (6,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (7,0) → (6,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Damage phase: no attacks. XP British +1, US +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [],
+        "dice": ""
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: British Infantry Section (U1) captures (4,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: British Infantry Section (U2) captures (11,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: US Riflemen (U4) captures (1,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: US Riflemen (U5) captures (8,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: US collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 9 Manpower, 8 Fuel, 8 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: British collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 9 Manpower, 8 Fuel, 8 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: VP British 0 – US 0; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US built the Company Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "US built the Battalion Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 Sight & Range for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "US bought M8 Greyhound at (5,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M8 Greyhound",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "US M8 Greyhound: +1 HE for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Universal Carrier at (7,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Universal Carrier",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US bought Major at (4,10) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Major",
+        "hex": "4,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Infantry Section at (7,0) in the Universal Carrier for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "British bought Universal Carrier at (5,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Universal Carrier",
+        "hex": "5,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Round 1 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 4,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 2,
+      "text": "British picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (11,3) → (11,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (7,0) → (7,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "7,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (5,0) → (4,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "4,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen moved (8,7) → (10,8) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M8 Greyhound moved (5,10) → (5,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "5,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (4,3) → (1,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen moved (1,7) → (0,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section moved (6,3) → (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (7,1) → (7,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen moved (6,7) → (7,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M8 Greyhound moved (5,9) → (4,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "4,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section built sandbags facing East at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (7,2) → (6,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Major moved (4,10) → (5,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (4,0) → (3,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen built barbed wire at (7,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M8 Greyhound moved (4,8) → (4,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "4,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section retreats (5,5) → (4,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "4,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: British Infantry Section at (1,2) −1 from Riflemen; British Infantry Section at (11,6) −1 from Riflemen; US Riflemen at (0,4) −1 from Infantry Section; US Riflemen at (10,8) −1 from Infantry Section, 1 of 1 defense blocked. XP British +3, US +3.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 2,
+            "target": 5
+          },
+          {
+            "attacker": 1,
+            "target": 4
+          },
+          {
+            "attacker": 6,
+            "hex": "7,5"
+          },
+          {
+            "attacker": 5,
+            "target": 2
+          },
+          {
+            "attacker": 4,
+            "target": 1
+          }
+        ],
+        "dice": "P"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British Infantry Section (U1) captures (1,2).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U4) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U6) captures (7,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British Infantry Section (U2) captures (11,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U5) captures (10,8).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British collects 4 Manpower, 3 Fuel and 2 Munitions and scores 2 VP (now 2). Stockpile 5 Manpower, 9 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 3). Stockpile 6 Manpower, 3 Fuel, 7 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP British 2 – US 3; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Elite Vehicle Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "US chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M8 Greyhound: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "US unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "US unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "US bought M10 Wolverine at (6,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M10 Wolverine",
+        "hex": "6,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British built the Platoon Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "US bought Riflemen at (2,10) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Riflemen",
+        "hex": "2,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British built the Company Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "British bought Churchill at (8,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Churchill",
+        "hex": "8,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Round 2 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3: US draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 3,
+      "text": "US picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen moved (7,5) → (5,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M10 Wolverine moved (6,10) → (6,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (6,3) → (7,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built barbed wire at (1,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M10 Wolverine moved (6,9) → (8,7), facing NorthEast (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "8,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built barbed wire at (11,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built a tank trap at (11,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section built a tank trap at (1,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen built barbed wire at (10,8).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M8 Greyhound moved (4,6) → (3,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen built barbed wire at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section got out at (7,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (3,2) → (4,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen assaults (1,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen built a tank trap at (10,8).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (4,3) → (3,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Churchill moved (8,0) → (8,2), facing NorthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "8,2",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M8 Greyhound moved (3,5) → (2,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen moved (10,8) → (10,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (3,2) → (3,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section moved (4,0) → (3,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: British Infantry Section at (1,2) −3 from M8 Greyhound, Riflemen, HE rolled 0; British Infantry Section at (11,6) −1 from Riflemen; US Riflemen at (1,2) −3 from Universal Carrier, Infantry Section, DESTROYED; US Riflemen at (5,5) −1 from Infantry Section; British Universal Carrier at (7,5) −2 from M10 Wolverine, Major, Riflemen (incl. HE Splash), HE rolled 1, 2 of 3 defense blocked, DESTROYED. Neutralized (7,5). XP British +4, US +5. VP British +1, US +1. Defenses destroyed at (1,2), (7,5), (10,8).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 2,
+            "hex": "10,8"
+          },
+          {
+            "attacker": 14,
+            "only": "ArmorPiercing",
+            "hex": "7,5"
+          },
+          {
+            "attacker": 11,
+            "target": 4
+          },
+          {
+            "attacker": 1,
+            "target": 4
+          },
+          {
+            "attacker": 3,
+            "target": 6
+          },
+          {
+            "attacker": 7,
+            "target": 1
+          },
+          {
+            "attacker": 5,
+            "target": 2
+          },
+          {
+            "attacker": 4,
+            "target": 1
+          },
+          {
+            "attacker": 12,
+            "target": 8
+          },
+          {
+            "attacker": 9,
+            "target": 8
+          },
+          {
+            "attacker": 6,
+            "target": 8
+          }
+        ],
+        "dice": "SISFHI"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British Infantry Section (U10) captures (7,2).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: US Riflemen (U6) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: US collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 7). Stockpile 4 Manpower, 3 Fuel, 10 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 5). Stockpile 5 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP British 5 – US 7; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "British unlocked Elite Vehicle Doctrine tier 1 (Speed for Defense) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "US placed a free Riflemen at (5,10) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 3,
+        "unit": "Riflemen",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US bought M10 Wolverine at (4,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M10 Wolverine",
+        "hex": "4,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 11
+      }
+    },
+    {
+      "round": 3,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Churchill became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 14
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British bought Churchill at (7,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Churchill",
+        "hex": "7,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Churchill became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 17
+      }
+    },
+    {
+      "round": 3,
+      "text": "British bought Bofors Emplacement at (4,3) for 3 Manpower, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Bofors Emplacement",
+        "hex": "4,3",
+        "builder": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 2,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 4,
+      "text": "British picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (11,6) → (10,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section built barbed wire at (1,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Major moved (5,7) → (7,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine moved (4,10) → (5,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "5,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine moved (8,7) → (7,8), facing East (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "7,8",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section built a tank trap at (1,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (7,2) → (6,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "6,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Major moved (7,5) → (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen assaults (10,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (6,4) → (7,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Churchill moved (7,0) → (6,2), facing SouthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "6,2",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine moved (7,8) → (10,7), facing NorthWest (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "10,7",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M8 Greyhound moved (2,4) → (1,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "1,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier moved (3,1) → (2,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "2,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (1,2) → (1,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M8 Greyhound moved (1,4) → (0,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "0,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section retreats (1,1) → (4,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 1,
+        "to": "4,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section retreats (3,2) → (5,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "5,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: British Infantry Section at (10,8) −3 from Major, Riflemen (incl. HE Splash), HE rolled 2, DESTROYED; US Riflemen at (10,8) −2 from Major (incl. HE Splash), HE rolled 2; US Riflemen at (5,5) −0 from Infantry Section, Churchill, 4 of 6 defense blocked; US Major at (8,5) −0 from Churchill, Churchill, 3 of 6 defense blocked; British Infantry Section at (7,5) −1 from Riflemen; US M10 Wolverine at (10,7) −1 from Infantry Section, Major (incl. HE Splash), HE rolled 2, 2 of 2 defense blocked. XP British +5, US +3. VP US +1. Defenses destroyed at (1,2), (0,4), (5,5), (11,6). US Riflemen took (10,8).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 11,
+            "hex": "0,4"
+          },
+          {
+            "attacker": 2,
+            "target": 12
+          },
+          {
+            "attacker": 10,
+            "target": 6
+          },
+          {
+            "attacker": 17,
+            "target": 6,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 14,
+            "target": 9,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 17,
+            "target": 9,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 7,
+            "hex": "1,2"
+          },
+          {
+            "attacker": 12,
+            "hex": "11,6"
+          },
+          {
+            "attacker": 9,
+            "hex": "10,7"
+          },
+          {
+            "attacker": 5,
+            "target": 2
+          },
+          {
+            "attacker": 6,
+            "target": 10
+          }
+        ],
+        "dice": "IAPHHIIIHHHFHFPI"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: British Infantry Section (U10) captures (7,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 8). Stockpile 4 Manpower, 4 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: US collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 11). Stockpile 6 Manpower, 3 Fuel, 13 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP British 8 – US 11; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Churchill: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Churchill: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US placed a free Riflemen with +1 AP, +1 AP at (0,10) (commander tier 4).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 4,
+        "unit": "Riflemen",
+        "hex": "0,10",
+        "options": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen healed +1 for 2 Munitions (now 2/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Churchill: +1 fixed AI for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen healed +1 for 2 Munitions (now 3/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "British bought Mortar Emplacement at (6,6) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Mortar Emplacement",
+        "hex": "6,6",
+        "builder": 10
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 6
+      }
+    },
+    {
+      "round": 4,
+      "text": "British bought Universal Carrier at (10,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Universal Carrier",
+        "hex": "10,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US bought M8 Greyhound at (3,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M8 Greyhound",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 21
+      }
+    },
+    {
+      "round": 4,
+      "text": "US bought Riflemen at (1,10) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Riflemen",
+        "hex": "1,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: British Infantry Section +1, US M10 Wolverine +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5: US draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 3,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 5,
+      "text": "US picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen moved (10,8) → (11,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M8 Greyhound moved (0,1) → (1,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (5,9) → (5,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "5,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (10,7) → (9,6), facing NorthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "9,6",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M8 Greyhound moved (3,10) → (3,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section moved (7,5) → (8,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Major moved (8,5) → (7,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen moved (5,10) → (7,9) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "7,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Churchill moved (6,2) → (7,4), facing SouthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "7,4",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier assaults (1,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen moved (5,5) → (6,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M8 Greyhound moved (1,2) → (2,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "2,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Churchill moved (8,2) → (8,4), facing SouthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "8,4",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Mortar Emplacement set up facing West.",
+      "action": {
+        "type": "setUp",
+        "unit": 20,
+        "facing": "West"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (9,6) → (9,7), facing East (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "9,7",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M8 Greyhound moved (3,9) → (4,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "4,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section moved (5,0) → (7,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: US Riflemen at (6,7) −7 from Churchill, Major (incl. HE Splash), HE rolled 4, 1 of 2 defense blocked, DESTROYED; US M8 Greyhound at (2,2) −1 from Universal Carrier, 1 of 2 defense blocked; US Major at (7,5) −3 from Infantry Section, Churchill, 1 of 2 defense blocked, DESTROYED; British Infantry Section at (8,7) −6 from Major, Riflemen, Riflemen (incl. HE Splash), HE rolled 4, DESTROYED; US M10 Wolverine at (9,7) −1 from Infantry Section; British Bofors Emplacement at (4,3) −2 from M8 Greyhound, HE rolled 2, 2 of 2 defense blocked; British Mortar Emplacement at (6,6) −5 from Major, M10 Wolverine, M10 Wolverine, M8 Greyhound (incl. HE Splash), HE rolled 4, 5 of 6 defense blocked, DESTROYED. Neutralized (7,5), (11,6), (8,7). XP British +7, US +6. VP British +2, US +2. British Universal Carrier took (1,2).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 11,
+            "target": 7
+          },
+          {
+            "attacker": 10,
+            "target": 12
+          },
+          {
+            "attacker": 17,
+            "target": 6,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 17,
+            "target": 6,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 3,
+            "target": 9
+          },
+          {
+            "attacker": 14,
+            "target": 9,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 14,
+            "target": 9,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 9,
+            "hex": "7,7"
+          },
+          {
+            "attacker": 12,
+            "target": 20
+          },
+          {
+            "attacker": 16,
+            "target": 20
+          },
+          {
+            "attacker": 6,
+            "target": 10
+          },
+          {
+            "attacker": 15,
+            "target": 10
+          },
+          {
+            "attacker": 7,
+            "target": 18
+          },
+          {
+            "attacker": 22,
+            "target": 20
+          }
+        ],
+        "dice": "HHASIISHHPIAPASAP"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: US Riflemen (U5) captures (11,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: US collects 3 Manpower, 3 Fuel and 3 Munitions and scores 4 VP (now 17). Stockpile 3 Manpower, 3 Fuel, 8 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: British collects 4 Manpower, 3 Fuel and 3 Munitions and scores 1 VP (now 11). Stockpile 4 Manpower, 3 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP British 11 – US 17; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British unlocked Elite Vehicle Doctrine tier 2 (Paid Repair) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen: +1 AP for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British placed a free Universal Carrier at (7,0) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 2,
+        "unit": "Universal Carrier",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 24,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US traded 2 XP for 1 Manpower.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 2,
+        "resource": "Manpower"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US traded 2 XP for 1 Fuel.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 2,
+        "resource": "Fuel"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M8 Greyhound: +1 HE for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Churchill: +1 fixed AI for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US bought Major at (5,10) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Major",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Infantry Section at (7,0) in the Universal Carrier for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 26,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: British Infantry Section +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 6,
+      "text": "British picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Churchill moved (8,4) → (9,6), facing SouthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "9,6",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Bofors Emplacement set up facing West.",
+      "action": {
+        "type": "setUp",
+        "unit": 18,
+        "facing": "West"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier moved (7,0) → (7,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "7,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine moved (9,7) → (12,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "12,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (2,2) → (3,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine moved (5,8) → (5,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (4,8) → (3,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "3,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section moved (7,2) → (7,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Major moved (5,10) → (4,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier moved (1,2) → (0,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section built sandbags facing West at (4,0).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Riflemen built barbed wire at (11,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Riflemen built a tank trap at (11,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (3,2) → (2,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "2,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier moved (7,1) → (6,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine moved (5,7) → (5,5), facing East (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "5,5",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (2,2) → (3,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier moved (6,3) → (7,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "7,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Churchill moved (7,4) → (6,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (3,3) → (2,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "2,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Riflemen moved (7,9) → (6,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: British Infantry Section at (7,5) −2 from Riflemen, 1 of 2 defense blocked; US Riflemen at (11,6) −2 from Churchill, 0 of 2 defense blocked; US M8 Greyhound at (2,2) −0 from Bofors Emplacement, 2 of 3 defense blocked; US Riflemen at (6,7) −1 from Infantry Section; US M10 Wolverine at (5,5) −2 from Churchill; British Bofors Emplacement at (4,3) −3 from Major, M8 Greyhound, M10 Wolverine (incl. HE Splash), HE rolled 2, 3 of 4 defense blocked, DESTROYED. Neutralized (0,4). XP British +6, US +3. VP US +1. Defenses destroyed at (11,6).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 14,
+            "target": 5,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 18,
+            "target": 7
+          },
+          {
+            "attacker": 17,
+            "target": 16,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 3,
+            "target": 15
+          },
+          {
+            "attacker": 25,
+            "hex": "3,4"
+          },
+          {
+            "attacker": 7,
+            "target": 18
+          },
+          {
+            "attacker": 16,
+            "target": 18
+          },
+          {
+            "attacker": 15,
+            "target": 3
+          }
+        ],
+        "dice": "ISAFSFAAIPSIPH"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: British Infantry Section (U3) captures (7,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: US Major (U25) captures (4,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: British collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 13). Stockpile 4 Manpower, 6 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: US collects 3 Manpower, 3 Fuel and 4 Munitions and scores 3 VP (now 21). Stockpile 4 Manpower, 7 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP British 13 – US 24 (+3 VP to US for the most Victory flags). GAME OVER: US wins.",
+      "action": {
+        "type": "checkVictory"
+      }
+    }
+  ]
+}

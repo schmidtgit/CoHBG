@@ -131,7 +131,8 @@ public sealed partial class BoardSession
 
     public void Click(HexCoord hex)
     {
-        Message = null;
+        if (!BlockedHexes().Contains(hex))
+            Message = null; // a tap on a hex the aimed gun can't shoot at does nothing: its prompt stays
         Inspected = hex;
         if (Unloading is { } pending)
         {
@@ -414,10 +415,67 @@ public sealed partial class BoardSession
     {
         if (Selected is { } unit && Range is not null && Range.CanReach(hex) && Range.CostTo(hex) > 0)
         {
+            // A heavy vehicle that can end facing more than one way there picks its facing first (arrows on the hex:
+            // straight on or one tick either side, as MOV-5 lets each step turn once, before or after it moves, for
+            // the same CP; further turns are rotations of their own). Tapping the hex again takes the cheapest.
+            if (unit.Type.HasPermanentFacing() && FacingChoice?.Hex != hex && Range.FacingsAt(hex) is { Count: > 1 } facings)
+            {
+                _facingChoice = (unit.Id, History.Version, hex, facings);
+                Message = $"Tap an arrow for the way the {unit.Profile.Name} should face at {HexText(hex)}, or the hex again to face {Range.FacingAt(hex)} ({CostOf(unit, Range.CostTo(hex)).Label} CP).";
+                return;
+            }
+            _facingChoice = null;
             Do(new MoveUnit(unit.Id, hex));
             return;
         }
+        _facingChoice = null;
         SelectNext(hex);
+    }
+
+    private (UnitId Unit, int Version, HexCoord Hex, IReadOnlyDictionary<HexDirection, int> Facings)? _facingChoice;
+
+    /// <summary>
+    /// A heavy vehicle's move waiting for the facing it ends with: the hex, and each facing it can end with there and the
+    /// moves that costs. Null when there is none (any action, or another unit selected, drops it).
+    /// </summary>
+    public (HexCoord Hex, IReadOnlyDictionary<HexDirection, int> Facings)? FacingChoice =>
+        _facingChoice is { } c && c.Version == History.Version && Selected?.Id == c.Unit ? (c.Hex, c.Facings) : null;
+
+    /// <summary>Moves the selected heavy vehicle to the hex of <see cref="FacingChoice"/>, ending facing <paramref name="facing"/>.</summary>
+    private (UnitId Unit, int Version, HexCoord Hex, HexDirection Facing)? _arcPreview;
+
+    /// <summary>Shows the selected heavy vehicle's fixed-gun arc as it would be at <paramref name="hex"/> facing <paramref name="facing"/> (null: as it is).</summary>
+    public void PreviewArc(HexCoord? hex, HexDirection? facing) =>
+        _arcPreview = Selected is { } unit && hex is { } at && facing is { } towards ? (unit.Id, History.Version, at, towards) : null;
+
+    /// <summary>
+    /// The selected heavy vehicle's fixed guns' arc within range (they fire only into it; its turret fires all round):
+    /// as previewed (an arrow or turn button under the pointer), else at the destination being picked, facing the way
+    /// tapping it again would leave it, else where it stands. Empty for other units.
+    /// </summary>
+    public IReadOnlySet<HexCoord> FixedArc
+    {
+        get
+        {
+            if (Selected is not { } unit || unit.Type != UnitType.HeavyVehicle || !unit.Stats.Attacks.Any(a => a.Fixed)
+                || unit.Facing is not { } facing || unit.Hex is null)
+            {
+                return new HashSet<HexCoord>();
+            }
+            var (from, towards) = _arcPreview is { } p && p.Unit == unit.Id && p.Version == History.Version ? (p.Hex, p.Facing)
+                : FacingChoice is { } choice && Range is { } range ? (choice.Hex, range.FacingAt(choice.Hex))
+                : (unit.Hex.Value, facing);
+            return ArcHexes(unit, from, towards);
+        }
+    }
+
+    public void MoveFacing(HexDirection facing)
+    {
+        if (FacingChoice is not { } choice || Selected is not { } unit)
+            return;
+        _facingChoice = null;
+        Message = null;
+        Do(new MoveUnit(unit.Id, choice.Hex, facing));
     }
 
     /// <summary>Tapping the same hex again cycles through the units there, including a passenger.</summary>
@@ -553,11 +611,12 @@ public sealed partial class BoardSession
         Threat = Range is not null ? Attacks.ThreatRange(State, Range) : new HashSet<HexCoord>();
         SeenByTeam1 = Visibility.SeenByTeam(State, Team1);
         SeenByTeam2 = Visibility.SeenByTeam(State, Team2);
+        RefreshTrails();
         // A free commander unit waits to be placed only while its tier still has one (not after an undo, say).
         if (PlacingFree is { } placing && (!History.AtEnd || CommanderOf(placing.Team) is not { } c || !c.FreeUnits.Contains(placing.Tier)))
             PlacingFree = null;
         SpawnTargets = PlacingFree is { } free ? Purchasing.SpawnHexes(Game, free.Team, free.Profile)
-            : Tool == Tool.Add && BuyMode ? Purchasing.SpawnHexes(Game, AddTeam, PlaceProfile)
+            : Tool == Tool.Add && BuyMode && Purchasing.WithinLimits(Game, AddTeam, PlaceProfile) ? Purchasing.SpawnHexes(Game, AddTeam, PlaceProfile)
             : new HashSet<HexCoord>();
         if (Flow is not null)
         {
@@ -566,6 +625,7 @@ public sealed partial class BoardSession
                 Aiming = null;
                 AimTargets = new HashSet<HexCoord>();
             }
+            SkipDamageWithNothingToShoot(); // last: it fires, which refreshes again
         }
     }
 }

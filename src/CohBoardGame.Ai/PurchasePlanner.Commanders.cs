@@ -74,7 +74,7 @@ public sealed partial class PurchasePlanner
             if (economy.Stockpile.Munitions >= CommanderRules.HealCost && CommanderRules.WhyCannotHeal(game.State, unit) is null
                 && !HealsAnyway(game.State, unit))
             {
-                yield return (w.UpgradePerCost * w.HealValue * HealGain(board, unit) / (CommanderRules.HealCost * UnitValues.MunitionsWorth),
+                yield return (w.UpgradePerCost * w.HealValue * HealGain(board, unit) / (CommanderRules.HealCost * UnitValues.MunitionsWorth * board.Prices.Munitions),
                     new CommanderHeal(unit.Id));
             }
         }

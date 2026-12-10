@@ -101,7 +101,8 @@ internal static class HumanPlay
             Commands: place NAME C,R [DIR] | buy NAME C,R [DIR] | move ID C,R | setup ID DIR | pack ID | rotate ID +1/-1 |
             wire ID | trap ID | sandbags ID DIR | toggle ID | retreat ID C,R | upgrade ID SLOT [OPTION] | tier | end |
             mg A>T ... | fire A>T ... (T: a unit id, or @C,R for a hex; A:AP to fire one damage type) | resolve C,R |
-            suggest | range ID | targets ID | op top|bottom (pick the Operation when you go first).
+            suggest | range ID | targets ID | op top|bottom (pick the Operation when you go first) |
+            repair M>T ... (each Wrench of mechanic M on target T, ends the round; end: each on the most damaged).
             Directions: E NE NW W SW SE. Hexes are printed board positions "column,row".
             """);
         return 1;
@@ -122,7 +123,7 @@ internal static class HumanPlay
             History = history;
             _aiTeams = aiTeams;
             _me = history.Setup.Teams.First(t => !aiTeams.Contains(t.Team)).Team;
-            var ais = aiTeams.ToDictionary(t => t, t => (IGameAi)new HeuristicAi(Weights(weightsDir, history.Setup[t].Faction), Random.Shared.Next()));
+            var ais = aiTeams.ToDictionary(t => t, t => (IGameAi)new HeuristicAi(Weights(weightsDir, history.Setup[t].Faction), Random.Shared.Next(), search: SearchLimits.Deep));
             _flow = new MatchFlow(history, ais);
             _shown = shown;
         }
@@ -219,10 +220,20 @@ internal static class HumanPlay
                             case MatchStep.Purchases:
                                 _flow.ClosePurchases(_me);
                                 break;
+                            case MatchStep.Repairs:
+                                _flow.CloseRepairs(Supply.AutoRepairs(Game.State, _me));
+                                break;
                             default:
                                 return $"Nothing to end in {p.Step}.";
                         }
                         return null;
+                    case "repair":
+                    {
+                        if (p.Step != MatchStep.Repairs)
+                            return $"Repairs are chosen at the end of the Supply Phase (now: {p.Step}).";
+                        _flow.CloseRepairs(words[1..].Select(word => word.Split('>')).Select(m => new RepairOrder(Id(m[0]), Id(m[1]))).ToList());
+                        return null;
+                    }
                     case "mg":
                     {
                         var mine = Assignments(words[1..]);

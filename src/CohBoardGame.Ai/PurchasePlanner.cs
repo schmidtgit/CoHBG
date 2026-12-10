@@ -165,7 +165,7 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
                     if (Purchasing.PassengerDisplacedBy(game, unit.Id, slot, option) is not null || CostsTheDiscountSeat(game, unit, upgrade.Options[option]))
                         continue;
                     var gain = UpgradeGain(board, unit, upgrade.Options[option]);
-                    var cost = upgrade.Cost * (xp ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth);
+                    var cost = upgrade.Cost * (xp ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth * board.Prices.Munitions);
                     yield return (w.UpgradePerCost * gain / Math.Max(0.5, cost), new BuyUpgrade(unit.Id, slot, option));
                 }
             }
@@ -175,8 +175,22 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
             yield return option;
     }
 
-    private static bool Affordable(ResourceAmounts stock, ResourceAmounts cost) =>
+    internal static bool Affordable(ResourceAmounts stock, ResourceAmounts cost) =>
         stock.Manpower >= cost.Manpower && stock.Fuel >= cost.Fuel && stock.Munitions >= cost.Munitions;
+
+    /// <summary>
+    /// Whether a team at <paramref name="tier"/> could field <paramref name="unit"/> with <paramref name="budget"/>: it is
+    /// unlocked, or one tier up with the resources for both the next Tier Building and the unit (and, for a building made
+    /// by converting a truck, OKW's, with a truck: <paramref name="hasTruck"/>).
+    /// </summary>
+    public static bool WithinReach(Faction faction, int tier, ResourceAmounts budget, UnitProfile unit, bool hasTruck) =>
+        unit.Tier <= tier
+        || (unit.Tier == tier + 1 && faction.Buildings.FirstOrDefault(b => b.Tier == tier + 1) is { } next
+            && (next.Emplacement is null || hasTruck) && Affordable(budget, next.Cost + unit.Cost));
+
+    /// <summary>Whether the team has a unit that converts into a Tier Building (OKW's SWS Supply Truck).</summary>
+    internal static bool HasTruck(GameState state, TeamId team) =>
+        state.Units.Any(u => u.Team == team && u.Stats.Has(UnitTraits.ConvertsIntoTierBuilding));
 
     /// <summary>
     /// An upgrade that would end a transport's Transport in the round it spawned with a passenger discount (the SdKfz 250
@@ -289,6 +303,12 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
         var lifetime = Math.Clamp(stats.MaxHealth * (1 + 0.4 * stats.DefenseDice) * (1.4 - incoming) / 4, 0.3, 2);
         if (stats.Has(UnitTraits.Camouflage))
             lifetime *= 1 + w.CamouflageLife * (1 - board.EnemySpotterShare);
+        // Out of reach of much of what the enemy shoots with (a sniper, a mortar): it fires and is rarely fired back at.
+        if (stats.Range > 2)
+            lifetime *= 1 + w.Standoff * board.OutrangedShare(stats.Range, w.OutrangedUnknown);
+        // Hard for the enemy to hurt, even with what it can buy by next round (a tank before it has anti-tank weapons).
+        if (w.Unanswered != 0)
+            lifetime *= 1 + w.Unanswered * board.Unanswered(profile.Type);
         var rider = profile.Type == UnitType.Infantry && !profile.IsWeaponTeam;
         if (rider && board.HasEmptyTransportInSpawn)
             lifetime *= 1 + w.PassengerLife;
@@ -300,7 +320,10 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
             : 0;
         lifetime *= 1 - Math.Min(1, w.EmplacementFragility) * risk;
 
-        var cost = free ? 1.5 : price is { } paid ? Math.Max(1.5, UnitValues.Of(paid)) : UnitValues.Of(profile);
+        // Paid in resources we have piled up, it costs less (ResourcePrices).
+        var cost = free ? 1.5
+            : price is { } paid ? Math.Max(1.5, UnitValues.Of(paid) * board.Prices.Share(paid))
+            : UnitValues.Of(profile) * board.Prices.Share(profile.Cost);
         var score = w.PowerPerCost * gain * lifetime / cost + 0.15 * stats.SpeedDice;
         // Flag takers when we need them; fast ones (Kubelwagen, Jeep) get to the flags sooner.
         var capturer = IsCapturer(profile);
@@ -334,6 +357,10 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
         if (stats.Has(UnitTraits.ConvertsIntoTierBuilding) && !_scoringTier && w.TierTruck > 0)
             score += w.TierTruck * TruckForTier(board, profile);
 
+        // A spotter (more sight than most) lets our long-range guns (mortars, a Major) fire at what they cannot see.
+        if (stats.Sight > UnitStats.DefaultSight)
+            score += w.SpotterValue * Math.Min(w.SpotterSight, stats.Sight - UnitStats.DefaultSight) * board.BlindFire;
+
         // Machine guns deny ground to enemy Infantry (Overwatch, pins): worth more the more Infantry the enemy has.
         if (stats.Has(UnitTraits.MachineGun))
             score += w.MachineGunValue * board.EnemyInfantryShare * Math.Pow(0.5, board.Own.Count(u => u.Stats.Has(UnitTraits.MachineGun)));
@@ -343,7 +370,7 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
         {
             if (board.Game.State.Map[site].ControlPoint is { } flag && board.Game.State.FlagAt(site) != board.Team)
                 score += w.EmplacementOnFlag * Evaluator.IncomeValue(flag.Income, w) / 3;
-            score -= w.EmplacementRisk * risk * (UnitValues.Of(profile) + w.VictoryPoint * w.KillBonus) / UnitValues.Of(profile);
+            score -= w.EmplacementRisk * risk * (UnitValues.Of(profile) + w.VictoryPoint) / UnitValues.Of(profile);
         }
 
         // Starting Infantry: one weapon team is usually right, two rarely.
@@ -635,6 +662,7 @@ internal sealed class BoardRead
         var capturers = Own.Count(u => !u.Profile.IsWeaponTeam && Evaluator.CouldCapture(u, game.Round));
         _needMine = ResourceNeeds.Of(game, team, w);
         _needTheirs = ResourceNeeds.Of(game, game.Other(team), w);
+        Prices = ResourcePrices.Of(game, team, w);
         var notHeld = flags.Count(f => state.FlagAt(f) != team);
         CaptureNeed = Math.Clamp((double)notHeld / (capturers + 1) / 2, 0, 1);
 
@@ -722,6 +750,9 @@ internal sealed class BoardRead
     /// <summary>How much we need each resource (multipliers on its income value).</summary>
     public ResourceNeeds Needs => _needMine;
 
+    /// <summary>What spending each resource costs us now: less for one we have piled up.</summary>
+    public ResourcePrices Prices { get; }
+
     /// <summary>What taking the flag is worth to us: its income at our needs, and for an enemy flag what losing it costs them.</summary>
     public double FlagWorth(HexCoord flag)
     {
@@ -752,6 +783,56 @@ internal sealed class BoardRead
             .Max();
     }
 
+    /// <summary>
+    /// 0..1: the share of the enemy's attack dice on units with less range than <paramref name="range"/>, which cannot
+    /// fire back from where a unit of that range fires (<paramref name="unknown"/> when the enemy has no dice on the board).
+    /// </summary>
+    public double OutrangedShare(int range, double unknown)
+    {
+        var dice = Enemies.Sum(e => e.Stats.Attacks.Length);
+        return dice == 0 ? unknown : Enemies.Where(e => e.Stats.Range < range).Sum(e => e.Stats.Attacks.Length) / (double)dice;
+    }
+
+    /// <summary>
+    /// Our fire that needs a spotter: each unit's dice (against Infantry) times the share of its range beyond its own
+    /// sight. A mortar (range 5, sight 2) brings most of its die; Infantry seeing as far as they shoot bring nothing.
+    /// </summary>
+    public double BlindFire =>
+        Own.Where(u => !u.Has(UnitStatus.Retreating) && u.Stats.Range > u.Stats.Sight)
+            .Sum(u => Capacity(u.Stats.Attacks, UnitType.Infantry) * (u.Stats.Range - u.Stats.Sight) / u.Stats.Range);
+
+    /// <summary>
+    /// 0..1: how much less the enemy can hurt a unit of this type than Infantry: its expected damage against the type
+    /// from the units on the board plus the best unit it could buy by next round (unlocked, or one tier up with the
+    /// resources for both; affordable with its stockpile and income), over the same against Infantry. 1 for a tank while the enemy
+    /// has no anti-tank weapon and cannot afford one; 0 for Infantry, and once the enemy can answer the type.
+    /// </summary>
+    public double Unanswered(UnitType type)
+    {
+        var baseline = EnemyFireAgainst(UnitType.Infantry);
+        return type == UnitType.Infantry || baseline <= 0 ? 0 : Math.Clamp(1 - EnemyFireAgainst(type) / baseline, 0, 1);
+    }
+
+    private readonly Dictionary<UnitType, double> _enemyFire = [];
+
+    private double EnemyFireAgainst(UnitType type)
+    {
+        if (_enemyFire.TryGetValue(type, out var known))
+            return known;
+        double Fire(IEnumerable<AttackDie> dice) => dice.Sum(d => UnitValues.DieAgainst(d.Type, type));
+        var enemy = Game.Other(Team);
+        var economy = Game.EconomyOf(enemy);
+        var budget = economy.Stockpile + Game.Income(enemy);
+        var faction = Game.Setup[enemy].Faction;
+        var answer = faction.Units
+            .Where(p => PurchasePlanner.WithinReach(faction, economy.Tier, budget, p, PurchasePlanner.HasTruck(Game.State, enemy))
+                && Purchasing.WithinLimits(Game, enemy, p) && PurchasePlanner.Affordable(budget, p.Cost))
+            .Select(p => Fire(p.BaseStats.Attacks))
+            .DefaultIfEmpty(0)
+            .Max();
+        return _enemyFire[type] = Enemies.Where(e => !e.Has(UnitStatus.Retreating)).Sum(e => Fire(e.Stats.Attacks)) + answer;
+    }
+
     /// <summary>0..1: how much of the enemy army can spot camouflage (each Spots-Camo unit counts a third).</summary>
     public double EnemySpotterShare => Math.Min(1, Enemies.Count(e => e.Stats.Has(UnitTraits.SpotsCamo)) / 3.0);
 
@@ -774,9 +855,9 @@ internal sealed class BoardRead
         {
             if (game.State.Units.Any(u => u.Team == enemy && u.Type == type))
                 continue; // already on the board, counted for real
-            // Within reach: unlocked, or one tier away with the fuel for the building and the vehicle.
-            var soon = faction.Units.Where(p => p.Type == type
-                && (p.Tier <= economy.Tier || (p.Tier == economy.Tier + 1 && economy.Stockpile.Fuel >= p.Cost.Fuel + 2))).ToList();
+            // Within reach: unlocked, or one tier away with the resources for the building and the vehicle.
+            var truck = PurchasePlanner.HasTruck(game.State, enemy);
+            var soon = faction.Units.Where(p => p.Type == type && PurchasePlanner.WithinReach(faction, economy.Tier, economy.Stockpile, p, truck)).ToList();
             if (soon.Count == 0)
                 continue;
             var typical = soon.MinBy(p => p.Tier)!;

@@ -207,14 +207,18 @@ public static class Movement
     /// moving. Speed Dice are spent first, then CP; heavy vehicles crush barbed wire and sandbags on every hex
     /// they enter (on an assaulted hex only once the Assault resolves).
     /// </summary>
-    public static Unit Move(GameState state, MovementRange range, HexCoord to)
+    /// <param name="facing">
+    /// For a heavy vehicle moving to a destination hex: the facing it ends with (MOV-5 lets it turn before or after the
+    /// step), by its cheapest way to that pose. Null: the facing of its cheapest way to the hex.
+    /// </param>
+    public static Unit Move(GameState state, MovementRange range, HexCoord to, HexDirection? facing = null)
     {
         var unit = state[range.Unit.Id];
-        var cost = range.CostTo(to);
+        var cost = facing is { } end ? range.CostTo(to, end) : range.CostTo(to);
         if (cost == 0)
             return unit;
 
-        var path = range.PathTo(to);
+        var path = facing is { } ending ? range.PathTo(to, ending) : range.PathTo(to);
         var assault = range.Assaults.ContainsKey(to) && !range.Destinations.ContainsKey(to);
         var entered = assault ? path.Take(path.Count - 1) : path;
         foreach (var hex in entered)
@@ -224,7 +228,7 @@ public static class Movement
         {
             Hex = to,
             CarriedBy = null,
-            Facing = unit.Type.HasPermanentFacing() ? range.FacingAt(to) : unit.Facing,
+            Facing = unit.Type.HasPermanentFacing() ? facing ?? range.FacingAt(to) : unit.Facing,
         };
         if (range.TransportAt(to) is { } transport && !range.Destinations.ContainsKey(to))
             moved = moved with { Hex = null, CarriedBy = transport };
@@ -306,6 +310,32 @@ public sealed class MovementRange
         : Embarks.TryGetValue(hex, out c) ? c
         : throw new ArgumentException($"{Unit.Id} cannot reach {hex}.", nameof(hex));
 
+    /// <summary>
+    /// The facings a heavy vehicle can end with on the destination <paramref name="hex"/> for the cheapest cost there:
+    /// each step turns at most one tick, before or after it moves (MOV-5), so these are its way of travel and a tick
+    /// either side, never any direction. Turning further is a rotation in place, an action of its own. Empty for a hex
+    /// it cannot end on.
+    /// </summary>
+    public IReadOnlyDictionary<HexDirection, int> FacingsAt(HexCoord hex)
+    {
+        if (!_destinations.ContainsKey(hex))
+            return new Dictionary<HexDirection, int>();
+        var cheapest = Destinations[hex];
+        return _cost.Where(kv => kv.Key.Hex == hex && kv.Value == cheapest).ToDictionary(kv => kv.Key.Facing, kv => kv.Value);
+    }
+
+    /// <summary>The cost to end on the destination <paramref name="hex"/> facing <paramref name="facing"/>, one of <see cref="FacingsAt"/>.</summary>
+    public int CostTo(HexCoord hex, HexDirection facing) =>
+        FacingsAt(hex).TryGetValue(facing, out var c) ? c
+        : throw new ArgumentException($"{Unit.Id} cannot end its move on {hex} facing {facing}.", nameof(hex));
+
+    /// <summary>The hexes entered, in order, on the cheapest way to end on <paramref name="hex"/> facing <paramref name="facing"/>.</summary>
+    public IReadOnlyList<HexCoord> PathTo(HexCoord hex, HexDirection facing)
+    {
+        CostTo(hex, facing);
+        return Path([], new Pose(hex, facing));
+    }
+
     /// <summary>The hexes entered, in order, on the cheapest way to <paramref name="hex"/> (empty for its own hex).</summary>
     public IReadOnlyList<HexCoord> PathTo(HexCoord hex)
     {
@@ -324,14 +354,19 @@ public sealed class MovementRange
         {
             throw new ArgumentException($"{Unit.Id} cannot reach {hex}.", nameof(hex));
         }
+        return Path(path, end);
+    }
 
+    /// <summary>The hexes entered on the way to <paramref name="end"/>, after <paramref name="tail"/> (which is in reverse order).</summary>
+    private List<HexCoord> Path(List<HexCoord> tail, Pose end)
+    {
         for (var pose = end; _parent.TryGetValue(pose, out var previous); pose = previous)
         {
             if (previous.Hex != pose.Hex)
-                path.Add(pose.Hex);
+                tail.Add(pose.Hex);
         }
-        path.Reverse();
-        return path;
+        tail.Reverse();
+        return tail;
     }
 
     /// <summary>The facing the unit ends with at <paramref name="hex"/> on its cheapest path.</summary>

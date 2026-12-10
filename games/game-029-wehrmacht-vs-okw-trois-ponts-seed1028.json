@@ -1,0 +1,2974 @@
+{
+  "format": "coh-board-game-log",
+  "version": 1,
+  "map": "trois-ponts",
+  "team1": "Wehrmacht",
+  "team2": "OKW",
+  "actions": [
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: Wehrmacht goes first in round 1.",
+      "action": {
+        "type": "startMatch",
+        "firstTeam": 1,
+        "victoryPoints": 21,
+        "operationsDeck": true
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Sturmpioneers at (3,10) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sturmpioneers",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Volksgrenadiers at (6,10) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Volksgrenadiers",
+        "hex": "6,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Sturmpioneers at (10,10) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sturmpioneers",
+        "hex": "10,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (9,0) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Grenadiers",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (5,0) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Grenadiers",
+        "hex": "5,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (8,0) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Grenadiers",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (5,0) → (4,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Sturmpioneers moved (3,10) → (1,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (9,0) → (12,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Sturmpioneers moved (10,10) → (9,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (8,0) → (8,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Volksgrenadiers moved (6,10) → (5,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Damage phase: no attacks. XP Wehrmacht +1, OKW +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [],
+        "dice": ""
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht Grenadiers (U4) captures (12,1).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht Grenadiers (U5) captures (4,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht Grenadiers (U6) captures (8,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: OKW Volksgrenadiers (U2) captures (5,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: OKW Sturmpioneers (U3) captures (9,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: OKW Sturmpioneers (U1) captures (1,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht collects 3 Manpower, 2 Fuel and 3 Munitions and scores 1 VP (now 1). Stockpile 9 Manpower, 6 Fuel, 7 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: OKW collects 3 Manpower, 2 Fuel and 3 Munitions and scores 1 VP (now 1). Stockpile 9 Manpower, 6 Fuel, 7 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: VP Wehrmacht 1 – OKW 1; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht built the Panzergrenadier Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW bought SWS Supply Truck at (12,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "12,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW built the OKW Battlegroup (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 2,
+        "truck": 7
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht bought SdKfz 222 at (1,0) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SdKfz 222",
+        "hex": "1,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Volksgrenadiers: +1 AI for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 2,
+        "option": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht SdKfz 222: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW bought SWS Supply Truck at (10,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "10,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht bought Panzer Grenadiers at (0,0) for 5 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer Grenadiers",
+        "hex": "0,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW bought SWS Supply Truck at (3,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Round 1 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2: OKW draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 4,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW picks the short Operation (2–4 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Top"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW SWS Supply Truck moved (10,10) → (12,6) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW SWS Supply Truck moved (3,10) → (3,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (12,1) → (11,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222 moved (1,0) → (2,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "2,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, OKW turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Sturmpioneers moved (9,7) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Sturmpioneers built a tank trap at (1,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (4,3) → (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Panzer Grenadiers moved (0,0) → (1,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Volksgrenadiers got into the SWS Supply Truck at (3,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "3,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (8,3) → (10,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Sturmpioneers built barbed wire at (1,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Sturmpioneers moved (1,9) → (1,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "1,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Sturmpioneers built barbed wire at (8,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Panzer Grenadiers moved (1,1) → (1,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "1,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers built barbed wire at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: OKW SWS Supply Truck at (12,6) −2 from Grenadiers, HE rolled 1, 0 of 2 defense blocked, DESTROYED. XP Wehrmacht +2, OKW +2. VP Wehrmacht +1. Defenses destroyed at (5,5), (8,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 5,
+            "hex": "5,5"
+          },
+          {
+            "attacker": 4,
+            "target": 10
+          },
+          {
+            "attacker": 3,
+            "hex": "8,5"
+          }
+        ],
+        "dice": "IFS"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht Grenadiers (U6) captures (10,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht Grenadiers (U5) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: OKW Sturmpioneers (U3) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: OKW collects 3 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 3). Stockpile 5 Manpower, 3 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 4). Stockpile 5 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP Wehrmacht 4 – OKW 3; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW built the Schwerer Panzer HQ (Tier 3) for 1 Manpower, 3 Fuel. The Volksgrenadiers got out at (1,10).",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3,
+        "truck": 12,
+        "unloadTo": "1,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht built the Panzer Korps (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW bought Obersoldaten at (10,10) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Obersoldaten",
+        "hex": "10,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222: +1 Defense for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW bought Flak Gun at (9,5) for 4 Munitions, built by the Sturmpioneers.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Flak Gun",
+        "hex": "9,5",
+        "builder": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht bought Mortar Team at (0,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Mortar Team",
+        "hex": "0,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Round 2 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 4,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht picks the short Operation (2–4 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Top"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (10,4) → (9,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222 moved (2,2) → (2,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Sturmpioneers assaults (9,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Flak Gun set up facing West.",
+      "action": {
+        "type": "setUp",
+        "unit": 15,
+        "facing": "West"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (11,4) → (9,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "9,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, OKW turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Obersoldaten moved (10,10) → (11,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "11,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (5,5) → (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Volksgrenadiers moved (1,10) → (4,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Mortar Team moved (0,0) → (0,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "0,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Mortar Team set up facing SouthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 16,
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Schwerer Panzer HQ set up facing NorthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 13,
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Obersoldaten moved (11,7) → (11,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: OKW Sturmpioneers at (9,7) −3 from Grenadiers, Grenadiers, HE rolled 1, DESTROYED; Wehrmacht Grenadiers at (9,6) −4 from Sturmpioneers, Obersoldaten, DESTROYED; Wehrmacht Grenadiers at (8,5) −1 from Flak Gun, 1 of 2 defense blocked; OKW Flak Gun at (9,5) −1 from Grenadiers, HE rolled 1, 1 of 1 defense blocked. Neutralized (8,5). XP Wehrmacht +4, OKW +4. VP Wehrmacht +1, OKW +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 4,
+            "target": 15
+          },
+          {
+            "attacker": 5,
+            "target": 3
+          },
+          {
+            "attacker": 6,
+            "target": 3
+          },
+          {
+            "attacker": 3,
+            "target": 4
+          },
+          {
+            "attacker": 14,
+            "target": 4
+          },
+          {
+            "attacker": 15,
+            "target": 5
+          }
+        ],
+        "dice": "PFAPA"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Wehrmacht Grenadiers (U5) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Wehrmacht Grenadiers (U6) captures (9,7) from OKW.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Wehrmacht collects 5 Manpower, 2 Fuel and 4 Munitions and scores 3 VP (now 8). Stockpile 6 Manpower, 2 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: OKW collects 2 Manpower, 2 Fuel and 2 Munitions and scores 1 VP (now 5). Stockpile 2 Manpower, 2 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP Wehrmacht 8 – OKW 5; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer Grenadiers: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Obersoldaten: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Obersoldaten: +1 AI for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht bought Flakpanzer Ostwind at (3,0) for 3 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Flakpanzer Ostwind",
+        "hex": "3,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW bought SWS Supply Truck at (9,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "9,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht bought Mortar Team at (9,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Mortar Team",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4: OKW draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Obersoldaten assaults (8,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW SWS Supply Truck moved (9,10) → (10,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "10,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers moved (8,5) → (9,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Mortar Team set up facing SouthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 19,
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht SdKfz 222 moved (2,4) → (1,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "1,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (3,0) → (4,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "4,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, OKW turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Volksgrenadiers moved (4,9) → (7,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "7,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer Grenadiers moved (1,3) → (0,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers moved (9,7) → (11,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "11,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW SWS Supply Truck moved (10,9) → (9,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers moved (11,7) → (12,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer Grenadiers built barbed wire at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 11,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: Wehrmacht SdKfz 222 at (1,6) −0 from Sturmpioneers, 1 of 2 defense blocked; OKW Flak Gun at (9,5) −2 from Grenadiers, Mortar Team, HE rolled 1, 0 of 1 defense blocked, DESTROYED. Neutralized (9,7). XP Wehrmacht +2, OKW +3. VP Wehrmacht +1. Defenses destroyed at (0,4). OKW Obersoldaten took (8,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 5,
+            "target": 15
+          },
+          {
+            "attacker": 9,
+            "hex": "0,4"
+          },
+          {
+            "attacker": 19,
+            "target": 15
+          },
+          {
+            "attacker": 1,
+            "target": 9
+          }
+        ],
+        "dice": "AFFAS"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Wehrmacht Panzer Grenadiers (U11) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: OKW Obersoldaten (U14) captures (8,5) from Wehrmacht.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Wehrmacht Grenadiers (U6) captures (12,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: OKW SWS Supply Truck (U18) captures (9,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: OKW collects 3 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 7). Stockpile 3 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 4 Fuel and 3 Munitions and scores 4 VP (now 13). Stockpile 4 Manpower, 4 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP Wehrmacht 13 – OKW 7; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Flakpanzer Ostwind: +2 Sight, spots Camo for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW placed a free Obersoldaten at (2,8) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 3,
+        "unit": "Obersoldaten",
+        "hex": "2,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht bought Panzer IV at (1,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer IV",
+        "hex": "1,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW bought Raketenwerfer at (3,10) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Raketenwerfer",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer IV: +1 fixed AI for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer Grenadiers moved (0,4) → (2,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Obersoldaten moved (8,5) → (5,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Raketenwerfer set up facing NorthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 22,
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW SWS Supply Truck moved (9,7) → (10,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers moved (9,3) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers built barbed wire at (12,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, OKW turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW SWS Supply Truck assaults (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers moved (8,5) → (9,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "9,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (4,1) → (5,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Schwerer Panzer HQ packed up.",
+      "action": {
+        "type": "packUp",
+        "unit": 13
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Schwerer Panzer HQ set up facing NorthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 13,
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Obersoldaten moved (2,8) → (3,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "3,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer IV moved (1,0) → (3,2), facing SouthEast (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "3,2",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Obersoldaten moved (5,5) → (4,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "4,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Obersoldaten moved (3,8) → (2,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht SdKfz 222 moved (1,6) → (6,5) (5 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Volksgrenadiers moved (7,9) → (4,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer Grenadiers retreats (2,7) → (1,1).",
+      "action": {
+        "type": "retreat",
+        "unit": 11,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: Wehrmacht SdKfz 222 at (6,5) −1 from Obersoldaten, 2 of 3 defense blocked; OKW SWS Supply Truck at (8,5) −4 from SdKfz 222, Grenadiers, Mortar Team, HE rolled 1, 0 of 3 defense blocked, DESTROYED; OKW Obersoldaten at (2,6) −1 from Mortar Team, HE rolled 1. XP Wehrmacht +3, OKW +3. VP Wehrmacht +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 9,
+            "target": 18
+          },
+          {
+            "attacker": 5,
+            "target": 18
+          },
+          {
+            "attacker": 19,
+            "target": 18
+          },
+          {
+            "attacker": 16,
+            "target": 20
+          },
+          {
+            "attacker": 14,
+            "target": 9
+          }
+        ],
+        "dice": "FHISIFSSI"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: OKW Obersoldaten (U20) captures (2,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "2,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 4 Fuel and 3 Munitions and scores 4 VP (now 18). Stockpile 6 Manpower, 4 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: OKW collects 4 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 9). Stockpile 4 Manpower, 5 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP Wehrmacht 18 – OKW 9; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Raketenwerfer: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht placed a free Panzer Grenadiers at (6,0) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 3,
+        "unit": "Panzer Grenadiers",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW bought Panther at (10,10) for 3 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Panther",
+        "hex": "10,10",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht bought Panzer IV at (7,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer IV",
+        "hex": "7,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht bought Grenadiers at (4,0) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Grenadiers",
+        "hex": "4,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6: OKW draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 3,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Obersoldaten moved (2,6) → (0,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Obersoldaten moved (4,6) → (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers moved (9,4) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Flakpanzer Ostwind assaults (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht SdKfz 222 moved (6,5) → (7,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "7,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, OKW turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Obersoldaten assaults (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer IV moved (3,2) → (1,3), facing SouthWest (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "1,3",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Sturmpioneers moved (1,8) → (2,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Panther moved (10,10) → (11,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "11,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers moved (8,5) → (8,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer IV moved (7,0) → (8,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "8,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Sturmpioneers moved (2,6) → (1,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "1,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer Grenadiers moved (1,1) → (2,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "2,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer IV moved (8,1) → (8,2), facing SouthWest (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "8,2",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers moved (12,6) → (12,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "12,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: OKW Sturmpioneers at (1,4) −2 from Mortar Team, Panzer IV, HE rolled 2, 2 of 2 defense blocked; Wehrmacht SdKfz 222 at (7,6) −2 from Obersoldaten, 1 of 3 defense blocked, DESTROYED; OKW Obersoldaten at (8,5) −6 from Grenadiers, SdKfz 222, Panzer IV, Mortar Team, HE rolled 2, 2 of 3 defense blocked, DESTROYED; Wehrmacht Mortar Team at (0,2) −2 from Obersoldaten, Sturmpioneers, 1 of 3 defense blocked; OKW Obersoldaten at (0,4) −2 from Panzer Grenadiers, Panzer IV, 3 of 4 defense blocked. Neutralized (0,4). XP Wehrmacht +5, OKW +4. VP Wehrmacht +1, OKW +1. Defenses destroyed at (12,6). Wehrmacht Flakpanzer Ostwind took (5,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 5,
+            "target": 14
+          },
+          {
+            "attacker": 9,
+            "target": 14
+          },
+          {
+            "attacker": 25,
+            "target": 14,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 19,
+            "target": 14
+          },
+          {
+            "attacker": 16,
+            "target": 1
+          },
+          {
+            "attacker": 21,
+            "target": 1,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 11,
+            "target": 20
+          },
+          {
+            "attacker": 21,
+            "target": 20,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 25,
+            "target": 14,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 14,
+            "target": 9
+          },
+          {
+            "attacker": 24,
+            "only": "ArmorPiercing",
+            "hex": "12,6"
+          },
+          {
+            "attacker": 20,
+            "target": 16
+          },
+          {
+            "attacker": 1,
+            "target": 16
+          }
+        ],
+        "dice": "HPIIFFPPSHISFIAAAS"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: OKW Obersoldaten (U20) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: OKW collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 13). Stockpile 5 Manpower, 3 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 22). Stockpile 4 Manpower, 3 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP Wehrmacht 22 – OKW 13. GAME OVER: Wehrmacht wins.",
+      "action": {
+        "type": "checkVictory"
+      }
+    }
+  ]
+}

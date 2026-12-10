@@ -42,7 +42,7 @@ internal static class TierBuildings
         var value = UnitValues.Of(emplacement);
         var danger = board.DangerAt(hex, UnitType.Emplacement) + 0.5 * board.LaterDangerAt(hex, UnitType.Emplacement);
         var risk = Math.Min(1, danger / Math.Max(1, stats.MaxHealth));
-        var score = -w.EmplacementRisk * risk * (value + w.VictoryPoint * w.KillBonus) / value;
+        var score = -w.EmplacementRisk * risk * (value + w.VictoryPoint) / value;
         if (!stats.Attacks.IsEmpty)
         {
             var gain = board.OffenseGain(t => board.ReachFrom(hex, emplacement, t) * BoardRead.Capacity(stats.Attacks, t.Type), includeLikely: true);

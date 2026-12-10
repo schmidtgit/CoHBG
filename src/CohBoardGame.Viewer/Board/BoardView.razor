@@ -14,19 +14,152 @@
 <PageTitle>CoH Board Game · @S.State.Map.Name</PageTitle>
 
 <div class="viewer">
+    @* The header across the top, as in an RTS: team 1 on the left, the round, phase and whose step it is in the middle
+       (with the step's main button), team 2 on the right. *@
+    @{ var hudMatch = S.Flow; var hudAt = hudMatch?.Position; var turn = hudAt is { } hudPosition ? Turn(hudPosition) : null; }
+    <header class="hud @(hudMatch is not null ? "turn-banner" : "") @(turn is { } t ? $"team-{t.Team.Value}" : "") @(turn?.Yours == true ? "yours" : "")">
+        @HudTeam(S.Team1, turn?.Team)
+        <div class="hud-center" title="@(hudMatch is { } m ? StepText(m, m.Position) : null)">
+            <div class="phase-bar">
+                <span class="round-no">Round @S.Game.Round</span>
+                @if (hudAt is { } now)
+                {
+                    @foreach (var (on, label) in PhaseChips(now))
+                    {
+                        <span class="phase @(on ? "on" : "")">@label</span>
+                    }
+                    @if (S.OperationChip() is { } operation)
+                    {
+                        <span class="operation" title="@operation.Title">@operation.Label</span>
+                    }
+                }
+                else
+                {
+                    <span class="phase on">Free board</span>
+                }
+            </div>
+            @if (turn is { } whose)
+            {
+                <div class="whose-row">
+                    <span class="whose"><b>@S.TeamName(whose.Team)</b>@(S.Human == whose.Team ? " (you)" : S.AiTeams.Contains(whose.Team) ? " (computer)" : "") · @whose.What</span>
+                    @if (whose.Cp is { } cp)
+                    {
+                        <span class="cp" title="Command Points left in this turn">
+                            @for (var i = 0; i < ManeuverPlanner.CpPerTurn; i++)
+                            {
+                                <span class="pip @(i < cp ? "full" : "")"></span>
+                            }
+                            <b>@cp</b>&nbsp;of @ManeuverPlanner.CpPerTurn CP left
+                        </span>
+                    }
+                </div>
+            }
+            else if (hudAt?.Step == MatchStep.Repairs)
+            {
+                <div class="whose-row"><span class="whose">Repairs · @(S.AtTable ? "both teams pick" : "pick") where each Wrench repairs 1 health</span></div>
+            }
+            else if (hudAt?.Step == MatchStep.Damage)
+            {
+                <div class="whose-row"><span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first · " : "Step 2: every other unit · ")@(S.TargetsRevealed ? "the computer's targets are in" : S.AtTable ? "both teams assign their damage" : "assign your damage")</span></div>
+            }
+            else if (S.Game.Winner is { } won)
+            {
+                <div class="whose-row"><span class="whose">Game over: <b class="team-text-@won.Value">@S.TeamName(won)</b> wins</span></div>
+            }
+            else if (hudMatch is null)
+            {
+                <div class="whose-row"><span class="whose">@S.State.Map.Name</span></div>
+            }
+            @if (hudAt is { } step)
+            {
+                @if (S.History.AtEnd && (S.Acting is not null && step.Step is MatchStep.Maneuver or MatchStep.FinalRetreats or MatchStep.Purchases
+                                         || S.OperationToPick is not null || DamageStep || S.RepairStep || S.Undoable is not null))
+                {
+                    <div class="buttons">
+                        @if (S.OperationToPick is { } card)
+                        {
+                            var other = S.AtTable ? "The other team" : "The computer";
+                            <button class="primary" title="@other only learns: short, 2–4 turns" @onclick="() => S.PickOperation(OperationSide.Top)">Top: @card.Top turns</button>
+                            <button class="primary" title="@other only learns: long, 3–5 turns" @onclick="() => S.PickOperation(OperationSide.Bottom)">Bottom: @card.Bottom turns</button>
+                        }
+                        @if (DamageStep)
+                        {
+                            <button class="primary" title="@NextDamageTitle" @onclick="S.Fire">Next</button>
+                        }
+                        @if (S.RepairStep)
+                        {
+                            <button class="primary" title="Repair as listed (the computer repairs too) and end the round" @onclick="S.FinishRepairs">Next</button>
+                        }
+                        @if (S.Acting is not null && step.Step == MatchStep.Maneuver && step.Begun)
+                        {
+                            <button class="primary" @onclick="S.EndHumanStep">End turn @step.Turn</button>
+                        }
+                        @if (S.Acting is not null && step.Step == MatchStep.FinalRetreats)
+                        {
+                            <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
+                        }
+                        @if (S.Acting is not null && step.Step == MatchStep.Purchases)
+                        {
+                            <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
+                        }
+                        @if (S.Undoable is { } last)
+                        {
+                            <button class="undo" title="Take back: @last.Text" @onclick="S.Undo">↶ Undo</button>
+                        }
+                    </div>
+                }
+            }
+            @* What the computer is doing, so a long think never looks like a hang. The spinner is a CSS animation: it
+               keeps turning even while the search holds the page, between the once-a-second updates of the time. *@
+            @if (ComputerStatus() is { } ai)
+            {
+                <div class="ai-status @ai.Kind" title="@ai.Title" role="status">
+                    @if (ai.Kind is "thinking" or "playing")
+                    {
+                        <span class="spinner" aria-hidden="true"></span>
+                    }
+                    <span>@ai.Text</span>
+                    @if (ai.Progress is { } progress)
+                    {
+                        <span class="ai-progress" aria-hidden="true"><span style="width: @F(progress * 100)%"></span></span>
+                    }
+                    @if (ai.Kind is "paused" or "stuck")
+                    {
+                        <button @onclick="StepComputer">Next ▶</button>
+                    }
+                </div>
+            }
+        </div>
+        @HudTeam(S.Team2, turn?.Team)
+    </header>
+
     <div class="map-area">
     <div class="board-wrap">
-    <svg class="board @(showImage ? "with-image" : "")" viewBox="0 0 @F(L.Width) @F(L.Height)" style="--zoom: @F(zoom)">
+    <svg class="board @(showImage ? "with-image" : "")" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMin meet" style="--zoom: @F(zoom)">
+        <defs>
+            @foreach (var team in S.Setup.Teams)
+            {
+                <marker id="trail-head-@team.Team.Value" class="trail-head team-@team.Team.Value" viewBox="0 0 12 10" refX="7" refY="5"
+                        markerWidth="3.6" markerHeight="3" orient="auto">
+                    <path d="M 0 0 L 12 5 L 0 10 L 3.5 5 z" />
+                </marker>
+            }
+            <pattern id="fixed-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" />
+            </pattern>
+        </defs>
         @if (showImage && L.Background is { } background)
         {
             <image href="@background" x="0" y="0" width="@F(L.Width)" height="@F(L.Height)" opacity="@F(imageOpacity)" />
         }
 
-        @* Hex base: terrain fill, and the only clickable layer. *@
+        @* Hex base: terrain fill, and the only clickable layer. While a gun is aimed, a hex it can't shoot at shows a
+           "blocked" pointer. *@
+        @{ var blocked = S.BlockedHexes(); }
         @foreach (var tile in S.State.Map.Tiles)
         {
             var hex = tile.Coord;
-            <polygon class="hex @TerrainClass(tile)" points="@L.Polygon(hex)" @onclick="() => S.Click(hex)">
+            <polygon class="hex @TerrainClass(tile) @(blocked.Contains(hex) ? "blocked" : "")" points="@L.Polygon(hex)" @onclick="() => S.Click(hex)">
                 <title>@Describe(tile)</title>
             </polygon>
         }
@@ -53,14 +186,29 @@
                     <polygon class="unload-target" points="@L.Polygon(hex, 4)" />
                 }
             }
+            @* A gun that fires only into an arc (fixed guns, set-up teams): the arc within its range, shaded. *@
+            @foreach (var hex in S.AimArc)
+            {
+                <polygon class="aim-arc" points="@L.Polygon(hex, 2)" />
+            }
             @foreach (var hex in S.AimTargets)
             {
                 <polygon class="aim-target" points="@L.Polygon(hex, 4)" />
             }
-
-            @* Selected unit: attack range, movement range, assaults (not while picking Damage Phase targets) *@
-            @if (S.Range is { } range && !DamageStep)
+            @* HE Splash placed this Damage Phase: the centre and the hexes around it that the blast covers. *@
+            @if (S.History.AtEnd)
             {
+                foreach (var hex in S.SplashAreas())
+                {
+                    <polygon class="splash-area" points="@L.Polygon(hex, 3)" />
+                }
+            }
+
+            @* Selected unit: attack range, movement range, assaults (not while picking Damage Phase targets, or a hex for a pending pick such as a retreat) *@
+            @* Hexes the turn's CP cannot pay for are faded; ⚡ marks moves a free Speed Die pays for. *@
+            @if (S.Range is { } range && !DamageStep && S.Unloading is null)
+            {
+                var mover = range.Unit;
                 foreach (var hex in S.Threat.Where(h => !range.Destinations.ContainsKey(h)))
                 {
                     <polygon class="threat" points="@L.Polygon(hex, 3)" />
@@ -68,21 +216,31 @@
                 foreach (var (hex, cost) in range.Destinations)
                 {
                     var (x, y) = L.Center(hex);
-                    <polygon class="move" points="@L.Polygon(hex, 3)" />
+                    var price = S.CostOf(mover, cost);
+                    <polygon class="move @MoveClass(price, cost)" points="@L.Polygon(hex, 3)" />
                     if (cost > 0)
                     {
-                        <g><text class="cost" x="@F(x)" y="@F(y + L.CornerRadius * 0.62)">@cost</text></g>
+                        <g><text class="cost @MoveClass(price, cost)" x="@F(x)" y="@F(y + L.CornerRadius * 0.62)">@price.Label</text></g>
                     }
                 }
-                foreach (var hex in range.Assaults.Keys)
+                foreach (var (hex, cost) in range.Assaults)
                 {
-                    <polygon class="assault" points="@L.Polygon(hex, 4)" />
+                    <polygon class="assault @MoveClass(S.CostOf(mover, cost), cost)" points="@L.Polygon(hex, 4)" />
                 }
                 foreach (var (hex, cost) in range.Embarks)
                 {
                     var (x, y) = L.Center(hex);
-                    <polygon class="embark" points="@L.Polygon(hex, 4)" />
-                    <g><text class="cost embark-cost" x="@F(x)" y="@F(y + L.CornerRadius * 0.62)">@cost</text></g>
+                    var price = S.CostOf(mover, cost);
+                    <polygon class="embark @MoveClass(price, cost)" points="@L.Polygon(hex, 4)" />
+                    <g><text class="cost embark-cost @MoveClass(price, cost)" x="@F(x)" y="@F(y + L.CornerRadius * 0.62)">@price.Label</text></g>
+                }
+            }
+            @* The selected heavy vehicle's fixed guns fire only into its front arc (its turret all round): that arc, hatched. *@
+            @if (!DamageStep)
+            {
+                foreach (var hex in S.FixedArc)
+                {
+                    <polygon class="fixed-arc" points="@L.Polygon(hex, 2)" />
                 }
             }
 
@@ -148,15 +306,88 @@
                 }
             }
 
+            @* The round's moves in the team's colour: earlier turns faint and thin underneath, this turn's bold on top, each
+               from a dot where it started, round at the corners, to an arrowhead where it stopped. *@
+            @if (showTrails)
+            {
+                foreach (var trail in S.Trails.OrderBy(t => t.ThisTurn))
+                {
+                    var (sx, sy) = TrailStart(trail);
+                    <g class="trail team-@trail.Team.Value @(trail.ThisTurn ? "now" : "earlier") @(trail.Assault ? "assault" : "")">
+                        @if (trail.ThisTurn)
+                        {
+                            <path class="casing" d="@TrailPath(trail)" />
+                        }
+                        <circle class="origin" cx="@F(sx)" cy="@F(sy)" r="@(trail.ThisTurn ? 3.5 : 2.5)" />
+                        <path class="line" d="@TrailPath(trail)" marker-end="url(#trail-head-@trail.Team.Value)" />
+                    </g>
+                }
+
+                @* What the round cost, in the same style: a crossed-out counter at the top of the hex where a unit was
+                   destroyed, and a struck-through assault on the edge a failed assault fell back across. *@
+                foreach (var hexLosses in S.Losses.GroupBy(l => l.Hex))
+                {
+                    var (cx, cy) = L.Center(hexLosses.Key);
+                    var lost = hexLosses.OrderBy(l => l.ThisTurn).ToList();
+                    for (var k = 0; k < lost.Count; k++)
+                    {
+                        var (wx, wy) = (cx + (k - (lost.Count - 1) / 2.0) * 18, cy - L.CornerRadius * 0.6);
+                        <g class="loss team-@lost[k].Unit.Team.Value @UnitShape(lost[k].Unit) @(lost[k].ThisTurn ? "now" : "earlier")">
+                            @if (lost[k].Unit.Type == UnitType.Infantry)
+                            {
+                                <circle class="wreck" cx="@F(wx)" cy="@F(wy)" r="7.5" />
+                            }
+                            else if (lost[k].Unit.Type == UnitType.Emplacement)
+                            {
+                                <polygon class="wreck" points="@Octagon(wx, wy, 8.5)" />
+                            }
+                            else
+                            {
+                                <rect class="wreck" x="@F(wx - 8.5)" y="@F(wy - 6.5)" width="17" height="13" rx="3" />
+                            }
+                            <path class="cross" d="M @F(wx - 4.5) @F(wy - 4.5) L @F(wx + 4.5) @F(wy + 4.5) M @F(wx + 4.5) @F(wy - 4.5) L @F(wx - 4.5) @F(wy + 4.5)" />
+                        </g>
+                    }
+                }
+                foreach (var failed in S.FailedAssaults.OrderBy(f => f.ThisTurn))
+                {
+                    var (ax, ay) = L.Center(failed.Target);
+                    var (bx, by) = L.Center(failed.RetreatTo);
+                    var (fx, fy) = ((ax + bx) / 2, (ay + by) / 2 + 6);
+                    <g class="failed-assault team-@failed.Unit.Team.Value @(failed.ThisTurn ? "now" : "earlier")">
+                        <circle class="ring" cx="@F(fx)" cy="@F(fy)" r="10" />
+                        <image href="icons/damage-assault.webp" x="@F(fx - 7)" y="@F(fy - 7)" width="14" height="14" />
+                        <line class="slash" x1="@F(fx - 7)" y1="@F(fy - 7)" x2="@F(fx + 7)" y2="@F(fy + 7)" />
+                    </g>
+                }
+            }
+
             @* Units *@
             @{ var pinned = S.Flow is null ? (IReadOnlySet<UnitId>)new HashSet<UnitId>() : S.Pinned; }
-            @foreach (var unit in S.State.Units.Where(u => u.Hex is not null))
+            @{ var fallingBack = S.RetreatingFromAssault?.Id; }
+            @{ var upgradable = UpgradesLeft(); }
+            @{ var repairing = S.RepairStep ? S.PlannedRepairs() : new Dictionary<UnitId, int>(); }
+            @foreach (var unit in S.State.Units.Where(u => u.Hex is not null).OrderBy(u => u.Id == fallingBack))
             {
-                var (x, y) = L.Center(unit.Hex!.Value);
-                y += 6;
-                if (unit.Has(UnitStatus.Assaulting)) { x -= 12; y += 6; }
+                var (x, y) = UnitSpot(unit);
                 var packed = unit.RequiresSetUp && !unit.IsSetUp;
-                <g class="unit team-@unit.Team.Value @UnitShape(unit) @(packed ? "packed" : "") @(S.Selected?.Id == unit.Id ? "selected" : "") @(S.Recent.Contains(unit.Id) ? "recent" : "") @(pinned.Contains(unit.Id) ? "pinned-now" : "")">
+                var mustRetreat = unit.Id == fallingBack;
+                @if (mustRetreat)
+                {
+                    @* The unit whose assault failed: arrows to where it may fall back, a pulsing ring and a label, on top of the defender it shares the hex with. *@
+                    var options = S.Unloading is { } pick && pick.Unit.Id == unit.Id ? pick.Hexes : (IReadOnlySet<HexCoord>)new HashSet<HexCoord>();
+                    foreach (var option in options)
+                    {
+                        var (ox, oy) = L.Center(option);
+                        oy += 6;
+                        double dx = ox - x, dy = oy - y;
+                        var length = Math.Sqrt(dx * dx + dy * dy);
+                        <line class="fall-back team-@unit.Team.Value" x1="@F(x + dx / length * 20)" y1="@F(y + dy / length * 20)" x2="@F(ox - dx / length * 14)" y2="@F(oy - dy / length * 14)"
+                              marker-end="url(#trail-head-@unit.Team.Value)" />
+                    }
+                    <circle class="retreat-ring" cx="@F(x)" cy="@F(y)" r="24" />
+                }
+                <g class="unit team-@unit.Team.Value @UnitShape(unit) @(packed ? "packed" : "") @(S.Selected?.Id == unit.Id ? "selected" : "") @(S.Recent.Contains(unit.Id) ? "recent" : "") @(pinned.Contains(unit.Id) ? "pinned-now" : "") @(mustRetreat ? "must-retreat" : "")">
                     @if (unit.Facing is { } facing && (unit.Type.HasPermanentFacing() || unit.IsSetUp))
                     {
                         <polygon class="facing" points="@FacingPointer(unit.Hex!.Value, facing, x, y)" />
@@ -175,20 +406,85 @@
                         <rect class="body" x="@F(x - w / 2.0)" y="@F(y - h / 2.0)" width="@w" height="@h" rx="5" />
                     }
                     <text class="code" x="@F(x)" y="@F(y + 3.5)">@unit.Profile.ShortName</text>
-                    <circle class="hp" cx="@F(x + 14)" cy="@F(y - 11)" r="7" />
-                    <text class="hp-text" x="@F(x + 14)" y="@F(y - 8)">@unit.Health</text>
+                    @* Health inside a heart coloured by unit type: green Infantry, yellow light vehicle, red heavy vehicle, purple emplacement. *@
+                    <g class="hp"><title>Health @unit.Health of @unit.Stats.MaxHealth · @TypeName(unit.Type)</title>
+                        <image href="@HealthIcon(unit.Type)" x="@F(x + 4)" y="@F(y - 23)" width="22" height="22" />
+                        <text class="hp-text" x="@F(x + 15)" y="@F(y - 10)">@unit.Health</text>
+                    </g>
+                    @* One icon per attack die along the bottom edge: AI, AP, HE, Flame. *@
+                    @if (!unit.Stats.Attacks.IsEmpty)
+                    {
+                        var dice = unit.Stats.Attacks;
+                        var size = 12.0;
+                        var left = x - (dice.Length * (size + 1) - 1) / 2;
+                        var top = y + BodyHalfHeight(unit.Type) - 5;
+                        // A heavy vehicle's fixed dice are framed (they fire only into its front arc; the rest are on
+                        // the turret). While one of its damage types is aimed, its other dice fade.
+                        var heavy = unit.Type == UnitType.HeavyVehicle;
+                        DamageType? aimedType = S.Aiming is { } aimed && aimed.Unit == unit.Id ? aimed.Only : null;
+                        <g class="dice"><title>Attack: @AttackText(unit.Stats, unit.Type)@FixedNote(unit)</title>
+                            @for (var i = 0; i < dice.Length; i++)
+                            {
+                                <image class="die @(dice[i].Indirect ? "indirect" : "") @(aimedType is { } aimedOnly && dice[i].Type != aimedOnly ? "idle" : "")" href="@DamageIcon(dice[i].Type)" x="@F(left + i * (size + 1))" y="@F(top)" width="@F(size)" height="@F(size)" />
+                                @if (heavy && dice[i].Fixed)
+                                {
+                                    <rect class="die-fixed" x="@F(left + i * (size + 1) - .5)" y="@F(top - .5)" width="@F(size + 1)" height="@F(size + 1)" rx="2" />
+                                }
+                            }
+                        </g>
+                    }
+                    @* Down the left: range when it is more than the usual 2, and HE Splash. *@
+                    @{ var reach = Reach(unit.Stats).ToList(); }
+                    @for (var i = 0; i < reach.Count; i++)
+                    {
+                        <g class="reach"><title>@reach[i].Title</title>
+                            <image href="@reach[i].Icon" x="@F(x - 33)" y="@F(y - 10 + i * 15)" width="15" height="15" />
+                        </g>
+                    }
+                    @* Status along the top left: set up or not (units that must set up to fire), assaulting, pinned, retreating, camouflage, a special upgrade (veteran chevrons). *@
+                    @{ var badges = Badges(unit, pinned.Contains(unit.Id)).ToList(); }
+                    @for (var i = 0; i < badges.Count; i++)
+                    {
+                        <g class="badge"><title>@badges[i].Title</title>
+                            <image href="@badges[i].Icon" x="@F(x - 25 + i * 13)" y="@F(y - 24)" width="13" height="13" />
+                        </g>
+                    }
                     @if (unit.Production is { } making)
                     {
                         <g class="producing"><title>Producing +1 @making (No Fire)</title>
-                            <circle class="res res-@making.ToString().ToLowerInvariant()" cx="@F(x - 14)" cy="@F(y - 11)" r="6" />
-                            <text class="res-label" x="@F(x - 14)" y="@F(y - 8.5)">@ResourceLetter(making)</text>
+                            <circle class="res res-@making.ToString().ToLowerInvariant()" cx="@F(x + 23)" cy="@F(y + 4)" r="6" />
+                            <text class="res-label" x="@F(x + 23)" y="@F(y + 6.5)">@ResourceLetter(making)</text>
                         </g>
                     }
                     @if (unit.Has(CommanderBonus.EliteArmor))
                     {
-                        <g class="elite"><title>Elite Vehicle: +1 Defense, no Speed Dice</title><text class="elite-mark" x="@F(x - 14)" y="@F(y - 7)">★</text></g>
+                        <g class="elite"><title>Elite Vehicle: +1 Defense, no Speed Dice</title><text class="elite-mark" x="@F(x + 23)" y="@F(y + 8)">★</text></g>
+                    }
+                    @if (upgradable.TryGetValue(unit.Id, out var payable))
+                    {
+                        @* A die with a question mark: an upgrade still to buy (faded: not enough Munitions or XP for any yet). *@
+                        var (ux, uy) = (x + 17, y + (unit.Production is not null || unit.Has(CommanderBonus.EliteArmor) ? 11 : 0));
+                        <g class="upgrade-left @(payable ? "" : "unpaid")"><title>@(payable ? "An upgrade to buy: select the unit" : "An upgrade still to buy, once there is enough Munitions or XP")</title>
+                            <rect x="@F(ux)" y="@F(uy)" width="12" height="12" rx="2.5" />
+                            <text x="@F(ux + 6)" y="@F(uy + 9.5)">?</text>
+                        </g>
                     }
                 </g>
+                @if (repairing.TryGetValue(unit.Id, out var fixes))
+                {
+                    <g class="repair-callout"><title>@S.Describe(unit): repaired by @fixes at the end of the round</title>
+                        <rect x="@F(x - 17)" y="@F(y - 39)" width="34" height="14" rx="7" />
+                        <text x="@F(x)" y="@F(y - 29)">🔧+@fixes</text>
+                    </g>
+                }
+                @if (mustRetreat)
+                {
+                    <g class="retreat-callout team-@unit.Team.Value"><title>@S.Describe(unit): the assault failed, it falls back</title>
+                        <rect x="@F(x - 27)" y="@F(y - 43)" width="54" height="15" rx="7.5" />
+                        <image href="icons/retreat.webp" x="@F(x - 24)" y="@F(y - 42)" width="13" height="13" />
+                        <text x="@F(x + 5)" y="@F(y - 32)">Retreats</text>
+                    </g>
+                }
                 @if (S.State.PassengerOf(unit.Id) is { } passenger)
                 {
                     <g class="unit passenger team-@passenger.Team.Value @(S.Selected?.Id == passenger.Id ? "selected" : "") @(S.Recent.Contains(passenger.Id) ? "recent" : "")">
@@ -206,7 +502,102 @@
                 <line class="shot @kind" x1="@F(x1)" y1="@F(y1 + 6)" x2="@F(x2)" y2="@F(y2 + 6)" />
                 <circle class="shot-end @kind" cx="@F(x2)" cy="@F(y2 + 6)" r="6" />
             }
+
+            @* Dice next to a unit, as on the table: in the Damage Phase the attack dice placed on it and the defense dice it
+               rolls; after the roll (with the round's history) the damage it took and the defense dice that blocked. *@
+            @{
+                // While damage is assigned: next to the dice placed on each unit, a dot for its chance to be destroyed.
+                var kills = DamageStep && showOdds ? S.Kills().ToDictionary(k => k.Unit, k => k.Kill) : new Dictionary<UnitId, double>();
+                var dots = new List<(Unit Unit, double X, double Y, double Kill)>();
+            }
+            @foreach (var tray in DamageStep ? S.PlacedDice() : showTrails ? S.DamageDone : [])
+            {
+                if (!S.State.TryGetUnit(tray.Unit, out var hit) || hit.Hex is null)
+                    continue;
+                var (tx, ty) = UnitSpot(hit);
+                var top = ty + BodyHalfHeight(hit.Type) + 9;
+                var shown = Math.Min(tray.Attack.Count, 6);
+                var more = tray.Attack.Count - shown;
+                var damage = tray.Rolled is { } rolled ? $"−{rolled.Damage}" : "";
+                var defense = tray.Rolled is { } roll ? (roll.DefenseDice > 0 ? $"{roll.Blocked}/{roll.DefenseDice}" : "") : tray.Defense > 0 || tray.MoreDefense ? $"{tray.Defense}{(tray.MoreDefense ? "+" : "")}" : "";
+                var front = tray.Rolled is null ? shown * 10 + (more > 0 ? 3 + $"+{more}".Length * 5.4 : 0) : damage.Length * 6.2;
+                var dotted = tray.Rolled is null && kills.ContainsKey(hit.Id); // the kill-odds dot goes in at the right end
+                var width = 4 + front + (defense.Length > 0 ? 3 + 10 + defense.Length * 5.4 : 0) + 3 + (dotted ? 8 : 0);
+                var left = tx - width / 2;
+                if (dotted)
+                    dots.Add((hit, left + width - 6, top + 6.5, kills[hit.Id]));
+                <g class="dice-tray @(tray.Rolled is null ? "placed" : "rolled") @(tray.Rolled is { Damage: 0 } ? "none" : "")"><title>@TrayTitle(tray)</title>
+                    <rect x="@F(left)" y="@F(top)" width="@F(width)" height="13" rx="3" />
+                    @if (tray.Rolled is null)
+                    {
+                        @for (var i = 0; i < shown; i++)
+                        {
+                            <image href="@DamageIcon(tray.Attack[i])" x="@F(left + 3 + i * 10)" y="@F(top + 2)" width="9" height="9" />
+                        }
+                        @if (more > 0)
+                        {
+                            <g><text class="more" x="@F(left + 4 + shown * 10)" y="@F(top + 10)">+@more</text></g>
+                        }
+                    }
+                    else
+                    {
+                        <g><text class="damage" x="@F(left + 3)" y="@F(top + 10.5)">@damage</text></g>
+                    }
+                    @if (defense.Length > 0)
+                    {
+                        var dx = left + 4 + front + 3;
+                        <image href="icons/defence.webp" x="@F(dx)" y="@F(top + 2)" width="9" height="9" />
+                        <g><text class="defense" x="@F(dx + 10)" y="@F(top + 10)">@defense</text></g>
+                    }
+                </g>
+            }
+
+            @* The kill odds, at the right end of the unit's dice tray: green, it survives whatever is rolled; yellow,
+               orange, red as its chance to be destroyed grows; a red cross, it is destroyed whatever is rolled. Hovering
+               shows the chance. Drawn after every tray so the chance shows above them; a tap on one goes to its unit's
+               hex. *@
+            @foreach (var (unit, dx, dy, kill) in dots)
+            {
+                var hex = unit.Hex!.Value;
+                var label = KillPercent(kill);
+                var tipWidth = 8 + label.Length * 5.6;
+                <g class="kill-dot @KillClass(kill)" role="img" aria-label="@KillText(unit, kill)" @onclick="() => S.Click(hex)">
+                    <circle class="hit-area" cx="@F(dx)" cy="@F(dy)" r="5" />
+                    @if (kill >= Certain)
+                    {
+                        var cross = $"M{F(dx - 2.6)} {F(dy - 2.6)} L{F(dx + 2.6)} {F(dy + 2.6)} M{F(dx + 2.6)} {F(dy - 2.6)} L{F(dx - 2.6)} {F(dy + 2.6)}";
+                        <path class="cross" d="@cross" />
+                    }
+                    else
+                    {
+                        <circle class="dot" cx="@F(dx)" cy="@F(dy)" r="3" />
+                    }
+                    <g class="kill-tip">
+                        <rect x="@F(dx - tipWidth / 2)" y="@F(dy - 20)" width="@F(tipWidth)" height="12" rx="3" />
+                        <text x="@F(dx)" y="@F(dy - 11)">@label</text>
+                    </g>
+                </g>
+            }
         </g>
+
+        @* A heavy vehicle's move waiting for its facing: an arrow out of each side it can end facing, with what it costs. *@
+        @if (S.FacingChoice is { } choice && S.Selected is { } turning)
+        {
+            var (fx, fy) = L.Center(choice.Hex);
+            <polygon class="facing-target" points="@L.Polygon(choice.Hex, 4)" />
+            @foreach (var (side, moves) in choice.Facings.OrderBy(f => f.Key))
+            {
+                var facing = side;
+                var price = S.CostOf(turning, moves);
+                var (ax, ay) = SideDirection(choice.Hex, facing);
+                <g class="facing-pick @MoveClass(price, moves)" @onclick="() => S.MoveFacing(facing)"
+                   @onmouseover="() => S.PreviewArc(choice.Hex, facing)" @onmouseout="() => S.PreviewArc(null, null)">
+                    <title>Face @facing (@price.Label CP)</title>
+                    <polygon points="@ArrowPoints(fx, fy, ax, ay, L.HexWidth / 2)" />
+                    <text x="@F(fx + ax * L.HexWidth / 2 * .8)" y="@F(fy + ay * L.HexWidth / 2 * .8 + 3)">@price.Label</text>
+                </g>
+            }
+        }
     </svg>
     </div>
         <div class="zoom">
@@ -216,62 +607,7 @@
         </div>
     </div>
 
-    @if (S.Flow is { } match)
-    {
-        var at = match.Position;
-        var turn = Turn(at);
-        <div class="turn-banner @(turn is { } t ? $"team-{t.Team.Value}" : "") @(turn?.Yours == true ? "yours" : "")">
-            <div class="phase-bar">
-                <span class="round-no">Round @S.Game.Round</span>
-                @foreach (var (on, label) in PhaseChips(at))
-                {
-                    <span class="phase @(on ? "on" : "")">@label</span>
-                }
-            </div>
-            @if (turn is { } now)
-            {
-                <div class="whose-row">
-                    <span class="whose"><b>@S.TeamName(now.Team)</b>@(S.Human == now.Team ? " (you)" : S.AiTeams.Contains(now.Team) ? " (computer)" : "") · @now.What</span>
-                    @if (now.Cp is { } cp)
-                    {
-                        <span class="cp" title="Command Points left in this turn">
-                            @for (var i = 0; i < ManeuverPlanner.CpPerTurn; i++)
-                            {
-                                <span class="pip @(i < cp ? "full" : "")"></span>
-                            }
-                            <b>@cp</b>&nbsp;of @ManeuverPlanner.CpPerTurn CP left
-                        </span>
-                    }
-                </div>
-            }
-            else if (at.Step == MatchStep.Damage)
-            {
-                <div class="whose-row"><span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first" : "Step 2: every other unit") · @(S.AtTable ? "both teams assign their damage" : "assign your damage")</span></div>
-            }
-            @if (S.History.AtEnd && (S.Acting is not null && at.Step is MatchStep.Maneuver or MatchStep.FinalRetreats or MatchStep.Purchases || S.Undoable is not null))
-            {
-                <div class="buttons">
-                    @if (S.Acting is not null && at.Step == MatchStep.Maneuver && at.Begun)
-                    {
-                        <button class="primary" @onclick="S.EndHumanStep">End turn @at.Turn</button>
-                    }
-                    @if (S.Acting is not null && at.Step == MatchStep.FinalRetreats)
-                    {
-                        <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
-                    }
-                    @if (S.Acting is not null && at.Step == MatchStep.Purchases)
-                    {
-                        <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
-                    }
-                    @if (S.Undoable is { } last)
-                    {
-                        <button class="undo" title="Take back: @last.Text" @onclick="S.Undo">↶ Undo</button>
-                    }
-                </div>
-            }
-        </div>
-    }
-
+    <div class="side">
     <header class="controls">
         <div class="title-row">
             <h1>@S.State.Map.Name <span class="round">· Round @S.Game.Round</span></h1>
@@ -292,49 +628,12 @@
         }
         @if (S.Flow is { } flow)
         {
-            var position = flow.Position;
-            var yours = (S.Acting is not null || S.IsHumanStep(MatchStep.Damage)) && IsDecisionForPerson(position);
-            <div class="match-card @(yours ? "your-step" : "")">
-                <p class="step">@StepText(flow, position)</p>
-                @if (S.OperationText() is { } operation)
-                {
-                    <p class="hint">@operation@(S.Game.OperationsDiscard.Count > 0 ? $" Discarded cards (top/bottom): {string.Join(", ", S.Game.OperationsDiscard.Select(c => $"{c.Top}/{c.Bottom}"))}." : "")</p>
-                }
-                @{ var supply = position.Step is MatchStep.Purchases or MatchStep.Over ? S.SupplyLines() : []; }
-                @if (supply.Count > 0)
-                {
-                    <div class="supply-report">
-                        <b>Supply Phase</b>
-                        <ul>
-                            @foreach (var line in supply)
-                            {
-                                <li>@line</li>
-                            }
-                        </ul>
-                    </div>
-                }
-                @{ var news = S.News.Where(l => !supply.Contains(l)).ToList(); /* the Supply Phase is listed above */ }
-                @if (news.Count > 0)
-                {
-                    <details class="moves" open>
-                        <summary>@(S.Human is null ? "Latest" : "Since your last move") · newest first</summary>
-                        <ul>
-                            @foreach (var line in Enumerable.Reverse(news))
-                            {
-                                <li>@line</li>
-                            }
-                        </ul>
-                    </details>
-                }
+            @* What the step is and whose it is are in the header (its tooltip has the whole of it); this card keeps the
+               step's extra buttons and the computer's pace. *@
+            <div class="match-card">
                 @if (S.History.AtEnd)
                 {
                     <div class="buttons">
-                        @if (S.OperationToPick is { } card)
-                        {
-                            var other = S.AtTable ? "The other team" : "The computer";
-                            <button class="primary" title="@other only learns: short, 2–4 turns" @onclick="() => S.PickOperation(OperationSide.Top)">Top: @card.Top turns</button>
-                            <button class="primary" title="@other only learns: long, 3–5 turns" @onclick="() => S.PickOperation(OperationSide.Bottom)">Bottom: @card.Bottom turns</button>
-                        }
                         @if (S.IsHumanStep(MatchStep.FailedAssault) && S.Unloading is null)
                         {
                             <button class="primary" @onclick="S.RetreatFailedAssault">Pick where it retreats</button>
@@ -356,11 +655,7 @@
                     }
                     @if (pace == Pace.Step && S.AiCanAdvance)
                     {
-                        <button @onclick="StepComputer">Next ▶</button>
-                    }
-                    @if (computerPlaying)
-                    {
-                        <span class="thinking">playing…</span>
+                        <button @onclick="StepComputer" disabled="@(S.ThinkingSince is not null)">Next ▶</button>
                     }
                 </div>
                 }
@@ -415,16 +710,58 @@
                     <button class="@(!S.BuyMode ? "on" : "")" @onclick="() => { S.BuyMode = false; S.Refresh(); }">Free placement</button>
                 </div>
             }
-            <div class="buttons picker">
-                @foreach (var profile in S.Setup[S.AddTeam].Faction.Units.Concat(S.CommanderUnits(S.AddTeam)))
+            <div class="buttons buy-head">
+                <button class="back" title="Stop buying and go back to selecting units" @onclick="() => { S.Tool = Tool.Select; S.Refresh(); }">← Back</button>
+                @{ var stock = S.EconomyOf(S.AddTeam).Stockpile; }
+                <span class="label">@S.TeamName(S.AddTeam) has</span>
+                @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
                 {
-                    var locked = !Purchasing.IsUnlocked(S.Game, S.AddTeam, profile);
-                    <button class="@(S.PlaceProfile == profile ? "on" : "") @(locked ? "locked" : "")" title="@profile.Name (tier @profile.Tier, @profile.Cost)"
-                            @onclick="() => { S.PlaceProfile = profile; S.Refresh(); }">@(locked ? "🔒" : "")@profile.ShortName</button>
+                    <span class="stock" title="@type"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@stock[type]</span>
+                }
+            </div>
+            @* The units by tier, each tier under its Tier Building: built, or the button that builds the next one. *@
+            <div class="picker">
+                @{ var faction = S.Setup[S.AddTeam].Faction; var built = S.EconomyOf(S.AddTeam).Tier; var nextBuilding = Purchasing.NextBuilding(S.Game, S.AddTeam); }
+                @foreach (var tier in faction.Units.GroupBy(u => u.Tier).OrderBy(g => g.Key))
+                {
+                    var building = faction.Buildings.FirstOrDefault(b => b.Tier == tier.Key);
+                    <div class="tier-head @(tier.Key <= built ? "built" : "")">
+                        <span class="tier-name">Tier @tier.Key@(building is null ? "" : $" · {building.Name}")</span>
+                        @if (tier.Key <= built)
+                        {
+                            <span class="tier-state">✓ built</span>
+                        }
+                        else if (building is not null && building == nextBuilding && (FreeTools || S.IsHuman(S.AddTeam)))
+                        {
+                            <button class="build" title="@(building.Emplacement is null ? $"Build the {building.Name}: unlocks Tier {tier.Key}" : $"Build the {building.Name} (converts a supply truck: the selected one, or your only one): unlocks Tier {tier.Key}")"
+                                    disabled="@(!CanBuyNow)" @onclick="() => S.BuildNextTier(S.AddTeam)">Build (@building.Cost)</button>
+                        }
+                        else
+                        {
+                            <span class="tier-state">after Tier @(tier.Key - 1)</span>
+                        }
+                        @foreach (var lost in Purchasing.RebuildableBuildings(S.Game, S.AddTeam).Where(b => b.Tier == tier.Key && (FreeTools || S.IsHuman(S.AddTeam))))
+                        {
+                            <button class="build" title="Its emplacement was destroyed; convert another supply truck" disabled="@(!CanBuyNow)" @onclick="() => S.Build(S.AddTeam, lost)">Rebuild (@lost.Cost)</button>
+                        }
+                    </div>
+                    @foreach (var profile in tier)
+                    {
+                        @UnitChoice(profile, stock)
+                    }
+                }
+                @{ var commanderUnits = S.CommanderUnits(S.AddTeam).ToList(); }
+                @if (commanderUnits.Count > 0)
+                {
+                    <div class="tier-head"><span class="tier-name">Commander</span></div>
+                    @foreach (var profile in commanderUnits)
+                    {
+                        @UnitChoice(profile, stock)
+                    }
                 }
             </div>
             <p class="hint">
-                <b>@S.PlaceProfile.Name</b>, tier @S.PlaceProfile.Tier ·
+                <b>@S.PlaceProfile.Name</b>, tier @S.PlaceProfile.Tier @StatIcons(S.PlaceProfile.BaseStats, S.PlaceProfile.Type)@(TraitText(S.PlaceProfile.BaseStats) is { Length: > 0 } traits ? $" · {traits}" : "") ·
                 @if (!S.BuyMode)
                 {
                     <text>placed for free anywhere it can stand (to match the table).</text>
@@ -435,7 +772,11 @@
                 }
                 else if (!Purchasing.IsUnlocked(S.Game, S.AddTeam, S.PlaceProfile))
                 {
-                    <text>needs the @S.Setup[S.AddTeam].Faction.Building(S.PlaceProfile.Tier).Name (build it under Economy).</text>
+                    <text>needs the @S.Setup[S.AddTeam].Faction.Building(S.PlaceProfile.Tier).Name (Build, at the head of its tier above).</text>
+                }
+                else if (!Purchasing.WithinLimits(S.Game, S.AddTeam, S.PlaceProfile))
+                {
+                    <text>only @InPlayLimit(S.PlaceProfile) may be in play at a time, and @Purchasing.InPlay(S.Game, S.AddTeam, S.PlaceProfile) @(Purchasing.InPlay(S.Game, S.AddTeam, S.PlaceProfile) == 1 ? "is" : "are"): another can be bought once one is lost.</text>
                 }
                 else
                 {
@@ -472,6 +813,7 @@
             {
                 <label class="check" title="Tools to place, move and adjust anything by hand (they bypass the match)"><input type="checkbox" @bind="sandbox" /> Sandbox tools</label>
             }
+            <label class="check" title="This round on the board: arrows for the moves, a crossed-out counter where a unit was destroyed, a struck-through assault where one failed; this turn's bold, earlier turns faint"><input type="checkbox" @bind="showTrails" /> Round history</label>
             <label class="check"><input type="checkbox" @bind="showImage" /> Printed map</label>
             @if (showImage)
             {
@@ -512,7 +854,7 @@
                             @for (var option = 0; option < options.Length; option++)
                             {
                                 var j = option;
-                                <button class="@(placing.Options[i] == j ? "on" : "")" @onclick="() => S.PickFreeUnitOption(i, j)">@options[j].Name</button>
+                                <button class="@(placing.Options[i] == j ? "on" : "")" @onclick="() => S.PickFreeUnitOption(i, j)">@if (UpgradeIcon(options[j]) is { } icon){<img class="upgrade-icon" src="@icon" alt="" />}@options[j].Name</button>
                             }
                         </div>
                     }
@@ -522,7 +864,26 @@
             </div>
         }
 
-        @if (DamageStep)
+        @if (DamageStep && S.TargetsRevealed)
+        {
+            @* Step 2, targets in: every shot is on the board, the computer's too; only the roll is left. *@
+            <div class="card damage">
+                <h2>Damage Phase · targets in</h2>
+                <p class="hint">Your targets are locked in and the computer has shown its own: its shots are drawn in its colour, with its dice next to your units. Next rolls the dice.</p>
+                <ul class="guns">
+                    @foreach (var shot in S.PlacedShots().Where(a => S.State.TryGetUnit(a.Attacker, out _)))
+                    {
+                        <li><span class="team-text-@S.State[shot.Attacker].Team.Value">@S.State[shot.Attacker].Profile.Name</span> → @S.ShotText(shot)</li>
+                    }
+                </ul>
+                @foreach (var forecast in S.Forecast())
+                {
+                    <p class="forecast"><span class="team-text-@forecast.Target.Team.Value">@forecast.Target.Profile.Name</span>@(forecast.FriendlyFire ? " (own splash)" : "") (@forecast.Target.Health hp): about @forecast.ExpectedDamage.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) damage, @Percent(forecast.KillChance) to destroy</p>
+                }
+                <div class="buttons">@OddsToggle()</div>
+            </div>
+        }
+        else if (DamageStep)
         {
             var guns = S.Guns();
             var machineGuns = S.MachineGunStep;
@@ -535,11 +896,15 @@
                     }
                     @if (S.AtTable)
                     {
-                        <text>Both teams assign all their damage: tap a unit, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses), or Suggest targets. Then roll the dice for everyone at once.</text>
+                        <text>Both teams assign all their damage: tap a unit, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses), or Suggest targets. Next rolls the dice for everyone at once.</text>
+                    }
+                    else if (machineGuns)
+                    {
+                        <text>Tap one of your machine guns, then a highlighted target. Next fires them; the computer's machine guns fire at the same time.</text>
                     }
                     else
                     {
-                        <text>Tap one of your units, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses). The computer commits its targets at the same time, before any dice are rolled.</text>
+                        <text>Tap one of your units, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses). Next locks your targets in; then the computer shows its own, and Next again rolls the dice.</text>
                     }
                 </p>
                 @if (guns.Count == 0)
@@ -552,8 +917,22 @@
                         @foreach (var gun in guns)
                         {
                             var g = gun;
-                            <li class="@(S.Aiming == g ? "aiming" : "")">
-                                <button class="gun" @onclick="() => S.AimFromList(g)">@S.Label(g)</button>
+                            var arc = S.ArcOf(g);
+                            var idle = !S.Plan.ContainsKey(g) && !S.CanTarget(g);
+                            <li class="@(S.Aiming == g ? "aiming" : "") @(idle ? "idle" : "")">
+                                <button class="gun" title="@(idle ? "Nothing it can hit: out of reach or sight, or immune to its damage" : ArcTitle(arc))" disabled="@idle" @onclick="() => S.AimFromList(g)">
+                                    @S.UnitLabel(g)
+                                    <span class="gun-dice">
+                                        @foreach (var die in S.GunDice(g))
+                                        {
+                                            <img class="@(die.Fixed && arc is GunArc.Fixed or GunArc.Both ? "fixed" : "")" src="@DamageIcon(die.Type)" alt="@DamageName(die.Type)" />
+                                        }
+                                    </span>
+                                    @if (ArcTag(arc) is { } tag)
+                                    {
+                                        <small class="arc">@tag</small>
+                                    }
+                                </button>
                                 @if (S.Plan.TryGetValue(g, out var shot))
                                 {
                                     <span>→ @S.ShotText(shot)</span>
@@ -561,7 +940,7 @@
                                 }
                                 else
                                 {
-                                    <span class="hint">no target</span>
+                                    <span class="hint">@(idle ? "nothing in reach" : "no target")</span>
                                 }
                             </li>
                         }
@@ -569,11 +948,56 @@
                 }
                 @foreach (var forecast in S.Forecast())
                 {
-                    <p class="forecast">@forecast.Target.Profile.Name (@forecast.Target.Health hp): about @forecast.ExpectedDamage.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) damage, @Percent(forecast.KillChance) to destroy</p>
+                    <p class="forecast"><span class="team-text-@forecast.Target.Team.Value">@forecast.Target.Profile.Name</span>@(forecast.FriendlyFire ? " (own splash)" : "") (@forecast.Target.Health hp): about @forecast.ExpectedDamage.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) damage, @Percent(forecast.KillChance) to destroy</p>
                 }
                 <div class="buttons">
-                    <button disabled="@(guns.Count == 0)" @onclick="S.SuggestTargets">Suggest targets</button>
-                    <button class="primary" @onclick="S.Fire">@FireLabel(machineGuns, guns.Count)</button>
+                    <button disabled="@(guns.Count == 0)" title="Fill in the targets that do the most: each damage type where it works, enough dice for sure kills and no more" @onclick="S.SuggestTargets">Suggest targets</button>
+                    @OddsToggle()
+                    <span class="hint">Then Next, at the top.</span>
+                </div>
+            </div>
+        }
+
+        @if (S.RepairStep)
+        {
+            var repairs = S.PlannedRepairs();
+            <div class="card repairs">
+                <h2>Supply Phase · repairs</h2>
+                <p class="hint">Each Wrench repairs one adjacent allied vehicle or emplacement by 1 health (two Wrenches: two units, or both on one). A unit in a building or transport repairs too, but not the transport it rides in. Next ends the round@(S.AtTable ? "" : "; the computer repairs its own units").</p>
+                <ul class="mechanics">
+                    @foreach (var (mechanic, targets) in S.RepairChoices())
+                    {
+                        var fixer = mechanic;
+                        var wrenches = S.RepairsOf(fixer);
+                        <li>
+                            <span class="team-text-@fixer.Team.Value">@fixer.Profile.Name</span> @BoardSession.HexText(S.State.LocationOf(fixer))
+                            @for (var i = 0; i < wrenches.Count; i++)
+                            {
+                                var w = i;
+                                <label class="wrench" title="Wrench @(w + 1) of @wrenches.Count">
+                                    🔧
+                                    <select value="@(wrenches[w]?.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "")"
+                                            @onchange="e => S.SetRepair(fixer.Id, w, int.TryParse(e.Value?.ToString(), out var id) ? new UnitId(id) : null)">
+                                        <option value="">not used</option>
+                                        @foreach (var target in targets)
+                                        {
+                                            var allowed = wrenches[w] == target.Id || S.CanRepairWith(fixer, w, target);
+                                            <option value="@target.Id.Value" disabled="@(!allowed)">@target.Profile.Name @BoardSession.HexText(target.Hex!.Value) (@target.Health/@target.Stats.MaxHealth hp)</option>
+                                        }
+                                    </select>
+                                </label>
+                            }
+                        </li>
+                    }
+                </ul>
+                @foreach (var (id, amount) in repairs)
+                {
+                    var target = S.State[id];
+                    <p class="forecast"><span class="team-text-@target.Team.Value">@target.Profile.Name</span>: @target.Health → @Math.Min(target.Stats.MaxHealth, target.Health + amount) hp</p>
+                }
+                <div class="buttons">
+                    <button title="Each Wrench where 1 health is worth the most: more on units the enemy can reach" @onclick="S.SuggestRepairs">Suggest repairs</button>
+                    <span class="hint">Then Next, at the top.</span>
                 </div>
             </div>
         }
@@ -585,8 +1009,12 @@
                 <p>
                     <b class="team-text-@u.Team.Value">@S.Describe(u)</b>
                     @(u.CarriedBy is { } carrier ? $"inside the {S.State[carrier].Profile.Name}, " : "")at @Position(S.State.LocationOf(u))<br />
-                    Health @u.Health/@u.Stats.MaxHealth · Sight @u.Stats.Sight · Range @RangeText(u.Stats)<br />
-                    Attack: @AttackText(u.Stats)@(u.Stats.DefenseDice > 0 ? $" · Defense +{u.Stats.DefenseDice}" : "")<br />
+                    @StatIcons(u.Stats, u.Type, u.Health)<br />
+                    Attack: @(u.Stats.Attacks.IsEmpty ? "none" : AttackText(u.Stats, u.Type))@(u.Stats.DefenseDice > 0 ? $" · Defense +{u.Stats.DefenseDice}" : "")<br />
+                    @if (S.FixedArc.Count > 0)
+                    {
+                        <span class="fixed-hint">The fixed guns' arc is hatched on the board; point at an arrow or a turn button to see it turned.</span><br />
+                    }
                     @if (TraitText(u.Stats) is { Length: > 0 } traits)
                     {
                         @traits<br />
@@ -597,6 +1025,10 @@
                     }
                     Actions left @r.Budget (@(Math.Max(0, CommandPoints.Limit(u) - u.CpSpent)) CP + @CommandPoints.SpeedDiceLeft(u) speed@(u.Has(UnitStatus.Slowed) ? ", Slowed" : "")) ·
                     @(r.Destinations.Count - 1) hexes, @r.Assaults.Count assaults
+                    @if (S.TurnCpLimit(u) is { } turnCp && turnCp < Math.Max(0, CommandPoints.Limit(u) - u.CpSpent))
+                    {
+                        <br /><span class="turn-limit">Your turn has @turnCp CP left@(CommandPoints.SpeedDiceLeft(u) > 0 ? " (Speed Dice are free)" : ""): faded hexes are out of reach this turn.</span>
+                    }
                 </p>
 
                 @if (S.Flow is not null && S.CanCommand(u) && u.Team == S.Position?.Team && u.Type == UnitType.Infantry && S.History.AtEnd
@@ -731,8 +1163,10 @@
                 {
                     <div class="buttons">
                         <span class="label">Facing @u.Facing</span>
-                        <button disabled="@(CommandPoints.Available(u) < 1)" @onclick="() => S.Rotate(1)">⟲ Turn left</button>
-                        <button disabled="@(CommandPoints.Available(u) < 1)" @onclick="() => S.Rotate(-1)">⟳ Turn right</button>
+                        <button disabled="@(CommandPoints.Available(u) < 1)" @onclick="() => S.Rotate(1)"
+                                @onmouseover="() => S.PreviewArc(S.State.LocationOf(u), u.Facing!.Value.Rotate(1))" @onmouseout="() => S.PreviewArc(null, null)">⟲ Turn left</button>
+                        <button disabled="@(CommandPoints.Available(u) < 1)" @onclick="() => S.Rotate(-1)"
+                                @onmouseover="() => S.PreviewArc(S.State.LocationOf(u), u.Facing!.Value.Rotate(-1))" @onmouseout="() => S.PreviewArc(null, null)">⟳ Turn right</button>
                     </div>
                 }
 
@@ -750,7 +1184,7 @@
                                 {
                                     var j = option;
                                     var has = u.HasPurchased(i) && bought.Option == j;
-                                    <button class="@(has ? "on" : "")" disabled="@(u.HasPurchased(i) || !S.CanCommand(u) || !CanBuyNow)" @onclick="() => S.Purchase(i, j)">@(has ? "✓ " : "")@upgrade.Options[j].Name</button>
+                                    <button class="@(has ? "on" : "")" disabled="@(u.HasPurchased(i) || !S.CanCommand(u) || !CanBuyNow)" @onclick="() => S.Purchase(i, j)">@(has ? "✓ " : "")@if (UpgradeIcon(upgrade.Options[j]) is { } icon){<img class="upgrade-icon" src="@icon" alt="" />}@upgrade.Options[j].Name</button>
                                 }
                             </div>
                         }
@@ -780,7 +1214,7 @@
                     </div>
                 </details>
                 }
-                <p class="hint">Green: can move there (number = CP). Blue ring: get into a transport. Orange ring: assault. Red: can attack this round. Tap a highlighted hex to move; tap a hex again to cycle between units there.</p>
+                <p class="hint">Green: can move there (number = CP; ⚡ = a free Speed Die, gold when it is all free). Faded: more CP than the turn has left. Blue ring: get into a transport. Orange ring: assault. Red: can attack this round. Tap a highlighted hex to move; tap a hex again to cycle between units there.</p>
             }
             else
             {
@@ -813,16 +1247,7 @@
                 <div class="team-economy">
                     <div class="team-head">
                         <b class="team-text-@id.Value">@team.Faction.Name@(S.AiTeams.Contains(id) ? " (computer)" : S.Human == id ? " (you)" : "")</b>
-                        <span>Tier @e.Tier · @team.Faction.Building(e.Tier).Name</span>
-                        @if (next is not null && (FreeTools || S.IsHuman(id)))
-                        {
-                            <button title="@(next.Emplacement is null ? "" : "Converts a supply truck (the selected one, or your only one)")" disabled="@(!CanBuyNow)"
-                                    @onclick="() => S.BuildNextTier(id)">Build @next.Name (@next.Cost)</button>
-                        }
-                        @foreach (var lost in Purchasing.RebuildableBuildings(S.Game, id).Where(_ => FreeTools || S.IsHuman(id)))
-                        {
-                            <button title="Its emplacement was destroyed; convert another supply truck" @onclick="() => S.Build(id, lost)">Rebuild @lost.Name (@lost.Cost)</button>
-                        }
+                        <span>Tier @e.Tier · @team.Faction.Building(e.Tier).Name@(next is null ? "" : $" · next: {next.Name} ({next.Cost}), built from Buy unit")</span>
                     </div>
                     <div class="stockpile">
                         @foreach (var type in Enum.GetValues<ResourceType>())
@@ -980,6 +1405,7 @@
             <span class="res res-fuel dot"></span> Fuel <span class="res res-victory dot"></span> Victory
         </div>
     </section>
+    </div>
 </div>
 
 @code {
@@ -992,6 +1418,26 @@
     private bool confirmRestart;
     private BoardLayout L => S.Layout;
     private bool showImage;
+    private bool showTrails = true;
+
+    /// <summary>Kill odds on the units while damage is assigned (<see cref="BoardSession.Kills"/>).</summary>
+    private bool showOdds = true;
+
+    private RenderFragment OddsToggle() =>
+        @<label class="check odds-toggle" title="While damage is assigned: a dot next to the dice placed on each unit (HE Splash included) for its chance to be destroyed. Green: it survives whatever is rolled; yellow, orange, red: more and more likely destroyed; a red cross: destroyed whatever is rolled. Hover over one for the chance."><input type="checkbox" @bind="showOdds" /> Kill odds</label>;
+
+    /// <summary>A kill chance this close to 1 (or 0) is certain: no roll changes it.</summary>
+    private const double Certain = 1 - 1e-9;
+
+    private static string KillClass(double kill) =>
+        kill >= Certain ? "certain" : kill > 1e-9 ? kill >= 2 / 3.0 ? "probable" : kill >= 1 / 3.0 ? "likely" : "unlikely" : "survives";
+
+    /// <summary>The chance as a percentage, never rounded to a certainty it isn't: "&lt;1%", "&gt;99%".</summary>
+    private static string KillPercent(double kill) =>
+        kill >= Certain ? "100%" : kill <= 1e-9 ? "0%" : kill < .005 ? "<1%" : kill > .995 ? ">99%" : Percent(kill);
+
+    private static string KillText(Unit unit, double kill) =>
+        $"{KillPercent(kill)} chance the dice placed on it destroy the {unit.Profile.Name}";
     private double imageOpacity = 0.6;
     private double zoom = 1;
 
@@ -1070,6 +1516,300 @@
     private string? Why(GameAction action, string? rule) => rule ?? S.WhyNotNow(action);
 
     /// <summary>A commander's tiers: unlocked ones ticked (when <paramref name="state"/> is given), with what each does.</summary>
+    /// <summary>
+    /// One team's side of the header: its crest, name, stockpile with each Supply Phase's income in small type, XP and
+    /// VP; once its commander is complete, the trade of 2 XP for 1 resource (for a team the person plays). Team 2's side
+    /// is mirrored by the stylesheet.
+    /// </summary>
+    private RenderFragment HudTeam(TeamId id, TeamId? acting) => __builder =>
+    {
+        var team = S.Setup[id];
+        var e = S.EconomyOf(id);
+        var income = S.Income(id);
+        var commander = S.CommanderOf(id);
+        var trades = commander is { IsComplete: true } && (S.Flow is null || S.IsHuman(id));
+        <div class="hud-team team-@id.Value @(acting == id ? "active" : "")">
+            @if (FactionIcon(team.Faction) is { } crest)
+            {
+                <img class="crest" src="@crest" alt="" />
+            }
+            <div class="hud-team-body">
+                <div class="hud-name">
+                    <b>@team.Faction.Name</b>
+                    <small>@(S.Human == id ? "you" : S.AiTeams.Contains(id) ? "computer" : $"team {id.Value}")@(commander is { } c ? $" · {c.Commander.Name}" : "")</small>
+                </div>
+                <div class="resources" title="Stockpile, with the income each Supply Phase in small type">
+                    @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
+                    {
+                        <span class="stock @(e.Stockpile[type] < 0 ? "negative" : "")" title="@type"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@e.Stockpile[type]<small>+@income[type]</small></span>
+                    }
+                    <span class="stock" title="Experience">XP @e.Experience</span>
+                    <span class="stock vp" title="Victory points@(S.Game.FirstTeam is null ? "" : $" (the game ends at {S.Game.VictoryTarget})")">VP @S.Game.VictoryPoints(id)<small>+@income[ResourceType.Victory]</small></span>
+                    @if (trades)
+                    {
+                        <span class="trade" title="Every commander tier is unlocked: @CommanderRules.TradeCost XP buy 1 resource, at any time">
+                            @CommanderRules.TradeCost XP →
+                            @foreach (var resource in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
+                            {
+                                var bought = resource;
+                                var why = e.Experience < CommanderRules.TradeCost ? $"Trading needs {CommanderRules.TradeCost} XP." : S.WhyNotNow(new TradeExperience(id, bought));
+                                <button disabled="@(why is not null)" title="@(why ?? $"Trade {CommanderRules.TradeCost} XP for 1 {bought}")" @onclick="() => S.TradeExperience(id, bought)"><span class="res-dot res-@bought.ToString().ToLowerInvariant()"></span>1</button>
+                            }
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+    };
+
+    /// <summary>A unit in the buy panel: name, in-play limit, cost (missing resources in red) and stats; tap to pick it.</summary>
+    private RenderFragment UnitChoice(UnitProfile profile, ResourceAmounts stock) => __builder =>
+    {
+        var locked = !Purchasing.IsUnlocked(S.Game, S.AddTeam, profile);
+        var free = S.BuyMode && Purchasing.IsFreeStartingUnit(S.Game, S.AddTeam, profile);
+        var lacking = S.BuyMode && !free && !locked && !Affordable(stock, profile.Cost);
+        var limit = InPlayLimit(profile);
+        var inPlay = Purchasing.InPlay(S.Game, S.AddTeam, profile);
+        var full = S.BuyMode && !Purchasing.WithinLimits(S.Game, S.AddTeam, profile);
+        var tip = $"{profile.Name} (tier {profile.Tier}, {profile.Cost})" + (locked ? ": locked" : full ? $": only {limit} may be in play at a time" : lacking ? ": not enough resources" : "");
+        <button class="unit-choice @(S.PlaceProfile == profile ? "on" : "") @(locked ? "locked" : "") @(full ? "full" : "") @(lacking ? "short" : "")"
+                title="@tip"
+                @onclick="() => { S.PlaceProfile = profile; S.Refresh(); }">
+            <span class="choice-name">@(locked ? "🔒 " : "")@profile.Name@if (limit is { } most){<span class="in-play @(full ? "full" : "")" title="In play now, of the most allowed at a time">@inPlay/@most</span>}</span>
+            <span class="choice-cost">
+                @if (free)
+                {
+                    <span class="free-tag">free</span>
+                }
+                else
+                {
+                    @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions }.Where(t => profile.Cost[t] > 0))
+                    {
+                        <span class="cost-part @(stock[type] < profile.Cost[type] ? "missing" : "")"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@profile.Cost[type]</span>
+                    }
+                }
+            </span>
+            <span class="choice-stats">@StatIcons(profile.BaseStats, profile.Type)</span>
+        </button>
+    };
+
+    /// <summary>
+    /// A unit's stats as icons: health in its type's heart (current of max when <paramref name="health"/> is given), one
+    /// icon per attack die, range, sight, defense, speed and slow, then traits that have an icon.
+    /// </summary>
+    private RenderFragment StatIcons(UnitStats s, UnitType type, int? health = null) => __builder =>
+    {
+        <span class="stat-icons">
+            <span class="stat" title="Health (@TypeName(type))"><img src="@HealthIcon(type)" alt="Health" />@(health is { } h ? $"{h}/{s.MaxHealth}" : $"{s.MaxHealth}")</span>
+            @if (!s.Attacks.IsEmpty)
+            {
+                <span class="stat dice" title="Attack: @AttackText(s, type)">
+                    @foreach (var die in s.Attacks)
+                    {
+                        <img class="@(die.Indirect ? "indirect" : "") @(type == UnitType.HeavyVehicle && die.Fixed ? "fixed" : "")" src="@DamageIcon(die.Type)" alt="@DamageName(die.Type)" />
+                    }
+                </span>
+                @if (RangeIcon(s.Range) is { } ranged)
+                {
+                    <span class="stat" title="Range @RangeText(s)"><img class="range" src="@ranged" alt="Range @s.Range" />@(s.MinRange > 1 ? $"min {s.MinRange}" : "")</span>
+                }
+                else
+                {
+                    <span class="stat" title="Range"><img src="icons/range.webp" alt="Range" />@RangeText(s)</span>
+                }
+            }
+            <span class="stat" title="Sight"><img src="icons/sight.webp" alt="Sight" />@s.Sight</span>
+            @if (s.DefenseDice > 0)
+            {
+                <span class="stat" title="Defense Dice"><img src="icons/defence.webp" alt="Defense" />+@s.DefenseDice</span>
+            }
+            @if (s.SpeedDice > 0)
+            {
+                <span class="stat" title="Speed Dice (free moves)"><img src="icons/speed.webp" alt="Speed" />@(s.SpeedDice > 1 ? $"×{s.SpeedDice}" : "")</span>
+            }
+            @if (s.Slow > 0)
+            {
+                <span class="stat" title="Slow"><img src="icons/slow.webp" alt="Slow" />@(s.Slow > 1 ? $"×{s.Slow}" : "")</span>
+            }
+            @foreach (var (trait, icon) in TraitIcons.Where(t => s.Has(t.Trait)))
+            {
+                <span class="stat" title="@trait"><img src="@icon" alt="@trait" /></span>
+            }
+        </span>
+    };
+
+    /// <summary>How many of a unit may be in play at once (its own limit, or the vehicle limit; null: unlimited).</summary>
+    private static int? InPlayLimit(UnitProfile profile)
+    {
+        var vehicle = profile.Type.IsVehicle() ? Purchasing.VehicleLimit(profile.Tier) : (int?)null;
+        return profile.MaxInPlay is { } own ? Math.Min(own, vehicle ?? own) : vehicle;
+    }
+
+    private static readonly (UnitTraits Trait, string Icon)[] TraitIcons =
+    [
+        (UnitTraits.Capture, "icons/capture.webp"),
+        (UnitTraits.Transport, "icons/transport.webp"),
+        (UnitTraits.Camouflage, "icons/camo.webp"),
+        (UnitTraits.Reinforce, "icons/medic.webp"),
+        (UnitTraits.HeroicSacrifice, "icons/heroic-sacrifice.webp"),
+        (UnitTraits.HeSplash, "icons/splash.webp"),
+    ];
+
+    /// <summary>The range icon with the number on it (range 2 to 5; null: draw the plain icon and the number).</summary>
+    private static string? RangeIcon(int range) => range is >= 2 and <= 5 ? $"icons/range-{range}.webp" : null;
+
+    /// <summary>What the board draws down a unit's left side: its range when more than the usual 2, and HE Splash.</summary>
+    private static IEnumerable<(string Icon, string Title)> Reach(UnitStats s)
+    {
+        if (!s.Attacks.IsEmpty && s.Range > 2)
+            yield return (RangeIcon(s.Range) ?? "icons/range.webp", $"Range {RangeText(s)}");
+        if (s.Has(UnitTraits.HeSplash))
+            yield return ("icons/splash.webp", "HE Splash: HE dice also hit the hexes around the target");
+    }
+
+    /// <summary>The icon for what an upgrade adds (null: none fits).</summary>
+    /// <summary>
+    /// An upgrade the Building Board marks with veteran chevrons: an ability with no icon of its own (Reinforce, the
+    /// Major's spawn point, a noted ability such as DAK's Command), not a stat or a trait that has one.
+    /// </summary>
+    private static bool IsSpecial(UpgradeEffect e) =>
+        e.AddAttacks.IsEmpty && e.AddHealth == 0 && e.AddSight == 0 && e.AddRange == 0 && e.AddDefenseDice == 0
+        && e.AddSpeedDice == 0 && e.AddSlow == 0 && e.SetMinRange is null && e.RemoveTraits == UnitTraits.None
+        && (e.AddTraits & ~(UnitTraits.Reinforce | UnitTraits.SpawnPoint)) == UnitTraits.None;
+
+    private static string? UpgradeIcon(UpgradeEffect e) =>
+        IsSpecial(e) ? "icons/veteran.webp"
+        : e.AddTraits.HasFlag(UnitTraits.HeSplash) ? "icons/splash.webp"
+        : e.AddRange > 0 ? "icons/range.webp"
+        : !e.AddAttacks.IsEmpty ? DamageIcon(e.AddAttacks[0].Type)
+        : e.AddHealth is 1 or 2 ? $"icons/health+{e.AddHealth}.webp"
+        : e.AddSight > 0 ? "icons/sight.webp"
+        : e.AddDefenseDice > 0 ? "icons/defence.webp"
+        : e.AddSpeedDice > 0 ? "icons/speed.webp"
+        : e.AddSlow < 0 ? "icons/slow.webp"
+        : TraitIcons.Where(t => e.AddTraits.HasFlag(t.Trait)).Select(t => t.Icon).FirstOrDefault();
+
+    /// <summary>The heart for the unit's type, which the unit's health is written in.</summary>
+    private static string HealthIcon(UnitType type) => type switch
+    {
+        UnitType.Infantry => "icons/health-infantry.webp",
+        UnitType.LightVehicle => "icons/health-light.webp",
+        UnitType.HeavyVehicle => "icons/health-heavy.webp",
+        _ => "icons/health-emplacement.webp",
+    };
+
+    private static string TypeName(UnitType type) => type switch
+    {
+        UnitType.Infantry => "Infantry",
+        UnitType.LightVehicle => "light vehicle",
+        UnitType.HeavyVehicle => "heavy vehicle",
+        _ => "emplacement",
+    };
+
+    /// <summary>A heavy vehicle's fixed dice, for the tooltip of its dice row.</summary>
+    private static string FixedNote(Unit unit) =>
+        unit.Type != UnitType.HeavyVehicle || !unit.Stats.Attacks.Any(d => d.Fixed) ? ""
+        : unit.Stats.Attacks.All(d => d.Fixed) ? "" : " (framed dice: fixed)";
+
+    /// <summary>A gun's arc in the Damage Phase list, in short.</summary>
+    private static string? ArcTag(GunArc arc) => arc switch
+    {
+        GunArc.Turret => "turret",
+        GunArc.Fixed => "fixed · front arc",
+        GunArc.Both => "turret + fixed",
+        GunArc.SetUp => "set up · arc",
+        _ => null,
+    };
+
+    private static string? ArcTitle(GunArc arc) => arc switch
+    {
+        GunArc.Turret => "On the turret: fires all round.",
+        GunArc.Fixed => "Fixed: fires only into the vehicle's front arc.",
+        GunArc.Both => "Turret dice fire all round; the framed, fixed dice only into the front arc.",
+        GunArc.SetUp => "Set up: fires only into its arc.",
+        _ => null,
+    };
+
+    /// <summary>The icon for one attack die's damage type.</summary>
+    private static string DamageIcon(DamageType type) => type switch
+    {
+        DamageType.AntiInfantry => "icons/damage-infantry.webp",
+        DamageType.ArmorPiercing => "icons/damage-armor.webp",
+        DamageType.HighExplosive => "icons/damage-explosive.webp",
+        _ => "icons/damage-flame.webp",
+    };
+
+    /// <summary>Half the height of the unit's body on the board (where its dice row sits).</summary>
+    /// <summary>Where a unit is drawn: a little below its hex's centre; an assaulting unit down and to the left.</summary>
+    private (double X, double Y) UnitSpot(Unit unit)
+    {
+        var (x, y) = L.Center(unit.Hex!.Value);
+        return unit.Has(UnitStatus.Assaulting) ? (x - 12, y + 12) : (x, y + 6);
+    }
+
+    /// <summary>The tooltip of a unit's Damage Phase dice.</summary>
+    private static string TrayTitle(UnitDice tray)
+    {
+        if (tray.Rolled is { } r)
+            return $"Took {r.Damage} damage" + (r.DefenseDice > 0 ? $": {r.Blocked} of its {r.DefenseDice} defense dice blocked" : ", no defense dice") + (r.HeDamage > 0 ? $" (HE rolled {r.HeDamage})" : "");
+        var dice = string.Join(", ", tray.Attack.GroupBy(t => t).Select(g => $"{g.Count()} {DamageName(g.Key)}"));
+        var defense = tray.Defense == 0 ? (tray.MoreDefense ? "a defense die per HE hit" : "no defense dice")
+            : $"{tray.Defense} defense {(tray.Defense == 1 ? "die" : "dice")}{(tray.MoreDefense ? ", one more per HE hit" : "")}";
+        return $"Dice placed on it: {dice}. It rolls {defense}.";
+    }
+
+    /// <summary>
+    /// In a person's purchase pick, their units on the board with an upgrade still to buy; true where the team can pay
+    /// for one now (stockpiles may go negative, so a faded one can still be bought).
+    /// </summary>
+    private IReadOnlyDictionary<UnitId, bool> UpgradesLeft()
+    {
+        if (!S.History.AtEnd || S.Position is not { Step: MatchStep.Purchases, Team: { } team } || !S.IsHuman(team))
+            return new Dictionary<UnitId, bool>();
+        var e = S.EconomyOf(team);
+        var left = new Dictionary<UnitId, bool>();
+        foreach (var unit in S.State.Units.Where(u => u.Team == team && u.Hex is not null))
+        {
+            var open = Enumerable.Range(0, unit.Profile.Upgrades.Length).Where(i => !unit.HasPurchased(i)).Select(i => unit.Profile.Upgrades[i]).ToList();
+            if (open.Count > 0)
+                left[unit.Id] = open.Any(u => (u.Kind == UpgradeKind.Experience ? e.Experience : e.Stockpile[ResourceType.Munitions]) >= u.Cost);
+        }
+        return left;
+    }
+
+    private static double BodyHalfHeight(UnitType type) => type switch
+    {
+        UnitType.Infantry => 15,
+        UnitType.HeavyVehicle => 13,
+        UnitType.LightVehicle => 11,
+        _ => 16,
+    };
+
+    /// <summary>The status icons drawn on a unit, most important first.</summary>
+    private static IEnumerable<(string Icon, string Title)> Badges(Unit unit, bool pinnedNow)
+    {
+        if (unit.RequiresSetUp)
+            yield return unit.IsSetUp ? ("icons/ready.webp", "Set up: can fire") : ("icons/not-ready.webp", "Not set up: it must set up (1 action) to fire");
+        if (unit.Has(UnitStatus.Assaulting))
+            yield return ("icons/damage-assault.webp", "Assaulting");
+        if (unit.Has(UnitStatus.Pinned) || pinnedNow)
+            yield return ("icons/pinned.webp", "Pinned");
+        if (unit.Has(UnitStatus.Retreating))
+            yield return ("icons/retreat.webp", "Retreating");
+        if (unit.Stats.Has(UnitTraits.Camouflage))
+            yield return ("icons/camo.webp", "Camouflage");
+        var special = unit.PurchasedUpgrades.Select(b => unit.Profile.Upgrades[b.Slot].Options[b.Option]).Where(IsSpecial).ToList();
+        if (special.Count > 0)
+            yield return ("icons/veteran.webp", $"Special upgrade: {string.Join(", ", special.Select(e => e.Name))}");
+    }
+
+    /// <summary>The faction's crest in <c>icons/</c> (null: none drawn yet).</summary>
+    private static string? FactionIcon(Faction faction) => faction.Name switch
+    {
+        "US" or "Wehrmacht" or "Soviet" or "British" or "OKW" => $"icons/icon-{faction.Name.ToLowerInvariant()}.webp",
+        _ => null,
+    };
+
     private RenderFragment Tiers(Commander commander, CommanderState? state) => __builder =>
     {
         <ol class="tiers">
@@ -1099,7 +1839,7 @@
             yield return (true, "Setup");
         yield return (p.Step is MatchStep.Operation or MatchStep.Maneuver or MatchStep.FinalRetreats, "Maneuver");
         yield return (p.Step is MatchStep.Damage or MatchStep.FailedAssault, "Damage");
-        yield return (p.Step is MatchStep.Supply or MatchStep.Purchases or MatchStep.EndOfRound, "Supply");
+        yield return (p.Step is MatchStep.Supply or MatchStep.Purchases or MatchStep.Repairs or MatchStep.EndOfRound, "Supply");
     }
 
     /// <summary>Whose step it is, what it is, and the CP left in a Maneuver turn (null: no team's step, e.g. the Damage Phase).</summary>
@@ -1114,7 +1854,9 @@
             MatchStep.Operation => (team, p.Begun ? "picks the Operation" : "draws an Operations card", null, yours),
             MatchStep.Maneuver => (team, $"turn {p.Turn} of {S.TurnsText(p.Turn)}", p.Begun ? S.CpLeftThisTurn : null, yours),
             MatchStep.FinalRetreats => (team, "final retreats", null, yours),
-            MatchStep.FailedAssault => (team, "failed assault: retreat", null, yours),
+            MatchStep.FailedAssault => (team, S.RetreatingFromAssault is { } falling
+                ? $"{falling.Profile.Name}'s assault on {LogText.Hex(falling.Hex!.Value)} failed: falls back"
+                : "failed assault: retreat", null, yours),
             MatchStep.Purchases => (team, "buys, one pick at a time", null, yours),
             _ => null,
         };
@@ -1137,6 +1879,10 @@
                 await Task.Delay(pace == Pace.Fast ? 1 : S.Position is { } p && BoardSession.IsDecision(p) ? 700 : 200);
                 if (disposed || pace == Pace.Step || !S.AiCanAdvance)
                     break;
+                if (!await S.ThinkAsync(PauseThinking))
+                    continue; // the board changed while it thought: think again
+                if (disposed || pace == Pace.Step || !S.AiCanAdvance)
+                    break;
                 S.AdvanceAi();
                 StateHasChanged();
             }
@@ -1154,12 +1900,15 @@
         }
     }
 
-    private void StepComputer()
+    private async Task StepComputer()
     {
+        if (S.ThinkingSince is not null)
+            return;
         try
         {
             computerProblem = null;
-            S.AdvanceAi();
+            if (await S.ThinkAsync(PauseThinking) && !disposed && S.AiCanAdvance)
+                S.AdvanceAi();
         }
         catch (Exception e) when (e is InvalidOperationException or ArgumentException or KeyNotFoundException or NullReferenceException or IndexOutOfRangeException)
         {
@@ -1167,10 +1916,54 @@
         }
     }
 
+    private DateTime thinkingShown;
+    private DateTime? thinkingShownFor;
+
+    /// <summary>
+    /// A break in the computer's thinking: the page handles input, and the header shows the thinking at once, then its
+    /// time each second.
+    /// </summary>
+    private async Task PauseThinking()
+    {
+        if (S.ThinkingSince != thinkingShownFor || DateTime.UtcNow - thinkingShown > TimeSpan.FromSeconds(1))
+        {
+            thinkingShownFor = S.ThinkingSince;
+            thinkingShown = DateTime.UtcNow;
+            StateHasChanged();
+        }
+        await Task.Delay(1);
+    }
+
+    /// <summary>
+    /// What the computer is doing, for the header: thinking (with its time against the budget for a Maneuver turn),
+    /// playing its steps, paused (Pause is on, Next plays its next step) or stuck. Null when it is not its move.
+    /// </summary>
+    private (string Kind, string Text, string Title, double? Progress)? ComputerStatus()
+    {
+        if (!S.VersusAi || !S.History.AtEnd)
+            return null;
+        if (S.ThinkingSince is { } since)
+        {
+            var seconds = (DateTime.UtcNow - since).TotalSeconds;
+            var budget = BoardSession.AiSearch.Seconds;
+            var turn = S.Position?.Step == MatchStep.Maneuver && budget > 0;
+            return ("thinking", $"The computer is thinking… {(int)seconds}s",
+                turn ? $"Planning its turn, and its best plans against your likely reply: up to {budget:0} seconds a turn." : "Working out its next step.",
+                turn ? Math.Min(1, seconds / budget) : null);
+        }
+        if (computerPlaying)
+            return ("playing", "The computer is playing…", "It plays its steps one at a time (Pause, in the match card, stops after each).", null);
+        if (!S.AiCanAdvance)
+            return null;
+        if (computerProblem is not null)
+            return ("stuck", "The computer got stuck", computerProblem, null);
+        return pace == Pace.Step
+            ? ("paused", "The computer is paused", "Pause is on: Next plays its next step (Watch or Fast, in the match card, lets it play on).", null)
+            : null;
+    }
+
     public void Dispose() => disposed = true;
 
-    /// <summary>Whether a step waits for the person (rather than bookkeeping the match does by itself).</summary>
-    private static bool IsDecisionForPerson(MatchPosition p) => BoardSession.IsDecision(p) && p.Step != MatchStep.Over;
 
     private string StepText(MatchFlow flow, MatchPosition p)
     {
@@ -1193,15 +1986,18 @@
             MatchStep.Maneuver => $"{who}: turn {p.Turn} of {S.TurnsText(p.Turn)}…",
             MatchStep.FinalRetreats when mine => "Final retreats: select Infantry and press Retreat… to pull it back, or Done retreating.",
             MatchStep.FinalRetreats => $"{who}: final retreats…",
-            MatchStep.Damage when S.Human is not null => S.MachineGunStep ? "Damage Phase, step 1: pick your machine guns' targets." : "Damage Phase, step 2: pick your units' targets, then roll the dice.",
+            MatchStep.Damage when S.Human is not null => S.MachineGunStep ? "Damage Phase, step 1: pick your machine guns' targets, then Next."
+                : S.TargetsRevealed ? "Damage Phase, step 2: the computer's targets are on the board. Next rolls the dice."
+                : "Damage Phase, step 2: pick your units' targets, then Next shows the computer's.",
             MatchStep.Damage => "Damage Phase…",
             MatchStep.FailedAssault when mine => p.Unit is { } id && S.State.TryGetUnit(id, out var unit)
-                ? $"Your {unit.Profile.Name}'s assault failed: tap where it retreats to (towards a Retreat Point)."
+                ? $"Your {unit.Profile.Name}'s assault on {LogText.Hex(unit.Hex!.Value)} failed (marked Retreats on the board): tap one of the highlighted hexes next to it to fall back to."
                 : "Your assault failed: pick where the unit retreats to.",
             MatchStep.FailedAssault => $"{who}: a failed assault retreats…",
             MatchStep.Supply => "Supply: flags are captured and income collected…",
-            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit (Buy unit), building (Economy), upgrade (select a unit) or commander tier (Commanders), then the computer picks. Done buying when you have finished.",
+            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit or Tier Building (Buy unit), upgrade (units marked ? on the board: select one) or commander tier (Commanders), then the computer picks. Done buying when you have finished.",
             MatchStep.Purchases => $"{who} is buying…",
+            MatchStep.Repairs => "Repairs: each Wrench repairs one adjacent vehicle or emplacement by 1. Pick where yours go in the list (filled in with a suggestion), then Next ends the round; the computer repairs its own.",
             MatchStep.EndOfRound => "The round ends…",
             _ => S.Game.Winner is { } winner ? $"{Name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
         };
@@ -1223,13 +2019,14 @@
             MatchStep.Maneuver => $"{team}'s turn {p.Turn} is starting…",
             MatchStep.FinalRetreats => $"Final retreats, {team}: select Infantry and press Retreat… to pull it back, or Done retreating.",
             MatchStep.Damage => S.MachineGunStep
-                ? "Damage Phase, step 1: assign the set-up machine guns' targets (both teams), then fire them."
-                : "Damage Phase, step 2: assign every other unit's target (both teams), then roll the dice.",
+                ? "Damage Phase, step 1: assign the set-up machine guns' targets (both teams), then Next fires them."
+                : "Damage Phase, step 2: assign every other unit's target (both teams), then Next rolls the dice.",
             MatchStep.FailedAssault => p.Unit is { } id && S.State.TryGetUnit(id, out var unit)
                 ? $"{team}'s {unit.Profile.Name} failed its assault: tap where it retreats to (towards a Retreat Point)."
                 : $"{team}'s assault failed: pick where the unit retreats to.",
             MatchStep.Supply => "Supply Phase: flags are captured, income collected and VP scored…",
-            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit (Buy unit), building (Economy), upgrade (select a unit) or commander tier (Commanders){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
+            MatchStep.Repairs => "Repairs, both teams: each Wrench repairs one adjacent vehicle or emplacement by 1. Pick where they go in the list (filled in with a suggestion), then Next ends the round.",
+            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit or Tier Building (Buy unit), upgrade (units marked ? on the board: select one) or commander tier (Commanders){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
             MatchStep.EndOfRound => "The round ends…",
             _ => S.Game.Winner is { } winner ? $"{name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
         };
@@ -1241,11 +2038,6 @@
         _ => "Tap a unit to see where it can move and attack; in your turn, tap a highlighted hex to move it.",
     };
 
-    private static string FireLabel(bool machineGuns, int guns) =>
-        !machineGuns ? "Roll the dice"
-        : guns == 0 ? "Continue"
-        : "Fire machine guns";
-
     private static string Percent(double p) => $"{Math.Round(p * 100):0}%";
 
     /// <summary>Lines for the Damage Phase: the person's planned shots, and the machine-gun fire already committed.</summary>
@@ -1253,6 +2045,16 @@
     {
         if (S.Flow is not { } flow || !S.History.AtEnd)
             yield break;
+        if (flow.CommittedTargets is { } targets)
+        {
+            // Every target is in: each shot in its team's colour.
+            foreach (var shot in (flow.CommittedMachineGuns ?? []).Concat(targets))
+            {
+                if (Line(shot) is { } line && S.State.TryGetUnit(shot.Attacker, out var attacker))
+                    yield return (line.From, line.To, $"revealed team-{attacker.Team.Value}");
+            }
+            yield break;
+        }
         if (DamageStep)
         {
             foreach (var shot in S.Plan.Values)
@@ -1270,6 +2072,12 @@
             }
         }
     }
+
+    /// <summary>The Damage Phase's Next, as its tooltip says.</summary>
+    private string NextDamageTitle =>
+        S.MachineGunStep ? "Fire the machine guns (the computer's at the same time); then the other units' targets"
+        : S.TargetsRevealed || S.AtTable ? "Roll the dice for every target"
+        : "Lock in your targets: the computer then shows its own, before any die is rolled";
 
     private (HexCoord From, HexCoord To)? Line(Assignment shot)
     {
@@ -1300,6 +2108,26 @@
     };
 
     /// <summary>A small triangle on the counter's edge, pointing at the side the unit faces.</summary>
+    /// <summary>The unit vector from the hex's centre towards the middle of its side <paramref name="facing"/>.</summary>
+    private (double X, double Y) SideDirection(HexCoord hex, HexDirection facing)
+    {
+        var (x1, y1, x2, y2) = L.Side(hex, facing, 0);
+        var (cx, cy) = L.Center(hex);
+        double dx = (x1 + x2) / 2 - cx, dy = (y1 + y2) / 2 - cy;
+        var len = Math.Sqrt(dx * dx + dy * dy);
+        return (dx / len, dy / len);
+    }
+
+    /// <summary>
+    /// A facing-pick arrow pointing along (dx, dy): from halfway out to just past the side (<paramref name="apothem"/>
+    /// is the centre's distance to a side), narrow enough that the six do not touch.
+    /// </summary>
+    private static string ArrowPoints(double x, double y, double dx, double dy, double apothem)
+    {
+        double tip = apothem * 1.2, baseDist = apothem * .5, half = apothem * .27;
+        return $"{F(x + dx * tip)},{F(y + dy * tip)} {F(x + dx * baseDist - dy * half)},{F(y + dy * baseDist + dx * half)} {F(x + dx * baseDist + dy * half)},{F(y + dy * baseDist - dx * half)}";
+    }
+
     private string FacingPointer(HexCoord hex, HexDirection facing, double x, double y)
     {
         var (x1, y1, x2, y2) = L.Side(hex, facing, 0);
@@ -1328,11 +2156,74 @@
         _ => "↘",
     };
 
+    /// <summary>CSS for a reachable hex: faded beyond the turn's CP, gold when only Speed Dice pay for it.</summary>
+    private static string MoveClass(MoveCost price, int actions) =>
+        actions == 0 ? "" : !price.Affordable ? "later" : price.Cp == 0 ? "free" : "";
+
+    /// <summary>The trail's hexes as points, its last leg stopping short of the counter so the arrowhead shows.</summary>
+    private List<(double X, double Y)> TrailPoints(Trail trail)
+    {
+        var points = trail.Path.Select(h => L.Center(h)).Select(c => (X: c.X, Y: c.Y + 6)).ToList();
+        var (x2, y2) = points[^1];
+        var (x1, y1) = points[^2];
+        double dx = x2 - x1, dy = y2 - y1;
+        var length = Math.Sqrt(dx * dx + dy * dy);
+        if (length > 40)
+            points[^1] = (x2 - dx / length * 27, y2 - dy / length * 27);
+        return points;
+    }
+
+    private (double X, double Y) TrailStart(Trail trail) => TrailPoints(trail)[0];
+
+    /// <summary>The trail as a path with its corners rounded off: straight legs, a curve through each hex it turns on.</summary>
+    private string TrailPath(Trail trail)
+    {
+        var p = TrailPoints(trail);
+        var d = new System.Text.StringBuilder($"M {F(p[0].X)} {F(p[0].Y)}");
+        for (var i = 1; i < p.Count - 1; i++)
+        {
+            var (inX, inY) = Toward(p[i], p[i - 1]);
+            var (outX, outY) = Toward(p[i], p[i + 1]);
+            d.Append($" L {F(inX)} {F(inY)} Q {F(p[i].X)} {F(p[i].Y)} {F(outX)} {F(outY)}");
+        }
+        d.Append($" L {F(p[^1].X)} {F(p[^1].Y)}");
+        return d.ToString();
+
+        // A point from the corner towards a neighbour: far enough for a smooth turn, never past the leg's middle.
+        static (double X, double Y) Toward((double X, double Y) corner, (double X, double Y) to)
+        {
+            double dx = to.X - corner.X, dy = to.Y - corner.Y;
+            var length = Math.Sqrt(dx * dx + dy * dy);
+            var cut = Math.Min(length / 2, 18);
+            return length == 0 ? corner : (corner.X + dx / length * cut, corner.Y + dy / length * cut);
+        }
+    }
+
+    private static bool Affordable(ResourceAmounts stock, ResourceAmounts cost) =>
+        stock.Manpower >= cost.Manpower && stock.Fuel >= cost.Fuel && stock.Munitions >= cost.Munitions;
+
     private static string RangeText(UnitStats s) => s.MinRange > 1 ? $"{s.MinRange}-{s.Range}" : $"{s.Range}";
 
     private static string AttackText(UnitStats s) => string.Join(", ", s.Attacks
         .GroupBy(a => a)
         .Select(g => $"{(g.Count() > 1 ? $"{g.Count()}× " : "")}{(g.Key.Indirect ? "indirect " : g.Key.Fixed ? "fixed " : "")}{DamageName(g.Key.Type)}"));
+
+    /// <summary>
+    /// The attack dice in words; a heavy vehicle's split into its turret (fires all round) and its fixed guns (only
+    /// into its front arc).
+    /// </summary>
+    private static string AttackText(UnitStats s, UnitType type)
+    {
+        if (type != UnitType.HeavyVehicle || !s.Attacks.Any(a => a.Fixed))
+            return AttackText(s);
+        var turret = s.Attacks.Where(a => !a.Fixed).ToList();
+        var guns = $"fixed {Dice(s.Attacks.Where(a => a.Fixed))} (front arc only)";
+        return turret.Count == 0 ? guns : $"turret {Dice(turret)} (all round) · {guns}";
+
+        static string Dice(IEnumerable<AttackDie> dice) => string.Join(", ", dice
+            .GroupBy(a => a.Type)
+            .Select(g => $"{(g.Count() > 1 ? $"{g.Count()}× " : "")}{DamageName(g.Key)}"));
+    }
 
     private static string DamageName(DamageType t) => t switch
     {
@@ -1435,6 +2326,10 @@
         if (state.Sandbags != HexDirectionSet.None) parts.Add($"Sandbags: {state.Sandbags}");
         foreach (var unit in S.UnitsAt(tile.Coord))
             parts.Add($"{S.Describe(unit)}{(unit.CarriedBy is null ? "" : " (passenger)")} hp {unit.Health}, {CommandPoints.Available(unit)} actions left");
+        foreach (var loss in S.Losses.Where(l => l.Hex == tile.Coord))
+            parts.Add($"✕ {S.Describe(loss.Unit)} destroyed here {loss.When}");
+        foreach (var failed in S.FailedAssaults.Where(f => f.Target == tile.Coord || f.RetreatTo == tile.Coord))
+            parts.Add($"⊘ {S.Describe(failed.Unit)}'s assault on {LogText.Hex(failed.Target)} failed {failed.When}: fell back to {LogText.Hex(failed.RetreatTo)}");
         return string.Join("\n", parts);
     }
 }

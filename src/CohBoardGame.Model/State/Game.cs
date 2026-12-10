@@ -236,11 +236,11 @@ public sealed class Game
     /// <summary>
     /// Supply Phase step 5 and the end of the round: unplaced starting Infantry are lost, the Operations card goes to the
     /// discard pile, Pins and Retreats are removed
-    /// (the retreat is taken as finished), units are reinforced and repaired (<see cref="Supply.ReinforceAndRepair"/>),
-    /// units get their CP and Speed Dice back, and a spawn Slow ends once the unit has had its first round. Returns the
-    /// healing done.
+    /// (the retreat is taken as finished), units are reinforced and repaired (<see cref="Supply.ReinforceAndRepair"/>:
+    /// <paramref name="repairs"/> as the teams chose them, or null for each Wrench on the most damaged target), units get
+    /// their CP and Speed Dice back, and a spawn Slow ends once the unit has had its first round. Returns the healing done.
     /// </summary>
-    public IReadOnlyList<Healing> FinishRound()
+    public IReadOnlyList<Healing> FinishRound(IReadOnlyList<RepairOrder>? repairs = null)
     {
         foreach (var team in Setup.Teams)
             UpdateEconomy(team.Team, e => e with { FreeSpawns = 0 });
@@ -254,7 +254,7 @@ public sealed class Game
                 refreshed = refreshed.With(UnitStatus.Slowed, false);
             State.Put(refreshed);
         }
-        var healed = Supply.ReinforceAndRepair(State);
+        var healed = Supply.ReinforceAndRepair(State, repairs);
         Round++;
         return healed;
     }

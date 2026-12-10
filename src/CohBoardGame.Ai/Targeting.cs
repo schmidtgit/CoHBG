@@ -2,9 +2,10 @@ namespace CohBoardGame.Ai;
 
 /// <summary>
 /// A team's damage plan: who shoots whom, what it is expected to be worth, and the chance each unit it hits (enemy, or
-/// own unit caught in HE Splash) is destroyed.
+/// own unit caught in HE Splash) is destroyed. <see cref="KillVp"/> is the part of the expected value that is the VP of
+/// enemy kills.
 /// </summary>
-public sealed record TargetPlan(IReadOnlyList<Assignment> Assignments, double ExpectedValue, IReadOnlyDictionary<UnitId, double> KillChance)
+public sealed record TargetPlan(IReadOnlyList<Assignment> Assignments, double ExpectedValue, IReadOnlyDictionary<UnitId, double> KillChance, double KillVp = 0)
 {
     public static TargetPlan None { get; } = new([], 0, new Dictionary<UnitId, double>());
 }
@@ -26,21 +27,39 @@ public static class Targeting
     /// <param name="machineGunsPin">Count the value of pinning (Damage step 1).</param>
     /// <param name="stays">How likely each enemy target is still there at the Damage Phase (1: certain).</param>
     /// <param name="attackDefenses">Also consider shooting enemy wire and tank traps that block a flag we want or a hex we assault.</param>
+    /// <param name="thorough">
+    /// Search harder than the greedy pass (for a person's suggested targets): also build the plan from groups of shooters
+    /// on one target (several shots that together make a sure kill, which none of them is worth alone), then improve both
+    /// plans by moving any one shot, or two at once (a shooter takes another target and a second shooter its old one,
+    /// which puts each damage type where it works best), and keep the better plan.
+    /// </param>
+    /// <param name="alreadyPlaced">
+    /// Dice already assigned this phase (the machine guns' committed fire, a person's own picks): planned on top of, so
+    /// a sure kill isn't shot at again, defenses already cleared aren't either, and a unit already pinned isn't pinned twice.
+    /// </param>
+    /// <param name="guns">
+    /// Which guns to plan for: a unit's, or for a heavy vehicle splitting its damage each of its damage types (null: the
+    /// whole unit). All of them if not given; <paramref name="attackers"/> picks the units first.
+    /// </param>
     public static TargetPlan Plan(GameState state, TeamId team, AiWeights w, IReadOnlySet<HexCoord> seen,
-        Func<Unit, bool>? attackers = null, bool machineGunsPin = false, Func<Unit, double>? stays = null, bool attackDefenses = false)
+        Func<Unit, bool>? attackers = null, bool machineGunsPin = false, Func<Unit, double>? stays = null, bool attackDefenses = false,
+        bool thorough = false, AssignedDice? alreadyPlaced = null, Func<Unit, DamageType?, bool>? guns = null)
     {
+        alreadyPlaced ??= AssignedDice.None;
         var shooters = new List<Shooter>();
         foreach (var unit in state.Units)
         {
             if (unit.Team != team || !Combat.CanAttack(unit) || (attackers is not null && !attackers(unit)))
                 continue;
-            // A heavy vehicle may split its damage by type; one with HE Splash (Sturmtiger) shells one hex instead, its
-            // other dice going to the unit on it (SplashOptions).
+            // A heavy vehicle may split its damage by type (DMG-2): one with HE Splash (Sturmtiger, StuG III D) shells a
+            // hex with its HE and aims its other types at anything else, or at the unit on that hex.
             var types = unit.Stats.Attacks.Select(a => a.Type).Distinct().ToList();
-            if (unit.Type.CanSplitDamage() && types.Count > 1 && !Combat.HasSplash(unit))
-                shooters.AddRange(types.Select(t => new Shooter(unit, t)));
-            else
-                shooters.Add(new Shooter(unit, null));
+            var split = unit.Type.CanSplitDamage() && types.Count > 1;
+            foreach (var only in split ? types.Cast<DamageType?>() : [null])
+            {
+                if (guns is null || guns(unit, only))
+                    shooters.Add(new Shooter(unit, only));
+            }
         }
         if (shooters.Count == 0)
             return TargetPlan.None;
@@ -50,88 +69,390 @@ public static class Targeting
         var options = new List<(Shooter Shooter, List<Option> Options)>();
         foreach (var shooter in shooters)
         {
-            var list = Combat.HasSplash(shooter.Unit) ? SplashOptions(state, shooter.Unit, enemies, seen) : DirectOptions(state, shooter, enemies, seen);
-            if (!Combat.HasSplash(shooter.Unit))
+            var shells = Combat.Shells(shooter.Unit, shooter.Only);
+            var list = shells ? SplashOptions(state, shooter, enemies, seen) : DirectOptions(state, shooter, enemies, seen);
+            if (!shells)
                 list.AddRange(DefenseOptions(state, shooter, defenses.Keys, seen));
             if (list.Count > 0)
                 options.Add((shooter, list));
         }
 
-        var onHex = new Dictionary<HexCoord, int>();
+        var onHex = new Dictionary<HexCoord, int>(alreadyPlaced.OnHexes);
         var placed = new Dictionary<UnitId, List<Hit>>();
         var current = new Dictionary<UnitId, double>();
         var assignments = new List<Assignment>();
+        // Enemies a machine gun already placed pins (a unit is pinned once).
+        var alreadyPinned = machineGunsPin
+            ? alreadyPlaced.OnUnits
+                .Where(p => state.TryGetUnit(p.Key, out var victim) && victim.Team != team
+                    && p.Value.Any(h => DamagePhase.IsPinningMachineGun(h.Attacker) && DamagePhase.CanBePinnedBy(state, victim, h.Attacker)))
+                .Select(p => p.Key).ToHashSet()
+            : [];
+        var pinnedByPlan = new HashSet<UnitId>(alreadyPinned);
         var total = 0.0;
+        foreach (var (id, hits) in alreadyPlaced.OnUnits)
+        {
+            if (!state.TryGetUnit(id, out var victim) || victim.Hex is null)
+                continue;
+            placed[id] = [.. hits];
+            current[id] = Value(state, victim, placed[id], w, scoresVp: victim.Team != team);
+        }
+        // For the thorough search: every shooter's options, and the one the greedy pass picks for each (-1: none).
+        var all = thorough ? options.ToList() : null;
+        var greedy = thorough ? Enumerable.Repeat(-1, options.Count).ToArray() : null;
+        var left = thorough ? Enumerable.Range(0, options.Count).ToList() : null;
+
+        double Gain(Shooter shooter, Option option)
+        {
+            var gain = 0.0;
+            foreach (var (victim, hit) in option.Hits)
+            {
+                var on = placed.TryGetValue(victim.Id, out var p) ? p : [];
+                var delta = Value(state, victim, [.. on, hit], w, scoresVp: victim.Team != team) - current.GetValueOrDefault(victim.Id);
+                if (victim.Team == team)
+                {
+                    gain -= w.FriendlyFire * delta;
+                    continue;
+                }
+                var there = stays?.Invoke(victim) ?? 1;
+                gain += there * delta;
+                if (on.Count == 0)
+                    gain += there * w.ExperienceGain;
+            }
+            // Defenses share 2 flat health: credit each die up to the second one on a hex worth clearing.
+            foreach (var (hex, dice) in option.OnHexes)
+            {
+                if (defenses.TryGetValue(hex, out var worth))
+                {
+                    var before = onHex.GetValueOrDefault(hex);
+                    gain += worth * (Math.Min(Defenses.FlatHealth, before + dice) - Math.Min(Defenses.FlatHealth, before)) / Defenses.FlatHealth;
+                }
+            }
+            if (PinTarget(shooter, option) is { } target && !pinnedByPlan.Contains(target.Id))
+                gain += w.Pin * target.Stats.Attacks.Length;
+            return gain;
+        }
+
+        // The unit this shot pins (a machine gun's on a target that can still fire): a unit is pinned only once, so only
+        // the first machine gun placed on it earns the pin.
+        Unit? PinTarget(Shooter shooter, Option option) =>
+            machineGunsPin && DamagePhase.IsPinningMachineGun(shooter.Unit) && option.Hits is [var (target, _)]
+            && !target.Has(UnitStatus.Pinned) && DamagePhase.CanBePinnedBy(state, target, shooter.Unit) && Combat.CanAttack(target)
+                ? target
+                : null;
+
+        // Greedy: the shot that adds the most, until none adds anything. An option's gain changes only when a shot is
+        // placed on one of its victims or hexes, so the others are kept from round to round.
+        var gains = options.Select(o => o.Options.Select(option => Gain(o.Shooter, option)).ToArray()).ToList();
         while (options.Count > 0)
         {
             var bestIndex = -1;
+            var bestOption = -1;
             Option? best = null;
             var bestGain = 0.0;
             for (var i = 0; i < options.Count; i++)
             {
-                var (shooter, list) = options[i];
-                foreach (var option in list)
+                var list = options[i].Options;
+                for (var j = 0; j < list.Count; j++)
                 {
-                    var gain = 0.0;
-                    foreach (var (victim, hit) in option.Hits)
+                    if (gains[i][j] > bestGain)
                     {
-                        var on = placed.TryGetValue(victim.Id, out var p) ? p : [];
-                        var delta = Value(state, victim, [.. on, hit], w) - current.GetValueOrDefault(victim.Id);
-                        if (victim.Team == team)
-                        {
-                            gain -= w.FriendlyFire * delta;
-                            continue;
-                        }
-                        var there = stays?.Invoke(victim) ?? 1;
-                        gain += there * delta;
-                        if (on.Count == 0)
-                            gain += there * w.ExperienceGain;
-                    }
-                    // Defenses share 2 flat health: credit each die up to the second one on a hex worth clearing.
-                    foreach (var (hex, dice) in option.OnHexes)
-                    {
-                        if (defenses.TryGetValue(hex, out var worth))
-                        {
-                            var before = onHex.GetValueOrDefault(hex);
-                            gain += worth * (Math.Min(Defenses.FlatHealth, before + dice) - Math.Min(Defenses.FlatHealth, before)) / Defenses.FlatHealth;
-                        }
-                    }
-                    if (machineGunsPin && DamagePhase.IsPinningMachineGun(shooter.Unit) && option.Hits is [var (target, _)]
-                        && !target.Has(UnitStatus.Pinned) && DamagePhase.CanBePinnedBy(state, target, shooter.Unit) && Combat.CanAttack(target))
-                    {
-                        gain += w.Pin * target.Stats.Attacks.Length;
-                    }
-                    if (gain > bestGain)
-                    {
-                        bestGain = gain;
+                        bestGain = gains[i][j];
                         bestIndex = i;
-                        best = option;
+                        bestOption = j;
+                        best = list[j];
                     }
                 }
             }
             if (best is null)
                 break;
+            if (PinTarget(options[bestIndex].Shooter, best) is { } pinned)
+                pinnedByPlan.Add(pinned.Id);
+            if (left is not null)
+            {
+                greedy![left[bestIndex]] = bestOption;
+                left.RemoveAt(bestIndex);
+            }
             options.RemoveAt(bestIndex);
+            gains.RemoveAt(bestIndex);
             foreach (var (victim, hit) in best.Hits)
             {
                 if (!placed.TryGetValue(victim.Id, out var on))
                     placed[victim.Id] = on = [];
                 on.Add(hit);
-                current[victim.Id] = Value(state, victim, on, w);
+                current[victim.Id] = Value(state, victim, on, w, scoresVp: victim.Team != team);
             }
             foreach (var (hex, dice) in best.OnHexes)
                 onHex[hex] = onHex.GetValueOrDefault(hex) + dice;
             assignments.Add(best.Assignment);
             total += bestGain;
+
+            for (var i = 0; i < options.Count; i++)
+            {
+                var (shooter, list) = options[i];
+                for (var j = 0; j < list.Count; j++)
+                {
+                    if (Touches(list[j], best))
+                        gains[i][j] = Gain(shooter, list[j]);
+                }
+            }
         }
 
+        if (all is not null)
+            return Search(state, team, w, all, greedy!, defenses, stays, alreadyPlaced, alreadyPinned, PinTarget);
+
         var kills = new Dictionary<UnitId, double>();
+        var killVp = 0.0;
         foreach (var (id, hits) in placed)
         {
             var victim = state[id];
             kills[id] = Combat.KillChance(Combat.Odds(Combat.PoolAgainst(state, victim, hits)), victim.Health);
+            if (victim.Team != team)
+                killVp += (stays?.Invoke(victim) ?? 1) * kills[id] * Evaluator.KillVp(state, victim, w);
         }
-        return new TargetPlan(assignments, total, kills);
+        return new TargetPlan(assignments, total, kills, killVp);
+    }
+
+    /// <summary>
+    /// The thorough search (<see cref="Plan"/>): a plan is one option index per shooter (-1: it does not fire), scored as
+    /// a whole the way the greedy pass adds it up shot by shot. Starts from the greedy plan and from one built of groups
+    /// on a target, improves each by moving one or two shots while that adds anything, and keeps the better.
+    /// </summary>
+    private static TargetPlan Search(GameState state, TeamId team, AiWeights w, List<(Shooter Shooter, List<Option> Options)> all,
+        int[] greedy, Dictionary<HexCoord, double> defenses, Func<Unit, double>? stays,
+        AssignedDice alreadyPlaced, IReadOnlySet<UnitId> alreadyPinned, Func<Shooter, Option, Unit?> pinTarget)
+    {
+        const double Better = 1e-9;
+        var none = Enumerable.Repeat(-1, all.Count).ToArray();
+
+        // A victim's value depends only on which shots hit it (the dice already placed always do), so it is worked out
+        // once per set of shots: a move changes the shots on a few victims, and the rest come from here.
+        var values = new Dictionary<(UnitId, string), double>();
+        double ValueOf(Unit victim, int[] pick, List<int> shooters)
+        {
+            var key = (victim.Id, string.Join(',', shooters.Select(i => $"{i}:{pick[i]}")));
+            if (values.TryGetValue(key, out var value))
+                return value;
+            return values[key] = Value(state, victim, HitsOn(victim, pick, shooters), w, scoresVp: victim.Team != team);
+        }
+
+        List<Hit> HitsOn(Unit victim, int[] pick, List<int> shooters)
+        {
+            List<Hit> hits = alreadyPlaced.OnUnits.GetValueOrDefault(victim.Id) is { } already ? [.. already] : [];
+            foreach (var i in shooters)
+                hits.AddRange(all[i].Options[pick[i]].Hits.Where(h => h.Victim.Id == victim.Id).Select(h => h.Hit));
+            return hits;
+        }
+
+        // Every unit the plan hits, with the shooters whose shots hit it.
+        Dictionary<UnitId, (Unit Victim, List<int> Shooters)> Victims(int[] pick)
+        {
+            var victims = new Dictionary<UnitId, (Unit Victim, List<int> Shooters)>();
+            foreach (var id in alreadyPlaced.OnUnits.Keys)
+            {
+                if (state.TryGetUnit(id, out var victim) && victim.Hex is not null)
+                    victims[id] = (victim, []);
+            }
+            for (var i = 0; i < pick.Length; i++)
+            {
+                if (pick[i] < 0)
+                    continue;
+                foreach (var (victim, _) in all[i].Options[pick[i]].Hits)
+                {
+                    if (!victims.TryGetValue(victim.Id, out var on))
+                        victims[victim.Id] = on = (victim, []);
+                    if (on.Shooters is [.., var last] && last == i)
+                        continue; // one option hits a victim once
+                    on.Shooters.Add(i);
+                }
+            }
+            return victims;
+        }
+
+        double Score(int[] pick)
+        {
+            var score = 0.0;
+            foreach (var (victim, shooters) in Victims(pick).Values)
+            {
+                var value = ValueOf(victim, pick, shooters);
+                score += victim.Team == team ? -w.FriendlyFire * value : (stays?.Invoke(victim) ?? 1) * (value + w.ExperienceGain);
+            }
+            var onHex = new Dictionary<HexCoord, int>(alreadyPlaced.OnHexes);
+            var pinned = new HashSet<UnitId>(alreadyPinned);
+            for (var i = 0; i < pick.Length; i++)
+            {
+                if (pick[i] < 0)
+                    continue;
+                var option = all[i].Options[pick[i]];
+                foreach (var (hex, dice) in option.OnHexes)
+                    onHex[hex] = onHex.GetValueOrDefault(hex) + dice;
+                if (pinTarget(all[i].Shooter, option) is { } target && pinned.Add(target.Id))
+                    score += w.Pin * target.Stats.Attacks.Length;
+            }
+            foreach (var (hex, dice) in onHex)
+            {
+                if (defenses.TryGetValue(hex, out var worth))
+                    score += worth * Math.Min(Defenses.FlatHealth, dice) / Defenses.FlatHealth;
+            }
+            return score;
+        }
+
+        // Groups: each step places the single shot, or the group of shots on one enemy, that adds the most per shooter.
+        // A group is the shooters that can hit that enemy, best first, cut where the gain per shooter peaks: three units
+        // that destroy a squad for certain beat one shot that only scratches it.
+        int[] Grouped()
+        {
+            var pick = (int[])none.Clone();
+            var score = Score(pick);
+            while (true)
+            {
+                int[]? bestPick = null;
+                var bestRate = Better;
+                var free = Enumerable.Range(0, all.Count).Where(i => pick[i] < 0).ToList();
+                var gains = new Dictionary<(int, int), double>();
+                foreach (var i in free)
+                {
+                    for (var j = 0; j < all[i].Options.Count; j++)
+                    {
+                        pick[i] = j;
+                        var gain = gains[(i, j)] = Score(pick) - score;
+                        pick[i] = -1;
+                        if (gain > bestRate)
+                        {
+                            bestRate = gain;
+                            bestPick = (int[])pick.Clone();
+                            bestPick[i] = j;
+                        }
+                    }
+                }
+                var targets = free.SelectMany(i => all[i].Options.Select(o => o.Assignment.Target)).OfType<UnitId>().Distinct().ToList();
+                foreach (var target in targets)
+                {
+                    var members = free
+                        .Select(i => (Shooter: i, Option: all[i].Options.FindIndex(o => o.Assignment.Target == target)))
+                        .Where(m => m.Option >= 0)
+                        .OrderByDescending(m => gains[(m.Shooter, m.Option)])
+                        .ToList();
+                    if (members.Count < 2)
+                        continue;
+                    var trial = (int[])pick.Clone();
+                    for (var k = 0; k < members.Count; k++)
+                    {
+                        trial[members[k].Shooter] = members[k].Option;
+                        if (k == 0)
+                            continue;
+                        var rate = (Score(trial) - score) / (k + 1);
+                        if (rate > bestRate)
+                        {
+                            bestRate = rate;
+                            bestPick = (int[])trial.Clone();
+                        }
+                    }
+                }
+                if (bestPick is null)
+                    return pick;
+                pick = bestPick;
+                score = Score(pick);
+            }
+        }
+
+        // Improves a plan while a change adds anything: one shooter takes another option (or holds its fire), or a
+        // shooter takes another option and a second shooter the target the first one leaves.
+        int[] Improved(int[] start)
+        {
+            var pick = (int[])start.Clone();
+            var score = Score(pick);
+            bool Try(int[] trial)
+            {
+                var s = Score(trial);
+                if (s <= score + Better)
+                    return false;
+                score = s;
+                Array.Copy(trial, pick, pick.Length);
+                return true;
+            }
+            for (var pass = 0; pass < 20; pass++)
+            {
+                var better = false;
+                for (var i = 0; i < all.Count; i++)
+                {
+                    for (var j = -1; j < all[i].Options.Count; j++)
+                    {
+                        if (j == pick[i])
+                            continue;
+                        var trial = (int[])pick.Clone();
+                        trial[i] = j;
+                        better |= Try(trial);
+                    }
+                }
+                for (var i = 0; i < all.Count; i++)
+                {
+                    if (pick[i] < 0)
+                        continue;
+                    var leaving = all[i].Options[pick[i]].Assignment;
+                    for (var k = 0; k < all.Count; k++)
+                    {
+                        var takes = k == i ? -1 : all[k].Options.FindIndex(o => o.Assignment.Target == leaving.Target && o.Assignment.Hex == leaving.Hex);
+                        if (takes < 0 || takes == pick[k])
+                            continue;
+                        for (var j = -1; j < all[i].Options.Count; j++)
+                        {
+                            if (j == pick[i])
+                                continue;
+                            var trial = (int[])pick.Clone();
+                            trial[i] = j;
+                            trial[k] = takes;
+                            better |= Try(trial);
+                        }
+                    }
+                }
+                if (!better)
+                    break;
+            }
+            return pick;
+        }
+
+        var fromGreedy = Improved(greedy);
+        var fromGroups = Improved(Grouped());
+        var plan = Score(fromGroups) > Score(fromGreedy) + Better ? fromGroups : fromGreedy;
+
+        var assignments = new List<Assignment>();
+        for (var i = 0; i < plan.Length; i++)
+        {
+            if (plan[i] >= 0)
+                assignments.Add(all[i].Options[plan[i]].Assignment);
+        }
+        var kills = new Dictionary<UnitId, double>();
+        var killVp = 0.0;
+        foreach (var (id, (victim, shooters)) in Victims(plan))
+        {
+            kills[id] = Combat.KillChance(Combat.Odds(Combat.PoolAgainst(state, victim, HitsOn(victim, plan, shooters))), victim.Health);
+            if (victim.Team != team)
+                killVp += (stays?.Invoke(victim) ?? 1) * kills[id] * Evaluator.KillVp(state, victim, w);
+        }
+        return new TargetPlan(assignments, Score(plan) - Score(none), kills, killVp);
+    }
+
+    /// <summary>Whether a shot placed as <paramref name="placed"/> changes what <paramref name="option"/> adds.</summary>
+    private static bool Touches(Option option, Option placed)
+    {
+        foreach (var (victim, _) in option.Hits)
+        {
+            foreach (var (other, _) in placed.Hits)
+            {
+                if (victim.Id == other.Id)
+                    return true;
+            }
+        }
+        foreach (var (hex, _) in option.OnHexes)
+        {
+            foreach (var (other, _) in placed.OnHexes)
+            {
+                if (hex == other)
+                    return true;
+            }
+        }
+        return false;
     }
 
     private static List<Option> DirectOptions(GameState state, Shooter shooter, List<Unit> enemies, IReadOnlySet<HexCoord> seen)
@@ -147,9 +468,14 @@ public static class Targeting
         return list;
     }
 
-    /// <summary>Every hex on or next to an enemy the splash unit can shell, with everything the blast would hit.</summary>
-    private static List<Option> SplashOptions(GameState state, Unit unit, List<Unit> enemies, IReadOnlySet<HexCoord> seen)
+    /// <summary>
+    /// Every hex on or next to an enemy the splash unit can shell, with everything the blast would hit. A heavy vehicle
+    /// splitting its damage shells with its HE only (<see cref="Shooter.Only"/>); otherwise its other dice go to the
+    /// enemy on the centre.
+    /// </summary>
+    private static List<Option> SplashOptions(GameState state, Shooter shooter, List<Unit> enemies, IReadOnlySet<HexCoord> seen)
     {
+        var unit = shooter.Unit;
         var list = new List<Option>();
         foreach (var center in enemies.SelectMany(e => Combat.SplashArea(state, e.Hex!.Value)).Distinct())
         {
@@ -163,11 +489,11 @@ public static class Targeting
 
             // Name the enemy on the centre as the target when there is one; any non-HE dice go to it.
             var onCenter = state.UnitsOn(center).FirstOrDefault(u => u.Team != unit.Team);
-            var dice = onCenter is null ? [] : Combat.DiceAgainst(state, unit, onCenter, seen);
+            var dice = onCenter is null ? [] : Combat.DiceAgainst(state, unit, onCenter, seen, shooter.Only);
             var direct = dice.Where(d => d.Type != DamageType.HighExplosive).ToList();
             if (direct.Count > 0)
                 hits.Add((onCenter!, new Hit(unit, direct)));
-            var assignment = dice.Count > 0 ? new Assignment(unit.Id, onCenter!.Id) : new Assignment(unit.Id, Hex: center);
+            var assignment = dice.Count > 0 ? new Assignment(unit.Id, onCenter!.Id, shooter.Only) : new Assignment(unit.Id, Only: shooter.Only, Hex: center);
             list.Add(new Option(assignment, hits, Combat.SplashArea(state, center).Select(h => (h, he.Count)).ToList()));
         }
         return list;
@@ -187,12 +513,16 @@ public static class Targeting
     }
 
     /// <summary>
-    /// Enemy defenses worth 2 damage: wire or tank traps on a flag we do not hold that stop our flag takers, and any that
-    /// stop one of our assaults (it fails while they stand).
+    /// Wire and tank traps worth 2 damage: on a flag we do not hold that stop our flag takers; any that stop one of our
+    /// assaults (it fails while they stand); and any whose removal brings our units closer to the flags we want than it
+    /// brings the enemy's to theirs (<see cref="RouteGain"/>), such as a tank trap sealing the road our vehicles need.
+    /// Defenses on our own flags are left standing.
     /// </summary>
     private static Dictionary<HexCoord, double> DefensesWorthClearing(GameState state, TeamId team, AiWeights w)
     {
         var worth = new Dictionary<HexCoord, double>();
+        var enemy = state.Units.FirstOrDefault(u => u.Team != team)?.Team;
+        Routes? routes = null;
         foreach (var (hex, defenses) in state.ChangedHexes)
         {
             if (!defenses.BarbedWire && !defenses.TankTrap)
@@ -206,6 +536,14 @@ public static class Targeting
                 if (stopsUs)
                     value += w.DefenseRemoval * Evaluator.IncomeValue(flag.Income, w);
             }
+            if (w.RouteClearing > 0 && state.FlagAt(hex) != team)
+            {
+                routes ??= Routes.For(state, w);
+                var cleared = Routes.For(state, w, cleared: hex);
+                var gain = RouteGain(state, team, routes, cleared, w) - (enemy is { } other ? RouteGain(state, other, routes, cleared, w) : 0);
+                // In damage terms: the Evaluator weighs pull by FlagPressure and damage by ExpectedExchange.
+                value += w.RouteClearing * w.FlagPressure / Math.Max(0.01, w.ExpectedExchange) * Math.Max(0, gain);
+            }
             if (value > 0)
                 worth[hex] = value;
         }
@@ -213,11 +551,41 @@ public static class Targeting
     }
 
     /// <summary>
+    /// How much nearer the team's units get to the flags it does not hold with one hex's defenses gone: per flag, the
+    /// change in its nearest unit's pull (1 / (1 + slowness × steps), as in the Evaluator's pressure) times the flag's
+    /// income value.
+    /// </summary>
+    private static double RouteGain(GameState state, TeamId team, Routes before, Routes after, AiWeights w)
+    {
+        var movers = state.Units
+            .Where(u => u.Team == team && u.Type.CanMove() && !u.Has(UnitStatus.Retreating))
+            .Select(u => (At: state.LocationOf(u), u.Type, Slowness: Evaluator.Slowness(state, u, w)))
+            .ToList();
+        if (movers.Count == 0)
+            return 0;
+        var gain = 0.0;
+        foreach (var flag in before.Flags)
+        {
+            if (state.FlagAt(flag) == team)
+                continue;
+            double now = 0, then = 0;
+            foreach (var (at, type, slowness) in movers)
+            {
+                now = Math.Max(now, 1 / (1 + slowness * before.DistanceToFlag(flag, at, type)));
+                then = Math.Max(then, 1 / (1 + slowness * after.DistanceToFlag(flag, at, type)));
+            }
+            gain += (then - now) * Evaluator.IncomeValue(state.Map[flag].ControlPoint!.Income, w);
+        }
+        return gain;
+    }
+
+    /// <summary>
     /// Expected value of the damage these hits do to the unit: the value it loses with its health, and on a kill all of
     /// it plus the VP it scores; a transport's passenger dies with it (its value and another VP). Near the end of the
-    /// game units count less for themselves (<see cref="AiWeights.UnitWorth"/>) and the VP more.
+    /// game units count less for themselves (<see cref="AiWeights.UnitWorth"/>) and the VP more. Our own units caught in
+    /// our HE Splash score the enemy nothing (<paramref name="scoresVp"/> false): only the unit is lost.
     /// </summary>
-    public static double Value(GameState state, Unit target, IReadOnlyList<Hit> hits, AiWeights w)
+    public static double Value(GameState state, Unit target, IReadOnlyList<Hit> hits, AiWeights w, bool scoresVp = true)
     {
         var pool = Combat.PoolAgainst(state, target, hits);
         if (pool.IsEmpty)
@@ -225,7 +593,7 @@ public static class Targeting
         var odds = Combat.Odds(pool);
         var worth = w.UnitWorth * UnitValues.Of(target);
         var alive = UnitValues.Alive(worth, target.Health, target.Stats.MaxHealth, w.HealthShare);
-        var kill = alive + Evaluator.KillVp(state, target, w);
+        var kill = alive + (scoresVp ? Evaluator.KillVp(state, target, w) : 0);
         if (target.Stats.Has(UnitTraits.Transport) && state.PassengerOf(target.Id) is { } passenger)
             kill += w.UnitWorth * UnitValues.Alive(passenger, w.HealthShare);
         var value = 0.0;

@@ -1,0 +1,3821 @@
+{
+  "format": "coh-board-game-log",
+  "version": 1,
+  "map": "trois-ponts",
+  "team1": "Soviet",
+  "team2": "Wehrmacht",
+  "actions": [
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: Wehrmacht goes first in round 1.",
+      "action": {
+        "type": "startMatch",
+        "firstTeam": 2,
+        "victoryPoints": 21,
+        "operationsDeck": true
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (9,0) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,0) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (2,0) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "2,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (3,10) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Grenadiers",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (9,10) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Grenadiers",
+        "hex": "9,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht placed Grenadiers at (4,10) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Grenadiers",
+        "hex": "4,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 3,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (9,10) → (9,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (0,0) → (0,4) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (9,0) → (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "10,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (2,0) → (3,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (3,10) → (1,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (10,1) → (12,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (3,1) → (3,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers moved (4,10) → (5,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts moved (3,2) → (4,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts built barbed wire at (12,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts built barbed wire at (4,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Damage phase: no attacks. XP Soviet +1, Wehrmacht +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 1,
+            "hex": "12,1"
+          },
+          {
+            "attacker": 3,
+            "hex": "4,3"
+          }
+        ],
+        "dice": ""
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet Conscripts (U1) captures (12,1).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet Conscripts (U3) captures (4,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet Conscripts (U2) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht Grenadiers (U6) captures (5,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht Grenadiers (U5) captures (9,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht Grenadiers (U4) captures (1,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Wehrmacht collects 3 Manpower, 2 Fuel and 3 Munitions and scores 1 VP (now 1). Stockpile 9 Manpower, 6 Fuel, 7 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: Soviet collects 3 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 2). Stockpile 9 Manpower, 6 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: VP Soviet 2 – Wehrmacht 1; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht built the Panzergrenadier Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Support Kampaneye (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Armor Kampaneye (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht bought SdKfz 222 at (12,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SdKfz 222",
+        "hex": "12,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet bought M3A1 Scout Car at (8,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M3A1 Scout Car",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht SdKfz 222: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht bought Panzer Grenadiers at (10,10) for 5 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Panzer Grenadiers",
+        "hex": "10,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet bought Sniper Squad at (8,0) in the M3A1 Scout Car for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "Round 1 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2: Soviet draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 4,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet picks the short Operation (2–4 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Top"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet M3A1 Scout Car moved (8,0) → (8,4) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "8,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built barbed wire at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built a tank trap at (12,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (4,3) → (4,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222 moved (12,10) → (10,5) (5 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "10,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Sniper Squad got out at (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (4,4) → (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built a tank trap at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Panzer Grenadiers moved (10,10) → (10,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built barbed wire at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (0,4) → (2,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (5,7) → (7,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Sniper Squad assaults (10,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "10,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts moved (12,1) → (11,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (1,9) → (2,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers retreats (7,5) → (3,10).",
+      "action": {
+        "type": "retreat",
+        "unit": 6,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: Soviet Conscripts at (2,4) −1 from Grenadiers, HE rolled 0; Wehrmacht Grenadiers at (2,6) −1 from Conscripts, 0 of 2 defense blocked; Wehrmacht SdKfz 222 at (10,5) −1 from M3A1 Scout Car, 1 of 2 defense blocked; Soviet M3A1 Scout Car at (8,4) −3 from SdKfz 222, Panzer Grenadiers, 1 of 2 defense blocked, DESTROYED; Soviet Sniper Squad at (10,5) −1 from Grenadiers. XP Soviet +4, Wehrmacht +4. VP Wehrmacht +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 8,
+            "target": 7
+          },
+          {
+            "attacker": 3,
+            "hex": "5,5"
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 7,
+            "target": 8
+          },
+          {
+            "attacker": 9,
+            "target": 8
+          },
+          {
+            "attacker": 4,
+            "target": 2
+          },
+          {
+            "attacker": 5,
+            "target": 10
+          }
+        ],
+        "dice": "FSSFHPS"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Sniper Squad's assault failed: retreated to (9,4).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 10,
+        "retreatTo": "9,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Soviet Conscripts (U3) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht Grenadiers (U4) captures (2,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "2,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Soviet collects 3 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 5). Stockpile 5 Manpower, 2 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 2 Fuel and 3 Munitions and scores 1 VP (now 3). Stockpile 5 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP Soviet 5 – Wehrmacht 3; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Chris's Infantry Doctrine"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought M3A1 Scout Car at (2,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M3A1 Scout Car",
+        "hex": "2,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht built the Panzer Korps (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought Sniper Squad at (2,0) in the M3A1 Scout Car for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "2,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222: +1 Defense for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht bought Grenadiers at (7,10) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Grenadiers",
+        "hex": "7,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Round 2 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer Grenadiers moved (10,7) → (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222 moved (10,5) → (10,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad moved (9,4) → (8,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet M3A1 Scout Car moved (2,0) → (3,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built sandbags facing West at (2,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built a tank trap at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (11,2) → (11,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (2,6) → (1,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers built barbed wire at (9,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222 moved (10,4) → (8,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "8,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad moved (8,3) → (8,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet M3A1 Scout Car moved (3,2) → (3,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222 moved (8,4) → (9,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (3,10) → (2,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "2,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (5,5) → (2,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad retreats (8,2) → (3,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 10,
+        "to": "3,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (1,6) → (1,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (2,10) → (1,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "1,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (2,4) → (1,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "1,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built sandbags facing NorthWest at (11,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (1,5) → (0,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "0,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (9,7) → (10,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "10,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (1,4) → (1,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad got out at (3,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers retreats (0,6) → (3,10).",
+      "action": {
+        "type": "retreat",
+        "unit": 4,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: Soviet Conscripts at (11,3) −0 from SdKfz 222, 2 of 3 defense blocked; Soviet Conscripts at (2,6) −2 from Grenadiers, HE rolled 1; Wehrmacht SdKfz 222 at (9,2) −1 from Conscripts, 1 of 2 defense blocked. Neutralized (2,6). XP Soviet +2, Wehrmacht +3. Defenses destroyed at (11,3).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 1,
+            "target": 7
+          },
+          {
+            "attacker": 6,
+            "target": 3
+          },
+          {
+            "attacker": 7,
+            "target": 1
+          }
+        ],
+        "dice": "IFIPAA"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Wehrmacht Panzer Grenadiers (U9) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet Conscripts (U3) captures (2,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "2,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Wehrmacht collects 3 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 5). Stockpile 3 Manpower, 2 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 8). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP Soviet 8 – Wehrmacht 5; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht bought Flakpanzer Ostwind at (9,10) for 3 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Flakpanzer Ostwind",
+        "hex": "9,10",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet bought Sniper Squad at (9,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1, Soviet Sniper Squad +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4: Soviet draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 2,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (1,5) → (1,9) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (2,6) → (2,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet M3A1 Scout Car moved (3,4) → (4,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing NorthWest at (11,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers assaults (1,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht SdKfz 222 moved (9,2) → (9,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (9,10) → (9,9), facing West (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "9,9",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet M3A1 Scout Car moved (4,5) → (2,8) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "2,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers moved (10,6) → (12,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer Grenadiers built barbed wire at (8,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 9,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts got into the M3A1 Scout Car at (2,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "2,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (11,3) → (9,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers moved (1,8) → (2,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht SdKfz 222 assaults (9,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "9,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (9,3) → (8,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "8,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad moved (3,0) → (4,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "4,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers built barbed wire at (12,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (9,9) → (7,9), facing NorthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "7,9",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: Soviet Conscripts at (8,2) −1 from Panzer Grenadiers, 1 of 1 defense blocked; Soviet Conscripts at (1,9) −3 from Grenadiers, HE rolled 2, DESTROYED; Wehrmacht Grenadiers at (1,9) −4 from Conscripts, M3A1 Scout Car, DESTROYED; Wehrmacht Grenadiers at (2,6) −1 from Conscripts; Wehrmacht SdKfz 222 at (9,0) −1 from Conscripts, 1 of 2 defense blocked, DESTROYED; Soviet M3A1 Scout Car at (2,8) −0 from Grenadiers, HE rolled 0, 1 of 1 defense blocked; Soviet Sniper Squad at (9,0) −1 from SdKfz 222, 1 of 1 defense blocked. Neutralized (2,6). XP Soviet +5, Wehrmacht +7. VP Soviet +2, Wehrmacht +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 1,
+            "target": 7
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 11,
+            "target": 4
+          },
+          {
+            "attacker": 3,
+            "target": 6
+          },
+          {
+            "attacker": 4,
+            "target": 2
+          },
+          {
+            "attacker": 7,
+            "target": 15
+          },
+          {
+            "attacker": 6,
+            "target": 11
+          },
+          {
+            "attacker": 9,
+            "target": 1
+          },
+          {
+            "attacker": 5,
+            "hex": "12,6"
+          }
+        ],
+        "dice": "IHIASPA"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Wehrmacht Grenadiers (U6) captures (2,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "2,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Wehrmacht Grenadiers (U5) captures (12,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Soviet collects 3 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 13). Stockpile 4 Manpower, 5 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 9). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP Soviet 13 – Wehrmacht 9; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Flakpanzer Ostwind: +2 Sight, spots Camo for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Flakpanzer Ostwind: +1 AI for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet bought Sniper Squad at (8,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht bought Flakpanzer Ostwind at (9,10) for 3 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Flakpanzer Ostwind",
+        "hex": "9,10",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet bought SU-76 Assault Gun at (7,0) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-76 Assault Gun",
+        "hex": "7,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: Soviet Sniper Squad +1.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 4,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht picks the short Operation (2–4 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Top"
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (7,9) → (4,7), facing East (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "4,7",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet M3A1 Scout Car moved (2,8) → (1,9) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "1,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Sniper Squad moved (3,5) → (3,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (8,2) → (9,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer Grenadiers moved (8,5) → (10,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet SU-76 Assault Gun moved (7,0) → (9,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers moved (2,6) → (1,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "1,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer Grenadiers moved (10,4) → (11,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (9,10) → (9,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Sniper Squad moved (8,0) → (8,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers moved (7,10) → (6,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (9,2) → (11,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: Soviet Conscripts at (11,5) −0 from Grenadiers, 1 of 2 defense blocked; Wehrmacht Panzer Grenadiers at (11,3) −3 from Sniper Squad, Sniper Squad, 1 of 2 defense blocked; Soviet SU-76 Assault Gun at (9,3) −1 from Panzer Grenadiers. Neutralized (1,9). XP Soviet +2, Wehrmacht +3. Defenses destroyed at (11,3), (0,4), (5,5), (12,6).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 1,
+            "hex": "12,6"
+          },
+          {
+            "attacker": 15,
+            "target": 9
+          },
+          {
+            "attacker": 16,
+            "target": 9
+          },
+          {
+            "attacker": 6,
+            "hex": "0,4"
+          },
+          {
+            "attacker": 13,
+            "hex": "5,5"
+          },
+          {
+            "attacker": 9,
+            "target": 18
+          },
+          {
+            "attacker": 5,
+            "target": 1
+          }
+        ],
+        "dice": "HHSH"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet Sniper Squad (U16) captures (8,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet M3A1 Scout Car (U11) captures (1,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Wehrmacht collects 3 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 11). Stockpile 4 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet collects 4 Manpower, 3 Fuel and 3 Munitions and scores 4 VP (now 17). Stockpile 4 Manpower, 4 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP Soviet 17 – Wehrmacht 11; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet SU-76 Assault Gun: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht placed a free Panzer Grenadiers at (3,10) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 3,
+        "unit": "Panzer Grenadiers",
+        "hex": "3,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Flakpanzer Ostwind: +2 Sight, spots Camo for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht bought Panzer IV at (10,10) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Panzer IV",
+        "hex": "10,10",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet bought SU-85 Tank Destroyer at (1,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-85 Tank Destroyer",
+        "hex": "1,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6: Soviet draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-76 Assault Gun moved (9,3) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built barbed wire at (1,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built a tank trap at (1,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (1,9) → (0,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (11,5) → (10,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "10,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer IV moved (10,10) → (9,7), facing NorthEast (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "9,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (9,9) → (9,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "9,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (10,6) → (12,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-76 Assault Gun turned left to face SouthEast.",
+      "action": {
+        "type": "rotate",
+        "unit": 18,
+        "ticks": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers moved (6,7) → (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers moved (1,4) → (0,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad moved (8,3) → (5,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers built sandbags facing NorthEast at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 13,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer Grenadiers moved (11,3) → (10,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (4,7) → (2,7), facing NorthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "2,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (0,8) → (1,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Flakpanzer Ostwind assaults (8,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers retreats (12,6) → (9,10).",
+      "action": {
+        "type": "retreat",
+        "unit": 5,
+        "to": "9,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: Wehrmacht Grenadiers at (0,4) −4 from Conscripts, M3A1 Scout Car, Sniper Squad, 2 of 2 defense blocked, DESTROYED; Soviet M3A1 Scout Car at (1,5) −1 from Flakpanzer Ostwind, Grenadiers, HE rolled 2, 6 of 7 defense blocked; Wehrmacht Grenadiers at (5,5) −2 from Sniper Squad, 0 of 3 defense blocked; Soviet Sniper Squad at (5,4) −0 from Grenadiers, HE rolled 0, 1 of 3 defense blocked; Wehrmacht Flakpanzer Ostwind at (8,5) −1 from SU-76 Assault Gun, HE rolled 2, 1 of 1 defense blocked; Soviet SU-76 Assault Gun at (8,5) −2 from Panzer IV, Panzer Grenadiers, 1 of 2 defense blocked, DESTROYED. Neutralized (0,4), (5,5). XP Soviet +5, Wehrmacht +5. VP Soviet +1, Wehrmacht +1. Defenses destroyed at (5,5). Wehrmacht Flakpanzer Ostwind took (8,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 18,
+            "target": 17
+          },
+          {
+            "attacker": 3,
+            "target": 6
+          },
+          {
+            "attacker": 11,
+            "target": 6
+          },
+          {
+            "attacker": 12,
+            "target": 6
+          },
+          {
+            "attacker": 10,
+            "target": 13
+          },
+          {
+            "attacker": 14,
+            "target": 11
+          },
+          {
+            "attacker": 6,
+            "target": 11
+          },
+          {
+            "attacker": 20,
+            "target": 18,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 9,
+            "target": 18
+          },
+          {
+            "attacker": 13,
+            "target": 16
+          }
+        ],
+        "dice": "HPHAAPSHAHSFSSHIAFHSIPF"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Wehrmacht Panzer Grenadiers (U9) captures (10,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Wehrmacht Grenadiers (U13) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 20). Stockpile 6 Manpower, 2 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 15). Stockpile 6 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP Soviet 20 – Wehrmacht 15; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer: +1 fixed AP for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer: +1 Sight for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht placed a free Panzer Grenadiers with +1 Defense, +1 AP, +1 AP at (6,10) (commander tier 4).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 4,
+        "unit": "Panzer Grenadiers",
+        "hex": "6,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers healed +1 for 2 Munitions (now 3/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 13
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers healed +1 for 2 Munitions (now 4/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 13
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought M3A1 Scout Car at (7,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M3A1 Scout Car",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer Grenadiers: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought Sniper Squad at (7,0) in the M3A1 Scout Car for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "7,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht bought Panzer Grenadiers at (5,10) for 5 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Panzer Grenadiers",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7: Wehrmacht draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 4,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht picks the short Operation (2–4 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Top"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Wehrmacht turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Grenadiers moved (5,5) → (2,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (8,5) → (9,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "9,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (1,5) → (5,5) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (12,7) → (12,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (7,0) → (7,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "7,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts got out at (6,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "6,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Panzer IV moved (9,7) → (8,5), facing West (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "8,5",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (2,7) → (3,5), facing NorthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "3,5",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (3,3) → (0,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Wehrmacht turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Flakpanzer Ostwind assaults (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Grenadiers moved (2,5) → (1,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (6,5) → (7,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (5,4) → (6,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Wehrmacht turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (9,5) → (11,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Panzer IV turned right to face NorthWest.",
+      "action": {
+        "type": "rotate",
+        "unit": 20,
+        "ticks": -1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (7,4) → (9,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "9,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (9,0) → (9,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: Soviet Conscripts at (12,6) −0 from Panzer Grenadiers, 2 of 2 defense blocked; Soviet Conscripts at (9,5) −3 from Flakpanzer Ostwind, DESTROYED; Wehrmacht Panzer Grenadiers at (10,4) −2 from Sniper Squad, Conscripts, 2 of 4 defense blocked, DESTROYED; Soviet M3A1 Scout Car at (5,5) −1 from Panzer IV, 1 of 1 defense blocked, DESTROYED; Soviet Sniper Squad at (0,4) −1 from Grenadiers, HE rolled 1, 1 of 1 defense blocked. Neutralized (12,6). XP Soviet +4, Wehrmacht +6. VP Soviet +1, Wehrmacht +2. Wehrmacht Flakpanzer Ostwind took (5,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 15,
+            "target": 9
+          },
+          {
+            "attacker": 3,
+            "target": 9
+          },
+          {
+            "attacker": 17,
+            "target": 3
+          },
+          {
+            "attacker": 20,
+            "target": 11,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 9,
+            "target": 1
+          },
+          {
+            "attacker": 13,
+            "target": 12
+          }
+        ],
+        "dice": "HHIIFFHAI"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet Sniper Squad (U12) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet Conscripts (U1) captures (12,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 19). Stockpile 5 Manpower, 5 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet collects 4 Manpower, 4 Fuel and 3 Munitions and scores 4 VP (now 25). Stockpile 5 Manpower, 5 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: VP Soviet 28 – Wehrmacht 19 (+3 VP to Soviet for the most Victory flags). GAME OVER: Soviet wins.",
+      "action": {
+        "type": "checkVictory"
+      }
+    }
+  ]
+}

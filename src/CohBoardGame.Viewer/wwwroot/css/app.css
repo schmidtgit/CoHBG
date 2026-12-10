@@ -104,25 +104,29 @@ html, body {
     background: var(--paper);
 }
 
-/* Desktop: map on the left, controls and info on the right. */
+/* Desktop: the header across the top; below it the map fills the window and the controls and info scroll on the right. */
 .viewer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 21rem;
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas: "map turn" "map controls" "map info";
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "hud hud" "map side";
     gap: .75rem 1rem;
-    padding: 1rem;
-    align-items: start;
+    padding: 0 1rem 1rem;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
 }
 
-.map-area { grid-area: map; position: relative; min-width: 0; }
-.turn-banner { grid-area: turn; }
+.hud { grid-area: hud; }
+.map-area { grid-area: map; position: relative; min-width: 0; min-height: 0; display: flex; }
+.side { grid-area: side; min-height: 0; overflow-y: auto; padding-right: .25rem; }
 .controls { grid-area: controls; }
-.info { grid-area: info; }
+.info { grid-area: info; margin-top: .75rem; }
 
 .board-wrap {
     overflow: auto;
-    max-height: calc(100vh - 2rem);
+    flex: 1;
+    min-width: 0;
     border-radius: 6px;
     background: #e8e2d2;
     box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
@@ -132,7 +136,7 @@ html, body {
 .board {
     display: block;
     width: calc(100% * var(--zoom, 1));
-    height: auto;
+    height: calc(100% * var(--zoom, 1));
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -190,27 +194,33 @@ html, body {
 .team-text-1 { color: var(--team-1); }
 .team-text-2 { color: var(--team-2); }
 
-/* Phones and narrow windows: controls on top, a scrollable and zoomable map, info below. */
+/* Phones and narrow windows: the header, controls, a scrollable and zoomable map, info below; the page scrolls. */
 @media (max-width: 820px) {
     .viewer {
+        height: auto;
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "turn" "controls" "map" "info";
-        padding: .5rem;
+        grid-template-rows: none;
+        grid-template-areas: "hud" "controls" "map" "info";
+        padding: 0 .5rem .5rem;
         gap: .5rem;
     }
+    .side { display: contents; }
+    .info { margin-top: 0; }
+    .map-area { display: block; }
     .controls h1 { font-size: 1.05rem; margin-bottom: .35rem; }
     .controls .buttons.tools { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .15rem; }
     .buttons button { padding: .5rem .7rem; font-size: .9rem; white-space: nowrap; }
     .controls .hint { font-size: .78rem; margin: .25rem 0 .35rem; }
     .board-wrap { max-height: 72vh; }
     /* Never shrink the board below a size where hexes are easy to tap; scroll to pan. */
-    .board { width: calc(max(100%, 760px) * var(--zoom, 1)); }
+    .board { width: calc(max(100%, 760px) * var(--zoom, 1)); height: auto; }
 }
 
 /* Board layers: only the hex base is clickable. */
 .board .deco, .board .deco * { pointer-events: none; }
 
 .hex { stroke: #4a4536; stroke-width: .8; cursor: pointer; }
+.hex.blocked { cursor: not-allowed; }
 .hex.open { fill: #cdbf94; }
 .hex.water { fill: #6f95b3; }
 .hex.spawn-1 { fill: #b9c8e6; }
@@ -234,6 +244,40 @@ html, body {
 .embark { fill: rgba(40, 110, 220, .18); stroke: #1f5fd0; stroke-width: 4; stroke-dasharray: 7 4; }
 .cost.embark-cost { fill: #0b2e6b; }
 .cost { font-size: 11px; font-weight: 700; fill: #0d3d1b; text-anchor: middle; }
+/* Paid by free Speed Dice only; beyond the CP the turn has left (in the unit's range, but not this turn). */
+.move.free { fill: rgba(240, 190, 30, .55); stroke: #a87a00; }
+.move.later { fill: rgba(40, 170, 80, .12); stroke: rgba(30, 122, 58, .45); stroke-dasharray: 4 3; }
+.cost.later { opacity: .45; }
+.assault.later, .embark.later { opacity: .35; }
+
+/* The latest moves: the turn now solid, the one before dashed; arrowheads where units stopped. */
+/* Move arrows: this turn's bold with a light casing; earlier turns in the round thin, dotted and faint. */
+.trail { pointer-events: none; }
+.trail path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail.team-1 { --trail: var(--team-1); }
+.trail.team-2 { --trail: var(--team-2); }
+.trail .line { stroke: var(--trail); }
+.trail .origin { fill: var(--trail); }
+.trail.now .line { stroke-width: 3.5; }
+.trail.now .casing { stroke: #fff; stroke-width: 6.5; opacity: .8; }
+.trail.now .origin { stroke: #fff; stroke-width: 1.5; }
+.trail.now.assault .line { stroke-dasharray: 7 4; }
+.trail.earlier { opacity: .4; }
+.trail.earlier .line { stroke-width: 2; stroke-dasharray: .1 4.5; }
+.trail-head.team-1 path { fill: var(--team-1); }
+.trail-head.team-2 path { fill: var(--team-2); }
+/* Losses and failed assaults this round, in the arrows' style: this turn's bold, earlier turns faint. */
+.loss, .failed-assault { pointer-events: none; }
+.loss.earlier, .failed-assault.earlier { opacity: .45; }
+.loss .wreck { fill-opacity: .55; stroke: #111; stroke-width: 1.2; stroke-dasharray: 2.5 1.5; }
+.loss.team-1 .wreck { fill: var(--team-1); }
+.loss.team-2 .wreck { fill: var(--team-2); }
+.loss .cross { stroke: #c8102e; stroke-width: 2.6; stroke-linecap: round; }
+.loss.now .cross { filter: drop-shadow(0 0 1px #fff); }
+.failed-assault .ring { fill: rgba(255, 255, 255, .85); stroke: #c8102e; stroke-width: 2; }
+.failed-assault .slash { stroke: #c8102e; stroke-width: 2; stroke-linecap: round; }
+.failed-assault.team-1 .ring { fill: color-mix(in srgb, var(--team-1) 22%, #fff); }
+.failed-assault.team-2 .ring { fill: color-mix(in srgb, var(--team-2) 22%, #fff); }
 
 .cover-light, .cover-heavy, .impassable, .sandbags { stroke-linecap: round; }
 .cover-light { stroke: #e3cf22; stroke-width: 4; }
@@ -272,8 +316,12 @@ html, body {
 .unit .code.small { font-size: 7px; }
 .unit.passenger .body { stroke: #fff; stroke-width: 1.5; }
 .unit.passenger.selected .body { stroke: #ffd400; stroke-width: 3; }
-.unit .hp { fill: #fff; stroke: #111; stroke-width: 1; }
-.unit .hp-text { font-size: 9px; font-weight: 800; fill: #111; text-anchor: middle; }
+.unit .hp-text { font-size: 11px; font-weight: 900; fill: #fff; stroke: #111; stroke-width: 2.2px; paint-order: stroke; text-anchor: middle; }
+.unit .die.indirect { opacity: .75; }
+.unit .die.idle { opacity: .25; }
+.unit .die-fixed { fill: none; stroke: #1d1d1d; stroke-width: 1.3; pointer-events: none; }
+.unit .reach image { filter: drop-shadow(0 0 .8px rgba(0, 0, 0, .9)); }
+.unit image { filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .9)); }
 
 .legend { font-size: .8rem; line-height: 1.7; }
 .legend .key { display: inline-block; width: 1.6rem; height: 4px; vertical-align: middle; }
@@ -320,6 +368,28 @@ html, body {
 .unload-target { fill: rgba(230, 120, 0, .22); stroke: #d26a00; stroke-width: 3; stroke-dasharray: 5 3; }
 .spawn-target { fill: rgba(255, 215, 0, .25); stroke: #c9a200; stroke-width: 3; stroke-dasharray: 5 3; }
 .picker button.locked { opacity: .55; }
+
+/* Buying: a list of the faction's units with their price and board stats. */
+.buy-head { margin-top: .4rem; }
+.buy-head .back { font-weight: 600; }
+.buy-head .stock { display: inline-flex; align-items: center; font-weight: 700; margin-right: .4rem; }
+.picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .3rem; margin-top: .4rem; }
+.picker .unit-choice {
+    display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; text-align: left;
+    font: inherit; font-size: .8rem; padding: .3rem .45rem; border: 1px solid #b9b3a5; border-radius: 4px; background: #fff; cursor: pointer;
+}
+.picker .unit-choice.on { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); background: #f6f3ea; }
+.picker .unit-choice.short { background: #fbf4f2; }
+.picker .unit-choice.full { background: #f1efe9; color: var(--muted); }
+.picker .in-play { margin-left: .35rem; font-size: .7rem; font-weight: 700; color: var(--muted); border: 1px solid #cfc9bb; border-radius: 3px; padding: 0 .2rem; }
+.picker .in-play.full { color: #b3261e; border-color: #e0a9a4; }
+.picker .choice-name { font-weight: 600; }
+.picker .choice-cost { display: inline-flex; gap: .45rem; font-weight: 700; }
+.picker .cost-part { display: inline-flex; align-items: center; }
+.picker .cost-part.missing { color: #c62828; }
+.picker .free-tag { color: #1d8a3e; text-transform: uppercase; font-size: .72rem; letter-spacing: .05em; }
+.picker .choice-stats { color: var(--muted); font-size: .74rem; line-height: 1.25; }
+.turn-limit { color: #7a4a00; font-weight: 600; }
 .end-round { font-weight: 700; }
 .economy .team-economy { padding: .35rem 0; border-top: 1px solid #ddd6c6; }
 .economy .team-head { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .85rem; }
@@ -383,11 +453,8 @@ html, body {
 .setup .choice.on .team-text-1, .setup .choice.on .team-text-2 { color: #fff; }
 
 .match-card { margin: .5rem 0; padding: .5rem .7rem; border-radius: 6px; background: #fff; border-left: 4px solid #b9b3a5; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
-.match-card.your-step { border-left-color: #26b050; background: #f1fbf3; }
-.match-card .step { margin: 0 0 .4rem; font-size: .92rem; line-height: 1.35; }
 .match-card .buttons:empty { display: none; }
 .match-card .pace { margin-top: .4rem; }
-.match-card .thinking { font-size: .8rem; color: var(--muted); font-style: italic; }
 .match-card .problems { margin-top: .4rem; font-size: .8rem; color: var(--muted); }
 .match-card .problems ul { margin: .2rem 0 0; padding-left: 1.1rem; }
 .buttons button.primary { background: #26b050; color: #fff; border-color: #1e8f40; font-weight: 600; }
@@ -397,46 +464,174 @@ html, body {
 .card.damage li { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; padding: .15rem 0; }
 .card.damage li button { font: inherit; font-size: .82rem; padding: .25rem .5rem; border: 1px solid #b9b3a5; border-radius: 4px; background: #fff; cursor: pointer; }
 .card.damage li.aiming .gun { outline: 2px solid #e03c00; outline-offset: 1px; }
+.card.damage li.idle { opacity: .45; }
+.card.damage li.idle .gun { cursor: not-allowed; background: #f1efe9; }
+.card.damage li.idle .gun-dice img { filter: grayscale(1); }
+.card.damage .gun-dice { margin-left: .3rem; white-space: nowrap; }
+.card.damage .gun-dice img { width: 14px; height: 14px; vertical-align: -2px; margin-right: 1px; border-radius: 2px; }
+.card.damage .gun-dice img.fixed { outline: 1.5px solid #1d1d1d; outline-offset: -1px; }
+.card.damage .gun small.arc { margin-left: .3rem; color: var(--muted); }
 .card.damage .forecast { font-size: .82rem; color: #7a2a00; }
 
 .aim-target { fill: rgba(224, 60, 0, .16); stroke: #e03c00; stroke-width: 3; pointer-events: none; }
+.facing-target { fill: rgba(255, 255, 255, .25); stroke: #1d1d1d; stroke-width: 2; pointer-events: none; }
+.facing-pick { cursor: pointer; }
+.facing-pick polygon { fill: #2f8f4a; stroke: #fff; stroke-width: 1.5; opacity: .92; }
+.facing-pick:hover polygon { fill: #26b050; opacity: 1; }
+.facing-pick.free polygon { fill: #c9a227; }
+.facing-pick text { fill: #fff; font-size: 8px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.splash-area { fill: rgba(255, 152, 0, .14); stroke: #ef6c00; stroke-width: 1.5; stroke-dasharray: 2 3; pointer-events: none; }
+.aim-arc { fill: rgba(224, 60, 0, .1); stroke: rgba(224, 60, 0, .45); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+/* A heavy vehicle's fixed guns: their front arc, hatched black like the frame of their dice. */
+.fixed-arc { fill: url(#fixed-hatch); stroke: rgba(29, 29, 29, .7); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+#fixed-hatch line { stroke: rgba(29, 29, 29, .42); stroke-width: 2; }
+.fixed-hint { font-size: .8rem; color: #555; }
+.stat-icons img.fixed { outline: 1.5px solid #1d1d1d; outline-offset: -1px; border-radius: 2px; }
 .shot { stroke: #e03c00; stroke-width: 3.5; stroke-dasharray: 9 5; stroke-linecap: round; opacity: .85; pointer-events: none; }
 .shot-end { fill: #e03c00; opacity: .9; pointer-events: none; }
 .shot.committed { stroke: #7a1fa2; }
 .shot-end.committed { fill: #7a1fa2; }
+.shot.revealed { stroke-dasharray: none; stroke-width: 3; }
+.shot.revealed.team-1 { stroke: var(--team-1); }
+.shot.revealed.team-2 { stroke: var(--team-2); }
+.shot-end.revealed.team-1 { fill: var(--team-1); }
+.shot-end.revealed.team-2 { fill: var(--team-2); }
 .unit.recent:not(.selected) .body { stroke: #ffb300; stroke-width: 4; }
 .unit.pinned-now .body { stroke-dasharray: 4 3; }
-.match-card .moves { margin: .2rem 0 .4rem; font-size: .8rem; }
-.match-card .moves summary { cursor: pointer; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-size: .72rem; }
-.match-card .moves ul { margin: .2rem 0 0; padding-left: 1.1rem; max-height: 12rem; overflow-y: auto; }
-.match-card .moves li + li { color: var(--muted); }
 
-/* The match: round and phase, whose turn it is and the CP left, and the step's main button. Stays on screen. */
-.turn-banner {
-    position: sticky; top: 0; z-index: 20; align-self: start;
-    padding: .45rem .7rem; border-radius: 6px; background: #fff; border-left: 6px solid #b9b3a5;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+/* The header, as in an RTS: team 1 on the left, round, phase and whose step it is in the middle (with the step's main
+   button), team 2 on the right, mirrored. Dark, full width, always on screen. */
+.hud {
+    position: sticky; top: 0; z-index: 20;
+    margin: 0 -1rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .3rem 1rem;
+    padding: .4rem 1rem;
+    background: linear-gradient(#433a2d, #231e17);
+    color: #f1ead9;
+    border-bottom: 3px solid #8a6d3b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
 }
-.turn-banner.team-1 { border-left-color: var(--team-1); }
-.turn-banner.team-2 { border-left-color: var(--team-2); }
-.turn-banner.yours { background: #f1fbf3; }
-.turn-banner .phase-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .75rem; }
-.turn-banner .round-no { font-weight: 600; margin-right: .2rem; }
-.turn-banner .phase { padding: .1rem .5rem; border-radius: 999px; border: 1px solid #cfc8b8; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.turn-banner .phase.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.turn-banner .whose-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .8rem; margin-top: .3rem; }
-.turn-banner .whose { font-size: 1.15rem; }
-.turn-banner.team-1 .whose b { color: var(--team-1); }
-.turn-banner.team-2 .whose b { color: var(--team-2); }
-.turn-banner .cp { display: inline-flex; align-items: center; gap: .25rem; font-size: 1rem; white-space: nowrap; }
-.turn-banner .cp b { font-size: 1.35rem; }
-.turn-banner .pip { width: .9rem; height: .9rem; border-radius: 50%; border: 2px solid var(--ink); }
-.turn-banner .pip.full { background: #26b050; border-color: #1d8a3e; }
-.turn-banner .buttons { margin-top: .35rem; }
-.turn-banner .buttons .primary { font-size: 1rem; font-weight: 600; }
-.match-card .supply-report { margin: .2rem 0 .45rem; padding: .35rem .5rem; border-radius: 4px; background: #f6f3ea; font-size: .85rem; }
-.match-card .supply-report ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+.hud.yours { border-bottom-color: #3cc463; }
+.hud-team { display: flex; align-items: center; gap: .6rem; min-width: 0; padding: .25rem .6rem; border-radius: 6px; }
+.hud-team.team-1 { justify-self: start; border-left: 5px solid var(--team-1); }
+.hud-team.team-2 { justify-self: end; flex-direction: row-reverse; text-align: right; border-right: 5px solid var(--team-2); }
+.hud-team.active { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.hud .crest { width: 2.9rem; height: 2.9rem; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .7)); flex: none; }
+.hud-team-body { min-width: 0; }
+.hud-name { white-space: normal; line-height: 1.15; }
+.hud-name b { white-space: nowrap; }
+.hud-name small { display: inline-block; }
+.hud-name b { font-size: 1.05rem; letter-spacing: .02em; }
+.hud-name small { color: #c9bfa8; margin: 0 .3rem; }
+.hud .resources { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .75rem; font-size: .92rem; }
+.hud-team.team-2 .resources { justify-content: flex-end; }
+.hud .stock { display: inline-flex; align-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hud .stock small { font-weight: 400; color: #b5aa92; margin-left: .1rem; }
+.hud .stock.negative { color: #ff8a80; }
+.hud .res-dot { border-color: #000; }
+.hud .trade { display: inline-flex; align-items: center; gap: .2rem; font-size: .8rem; color: #c9bfa8; white-space: nowrap; }
+.hud .trade button { font: inherit; font-size: .8rem; display: inline-flex; align-items: center; padding: .05rem .35rem; border-radius: 4px; border: 1px solid #7a6c55; background: #3b342a; color: #f1ead9; cursor: pointer; }
+.hud .trade button:disabled { opacity: .45; cursor: default; }
+.hud-center { display: flex; flex-direction: column; align-items: center; gap: .25rem; text-align: center; }
+.hud .phase-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem; font-size: .72rem; }
+.hud .round-no { font-weight: 700; color: #f2d58a; margin-right: .2rem; text-transform: uppercase; letter-spacing: .06em; }
+.hud .phase { padding: .1rem .55rem; border-radius: 999px; border: 1px solid #6b5f4a; color: #b5aa92; text-transform: uppercase; letter-spacing: .04em; }
+.hud .phase.on { background: #f2d58a; border-color: #f2d58a; color: #231e17; font-weight: 700; }
+.hud .whose-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .8rem; }
+.hud .whose { font-size: 1.1rem; }
+.hud.team-1 .whose b { color: #9dbcff; }
+.hud.team-2 .whose b { color: #ff9e8f; }
+.hud .team-text-1 { color: #9dbcff; }
+.hud .team-text-2 { color: #ff9e8f; }
+.hud .cp { display: inline-flex; align-items: center; gap: .25rem; font-size: .95rem; white-space: nowrap; }
+.hud .cp b { font-size: 1.3rem; }
+.hud .pip { width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid #f1ead9; }
+.hud .pip.full { background: #3cc463; border-color: #3cc463; }
+.hud .buttons { justify-content: center; }
+.hud .buttons button { border-color: #7a6c55; background: #f1ead9; }
+.hud .buttons .primary { font-size: 1rem; font-weight: 600; background: #2f8f4a; border-color: #2f8f4a; color: #fff; }
+.hud .ai-status { display: inline-flex; align-items: center; gap: .45rem; padding: .15rem .7rem; border-radius: 999px; border: 1px solid #6b5f4a; background: rgba(242, 213, 138, .12); font-size: .95rem; }
+.hud .ai-status.stuck { border-color: #ff8a80; color: #ffd2cc; }
+.hud .ai-status .spinner { width: 1rem; height: 1rem; flex: none; border-radius: 50%; border: 2.5px solid rgba(242, 213, 138, .3); border-top-color: #f2d58a; animation: ai-spin .8s linear infinite; will-change: transform; }
+.hud .ai-status .ai-progress { width: 5rem; height: .35rem; border-radius: 999px; background: rgba(255, 255, 255, .15); overflow: hidden; }
+.hud .ai-status .ai-progress > span { display: block; height: 100%; background: #f2d58a; transition: width 1s linear; }
+.hud .ai-status button { font: inherit; font-size: .9rem; font-weight: 600; padding: .1rem .6rem; border-radius: 4px; border: 1px solid #2f8f4a; background: #2f8f4a; color: #fff; cursor: pointer; }
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hud .ai-status .spinner { animation-duration: 2.4s; } }
 @media (max-width: 820px) {
-    .turn-banner { padding: .35rem .55rem; }
-    .turn-banner .whose { font-size: 1.05rem; }
+    .hud { margin: 0 -.5rem; padding: .35rem .5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .25rem .5rem; }
+    .hud-center { grid-column: 1 / -1; order: 3; }
+    .hud-team { padding: .15rem .4rem; gap: .4rem; }
+    .hud-team.team-2 { order: 2; }
+    .hud .crest { width: 2rem; height: 2rem; }
+    .hud-name b { font-size: .9rem; }
+    .hud-name small { display: none; }
+    .hud .resources { font-size: .8rem; gap: 0 .5rem; }
+    .hud .whose { font-size: 1rem; }
 }
+
+/* Unit stats as icons (buy panel, selected unit): health in the type's heart, a die icon per attack die, range, sight... */
+.stat-icons { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .1rem .45rem; vertical-align: middle; }
+.stat-icons .stat { display: inline-flex; align-items: center; gap: .1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-icons img { width: 1.05rem; height: 1.05rem; object-fit: contain; }
+.stat-icons .dice { gap: 1px; }
+.stat-icons .dice img { width: .95rem; height: .95rem; }
+.stat-icons img.indirect { opacity: .7; }
+.unit-choice .stat-icons { gap: .05rem .3rem; font-size: .78rem; }
+.unit-choice .stat-icons img { width: .9rem; height: .9rem; }
+.stat-icons img.range { width: 1.3rem; height: 1.3rem; }
+.unit-choice .stat-icons img.range { width: 1.1rem; height: 1.1rem; }
+.upgrade-icon { width: 1rem; height: 1rem; object-fit: contain; vertical-align: -.2rem; margin-right: .25rem; }
+/* A failed assault's unit, while it must fall back: ring, label and arrows to its choices. */
+.retreat-ring { fill: none; stroke: #ff7a00; stroke-width: 3; stroke-dasharray: 6 4; pointer-events: none; animation: retreat-pulse 1.2s ease-in-out infinite; }
+@keyframes retreat-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .retreat-ring { animation: none; } }
+.fall-back { stroke-width: 2.5; stroke-dasharray: 5 4; stroke-linecap: round; pointer-events: none; }
+.fall-back.team-1 { stroke: var(--team-1); }
+.fall-back.team-2 { stroke: var(--team-2); }
+.retreat-callout { pointer-events: none; }
+.repair-callout { pointer-events: none; }
+.repair-callout rect { fill: #fff; stroke: #2f8f4a; stroke-width: 1.5; }
+.repair-callout text { font-size: 9px; font-weight: 800; fill: #1d6b33; text-anchor: middle; }
+.card.repairs .mechanics { list-style: none; margin: .3rem 0; padding: 0; display: grid; gap: .3rem; }
+.card.repairs .wrench { display: inline-flex; align-items: center; gap: .15rem; margin-left: .4rem; }
+.card.repairs select { max-width: 13rem; }
+.retreat-callout rect { fill: #fff; stroke: #ff7a00; stroke-width: 1.5; }
+.retreat-callout text { font-size: 9px; font-weight: 800; fill: #8a3c00; text-anchor: middle; }
+.unit.must-retreat .body { stroke: #ff7a00; stroke-width: 3.5; }
+.hud .operation { padding: .1rem .55rem; border-radius: 4px; border: 1px dashed #b59a5e; color: #f2d58a; letter-spacing: .03em; white-space: nowrap; cursor: help; }
+/* Buy panel: each tier's units under its Tier Building (built, or the button that builds it). */
+.picker .tier-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; margin-top: .25rem; padding: .15rem 0 .1rem; border-bottom: 1px solid #ddd6c6; font-size: .8rem; }
+.picker .tier-head:first-child { margin-top: 0; }
+.picker .tier-head .tier-name { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink); }
+.picker .tier-head .tier-state { color: var(--muted); }
+.picker .tier-head.built .tier-state { color: #1d8a3e; }
+.picker .tier-head .build { min-width: 0; font-weight: 700; background: #2f8f4a; border-color: #2f8f4a; color: #fff; padding: .1rem .5rem; }
+.picker .tier-head .build:disabled { background: #9db8a5; border-color: #9db8a5; }
+/* A unit with an upgrade still to buy, in its team's purchase pick: a die with a question mark. */
+.upgrade-left rect { fill: #ffd54a; stroke: #111; stroke-width: 1.2; }
+.upgrade-left text { font-size: 10px; font-weight: 900; fill: #111; text-anchor: middle; }
+.upgrade-left.unpaid { opacity: .5; }
+/* Damage Phase dice next to a unit: placed attack dice and defense dice, then damage taken and defense that blocked. */
+.dice-tray rect { fill: rgba(255, 255, 255, .94); stroke: #333; stroke-width: 1; }
+.dice-tray.placed rect { stroke: none; }
+.dice-tray.rolled rect { stroke: #b3261e; stroke-width: 1.4; }
+.dice-tray.rolled.none rect { stroke: #555; }
+.dice-tray text { font-size: 9px; font-weight: 800; fill: #222; }
+.dice-tray .damage { font-size: 10px; font-weight: 900; fill: #c62828; }
+.dice-tray.none .damage { fill: #555; }
+.dice-tray image { filter: drop-shadow(0 0 .5px rgba(0, 0, 0, .8)); }
+/* Kill odds: a small dot inside the tray of dice placed on a unit, a red cross for a sure kill; hovering shows the
+   chance. The board's overlays ignore the pointer; these take it (a tap goes on to the unit's hex). */
+.board .deco .kill-dot, .board .deco .kill-dot circle, .board .deco .kill-dot path { pointer-events: auto; cursor: pointer; }
+.kill-dot .dot { stroke: rgba(0, 0, 0, .55); stroke-width: .6; }
+.kill-dot.survives .dot { fill: #43a047; }
+.kill-dot.unlikely .dot { fill: #fdd835; }
+.kill-dot.likely .dot { fill: #fb8c00; }
+.kill-dot.probable .dot { fill: #e53935; }
+.kill-dot .cross { stroke: #c62828; stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.kill-dot .hit-area { fill: transparent; stroke: none; }
+.kill-dot .kill-tip { visibility: hidden; }
+.kill-dot:hover .kill-tip { visibility: visible; }
+.kill-tip rect { fill: rgba(33, 33, 33, .9); }
+.kill-tip text { fill: #fff; font-size: 8.5px; font-weight: 800; text-anchor: middle; }
