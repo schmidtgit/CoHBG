@@ -96,6 +96,29 @@ public static class Purchasing
         return candidates.Where(h => CanStandOn(state, h, profile.Type)).ToHashSet();
     }
 
+    /// <summary>
+    /// Every hex the unit may spawn on now, with what it costs there (<see cref="PriceOf"/> for each, computed once: a
+    /// commander's spawn option prices the hexes only it opens).
+    /// </summary>
+    public static IReadOnlyDictionary<HexCoord, ResourceAmounts> SpawnOffers(Game game, TeamId team, UnitProfile profile)
+    {
+        var options = CommanderRules.SpawnOptions(game.State, team, profile).ToList();
+        if (options.Count == 0)
+            return SpawnHexes(game, team, profile).ToDictionary(h => h, h => PriceOf(game, team, profile, h));
+        var offers = new Dictionary<HexCoord, ResourceAmounts>();
+        if (!options.Any(o => o.Option.Only))
+        {
+            foreach (var hex in NormalSpawnHexes(game, team, profile))
+                offers[hex] = PriceOf(game, team, profile, hex);
+        }
+        foreach (var (tier, option) in options)
+        {
+            foreach (var hex in OptionHexes(game, team, profile, tier, option))
+                offers.TryAdd(hex, IsFreeStartingUnit(game, team, profile) ? default : option.Price);
+        }
+        return offers;
+    }
+
     /// <summary>The commander spawn option a unit would use to appear on this hex, or null for a normal spawn.</summary>
     public static (int Tier, SpawnOption Option)? OptionFor(Game game, TeamId team, UnitProfile profile, HexCoord hex)
     {

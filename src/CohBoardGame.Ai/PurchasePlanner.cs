@@ -122,10 +122,10 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
             var free = Purchasing.IsFreeStartingUnit(game, team, profile);
             if (freeOnly && !free)
                 continue;
-            // Where it may appear and we can pay for it there (Infantry spawned into a discounting transport cost less).
-            var hexes = Purchasing.SpawnHexes(game, team, profile);
-            if (!free)
-                hexes = hexes.Where(h => Affordable(economy.Stockpile, Purchasing.PriceOf(game, team, profile, h))).ToHashSet();
+            // Where it may appear and we can pay for it there (Infantry spawned into a discounting transport cost less; a
+            // commander's drop has its own price).
+            var offers = Purchasing.SpawnOffers(game, team, profile);
+            IReadOnlySet<HexCoord> hexes = free ? offers.Keys.ToHashSet() : offers.Where(o => Affordable(economy.Stockpile, o.Value)).Select(o => o.Key).ToHashSet();
             if (hexes.Count == 0)
                 continue;
             if (profile.Type == UnitType.Emplacement)
@@ -137,7 +137,7 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
                 continue;
             }
             var spawn = SpawnHex(board, profile, hexes);
-            yield return (UnitScore(board, profile, free, price: Purchasing.PriceOf(game, team, profile, spawn)),
+            yield return (UnitScore(board, profile, free, price: offers[spawn]),
                 new BuyUnit(team, profile.Name, spawn, Sandbox.StartFacing(game.State.Map, team, profile)));
         }
         if (freeOnly)
