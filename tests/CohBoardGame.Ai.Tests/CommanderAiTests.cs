@@ -46,7 +46,7 @@ public class CommanderAiTests
     // ------------------------------------------------------------------ picking and unlocking
 
     [Fact]
-    public void An_infantry_army_picks_the_infantry_doctrine_once_it_has_the_xp_for_a_first_tier()
+    public void The_ai_picks_a_universal_commander_once_it_has_the_xp_for_a_first_tier()
     {
         var game = New();
         for (var r = -2; r <= 0; r++)
@@ -57,23 +57,20 @@ public class CommanderAiTests
         Assert.IsNotType<ChooseCommander>(Purchase(game));
 
         game.UpdateEconomy(Ger, e => e with { Experience = 2 });
-        Assert.Equal(new ChooseCommander(Ger, Commanders.InfantryDoctrine.Name), Purchase(game));
+        var choose = Assert.IsType<ChooseCommander>(Purchase(game));
+        Assert.Contains(Commanders.Universal, c => c.Name == choose.Commander); // without a hand
     }
 
     [Fact]
-    public void A_vehicle_army_picks_the_elite_vehicle_doctrine()
+    public void Without_a_hand_the_pick_is_a_random_universal_commander()
     {
         var game = New();
-        game.UpdateEconomy(Ger, e => e with { Tier = 3, Experience = 2 });
-        TestBoard.Add(game, Ger, Wehrmacht.PanzerIV, H(2, -1));
         TestBoard.Add(game, Ger, Wehrmacht.PanzerIV, H(2, 0));
-        TestBoard.Add(game, Ger, Wehrmacht.SdKfz222, H(3, -1));
-        TestBoard.Add(game, Us, UsForces.Riflemen, H(-1, 0));
-        TestBoard.Add(game, Us, UsForces.Sherman, H(-1, 1));
+        game.UpdateEconomy(Ger, e => e with { Experience = 2 });
 
-        Assert.Equal(Commanders.EliteVehicleDoctrine, new PurchasePlanner(Quiet, new Random(1)).PickCommander(game, Ger));
-        Assert.Equal(Commanders.InfantryDoctrine,
-            new PurchasePlanner(Quiet with { EliteSwap = 0.01, CommanderUnitAccess = 0.01 }, new Random(1)).PickCommander(game, Ger)); // a knob training can turn
+        var picks = Enumerable.Range(0, 20).Select(seed => new PurchasePlanner(Quiet, new Random(seed)).PickCommander(game, Ger)).ToHashSet();
+
+        Assert.Equal(Commanders.Universal.ToHashSet(), picks);
     }
 
     [Fact]
