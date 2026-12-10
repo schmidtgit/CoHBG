@@ -26,7 +26,7 @@ public sealed record CommanderState(Commander Commander)
     public ImmutableArray<int> FreeUnits
     {
         get => [.. DueUnits.Select(d => d.Tier)];
-        init => DueUnits = [.. value.Select(t => new FreeUnitDue(t, Commander.Tier(t).Effects.IndexOf(Commander.Tier(t).FreeUnits.First())))];
+        init => DueUnits = [.. value.Select(t => new FreeUnitDue(t, Commander.Tier(t).Effects.Select((e, i) => (e, i)).FirstOrDefault(x => x.e is FreeUnit).i))];
     }
 
     /// <summary>Tiers whose once-a-round ability (or spawn option) was used this round, once per use.</summary>
