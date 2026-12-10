@@ -9,7 +9,7 @@ Source: `data/commanders/us/Airborne_Company.jpg`
 | Tier | Printed name | XP | Building | Card text | Free unit | Effects |
 |---|---|---|---|---|---|---|
 | 1 | Airborne Company | 2 | 1 | Paratroopers: Spawn a Riflemen squad on any visible non-building hex, but it has Double Slow the first round. Limit one Paratrooper per round. (5 Manpower + 1 Munitions) | – | `SpawnOption` (Riflemen: any visible non-building hex, 5 Manpower + 1 Munitions, Double Slow, 1 a round) |
-| 2 | Raid Point | 4 | 1 | When spending a first CP cube on an Infantry, you can pay 1 Munitions to Move it again for free as if it is spending a Speed die. One Paratrooper spawns for free, counts towards one limit. | Riflemen (may drop as a Paratrooper) | `Ability` SpeedBoost (Infantry; 1 Munitions; when it is first activated); `FreeUnit` |
+| 2 | Raid Point | 4 | 1 | When spending a first CP cube on an Infantry, you can pay 1 Munitions to Move it again for free as if it is spending a Speed die. One Paratrooper spawns for free, counts towards one limit. | Riflemen, always as a Paratrooper | `Ability` SpeedBoost (Infantry; 1 Munitions; when it is first activated); `FreeUnit` (a drop) |
 | 3 | Paradrop Equipment | 2 | 2 | Spawn a weapon team on any visible non-building hex, but it has Double Slow the first round. Limit one Paradrop per round. (1 Manpower + 5 Munitions) | – | `SpawnOption` (weapon teams: any visible non-building hex, 1 Manpower + 5 Munitions, Double Slow, 1 a round) |
 | 4 | P-47 Anti-Tank Rocket Strike | 3 | 1 | At the start of your Maneuver Phase spend your very first 2 CP and 2 Munitions to target 3 consecutive hexes. In the Damage Phase, each hex takes 2 AP damage. One Paratrooper spawns for free, counts towards one limit. | Riflemen (Paratrooper) | `Ability` Strike (2 CP + 2 Munitions; 3 hexes in a line; 2 AP each); `FreeUnit` |
 
@@ -27,9 +27,8 @@ Source: `data/commanders/us/Armor_Company.jpg`
 Units:
 
 - **Assault Engineers** (Infantry, Tier 1): Riflemen without their AI die: Health 4, range 2, 2 Close Range
-  Firepower, 2 Wrenches; the Riflemen's cost and upgrades (UNVERIFIED).
-- **Sherman Easy Eight** (Heavy Vehicle, Tier 3, Sherman chassis): Health 4, range 3, 2 AP + 3 AI (UNVERIFIED: the
-  dice row was read as two turreted AI, a turreted AP, then one more AI and AP). Cost 3 Manpower + 4 Fuel.
+  Firepower, 2 Wrenches; the Riflemen's cost and upgrades.
+- **Sherman Easy Eight** (Heavy Vehicle, Tier 3, Sherman chassis): Health 4, range 3, 2 AP + 3 AI, all turreted. Cost 3 Manpower + 4 Fuel.
 
 ## Mechanized Company — Table-only (tier 3)
 
@@ -55,8 +54,8 @@ Source: `data/commanders/us/Mobile_Support_Company.jpg`
 
 Units:
 
-- **Priest** (Heavy Vehicle, Tier 3): Health 2, range 4, 2 fixed indirect HE. Cost 1 Manpower + 3 Fuel. (UNVERIFIED:
-  no minimum range is printed.) Shared by Mobile Support, Ranger and Recon Support.
+- **Priest** (Heavy Vehicle, Tier 3): Health 2, range 4, 2 fixed indirect HE. Cost 1 Manpower + 3 Fuel. Indirect (fires over buildings) but
+  turretless: only into its Firing Arc. No minimum range. Shared by Mobile Support, Ranger and Recon Support.
 
 ## Ranger Company — Modelled
 
@@ -80,14 +79,8 @@ Source: `data/commanders/us/Recon_Support_Company.jpg`
 | 3 | Priest Call-In | 4 | 3 | (unit) One spawns for free. | Priest | `UnitAccess`, `FreeUnit` |
 | 4 | Airdropped Group | 5 | 2 | Spawn any 2 weapon teams on any visible non-building adjacent hexes, they have Double Slow the first round. Limit one per round. One Group spawns for free, counts towards one limit. (3 Manpower + 6 Munitions) | two weapon teams | `TableOnly` (two units in one drop); `FreeUnit` ×2 (weapon teams) |
 
-## Questions for the owner (US)
+## Owner's answers
 
-1. Sherman Easy Eight and its dice (2 AP + 3 AI?); Assault Engineers keep the Riflemen's cost and upgrades?
-2. Priest: minimum range? Its HE is drawn with a straight arrow (fixed) over the arc (indirect).
-3. Paratroopers/Paradrop: does the free Paratrooper (Raid Point, P-47) count towards the one-a-round limit in the round
-   it is placed (the tool: yes when it drops outside the Spawn Area)?
-4. Recon Support tier 1 "when purchased": does a Riflemen unit that bought the AI upgrade earlier get the +1 Range too
-   (the tool: yes)?
-5. Defensive Stance: "Heavy Cover" = 2 cover dice from every side (the tool), not stacking with other cover?
-6. West Point Reserves: the free Major may be placed in any purchase step while none is in play (the tool), or only once
-   per round?
+All questions answered on 2026-12-10: the guesses stand, except: a free Paratrooper (Raid Point, P-47) is always a
+Paratrooper, wherever it is placed (Double Slow, and it uses up that round's drop); the Priest's HE is indirect but
+turretless (it fires only into its Firing Arc).

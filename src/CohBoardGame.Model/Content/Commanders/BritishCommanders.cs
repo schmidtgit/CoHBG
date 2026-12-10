@@ -11,7 +11,7 @@ public static class BritishCommanders
 
     // ----------------------------------------------------------- commander units
 
-    /// <summary>UNVERIFIED: the "!" icon read as a Retreat Point.</summary>
+    /// <summary>The "!" icon is a Retreat Point (owner).</summary>
     public static readonly UnitProfile ForwardEmplacement = new()
     {
         Name = "Forward Emplacement", ShortName = "FwdE", Faction = British.Faction, Tier = 1, Type = UnitType.Emplacement,
@@ -22,7 +22,7 @@ public static class BritishCommanders
             Traits = UnitTraits.SpotsCamo | UnitTraits.Reinforce | UnitTraits.RetreatPoint | UnitTraits.SpawnPoint,
         },
         Notes = "Built next to an Infantry Section. Infantry may spawn next to it, Slowed for their first round. " +
-                "UNVERIFIED: the \"!\" icon is a Retreat Point.",
+                "A Retreat Point.",
     };
 
     public static readonly UnitProfile SeventeenPounder = new()
@@ -30,7 +30,7 @@ public static class BritishCommanders
         Name = "17 Pounder Emplacement", ShortName = "17pd", Faction = British.Faction, Tier = 1, Type = UnitType.Emplacement,
         Cost = Cost(5), Source = Images + "Advanced_Emplacement_regiment.jpg",
         BaseStats = new UnitStats { MaxHealth = 4, Range = 4, Attacks = [AP, AP, AP, AP], DefenseDice = 1 },
-        Notes = "Built next to an Infantry Section. UNVERIFIED: the shield is a Defense die.",
+        Notes = "Built next to an Infantry Section.",
     };
 
     public static readonly UnitProfile Staghound = new()
@@ -40,15 +40,15 @@ public static class BritishCommanders
         BaseStats = new UnitStats { MaxHealth = 4, Range = 3, Attacks = [AP, AP], SpeedDice = 1 },
     };
 
-    /// <summary>UNVERIFIED: the Infantry Section's cost and upgrades.</summary>
+    /// <summary>The Infantry Section's cost and upgrades (owner).</summary>
     public static readonly UnitProfile RoyalEngineers = British.InfantrySection with
     {
         Name = "Royal Engineers", ShortName = "RE", Source = Images + "Royal_Engineer_Regiment.jpg",
         BaseStats = British.InfantrySection.BaseStats with { Attacks = [CloseRange, CloseRange], Wrenches = 2 },
-        Notes = "An Infantry Section with no base AI damage (track with the green Veteran die side). UNVERIFIED: its cost and upgrades.",
+        Notes = "An Infantry Section with no base AI damage (track with the green Veteran die side); its cost and upgrades.",
     };
 
-    /// <summary>UNVERIFIED: its dice.</summary>
+    /// <summary>2 fixed AI and 3 turreted HE with HE Splash (owner).</summary>
     public static readonly UnitProfile ChurchillAvre = new()
     {
         Name = "Churchill AVRE", ShortName = "AVRE", Faction = British.Faction, Tier = 3, Type = UnitType.HeavyVehicle,
@@ -58,7 +58,7 @@ public static class BritishCommanders
             MaxHealth = 6, Range = 2, Attacks = [Fixed(AI), Fixed(AI), HE, HE, HE], Slow = 1, DefenseDice = 1,
             Traits = UnitTraits.HeSplash,
         },
-        Notes = "Uses the Churchill chassis. UNVERIFIED: 2 fixed AI and 3 turreted HE with HE Splash.",
+        Notes = "Uses the Churchill chassis.",
     };
 
     public static readonly UnitProfile ApSniper = new()
@@ -71,14 +71,14 @@ public static class BritishCommanders
         },
     };
 
-    /// <summary>UNVERIFIED: the Churchill's cost and XP Defense upgrade.</summary>
+    /// <summary>The Churchill's cost and XP Defense upgrade (owner).</summary>
     public static readonly UnitProfile Crocodile = British.Churchill with
     {
         Name = "Churchill Crocodile", ShortName = "Croc", Chassis = British.Churchill.Name, Source = Images + "Special_Weapons_Regiment.jpg",
         BaseStats = British.Churchill.BaseStats with { Attacks = [AP, AP, Fixed(Flame), Fixed(Flame)], Slow = 0 },
         Upgrades = [Xp(2, Defense)],
-        Notes = "A Churchill with a forward flamethrower (2 fixed Flame) instead of its AI, without Slow. UNVERIFIED: the " +
-                "Churchill's cost and XP Defense upgrade; its Munitions AI upgrade is dropped.",
+        Notes = "A Churchill with a forward flamethrower (2 fixed Flame) instead of its AI, without Slow: the Churchill's cost and " +
+                "XP Defense upgrade; its Munitions AI upgrade is dropped.",
     };
 
     // ----------------------------------------------------------- commanders

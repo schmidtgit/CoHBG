@@ -145,6 +145,12 @@ public sealed record FreeUnit(UnitFilter Units) : CommanderEffect
 
     /// <summary>Whenever the team has none of these in play, one more may be placed for free in the purchase step.</summary>
     public bool Recurring { get; init; }
+
+    /// <summary>
+    /// It comes by the team's <see cref="SpawnOption"/> for it, wherever it is placed (a free Paratrooper): it gets the
+    /// option's Slow and counts towards its limit a round, so it waits while that round's drop is used.
+    /// </summary>
+    public bool Drop { get; init; }
 }
 
 /// <summary>
@@ -209,6 +215,9 @@ public enum DefenseSituation : byte
 
     /// <summary>While the unit is assaulting.</summary>
     Assaulting,
+
+    /// <summary>In a hex with a barricade (sandbags, owner), also when assaulted, not while assaulting.</summary>
+    InBarricade,
 }
 
 /// <summary>

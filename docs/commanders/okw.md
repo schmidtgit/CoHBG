@@ -16,8 +16,8 @@ Source: `data/commanders/okw/Breakthrough_Doctrine.jpg`
 
 Units:
 
-- **Panzerfüsilier** (Infantry, Tier 1): Health 4, range 3 with minimum range 2 (one grey, two red crosshairs;
-  UNVERIFIED), 2 AP, 1 Speed Die. Cost 4 Manpower + 1 Munitions (UNVERIFIED: red circle read as Munitions). No upgrades.
+- **Panzerfüsilier** (Infantry, Tier 1): Health 4, range 3 with minimum range 2 (one grey, two red crosshairs),
+  2 AP, 1 Speed Die. Cost 4 Manpower + 1 Munitions. No upgrades.
 
 ## Elite Armored Doctrine — Modelled
 
@@ -64,10 +64,10 @@ Source: `data/commanders/okw/Fortifications_Doctrine.jpg`
 
 Units:
 
-- **LeFH 18 Artillery** (Emplacement, Tier 1, built by Sturmpioneers): Health 3, range 5, 2 HE (UNVERIFIED: not marked
-  indirect; the guide says it "cannot shoot over buildings"), spawns packed up. Cost 4 Munitions.
+- **LeFH 18 Artillery** (Emplacement, Tier 1, built by Sturmpioneers): Health 3, range 5, 2 direct HE (it cannot fire over
+  buildings), spawns packed up. Cost 4 Munitions.
 - **Veteran Pak 43** (Emplacement, Tier 1, built by Sturmpioneers): Health 3, range 4, 3 AP plus its AP upgrade
-  (UNVERIFIED: read as a 4th AP die), spawns packed up. Cost 4 Manpower (UNVERIFIED: olive circle).
+  (the regular Pak 43, built with that upgrade already unlocked), spawns packed up. Cost 4 Manpower.
 
 ## Grand Offense Doctrine — Modelled
 
@@ -83,7 +83,7 @@ Source: `data/commanders/okw/Grand_Offense_Doctrine.jpg`
 Units:
 
 - **StG44 Volksgrenadiers** (Infantry, Tier 1): the Volksgrenadiers with 2 AI and no Defense die; same cost and
-  upgrades (UNVERIFIED: the card only says "spawn as").
+  upgrades.
 
 ## Scavenge Doctrine — Modelled
 
@@ -100,12 +100,10 @@ Units:
 
 - **Jaeger Recon Squad** (Infantry, Tier 1): Health 4, range 2, 1 AI, Camouflage, +2 Sight, Spots Camo. Cost 3
   Manpower.
-- **Veteran LeFH 18 Artillery** (Emplacement, built by Sturmpioneers): LeFH 18 with its HE upgrade (3 HE). Cost 4
+- **Veteran LeFH 18 Artillery** (Emplacement, built by Sturmpioneers): the regular LeFH 18, built with its HE upgrade already unlocked (3 HE). Cost 4
   Munitions.
 
-## Questions for the owner (OKW)
+## Owner's answers
 
-1. Panzerfüsilier: range 3 with minimum range 2, and cost 4 Manpower + 1 Munitions?
-2. LeFH 18: are its HE dice direct (it cannot fire over buildings)?
-3. Veteran Pak 43: is the boxed AP icon a 4th AP die, and is the olive "4" its Manpower cost?
-4. StG44 Volksgrenadiers: same cost and upgrades as Volksgrenadiers?
+All questions answered on 2026-12-10: the guesses stand. The Veteran Pak 43 and Veteran LeFH 18 are the regular ones,
+built with their upgrade already unlocked.

@@ -194,7 +194,7 @@ public static class CommanderRules
                     keys = keys.Add(key);
                     break;
                 case UpgradeChange { Adds: { } adds } change when change.Units.Matches(unit) && !keys.Contains(key):
-                    // Units that bought the upgrade before get what it now gives too (UNVERIFIED: "when purchased").
+                    // Units that bought the upgrade before get what it now gives too (owner: also for "when purchased").
                     var plain = unit.Profile.Upgrades.ElementAtOrDefault(change.Slot);
                     if (stamped.PurchasedUpgrades.Any(p => p.Slot == change.Slot && (change.Option is null || p.Option == change.Option)
                         && plain is not null && p.Option < plain.Options.Length && (p.Effect is null || p.Effect == plain.Options[p.Option])))
@@ -278,6 +278,7 @@ public static class CommanderRules
                 DefenseSituation.NextToOwnHeavyVehicle => state.Units.Any(u => u.Team == target.Team && u.Id != target.Id
                     && u.Type == UnitType.HeavyVehicle && u.Hex is { } at && at.DistanceTo(hex) == 1),
                 DefenseSituation.NearOwnPoint => state.Map.ControlPoints.Any(t => state.FlagAt(t.Coord) == target.Team && t.Coord.DistanceTo(hex) <= 1),
+                DefenseSituation.InBarricade => !assaulting && state.HexAt(hex).Sandbags != HexDirectionSet.None,
                 _ => assaulting,
             };
             if (!applies)
@@ -316,11 +317,20 @@ public static class CommanderRules
     private static FreeUnit? EffectOf(CommanderState commander, FreeUnitDue due) =>
         commander.Commander.Tier(due.Tier).Effects.ElementAtOrDefault(due.Effect) as FreeUnit;
 
-    /// <summary>Whether <paramref name="profile"/> may be the unit for this due free unit (ignoring limits and spawn hexes).</summary>
+    /// <summary>
+    /// Whether <paramref name="profile"/> may be the unit for this due free unit now (ignoring limits and spawn hexes); a
+    /// drop waits while the round's drop is used.
+    /// </summary>
     private static bool Fits(Game game, TeamId team, CommanderState commander, FreeUnitDue due, UnitProfile profile) =>
         Purchasing.IsUnlocked(game, team, profile) && (due.Unit is { } exact
             ? exact == profile
-            : EffectOf(commander, due) is { } free && Candidates(game, team, commander, free).Contains(profile));
+            : EffectOf(commander, due) is { } free && Candidates(game, team, commander, free).Contains(profile)
+                && (!free.Drop || DropFor(game.State, team, profile) is not null));
+
+    /// <summary>The spawn option a free drop of this unit comes by, while it has a drop left this round (null: none).</summary>
+    private static (int Tier, SpawnOption Option)? DropFor(GameState state, TeamId team, UnitProfile profile) =>
+        SpawnOptions(state, team, profile).Where(o => SpawnsThisRound(state, team, o.Tier) < o.Option.PerRound)
+            .Select(o => ((int Tier, SpawnOption Option)?)o).FirstOrDefault();
 
     /// <summary>The units the team may pick for a free unit of <paramref name="tier"/> now (within the in-play limits).</summary>
     public static IEnumerable<UnitProfile> FreeUnitChoices(Game game, TeamId team, int tier)
@@ -364,9 +374,17 @@ public static class CommanderRules
         }
 
         // Spawned like a purchase (faction, built tier, limits, spawn hexes), then the price is given back: it is free.
+        // A drop (a free Paratrooper) is one wherever it lands: the option's Slow, and it counts towards its limit.
+        var drop = free?.Drop == true ? DropFor(game.State, team, profile) : null;
+        var dropped = drop is not null && Purchasing.OptionFor(game, team, profile, hex) is not null;
         var economy = game.EconomyOf(team);
         var unit = Purchasing.Spawn(game, team, profile, hex, facing ?? Sandbox.StartFacing(game.State.Map, team, profile), pairs: false);
         game.UpdateEconomy(team, e => e with { Stockpile = economy.Stockpile });
+        if (drop is { } d && !dropped)
+        {
+            CountSpawn(game.State, team, d.Tier);
+            unit = unit.With(d.Option.Slow >= 2 ? UnitStatus.DoubleSlowed : UnitStatus.Slowed, true);
+        }
         foreach (var slot in slots.Where(s => !unit.HasPurchased(s)))
             unit = unit.Purchase(slot, options is not null && slot < options.Count ? options[slot] : 0);
         if (free?.Adds is { } adds)

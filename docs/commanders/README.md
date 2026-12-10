@@ -2,7 +2,7 @@
 
 Transcriptions of the core-set commander cards, one file per faction, made from the card images in
 `data/commanders/<team>/` (and the strategy-guide notes in the same folders). They are rough: the owner fixes details
-by hand. Every guess is marked **UNVERIFIED** here, in `Content/Commanders/*` and in docs/RULES.md "Open questions".
+by hand. The owner answered every question on 2026-12-10; the answers are folded in (and in docs/RULES.md).
 
 | Faction file | Image folder | Faction in `Content/Library.cs` |
 |---|---|---|

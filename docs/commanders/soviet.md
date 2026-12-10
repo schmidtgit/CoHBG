@@ -42,7 +42,7 @@ Source: `data/commanders/soviet/Conscript_Support_Tactics.jpg`
 
 Units:
 
-- **T-34-85** (Heavy Vehicle, Tier 3, T-34 chassis): Health 4, range 3, 2 AI + 3 AP, turreted (UNVERIFIED). Cost 3
+- **T-34-85** (Heavy Vehicle, Tier 3, T-34 chassis): Health 4, range 3, 2 AI + 3 AP, turreted. Cost 3
   Manpower + 4 Fuel.
 
 ## Elite Artillery Tactics — Modelled
@@ -88,9 +88,6 @@ Units:
 - **DShK 38 HMG** (Infantry weapon team, Tier 1): Health 4, range 3, Sight 3, 2 AI, machine gun (pins), cannot set up
   in transports, spawns packed up. Cost 4 Manpower + 1 Munitions.
 
-## Questions for the owner (Soviet)
+## Owner's answers
 
-1. T-34-85 dice (2 AI + 3 AP?).
-2. Veteran SU-85s: the XP upgrade is "+1 AP or remove Slow"; the tool gives the AP die (Slow goes anyway). Right?
-3. Conscript Support tier 1: only Conscripts spawned after the unlock get the Health upgrades (the tool)?
-4. Assault Tactics production: same rules as the Infantry Doctrine's (1 CP each way, on an own resource point)?
+All questions answered on 2026-12-10: the guesses stand, except as noted in the text above.

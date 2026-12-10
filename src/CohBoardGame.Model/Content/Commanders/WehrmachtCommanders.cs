@@ -27,7 +27,7 @@ public static class WehrmachtCommanders
         Notes = "Built next to Grenadiers, Osttruppen or Panzer Grenadiers (the tool: any Infantry with a Wrench).",
     };
 
-    /// <summary>UNVERIFIED: 4 Manpower + 1 Munitions is the price of the pair.</summary>
+    /// <summary>4 Manpower + 1 Munitions is the price of the pair (owner).</summary>
     public static readonly UnitProfile Osttruppen = new()
     {
         Name = "Osttruppen", ShortName = "Ost", Faction = Wehrmacht.Faction, Tier = 1, Type = UnitType.Infantry,
@@ -36,16 +36,16 @@ public static class WehrmachtCommanders
         {
             MaxHealth = 3, Range = 2, Attacks = [AI], Wrenches = 1, SpeedDice = 1, Traits = UnitTraits.HeroicSacrifice,
         },
-        Notes = "Two separate squads for each one bought: place the second like a free unit. UNVERIFIED: the price is for the pair.",
+        Notes = "Two separate squads for each one bought: place the second like a free unit. The price is for the pair.",
     };
 
-    /// <summary>UNVERIFIED: the olive "4" read as its Manpower cost.</summary>
+    /// <summary>4 Manpower (owner).</summary>
     public static readonly UnitProfile Pak43 = new()
     {
         Name = "Pak 43 Emplacement", ShortName = "Pak", Faction = Wehrmacht.Faction, Tier = 1, Type = UnitType.Emplacement,
         Cost = Cost(4), Source = Images + "Festung_Armor_Doctrine.jpg",
         BaseStats = new UnitStats { MaxHealth = 3, Range = 4, Attacks = [AP, AP, AP] },
-        Notes = "Built next to Grenadiers, Osttruppen or Panzer Grenadiers (the tool: any Infantry with a Wrench). UNVERIFIED: cost 4 Manpower.",
+        Notes = "Built next to Grenadiers, Osttruppen or Panzer Grenadiers (the tool: any Infantry with a Wrench).",
     };
 
     public static readonly UnitProfile Tiger = new()

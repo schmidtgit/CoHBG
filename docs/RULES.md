@@ -500,7 +500,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   tiers left to right for XP (`UnlockCommanderTier`; a purchase in matches with the computer, CMD-2), places each free
   unit like a purchase but for nothing (`SpawnCommanderUnit`, in the Supply Phase), and every ability is a logged
   action (`UseCommanderAbility` for paid abilities; the universal commanders' own actions stay). A free unit must come
-  from a Tier Building the team has built and counts towards the in-play limits (UNVERIFIED). Nothing in the engine or
+  from a Tier Building the team has built and counts towards the in-play limits (owner). Nothing in the engine or
   the AI knows a particular commander: both work from the effect types (CMD-14 to CMD-25). The AI picks the card of its
   hand (without a hand: a universal commander) whose tiers it values most, per XP, later tiers counting less (once it
   can afford a tier 1); values each tier by its effects' types against XP upgrades (saving XP for a good one), with one
@@ -546,9 +546,9 @@ and in [Open questions](#open-questions).
   Supply Phase (each repair a purchase turn; UNVERIFIED). Also one free vehicle from the Tier 1 or Tier 2 building.
   `[Owner · done · CommanderRules.Heal, CommanderHeal, SpawnCommanderUnit]`
 - **CMD-12** Tier 3, Command Panther (5 XP, needs the Tier 3 building): the team may buy the Command Panther, which only
-  this commander gives; one in play at a time. Its stats, cost and upgrades are UNVERIFIED: coh-guide has no Command
+  this commander gives; one in play at a time. No card for it is in the repo: its stats, cost and upgrades are
   Panther, so they are the OKW Panther's (5 Health, range 3, 3 AP + fixed AI, 3 Manpower + 5 Fuel; XP 1: Defense,
-  Munitions 3: Sight). `[Owner · done (stats UNVERIFIED) · Commanders.CommandPanther, Purchasing.Spawn]`
+  Munitions 3: Sight; owner). `[Owner · done · Commanders.CommandPanther, Purchasing.Spawn]`
 - **CMD-13** Tier 4, Panther Advance (1 XP): when activating the Command Panther, pay 2 Munitions: it and each own
   Infantry unit next to it get a Speed Die for this round, to move one hex (free, CP-3). Once per round, also for an
   Elite Vehicle (UNVERIFIED). `[Owner · done · CommanderRules.Advance, PantherAdvance]`
@@ -563,7 +563,8 @@ team's units of a kind (a `UnitFilter`: a type, weapon teams, named units, or a 
   its tier Table-only. `[Card · done · UnitAccess, CommanderRules.UnitsFor, Purchasing.Spawn]`
 - **CMD-15** Free units: placed like a purchase but for nothing, from a list or a kind, optionally with upgrades (all,
   or named slots); a recurring one ("whenever you do not have a Major in play") may be placed in any purchase step
-  while none is in play (UNVERIFIED). Emplacements are built next to a builder as usual.
+  while none is in play (owner). Emplacements are built next to a builder as usual. A free Paratrooper is one wherever
+  it is placed (owner): Double Slowed, and it uses up that round's drop (so it waits while the drop is used).
   `[Card · done · FreeUnit, CommanderRules.DueFreeUnits, CommanderRules.SpawnFreeUnit]`
 - **CMD-16** Lasting changes: a stat change (Health, Defense, Speed, Slow, Sight, CP limit, Wrenches, traits, dice) or
   printed upgrades given for free reach the team's units of the kind in play and those spawned later, once each
@@ -571,12 +572,12 @@ team's units of a kind (a `UnitFilter`: a type, weapon teams, named units, or a 
   leave the other option on sale. They are part of the unit's board stats (not "adjusted").
   `[Card · done · StatChange, FreeUpgrade, CommanderRules.Stamp]`
 - **CMD-17** Upgrades: a commander adds upgrades a unit may buy (after its printed ones; one may exclude a printed slot),
-  or makes a printed one cheaper or give more; a unit that bought it before gets the extra too (UNVERIFIED for cards
+  or makes a printed one cheaper or give more; a unit that bought it before gets the extra too (owner, also for cards
   saying "when purchased"). `[Card · done · ExtraUpgrade, UpgradeChange, Unit.Upgrades, UnitUpgrades.WhyCannotPurchase]`
 - **CMD-18** Prices: units or a Tier Building cost less (never below nothing); a Supply Phase discount paid for with an
   ability lasts until the round ends. `[Card · done · PriceChange, Purchasing.PriceOf, Purchasing.BuildingPrice]`
 - **CMD-19** Situational Defense: extra dice in a situation (in cover, next to an own Heavy Vehicle, within 1 hex of an
-  own point, assaulting). Unless the card says it stacks, it counts as cover: the better of it and other cover, also
+  own point, assaulting, in a hex with a barricade: sandbags, owner). Unless the card says it stacks, it counts as cover: the better of it and other cover, also
   assaulting or assaulted, and with "not in buildings" none there.
   `[Card · done · SituationalDefense, CommanderRules.SituationalDefense, Combat.PoolAgainst]`
 - **CMD-20** Spawn options: units of a kind may also appear on any hex the team sees that is not a building
@@ -613,25 +614,25 @@ team's units of a kind (a `UnitFilter`: a type, weapon teams, named units, or a 
 
 Transcribed from the card images in `data/commanders/<team>/` (full text, units and the effects of each tier:
 [docs/commanders](commanders/README.md)). Modelled: every tier is enforced; otherwise the Table-only tiers are listed.
-Guesses are UNVERIFIED in [Open questions](#open-questions).
+The owner confirmed the transcriptions on 2026-12-10.
 
 OKW (`Content/Commanders/OkwCommanders.cs`, [okw.md](commanders/okw.md)):
 
 - **CMD-26** Breakthrough Doctrine: Heroic Sacrifice upgrade (+1 Defense assaulting), the Panzerfüsilier, infantry
-  group move, cheaper Panthers. `[Card · done (Panzerfüsilier range and cost UNVERIFIED) · OkwCommanders.Breakthrough]`
+  group move, cheaper Panthers. `[Card · done · OkwCommanders.Breakthrough]`
 - **CMD-27** Elite Armored Doctrine: Kettenkrad, Heavy Luchs, vehicle group move, cheaper Sturmtigers. `[Card · done · OkwCommanders.EliteArmored]`
 - **CMD-28** Firestorm Doctrine: Sturmpioneer flamethrower, Kettenkrad, Puma, veteran Stukas. `[Card · done · OkwCommanders.Firestorm]`
 - **CMD-29** Fortifications Doctrine: camouflaged emplacements for a round, LeFH 18, Scout Luchs, Veteran Pak 43.
-  `[Card · done (LeFH direct HE, Pak 43 dice and cost UNVERIFIED) · OkwCommanders.Fortifications]`
+  `[Card · done · OkwCommanders.Fortifications]`
 - **CMD-30** Grand Offense Doctrine: StG44 Volksgrenadiers, Puma, Kettenkrad Engineers (a Wrench), HEAT shells.
-  `[Card · done (StG44 cost and upgrades UNVERIFIED) · OkwCommanders.GrandOffense]`
+  `[Card · done · OkwCommanders.GrandOffense]`
 - **CMD-31** Scavenge Doctrine: Manpower for Fuel or Munitions, Jaeger Recon Squad, Puma, Veteran LeFH 18. `[Card · done · OkwCommanders.Scavenge]`
 
 US Forces (`Content/Commanders/UsCommanders.cs`, [us.md](commanders/us.md)):
 
 - **CMD-32** Airborne Company: paratroopers and paradropped weapon teams (CMD-20), Raid Point speed boost, P-47 strike. `[Card · done · UsCommanders.Airborne]`
 - **CMD-33** Armor Company: Assault Engineers, Armor Tactician, the Sherman Easy Eight; Table-only tier 2 (smoke).
-  `[Card · partial (Easy Eight dice UNVERIFIED) · UsCommanders.Armor]`
+  `[Card · partial · UsCommanders.Armor]`
 - **CMD-34** Mechanized Company: cheaper .50 cal Jeeps, veteran Greyhounds and Wolverines; Table-only tier 3 (smoke). `[Card · partial · UsCommanders.Mechanized]`
 - **CMD-35** Mobile Support Company: infantry discount, infantry group move, elite AT guns, the Priest. `[Card · done · UsCommanders.MobileSupport]`
 - **CMD-36** Ranger Company: 4 CP Riflemen and a cheaper Munitions upgrade, Defensive Stance (prone), Priest, West
@@ -646,15 +647,15 @@ British (`Content/Commanders/BritishCommanders.cs`, [british.md](commanders/brit
 - **CMD-40** Infantry Support Regiment: Reinforcing carriers, cheaper WASP flamethrowers, Bolster (Defense with +1
   Health), veteran Cromwells. `[Card · done · BritishCommanders.InfantrySupport]`
 - **CMD-41** Lend Lease Assault Tactics: Thompson SMGs, Staghound, Infiltration Commandos (CMD-20), veteran Staghounds. `[Card · done · BritishCommanders.LendLease]`
-- **CMD-42** Royal Engineer Regiment: Royal Engineers, Churchill AVRE, Emergency War Speed; Table-only tier 2 (smoke and repair). `[Card · partial (AVRE dice UNVERIFIED) · BritishCommanders.RoyalEngineer]`
+- **CMD-42** Royal Engineer Regiment: Royal Engineers, Churchill AVRE, Emergency War Speed; Table-only tier 2 (smoke and repair). `[Card · partial · BritishCommanders.RoyalEngineer]`
 - **CMD-43** Special Weapons Doctrine: .55 cal AP Sniper, Hold the Line, Forward Emplacement, Churchill Crocodile.
-  `[Card · done (Crocodile cost and upgrades UNVERIFIED) · BritishCommanders.SpecialWeapons]`
+  `[Card · done · BritishCommanders.SpecialWeapons]`
 
 Soviet (`Content/Commanders/SovietCommanders.cs`, [soviet.md](commanders/soviet.md)):
 
 - **CMD-44** Armored Assault Tactics: Recon Mode, tougher T-70s; Table-only tier 3 (smoke). `[Card · partial · SovietCommanders.ArmoredAssault]`
 - **CMD-45** Assault Tactics: Scout Car production, Scout Cars for 3 Munitions, T-34 Wave; Table-only tier 4 (ramming). `[Card · partial · SovietCommanders.AssaultTactics]`
-- **CMD-46** Conscript Support Tactics: bigger Conscripts, Hit the Dirt (prone), the T-34-85; Table-only tier 3 (Rapid Conscription). `[Card · partial (T-34-85 dice UNVERIFIED) · SovietCommanders.ConscriptSupport]`
+- **CMD-46** Conscript Support Tactics: bigger Conscripts, Hit the Dirt (prone), the T-34-85; Table-only tier 3 (Rapid Conscription). `[Card · partial · SovietCommanders.ConscriptSupport]`
 - **CMD-47** Elite Artillery Tactics: recon, cheaper mortar shells, T-34 Wave, free Mortar and T-34. `[Card · done · SovietCommanders.EliteArtillery]`
 - **CMD-48** NKVD Disruption Tactics: Conscript pairs, IL-2 strike, veteran SU-85s; Table-only tier 2 (Forward HQ). `[Card · partial · SovietCommanders.Nkvd]`
 - **CMD-49** Soviet Ranged Tactics: cheaper sniper rounds, DShK 38 HMG, camouflaged AT guns, veteran SU-76s. `[Card · done · SovietCommanders.Ranged]`
@@ -663,7 +664,7 @@ Wehrmacht (`Content/Commanders/WehrmachtCommanders.cs`, [wehrmacht.md](commander
 
 - **CMD-50** Elite Troops Doctrine: LMG-42 range, Stormtroopers (spawn only next to a building), G43 rifles, veteran
   Panzer Grenadiers. `[Card · done · WehrmachtCommanders.EliteTroops]`
-- **CMD-51** Festung Armor Doctrine: MG Bunker, Osttruppen pairs, Pak 43 Emplacement, Tiger. `[Card · done (Osttruppen price, Pak 43 cost UNVERIFIED) · WehrmachtCommanders.Festung]`
+- **CMD-51** Festung Armor Doctrine: MG Bunker, Osttruppen pairs, Pak 43 Emplacement, Tiger. `[Card · done · WehrmachtCommanders.Festung]`
 - **CMD-52** Jaeger Infantry Doctrine: Camouflage upgrade, Panzerwerfer barrage, veteran Ostwinds; Table-only tier 3 (Hull Down). `[Card · partial · WehrmachtCommanders.Jaeger]`
 - **CMD-53** Mechanized Doctrine: Speed upgrade, MG42 armored cars, free 222 and Panzer Grenadiers; Table-only tier 3 (smoke). `[Card · partial · WehrmachtCommanders.Mechanized]`
 - **CMD-54** Panzerkorps Doctrine: cheaper Panzer Korps building, vehicle group move, Elite Sturmpanzer; Table-only tier 2 (smoke). `[Card · partial · WehrmachtCommanders.Panzerkorps]`
@@ -673,9 +674,9 @@ DAK (`Content/Commanders/DakCommanders.cs`, [dak.md](commanders/dak.md)):
 
 - **CMD-56** Armored Airpower Support: Salvage Kits, Panzer Storm, Stuka strike, veteran Panzer IIIs. `[Card · done · DakCommanders.ArmoredAirpower]`
 - **CMD-57** Armored Warfare Support: cheaper AI upgrades, Flammpanzer III, veteran 88s; Table-only tier 3 (Battlefield Salvage). `[Card · partial · DakCommanders.ArmoredWarfare]`
-- **CMD-58** Defensive Warfare: Panzerpioneer and MG Bunker, Recon Tractor, 105 Howitzer, Prepared Positions. `[Card · done (Panzerpioneer indirect HE UNVERIFIED) · DakCommanders.DefensiveWarfare]`
+- **CMD-58** Defensive Warfare: Panzerpioneer and MG Bunker, Recon Tractor, 105 Howitzer, Prepared Positions. `[Card · done · DakCommanders.DefensiveWarfare]`
 - **CMD-59** Desert Skorpion: Guastatori, Nebelwerfer barrage, 105 Howitzer; Table-only tiers 1 (the Guastatori's flame rule) and 3 (Funkpanzerwagen). `[Card · partial · DakCommanders.DesertSkorpion]`
-- **CMD-60** Italian Coastal: Panzerjaeger health upgrade, 210/22 artillery; Table-only tiers 1 (Coastal Wall) and 2 (the Semovente's damage choice). `[Card · partial · DakCommanders.ItalianCoastal]`
+- **CMD-60** Italian Coastal: Coastal Wall (a die on sandbags, CMD-19), Panzerjaeger health upgrade, 210/22 artillery; Table-only tier 2 (the Semovente's damage choice). `[Card · partial · DakCommanders.ItalianCoastal]`
 - **CMD-61** Italian Combined Armor: vehicle discount, camouflaged Semoventi; Table-only tiers 2 (the Kradschützen's drop) and 3 (the Semovente's choice). `[Card · partial · DakCommanders.ItalianCombinedArmor]`
 - **CMD-62** Italian Combined Arms: Breda and Bolster, 105 Howitzer; Table-only tiers 1 (Kradschützen) and 2 (the Bersaglieri's free move). `[Card · partial · DakCommanders.ItalianCombinedArms]`
 - **CMD-63** Italian Field Engineers: Hold the Line, tougher Guastatori, Command Tiger again whenever none is in play;
@@ -722,36 +723,17 @@ These settle questions the rulebook leaves open. They are folded into the rules 
 
 ## Open questions
 
-Commanders (CMD-1 to CMD-63), each implemented as stated until the owner answers (also in docs/commanders/*.md):
-
-- Free recurring units (West Point Reserves, Counter Offensive): placed in any purchase step while none is in play?
-- "When purchased" upgrade changes (Elite Troops tier 1, Recon Support tier 1): also for units that bought it earlier (the tool: yes)?
-- Paratroopers: does the free Paratrooper count towards the one-a-round limit (the tool: when dropped outside the Spawn Area)?
-- Defensive Stance / Hit the Dirt: heavy cover = 2 dice from every side, not stacking with other cover?
-- OKW: Panzerfüsilier range 3 with minimum 2 and cost 4 Manpower + 1 Munitions; LeFH 18 direct HE; Veteran Pak 43: 4 AP
-  and cost 4 Manpower; StG44 Volksgrenadiers keep the Volksgrenadiers' cost and upgrades.
-- US: Sherman Easy Eight dice (2 AP + 3 AI); Assault Engineers keep the Riflemen's cost and upgrades; Priest minimum range.
-- British: Forward Emplacement "!" = Retreat Point, any Infantry spawns next to it; 17 Pounder shield = Defense die;
-  Churchill AVRE dice; Churchill Crocodile cost and upgrades; Royal Engineers' cost and upgrades; Infiltration's
-  "standard building".
-- Soviet: T-34-85 dice; Veteran SU-85s take the XP upgrade's AP option; Conscript Support tier 1 only for new Conscripts.
-- Wehrmacht: Pak 43 cost; Osttruppen price is per pair; Stormtroopers never spawn in the Spawn Area.
-- DAK: Panzerpioneer indirect HE and who builds MG Bunkers; Coastal Wall's "barricades"; 105 Howitzer as read; Flammpanzer
-  III's one Flame die.
-- Tournament play (draw 4, ban 1): wanted later?
+Commanders (CMD-14 to CMD-63): the owner answered every transcription question on 2026-12-10 (docs/commanders).
 
 Universal commanders (CMD-5 to CMD-13), each implemented as stated until the owner answers:
 
 - Infantry Doctrine tier 2 costs "1CP": the tool reads 1 XP. Does the No Fire toggle cost 1 action each way, must the
   unit stand on the point, and does it raise only that point's resource?
-- Free units (Infantry tiers 3 and 4, Elite tier 2): must they come from a built Tier Building, and do they count
-  towards the vehicle limits?
 - Paid healing and repair: Supply Phase purchases (one purchase turn each), and not for Retreating units?
 - Elite tier 1: may a vehicle without Speed Dice be converted?
-- Command Panther: its real stats, cost and upgrades (the tool uses the OKW Panther's).
 - Panther Advance: once per round? Do the infantry have to move with the Panther, and does an Elite (no Speed Dice)
   Command Panther still advance?
-- The tier names in the tool are descriptive; what are the printed names?
+- The tier names in the tool are descriptive; what are the printed names? (No card image for the universal commanders.)
 
 ## Glossary
 

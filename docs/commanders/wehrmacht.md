@@ -36,7 +36,7 @@ Units:
 - **Osttruppen** (Infantry, Tier 1): Health 3, range 2, 1 AI, 1 Wrench, Heroic Sacrifice, 1 Speed Die. Cost 4 Manpower
   + 1 Munitions for the pair.
 - **Pak 43 Emplacement** (Emplacement, built next to wrench Infantry): Health 3, range 4, 3 AP, spawns packed up. Cost 4
-  Manpower (UNVERIFIED: olive circle).
+  Manpower.
 - **Tiger** (Heavy Vehicle, Tier 3): Health 6, range 2, 1 Defense die, 3 AP + 1 AI, turreted. Cost 3 Manpower + 5 Fuel.
   (Shared with Spearhead.)
 
@@ -84,10 +84,6 @@ Source: `data/commanders/wehrmacht/Spearhead_Doctrine.jpg`
 | 3 | Fragmentation Bomb | 1 | 1 | At the start of your Maneuver Phase spend your very first 2 CP and 2 Munitions to target 3 consecutive hexes. In the Damage Phase, each hex takes 2 HE damage. | – | `Ability` Strike (2 CP + 2 Munitions; 3 hexes; 2 HE) |
 | 4 | Tiger Call-In | 5 | 3 | (unit) One spawns for free. | Tiger | `UnitAccess`, `FreeUnit` |
 
-## Questions for the owner (Wehrmacht)
+## Owner's answers
 
-1. Pak 43 Emplacement: is the olive "4" its Manpower cost?
-2. Osttruppen: is "4 + 1" the price of the pair (the tool) or of each squad?
-3. Elite Troops tier 1 "when purchased": does a Grenadier that bought the HE upgrade earlier get the range too (the
-   tool: yes)?
-4. Stormtroopers: may they also spawn normally in the Spawn Area (the tool: no)?
+All questions answered on 2026-12-10: the guesses stand, except as noted in the text above.

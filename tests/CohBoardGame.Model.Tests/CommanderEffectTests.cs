@@ -290,6 +290,44 @@ public class CommanderEffectTests
     }
 
     [Fact]
+    public void A_free_paratrooper_is_one_wherever_it_lands()
+    {
+        var game = NewGame(Factions.Us, Factions.Wehrmacht);
+        Command(game, T1, UsCommanders.Airborne, 2);
+        Assert.Equal([2], CommanderRules.DueFreeUnits(game, T1).Select(d => d.Tier));
+
+        var para = CommanderRules.SpawnFreeUnit(game, T1, 2, UsForces.Riflemen, SpawnHex(game, T1)); // in the Spawn Area
+
+        Assert.True(para.Has(UnitStatus.DoubleSlowed));
+        Assert.Equal(1, CommanderRules.SpawnsThisRound(game.State, T1, 1)); // the round's Paratrooper drop is used
+        Assert.DoesNotContain(Purchasing.SpawnHexes(game, T1, UsForces.Riflemen), h => game.State.Map[h].SpawnArea != T1);
+        // A second free one (P-47 tier) waits for the next round's drop.
+        game.UpdateEconomy(T1, e => e with { Experience = 5, Tier = 2 });
+        CommanderRules.Unlock(game, T1, 3);
+        CommanderRules.Unlock(game, T1, 4);
+        Assert.Empty(CommanderRules.FreeUnitChoices(game, T1, 4));
+        game.EndRound();
+        Assert.Contains(UsForces.Riflemen, CommanderRules.FreeUnitChoices(game, T1, 4));
+    }
+
+    [Fact]
+    public void Coastal_wall_gives_infantry_on_sandbags_a_die_that_stacks_with_their_cover()
+    {
+        var game = NewGame(Factions.Dak, Factions.Us);
+        var enemy = Add(game, T2, UsForces.Riflemen, MapLibrary.At(6, 5));
+        var jaegers = Add(game, T1, Dak.Panzerjaeger, MapLibrary.At(4, 5));
+        game.State.UpdateHex(MapLibrary.At(4, 5), h => h with { Sandbags = HexDirection.East.ToSet() | HexDirection.NorthEast.ToSet() });
+        int Statics(Unit u) => Combat.PoolAgainst(game.State, u, [new Hit(enemy, [new AttackDie(DamageType.AntiInfantry)])]).StaticDice;
+        var before = Statics(game.State[jaegers.Id]);
+
+        Command(game, T1, DakCommanders.ItalianCoastal, 1);
+
+        Assert.Equal(SupportLevel.Modelled, DakCommanders.ItalianCoastal.Tier(1).Support);
+        Assert.Equal(before + 1, Statics(game.State[jaegers.Id]));
+        Assert.Equal(0, Statics(game.State[jaegers.Id].With(UnitStatus.Assaulting, true))); // not while assaulting
+    }
+
+    [Fact]
     public void A_strike_hits_every_unit_on_its_hexes_in_the_damage_phase_with_no_xp_and_no_frontal_armor()
     {
         var game = NewGame(Factions.Dak, Factions.Us);

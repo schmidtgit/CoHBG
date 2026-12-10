@@ -11,13 +11,12 @@ public static class OkwCommanders
 
     // ----------------------------------------------------------- commander units
 
-    /// <summary>UNVERIFIED: range 3 with minimum range 2 (one grey crosshair), and its cost (red circle read as Munitions).</summary>
+    /// <summary>Range 3 with minimum range 2 (one grey crosshair); 4 Manpower + 1 Munitions (owner).</summary>
     public static readonly UnitProfile Panzerfusilier = new()
     {
         Name = "Panzerfüsilier", ShortName = "PzF", Faction = Okw.Faction, Tier = 1, Type = UnitType.Infantry,
         Cost = Cost(4, munitions: 1), Source = Images + "Breakthrough_Doctrine.jpg",
         BaseStats = new UnitStats { MaxHealth = 4, Range = 3, MinRange = 2, Attacks = [AP, AP], SpeedDice = 1 },
-        Notes = "UNVERIFIED: minimum range 2 and cost 4 Manpower + 1 Munitions.",
     };
 
     public static readonly UnitProfile Kettenkrad = new()
@@ -38,37 +37,37 @@ public static class OkwCommanders
         BaseStats = new UnitStats { MaxHealth = 3, Range = 3, Attacks = [AP, AP, AI], SpeedDice = 1 },
     };
 
-    /// <summary>UNVERIFIED: its HE is direct (the guide: it "cannot shoot over buildings").</summary>
+    /// <summary>Its HE is direct: it cannot fire over buildings (owner).</summary>
     public static readonly UnitProfile LeFH18 = new()
     {
         Name = "LeFH 18 Artillery", ShortName = "LeFH", Faction = Okw.Faction, Tier = 1, Type = UnitType.Emplacement,
         Cost = Cost(munitions: 4), RequiredBuilder = UnitTraits.FlakGunBuilder, Source = Images + "Fortifications_Doctrine.jpg",
         BaseStats = new UnitStats { MaxHealth = 3, Range = 5, Attacks = [HE, HE] },
-        Notes = "Built by Sturmpioneers. UNVERIFIED: its HE is direct, not indirect.",
+        Notes = "Built by Sturmpioneers. Direct HE: it cannot fire over buildings.",
     };
 
     public static readonly UnitProfile VeteranLeFH18 = LeFH18 with
     {
         Name = "Veteran LeFH 18 Artillery", ShortName = "vLeFH", Source = Images + "Scavenge_Doctrine.jpg",
         BaseStats = LeFH18.BaseStats with { Attacks = [HE, HE, HE] },
-        Notes = "Built by Sturmpioneers; the LeFH 18 with its HE upgrade. UNVERIFIED: its HE is direct.",
+        Notes = "Built by Sturmpioneers: the LeFH 18, built with its HE upgrade already unlocked (owner).",
     };
 
-    /// <summary>UNVERIFIED: the boxed AP icon read as a 4th AP die; the olive "4" as its Manpower cost.</summary>
+    /// <summary>The regular Pak 43, built with its AP upgrade already unlocked: 4 AP; 4 Manpower (owner).</summary>
     public static readonly UnitProfile VeteranPak43 = new()
     {
         Name = "Veteran Pak 43", ShortName = "vPak", Faction = Okw.Faction, Tier = 1, Type = UnitType.Emplacement,
         Cost = Cost(4), RequiredBuilder = UnitTraits.FlakGunBuilder, Source = Images + "Fortifications_Doctrine.jpg",
         BaseStats = new UnitStats { MaxHealth = 3, Range = 4, Attacks = [AP, AP, AP, AP] },
-        Notes = "Built by Sturmpioneers. UNVERIFIED: 4 AP (3 + its AP upgrade) and cost 4 Manpower.",
+        Notes = "Built by Sturmpioneers: the regular Pak 43, built with its AP upgrade already unlocked (owner).",
     };
 
-    /// <summary>UNVERIFIED: same cost and upgrades as the Volksgrenadiers.</summary>
+    /// <summary>The Volksgrenadiers' cost and upgrades (owner).</summary>
     public static readonly UnitProfile StG44Volksgrenadiers = Okw.Volksgrenadiers with
     {
         Name = "StG44 Volksgrenadiers", ShortName = "StG", Source = Images + "Grand_Offense_Doctrine.jpg",
         BaseStats = Okw.Volksgrenadiers.BaseStats with { Attacks = [AI, AI], DefenseDice = 0 },
-        Notes = "UNVERIFIED: the Volksgrenadiers' cost and upgrades.",
+        Notes = "Volksgrenadiers with 1 more AI die and no Defense die; their cost and upgrades.",
     };
 
     public static readonly UnitProfile JaegerRecon = new()

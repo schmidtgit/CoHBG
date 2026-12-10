@@ -73,9 +73,9 @@ Source: `data/commanders/british/Royal_Engineer_Regiment.jpg`
 Units:
 
 - **Royal Engineers** (Infantry, Tier 1): the Infantry Section without its AI die: Health 4, range 2, 2 Close Range
-  Firepower, 2 Wrenches; its cost and upgrades (UNVERIFIED).
+  Firepower, 2 Wrenches; its cost and upgrades.
 - **Churchill AVRE** (Heavy Vehicle, Tier 3, Churchill chassis): Health 6, Slow, 1 Defense die, range 2, 2 fixed AI
-  and 3 HE with HE Splash (UNVERIFIED: dice row hard to read). Cost 3 Manpower + 5 Fuel.
+  and 3 turreted HE with HE Splash. Cost 3 Manpower + 5 Fuel.
 
 ## Special Weapons Doctrine — Modelled
 
@@ -93,15 +93,9 @@ Units:
 - **.55 cal AP Sniper** (Infantry, Tier 1): Health 3, Sight 3, Camouflage, range 3 (minimum 3), 2 AI + 1 AP. Cost 3
   Manpower + 2 Munitions.
 - **Churchill Crocodile** (Heavy Vehicle, Tier 3, Churchill chassis): the Churchill with 2 fixed Flame instead of its AI
-  and no Slow; cost 2 Manpower + 4 Fuel and XP Defense upgrade as the Churchill (UNVERIFIED; its Munitions AI upgrade
+  and no Slow; cost 2 Manpower + 4 Fuel and XP Defense upgrade as the Churchill (its Munitions AI upgrade
   is dropped, as the flamethrower "replaces all Anti-infantry damage").
 
-## Questions for the owner (British)
+## Owner's answers
 
-1. Forward Emplacement: is the "!" icon a Retreat Point? Which Infantry may spawn next to it (the tool: any)?
-2. 17 Pounder: is the shield a Defense die?
-3. Churchill AVRE dice; Churchill Crocodile cost and upgrades.
-4. Bolster Infantry Squads: Infantry Sections that bought +1 Health before the tier get the Defense die too (the tool:
-   yes)?
-5. Infiltration Commandos: "standard building" = any intact building hex that is not a bunker or the cathedral (the
-   tool)?
+All questions answered on 2026-12-10: the guesses stand, except as noted in the text above.

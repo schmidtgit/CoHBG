@@ -11,30 +11,30 @@ public static class UsCommanders
 
     // ----------------------------------------------------------- commander units
 
-    /// <summary>UNVERIFIED: the Riflemen's cost and upgrades.</summary>
+    /// <summary>The Riflemen's cost and upgrades (owner).</summary>
     public static readonly UnitProfile AssaultEngineers = UsForces.Riflemen with
     {
         Name = "Assault Engineers", ShortName = "AEng", Source = Images + "Armor_Company.jpg",
         BaseStats = UsForces.Riflemen.BaseStats with { Attacks = [CloseRange, CloseRange], Wrenches = 2 },
-        Notes = "Riflemen with no base AI damage (track with the green Veteran die side). UNVERIFIED: the Riflemen's cost and upgrades.",
+        Notes = "Riflemen with no base AI damage (track with the green Veteran die side); their cost and upgrades.",
     };
 
-    /// <summary>UNVERIFIED: its dice (read as 2 AP + 3 AI).</summary>
+    /// <summary>2 AP + 3 AI, all turreted (owner).</summary>
     public static readonly UnitProfile EasyEight = new()
     {
         Name = "Sherman Easy Eight", ShortName = "E8", Faction = UsForces.Faction, Tier = 3, Type = UnitType.HeavyVehicle,
         Cost = Cost(3, fuel: 4), Chassis = UsForces.Sherman.Name, Source = Images + "Armor_Company.jpg",
         BaseStats = new UnitStats { MaxHealth = 4, Range = 3, Attacks = [AP, AP, AI, AI, AI] },
-        Notes = "Uses the Sherman chassis. UNVERIFIED: 2 AP + 3 AI, all turreted.",
+        Notes = "Uses the Sherman chassis.",
     };
 
-    /// <summary>UNVERIFIED: no minimum range is printed.</summary>
+    /// <summary>Indirect HE (fires over buildings) but turretless, so only into its Firing Arc; no minimum range (owner).</summary>
     public static readonly UnitProfile Priest = new()
     {
         Name = "Priest", ShortName = "Prst", Faction = UsForces.Faction, Tier = 3, Type = UnitType.HeavyVehicle,
         Cost = Cost(1, fuel: 3), Source = Images + "Mobile_Support_Company.jpg",
         BaseStats = new UnitStats { MaxHealth = 2, Range = 4, Attacks = [Fixed(Indirect(HE)), Fixed(Indirect(HE))] },
-        Notes = "UNVERIFIED: no minimum range.",
+        Notes = "Indirect HE, but turretless: it fires only into its Firing Arc. No minimum range.",
     };
 
     // ----------------------------------------------------------- commanders
@@ -48,7 +48,7 @@ public static class UsCommanders
         Tier(2, "Raid Point", 4,
             "When spending a first CP cube on an Infantry, you can pay 1 Munitions to Move it again for free as if it is " +
             "spending a Speed die. One Paratrooper spawns for free, counts towards one limit.",
-            SpeedBoost(UnitFilter.Infantry, munitions: 1), new FreeUnit(UsForces.Riflemen)),
+            SpeedBoost(UnitFilter.Infantry, munitions: 1), new FreeUnit(UsForces.Riflemen) { Drop = true }),
         Tier(3, "Paradrop Equipment", 2,
             "Spawn a weapon team on any visible non-building hex, but it has Double Slow the first round. Limit one Paradrop " +
             "per round.",
@@ -56,7 +56,7 @@ public static class UsCommanders
         Tier(4, "P-47 Anti-Tank Rocket Strike", 3,
             "At the start of your Maneuver Phase spend your very first 2 CP and 2 Munitions to target 3 consecutive hexes. In " +
             "the Damage Phase, each hex takes 2 AP damage. One Paratrooper spawns for free, counts towards one limit.",
-            Strike(2, 2, 3, AP, AP), new FreeUnit(UsForces.Riflemen)),
+            Strike(2, 2, 3, AP, AP), new FreeUnit(UsForces.Riflemen) { Drop = true }),
     ]) { Faction = UsForces.Faction, Source = Images + "Airborne_Company.jpg" };
 
     public static readonly Commander Armor = new("Armor Company", "Assault Engineers, smoke and the Easy Eight.",

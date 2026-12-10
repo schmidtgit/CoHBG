@@ -11,13 +11,13 @@ public static class DakCommanders
 
     // ----------------------------------------------------------- commander units
 
-    /// <summary>UNVERIFIED: its HE is indirect.</summary>
+    /// <summary>Its HE is indirect (owner).</summary>
     public static readonly UnitProfile Panzerpioneer = new()
     {
         Name = "Panzerpioneer", ShortName = "PzP", Faction = Dak.Faction, Tier = 1, Type = UnitType.Infantry,
         Cost = Cost(4, munitions: 1), Source = Images + "Defensive_Warfare.jpg",
         BaseStats = new UnitStats { MaxHealth = 5, Range = 3, Attacks = [Indirect(HE)], Wrenches = 2 },
-        Notes = "May construct MG Bunkers. UNVERIFIED: its HE is indirect.",
+        Notes = "May construct MG Bunkers.",
     };
 
     public static readonly UnitProfile MgBunker = WehrmachtCommanders.MgBunker with
@@ -84,7 +84,7 @@ public static class DakCommanders
     {
         Name = "Flammpanzer III", ShortName = "FlPz", Chassis = Dak.PanzerIII.Name, Source = Images + "Armored_Warfare_Support.jpg",
         BaseStats = Dak.PanzerIII.BaseStats with { Attacks = [Flame, AI] },
-        Notes = "A Panzer III with Flame instead of AP (Panzer III chassis). UNVERIFIED: one Flame die for its one AP die.",
+        Notes = "A Panzer III with Flame instead of AP (Panzer III chassis): one Flame die for its one AP die.",
     };
 
     private static readonly UpgradeEffect BredaAndBolster = new() { Name = "Breda and Bolster (+2 Health, +1 Sight)", AddHealth = 2, AddSight = 1 };
@@ -170,7 +170,7 @@ public static class DakCommanders
         Tier(1, "Italian Coastal", 1,
             "Coastal Wall: All Infantry gain a Defense die when in a hex with a barricade, even when Assaulted. This stacks " +
             "with barricade cover providing +1 additional Defense die. (This does not apply when Assaulting).",
-            new TableOnly("Coastal Wall: which defenses are barricades is not settled; add the die by hand.")),
+            new SituationalDefense(UnitFilter.Infantry, DefenseSituation.InBarricade, 1) { StacksWithCover = true }),
         Tier(2, "Semovente Assault Gun", 1, "Picks either damage type each attack.", new UnitAccess(Semovente)) with { RequiresBuilding = 2 },
         Tier(3, "Coastal Reserves", 3,
             "Panzerjaegers can now purchase a +2 Health upgrade for 3 Munitions. One Panzerjaeger with the +2 Health upgrade " +

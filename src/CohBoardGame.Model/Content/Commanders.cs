@@ -75,8 +75,8 @@ public static class Commanders
     public const string Faction = "Elite Vehicle Doctrine";
 
     /// <summary>
-    /// Only available through the Elite Vehicle Doctrine (tier 3); one on the field at a time. UNVERIFIED: no card for it
-    /// is in the repo, so its stats, cost and upgrades are the OKW Panther's.
+    /// Only available through the Elite Vehicle Doctrine (tier 3); one on the field at a time. No card for it is in the
+    /// repo: its stats, cost and upgrades are the OKW Panther's (owner).
     /// </summary>
     public static readonly UnitProfile CommandPanther = new()
     {
@@ -84,7 +84,7 @@ public static class Commanders
         Cost = Manpower(3, fuel: 5), MaxInPlay = 1,
         BaseStats = new UnitStats { MaxHealth = 5, Range = 3, Attacks = [AP, AP, AP, Fixed(AI)] },
         Upgrades = [Xp(1, Defense), Munitions(3, Sight)],
-        Notes = "UNVERIFIED: stats, cost and upgrades copied from the OKW Panther. Tier 4 of the Elite Vehicle Doctrine: " +
+        Notes = "Stats, cost and upgrades as the OKW Panther's. Tier 4 of the Elite Vehicle Doctrine: " +
                 "pay 2 Munitions to move it and the infantry next to it one hex as if they had a Speed Die.",
     };
 
@@ -115,7 +115,6 @@ public static class Commanders
                 new SituationalDefense(UnitFilter.Infantry, DefenseSituation.InCover, 1) { StacksWithCover = true },
                 new FreeUnit(UnitFilter.Infantry),
             ],
-            Unverified = "The free unit must come from a Tier Building you have built.",
         },
         new CommanderTier(4, "Paid Healing", 4,
             "Pay 2 Munitions to heal 1 Health of an infantry unit (Supply Phase). Spawns one infantry unit with all its " +
@@ -126,8 +125,7 @@ public static class Commanders
                 new Ability(AbilityKind.Heal, AbilityTiming.Supply, TwoMunitions) { Units = UnitFilter.Infantry },
                 new FreeUnit(UnitFilter.Infantry) { AllUpgrades = true },
             ],
-            Unverified = "Healing is a Supply Phase purchase, not for Retreating units; the free unit must come from a " +
-                         "Tier Building you have built.",
+            Unverified = "Healing is a Supply Phase purchase, not for Retreating units.",
         },
     ]);
 
@@ -152,14 +150,13 @@ public static class Commanders
                 new Ability(AbilityKind.Heal, AbilityTiming.Supply, TwoMunitions) { Units = UnitFilter.Vehicles },
                 new FreeUnit(new UnitFilter("a vehicle from the Tier 1 or Tier 2 building") { Kind = UnitKind.Vehicle, MaxTier = 2 }),
             ],
-            Unverified = "Each repair is a purchase turn; the free vehicle counts towards the vehicle limits.",
+            Unverified = "Each repair is a purchase turn.",
         },
         new CommanderTier(3, "Command Panther", 5,
             "Access to the Command Panther, only available through this commander. Only one may be on the field at a time.")
         {
             RequiresBuilding = 3,
             Effects = [new UnitAccess(CommandPanther)],
-            Unverified = "Command Panther stats, cost and upgrades (copied from the OKW Panther).",
         },
         new CommanderTier(4, "Panther Advance", 1,
             "Pay 2 Munitions when activating the Command Panther to move it and all adjacent infantry one hex, as if they " +

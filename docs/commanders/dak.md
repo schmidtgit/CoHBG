@@ -65,13 +65,13 @@ Units:
 - **Guastatori** (Infantry, Tier 1): Health 4, range 2, 2 AI, 2 Wrenches. Cost 4 Manpower + 1 Munitions. Rule (table
   only): against an Emplacement or Infantry in a building its AI is Flame, except in Assaults.
 
-## Italian Coastal — Table-only (tiers 1 and 2)
+## Italian Coastal — Table-only (tier 2)
 
 Source: `data/commanders/dak/Italian_Coastal.jpg`
 
 | Tier | Printed name | XP | Building | Card text | Free unit | Effects |
 |---|---|---|---|---|---|---|
-| 1 | Italian Coastal | 1 | 1 | Coastal Wall: All Infantry gain a Defense die when in a hex with a barricade, even when Assaulted. This stacks with barricade cover providing +1 additional Defense die. (This does not apply when Assaulting). | – | `TableOnly` (which defenses are "barricades" is not settled) |
+| 1 | Italian Coastal | 1 | 1 | Coastal Wall: All Infantry gain a Defense die when in a hex with a barricade, even when Assaulted. This stacks with barricade cover providing +1 additional Defense die. (This does not apply when Assaulting). | – | `SituationalDefense` (Infantry in a hex with sandbags, +1, stacking with cover; not while assaulting) |
 | 2 | Semovente Assault Gun | 1 | 2 | Picks either damage type each attack. | – | `UnitAccess` Semovente (its damage choice is table-only) |
 | 3 | Coastal Reserves | 3 | 1 | Panzerjaegers can now purchase a +2 Health upgrade for 3 Munitions. One Panzerjaeger with the +2 Health upgrade spawns for free. | Panzerjaeger with +2 Health | `ExtraUpgrade` (Panzerjaeger: Munitions 3, +2 Health); `FreeUnit` |
 | 4 | 210/22 Artillery Emplacement | 3 | 1 | Constructed by Panzerjaegers, Guastatori, and Panzerpioneers. One spawns next to any of these Infantry for free. | 210/22 | `UnitAccess`, `FreeUnit` |
@@ -125,10 +125,7 @@ Source: `data/commanders/dak/Italian_FIeld_Engineers.jpg`
 | 3 | Smoke and Cover | 1 | 1 | All Guastatori gain a Defense die, and during the Damage Phase after they are the target of a Machine Gun Pin they can choose to Smoke their hex instead of attacking. (Breaks pin if smoke blocks MG line of sight) | – | `StatChange` (Guastatori +1 Defense); `TableOnly` (smoke) |
 | 4 | Counter Offensive | 5 | 3 | Command Tigers gain their +2 Sight Spots Camo upgrade for free. Whenever you do not have a Command Tiger in play, one Spawns for free during the purchase step. | Command Tiger (again whenever none is in play) | `FreeUpgrade` (Command Tiger Munitions slot); `FreeUnit` (recurring) |
 
-## Questions for the owner (DAK)
+## Owner's answers
 
-1. Panzerpioneer: is its HE die indirect? May only Panzerpioneers build the MG Bunker (the tool: any wrench Infantry)?
-2. Coastal Wall: which defenses are "barricades" (sandbags, tank traps, barbed wire)?
-3. 105 Howitzer: Light Vehicle (yellow heart) with a Speed Die and Slow, as read?
-4. Veteran Gunners: "remove Slow" is part of the 88's Munitions upgrade already; anything more?
-5. Flammpanzer III: one Flame die in place of its one AP die (the tool)?
+All questions answered on 2026-12-10: the guesses stand. Coastal Wall's barricades are sandbags, so Italian Coastal tier 1
+is now Modelled.

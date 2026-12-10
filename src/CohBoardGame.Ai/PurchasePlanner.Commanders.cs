@@ -307,6 +307,7 @@ public sealed partial class PurchasePlanner
         DefenseSituation.NextToOwnHeavyVehicle => unit.Hex is { } hex && state.Units.Any(u => u.Team == unit.Team && u.Id != unit.Id
             && u.Type == UnitType.HeavyVehicle && u.Hex is { } at && at.DistanceTo(hex) == 1),
         DefenseSituation.NearOwnPoint => unit.Hex is { } at2 && state.Map.ControlPoints.Any(t => state.FlagAt(t.Coord) == unit.Team && t.Coord.DistanceTo(at2) <= 1),
+        DefenseSituation.InBarricade => unit.Hex is { } at3 && !unit.Has(UnitStatus.Assaulting) && state.HexAt(at3).Sandbags != HexDirectionSet.None,
         _ => unit.Has(UnitStatus.Assaulting),
     };
 

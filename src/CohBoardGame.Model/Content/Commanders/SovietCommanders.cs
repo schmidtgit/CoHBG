@@ -27,13 +27,13 @@ public static class SovietCommanders
         Notes = "Two Conscript squads for 5 Munitions: place the second like a free unit.",
     };
 
-    /// <summary>UNVERIFIED: its dice (read as 2 AI + 3 AP, turreted).</summary>
+    /// <summary>2 AI + 3 AP, all turreted (owner).</summary>
     public static readonly UnitProfile T3485 = new()
     {
         Name = "T-34-85 Medium Tank", ShortName = "T85", Faction = Soviet.Faction, Tier = 3, Type = UnitType.HeavyVehicle,
         Cost = Cost(3, fuel: 4), Chassis = Soviet.T34.Name, Source = Images + "Conscript_Support_Tactics.jpg",
         BaseStats = new UnitStats { MaxHealth = 4, Range = 3, Attacks = [AI, AI, AP, AP, AP] },
-        Notes = "Uses the T-34 chassis. UNVERIFIED: 2 AI + 3 AP.",
+        Notes = "Uses the T-34 chassis.",
     };
 
     public static readonly UnitProfile DShK = new()
