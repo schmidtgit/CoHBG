@@ -248,6 +248,7 @@ public sealed class Game
             _operationsDiscard.Add(played.Card);
         Operation = null;
         CommanderRules.NewRound(State, Setup.Teams.Select(t => t.Team));
+        var retreated = State.Units.Where(u => u.Has(UnitStatus.Retreating)).Select(u => u.Id).ToHashSet();
         foreach (var unit in State.Units.ToList())
         {
             var refreshed = CommandPoints.Refresh(unit).With(UnitStatus.Pinned, false).With(UnitStatus.Retreating, false);
@@ -257,7 +258,7 @@ public sealed class Game
                 refreshed = refreshed.With(UnitStatus.DoubleSlowed, false);
             State.Put(refreshed);
         }
-        var healed = Supply.ReinforceAndRepair(State, repairs);
+        var healed = Supply.ReinforceAndRepair(State, repairs, retreated);
         Round++;
         return healed;
     }

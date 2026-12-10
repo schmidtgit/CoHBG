@@ -1157,7 +1157,7 @@
                         var why = Why(new CommanderHeal(u.Id), CommanderRules.WhyCannotHeal(S.State, u));
                         <div class="buttons commander-ability">
                             <span class="label">Commander @verb.ToLowerInvariant() · a purchase</span>
-                            <button disabled="@(why is not null)" title="@(why ?? $"Pay {heal.Cost} for +1 Health")" @onclick="S.CommanderHeal">@verb +1 (@heal.Cost.Resources.Munitions Munitions)</button>
+                            <button disabled="@(why is not null)" title="@(why ?? $"Pay {heal.Cost} for +{Math.Max(1, CommanderRules.HealAmount(u))} Health")" @onclick="S.CommanderHeal">@verb +@Math.Max(1, CommanderRules.HealAmount(u)) (@heal.Cost.Resources.Munitions Munitions)</button>
                         </div>
                     }
                     @if (u.Type.IsVehicle() && uc.Active<Special>().Any(x => x.Effect.Rule == SpecialRule.EliteVehicle))

@@ -292,7 +292,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   Matches with the computer have the final retreat step after the fourth turn, in turn order.
   `[R 4.2, Owner · user (player picks the hex) · RetreatUnit, Retreat.Destinations, Retreat.CanRetreat, Ai.MatchFlow]`
 - **RET-3** Retreating units cannot attack, neutralize, capture, build, repair, reinforce, be reinforced, use
-  abilities, spot or spend CP. They still get cover and take no Overwatch damage. `[R 4.2 · partial (spot, attack, move done)]`
+  abilities, spot or spend CP. Owner: a Retreating unit next to a Reinforce unit heals 2 from it (SUP-11), and a paid
+  commander heal gives it 2 (CMD-9). They still get cover and take no Overwatch damage. `[R 4.2 · partial (spot, attack, move done)]`
 - **RET-4** The retreat status is removed at the very end of the Supply Phase once the unit is on a Retreat Point.
   The tool removes it at End round and treats the retreat as finished. `[R 4.2, Owner · partial · Game.EndRound]`
 
@@ -456,8 +457,9 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   - each adjacent allied unit with Reinforce (heal);
   - a Reinforce transport it rides in.
 
-  A unit never reinforces itself, Retreating units are not reinforced, and nothing heals past full health.
-  `[R 7.6, Owner · done · Supply.ReinforceAndRepair]`
+  A unit never reinforces itself, and nothing heals past full health. A unit that retreated this round heals 2 from
+  each adjacent Reinforce unit (owner; RET-3's "be reinforced" gives way).
+  `[R 7.6, Owner · done · Supply.ReinforceAndRepair, Supply.RetreatedReinforce]`
 - **SUP-12** Repair: for each Wrench on its card, a unit repairs one adjacent allied Light Vehicle, Heavy Vehicle or
   Emplacement by 1 health. Two Wrenches repair two different units by 1 each, or one unit by 2. A unit repairs from
   inside a building or a transport, but not the transport it rides in; building an emplacement that round does not
@@ -515,44 +517,43 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 
 ### Universal commanders
 
-Two commanders any faction may pick, as the owner described them (no card image: the tier names are descriptive
-labels). Where the description left a detail open, the tool's choice is marked UNVERIFIED here, in `Content/Commanders`
-and in [Open questions](#open-questions).
+Two commanders any faction may pick, as the owner described them (no card image; the owner gave the printed tier
+names and answered the open details on 2026-12-10).
 
 **Chris's Infantry Doctrine**
 
-- **CMD-6** Tier 1, 4 CP Infantry (2 XP): each own Infantry unit may receive 4 CP per round instead of 3 (CP-2; Slow
+- **CMD-6** Tier 1, Chris's Infantry Doctrine (2 XP): each own Infantry unit may receive 4 CP per round instead of 3 (CP-2; Slow
   and Slowed still lower it). The team's 3 CP per turn (CP-1) do not change.
   `[Owner · done · CommandPoints.RoundLimit, CommanderBonus.FourCp]`
-- **CMD-7** Tier 2, No Fire production (1 XP, UNVERIFIED: the owner wrote "1CP"): an Infantry unit standing on a
+- **CMD-7** Tier 2, Quartermasters (1 XP; owner: tiers always cost XP): an Infantry unit standing on a
   resource point its team holds may take a No Fire die (1 action) to raise that point's income by 1 of its resource (the
   player picks on a mixed point). It cannot fire until it drops the die (1 action). Retreating units, units off the
   point and points lost to the enemy produce nothing. Whether to produce or move on to neutralize is the player's call.
-  `[Owner · done (UNVERIFIED details) · CommanderRules.ToggleProduction, CommanderRules.Production, Game.Income]`
-- **CMD-8** Tier 3, Cover Defense (4 XP): own Infantry get one more Defense die whenever cover gives them dice (map
+  `[Owner · done · CommanderRules.ToggleProduction, CommanderRules.Production, Game.Income]`
+- **CMD-8** Tier 3, Hardened Soldiers (4 XP): own Infantry get one more Defense die whenever cover gives them dice (map
   cover, buildings, sandbags; none while assaulting, DEF rules). Also one free Infantry unit.
   `[Owner · done · Combat.PoolAgainst, CommanderRules.SpawnFreeUnit]`
-- **CMD-9** Tier 4, Paid Healing (4 XP): pay 2 Munitions to heal an own Infantry unit by 1 (a purchase in the Supply
-  Phase; not Retreating units, not past full health; UNVERIFIED timing). Also one free Infantry unit with all its
+- **CMD-9** Tier 4, Medic Training (4 XP): pay 2 Munitions to heal an own Infantry unit by 1, a Retreating one by 2
+  (owner), never past full health; each heal is a purchase turn in the Supply Phase (owner). Also one free Infantry unit with all its
   upgrades (the player picks each "or").
   `[Owner · done · CommanderRules.Heal, CommanderHeal, SpawnCommanderUnit]`
 
 **Elite Vehicle Doctrine**
 
-- **CMD-10** Tier 1, Speed for Defense (2 XP): a free purchase that takes a purchase turn: a vehicle loses all its
-  Speed Dice and gains one Defense die, for good; later upgrades never give it Speed Dice. Any vehicle may be converted,
-  also one without Speed Dice (UNVERIFIED).
+- **CMD-10** Tier 1, Elite Vehicles Doctrine (2 XP): a free purchase that takes a purchase turn: a vehicle loses all
+  its Speed Dice and gains one Defense die, for good; later upgrades never give it Speed Dice. Only a vehicle with a
+  Speed Die may do it (owner).
   `[Owner · done · CommanderRules.MakeElite, MakeEliteVehicle, UnitUpgrades.Elite]`
-- **CMD-11** Tier 2, Paid Repair (4 XP, needs the Tier 2 building): pay 2 Munitions to repair a vehicle by 1 in the
-  Supply Phase (each repair a purchase turn; UNVERIFIED). Also one free vehicle from the Tier 1 or Tier 2 building.
+- **CMD-11** Tier 2, Crew Self Repair (4 XP, needs the Tier 2 building): pay 2 Munitions to repair a vehicle by 1 in
+  the Supply Phase (each repair a purchase turn, owner). Also one free vehicle from the Tier 1 or Tier 2 building.
   `[Owner · done · CommanderRules.Heal, CommanderHeal, SpawnCommanderUnit]`
-- **CMD-12** Tier 3, Command Panther (5 XP, needs the Tier 3 building): the team may buy the Command Panther, which only
+- **CMD-12** Tier 3, Panther Command Tank (5 XP, needs the Tier 3 building): the team may buy the Command Panther, which only
   this commander gives; one in play at a time. No card for it is in the repo: its stats, cost and upgrades are
   Panther, so they are the OKW Panther's (5 Health, range 3, 3 AP + fixed AI, 3 Manpower + 5 Fuel; XP 1: Defense,
   Munitions 3: Sight; owner). `[Owner · done · Commanders.CommandPanther, Purchasing.Spawn]`
-- **CMD-13** Tier 4, Panther Advance (1 XP): when activating the Command Panther, pay 2 Munitions: it and each own
-  Infantry unit next to it get a Speed Die for this round, to move one hex (free, CP-3). Once per round, also for an
-  Elite Vehicle (UNVERIFIED). `[Owner · done · CommanderRules.Advance, PantherAdvance]`
+- **CMD-13** Tier 4, Command Maneuvers (1 XP): when activating the Command Panther, pay 2 Munitions: it and each own
+  Infantry unit next to it get a Speed Die for this round, to move one hex (free, CP-3). It comes after the Panther's
+  first CP of the round, so it is once per round, for its infantry partners too (owner). `[Owner · done · CommanderRules.Advance, PantherAdvance]`
 
 ### Effect types
 
@@ -730,15 +731,7 @@ These settle questions the rulebook leaves open. They are folded into the rules 
 
 Commanders (CMD-14 to CMD-63): the owner answered every transcription question on 2026-12-10 (docs/commanders).
 
-Universal commanders (CMD-5 to CMD-13), each implemented as stated until the owner answers:
-
-- Infantry Doctrine tier 2 costs "1CP": the tool reads 1 XP. Does the No Fire toggle cost 1 action each way, must the
-  unit stand on the point, and does it raise only that point's resource?
-- Paid healing and repair: Supply Phase purchases (one purchase turn each), and not for Retreating units?
-- Elite tier 1: may a vehicle without Speed Dice be converted?
-- Panther Advance: once per round? Do the infantry have to move with the Panther, and does an Elite (no Speed Dice)
-  Command Panther still advance?
-- The tier names in the tool are descriptive; what are the printed names? (No card image for the universal commanders.)
+Universal commanders (CMD-5 to CMD-13): the owner answered every question on 2026-12-10.
 
 ## Glossary
 

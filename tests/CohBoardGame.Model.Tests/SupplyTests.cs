@@ -46,6 +46,22 @@ public class SupplyTests
     }
 
     [Fact]
+    public void A_unit_that_retreated_this_round_heals_2_from_each_reinforce_unit_next_to_it()
+    {
+        var game = NewGame();
+        var rifles = Wounded(game, T1, UsForces.Riflemen, MapLibrary.At(4, 5), damage: 3);
+        game.State.Put(game.State[rifles.Id].With(UnitStatus.Retreating, true));
+        game.State.AddUnit(UsForces.Major, game.Setup[T1].Player, T1, MapLibrary.At(5, 5)); // Reinforce, adjacent
+        var other = Wounded(game, T1, UsForces.Riflemen, MapLibrary.At(4, 6), damage: 3);  // next to the Major too, not retreating
+
+        game.EndRound();
+
+        Assert.Equal(3, game.State[rifles.Id].Health); // owner: +2
+        Assert.False(game.State[rifles.Id].Has(UnitStatus.Retreating));
+        Assert.Equal(2, game.State[other.Id].Health);
+    }
+
+    [Fact]
     public void A_reinforce_transport_heals_its_passenger_and_red_lines_block_healing()
     {
         var game = NewGame();

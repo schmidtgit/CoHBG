@@ -550,6 +550,8 @@ public static class CommanderRules
             return "Only vehicles can do that.";
         if (unit.Has(CommanderBonus.EliteArmor))
             return $"The {unit.Profile.Name} has already done it.";
+        if (unit.Stats.SpeedDice < 1)
+            return $"Only a vehicle with a Speed Die can trade it (owner); the {unit.Profile.Name} has none.";
         return null;
     }
 
@@ -587,19 +589,24 @@ public static class CommanderRules
         }
         if (unit.Health >= unit.Stats.MaxHealth)
             return $"The {unit.Profile.Name} is at full health.";
-        if (unit.Has(UnitStatus.Retreating))
-            return "Retreating units cannot be reinforced.";
         return null;
     }
 
-    /// <summary>Pays the Heal ability's price (2 Munitions) to heal (or repair) 1 Health.</summary>
+    /// <summary>Health a paid heal gives a Retreating unit (owner: "a retreating unit next to heal gets +2 heal").</summary>
+    public const int RetreatingHeal = 2;
+
+    /// <summary>What one paid heal gives the unit: 1 Health, <see cref="RetreatingHeal"/> while it retreats, never past full.</summary>
+    public static int HealAmount(Unit unit) =>
+        Math.Min(unit.Has(UnitStatus.Retreating) ? RetreatingHeal : 1, Math.Max(0, unit.Stats.MaxHealth - unit.Health));
+
+    /// <summary>Pays the Heal ability's price (2 Munitions) to heal (or repair) 1 Health (2 for a Retreating unit).</summary>
     public static Unit Heal(Game game, UnitId id)
     {
         var unit = game.State[id];
         if (WhyCannotHeal(game.State, unit) is { } why)
             throw new InvalidOperationException(why);
         var cost = HealFor(game.State, unit)!.Cost;
-        var healed = unit with { Health = unit.Health + 1 };
+        var healed = unit with { Health = unit.Health + HealAmount(unit) };
         game.State.Put(healed);
         game.UpdateEconomy(unit.Team, e => e with { Stockpile = e.Stockpile - cost.Resources });
         return healed;
@@ -618,6 +625,8 @@ public static class CommanderRules
             return $"The {unit.Profile.Name} cannot advance now.";
         if (unit.Has(SpeedGrant.Advance))
             return $"The {unit.Profile.Name} has already advanced this round.";
+        if (unit.CpSpent < 1)
+            return $"Only once the {unit.Profile.Name} is activated: after its first CP this round (owner).";
         return null;
     }
 
@@ -634,8 +643,9 @@ public static class CommanderRules
     }
 
     /// <summary>
-    /// Pays <see cref="AdvanceCost"/> Munitions: the Command Panther and every adjacent own Infantry unit get a Speed Die
-    /// for this round, to move one hex each (once per round; UNVERIFIED). Returns the units that got one.
+    /// Pays <see cref="AdvanceCost"/> Munitions once the Command Panther spent its first CP of the round: it and every
+    /// adjacent own Infantry unit get a Speed Die for this round, to move one hex each (once per round, owner). Returns the
+    /// units that got one.
     /// </summary>
     public static IReadOnlyList<Unit> Advance(Game game, UnitId id)
     {

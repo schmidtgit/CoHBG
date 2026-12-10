@@ -643,9 +643,10 @@ public sealed record CommanderHeal(UnitId Unit) : GameAction
 {
     public override ActionOutcome Apply(Game game)
     {
+        var before = game.State[Unit].Health;
         var unit = CommanderRules.Heal(game, Unit);
         var verb = unit.Type == UnitType.Infantry ? "healed" : "repaired";
-        return new($"{LogText.Unit(game, unit)} {verb} +1 for {CommanderRules.HealCost} Munitions (now {unit.Health}/{unit.Stats.MaxHealth}).{LogText.NegativeWarning(game, unit.Team)}", unit.Id);
+        return new($"{LogText.Unit(game, unit)} {verb} +{unit.Health - before} for {CommanderRules.HealCost} Munitions (now {unit.Health}/{unit.Stats.MaxHealth}).{LogText.NegativeWarning(game, unit.Team)}", unit.Id);
     }
 }
 

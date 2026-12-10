@@ -87,7 +87,7 @@ public class CommanderViewerTests : BunitContext
         Assert.Contains(Commanders.InfantryDoctrine.Name, CommanderOf(cut, 1).TextContent);
         Assert.Contains("chose Chris's Infantry Doctrine", LogText(cut));
         Assert.DoesNotContain(CommanderOf(cut, 1).QuerySelectorAll("button"), b => b.TextContent.StartsWith("Choose"));
-        var unlock = Button(CommanderOf(cut, 1), "Unlock tier 1: 4 CP Infantry (2 XP)");
+        var unlock = Button(CommanderOf(cut, 1), "Unlock tier 1: Chris's Infantry Doctrine (2 XP)");
         Assert.True(Disabled(unlock));
         Assert.Contains("Supply Phase", unlock.GetAttribute("title"));
 
@@ -104,13 +104,13 @@ public class CommanderViewerTests : BunitContext
         session = new BoardSession(match, table: true);
         cut = Render<BoardView>(p => p.Add(v => v.S, session));
         Assert.Contains("US · buys", Banner(cut));
-        unlock = Button(CommanderOf(cut, 1), "Unlock tier 1: 4 CP Infantry (2 XP)");
+        unlock = Button(CommanderOf(cut, 1), "Unlock tier 1: Chris's Infantry Doctrine (2 XP)");
         Assert.False(Disabled(unlock));
         unlock.Click();
         Assert.Contains("unlocked Chris's Infantry Doctrine tier 1", LogText(cut));
-        Assert.Contains("✓ 4 CP Infantry", CommanderOf(cut, 1).TextContent);
+        Assert.Contains("✓ Chris's Infantry Doctrine", CommanderOf(cut, 1).TextContent);
         Assert.Contains("Wehrmacht · buys", Banner(cut)); // it was US's pick
-        Assert.True(Disabled(Button(CommanderOf(cut, 1), "Unlock tier 2: No Fire Production (1 XP)"))); // not US's pick now
+        Assert.True(Disabled(Button(CommanderOf(cut, 1), "Unlock tier 2: Quartermasters (1 XP)"))); // not US's pick now
     }
 
     [Fact]
@@ -125,7 +125,7 @@ public class CommanderViewerTests : BunitContext
         var session = new BoardSession(history, table: true);
         var cut = Render<BoardView>(p => p.Add(v => v.S, session));
 
-        Button(CommanderOf(cut, 1), "Unlock tier 2: Paid Repair (4 XP)").Click();
+        Button(CommanderOf(cut, 1), "Unlock tier 2: Crew Self Repair (4 XP)").Click();
         Assert.Contains("Free unit (tier 2)", CommanderOf(cut, 1).TextContent);
         Assert.NotNull(session.PlacingFree);
         Assert.Contains("Free", cut.Find(".free-unit h2").TextContent);
@@ -143,7 +143,7 @@ public class CommanderViewerTests : BunitContext
         Button(cut, "Done buying").Click(); // the Wehrmacht is done
         history.Do(new AdjustExperience(us, 5));
         cut.Render();
-        Button(CommanderOf(cut, 1), "Unlock tier 3: Command Panther (5 XP)").Click();
+        Button(CommanderOf(cut, 1), "Unlock tier 3: Panther Command Tank (5 XP)").Click();
         Assert.Contains(Commanders.CommandPanther, session.CommanderUnits(us));
         Button(cut, "Buy unit").Click();
         Assert.Contains(cut.FindAll(".picker button"), b => b.GetAttribute("title")!.StartsWith("Command Panther ("));
@@ -242,6 +242,9 @@ public class CommanderViewerTests : BunitContext
         session.Select(panther.Id);
         cut.Render();
         Assert.Contains("1 infantry next to it", cut.Find(".info").TextContent);
+        Assert.True(Disabled(Button(cut, "Advance (2 Munitions)"))); // only once it is activated (owner)
+        history.Do(new RotateUnit(panther.Id, 1)); // its first CP
+        cut.Render();
         Button(cut, "Advance (2 Munitions)").Click();
         Assert.All(session.State.Units.Where(u => u.Team == ger && u.Profile != Wehrmacht.SdKfz222), u => Assert.Equal(1, u.GrantedSpeedDice));
         Assert.True(Disabled(Button(cut, "Advance (2 Munitions)"))); // once a round

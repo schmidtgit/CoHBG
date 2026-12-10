@@ -10,7 +10,7 @@ namespace CohBoardGame.Model.Content;
 /// does is a list of typed <see cref="Effects"/>; the card's own words are <see cref="Text"/>.
 /// </summary>
 /// <param name="Number">1 to 4, left to right on the card.</param>
-/// <param name="Name">The name printed on the card (the universal commanders' are descriptive labels).</param>
+/// <param name="Name">The name printed on the card.</param>
 /// <param name="Cost">XP to unlock it.</param>
 /// <param name="Text">What the card says.</param>
 public sealed record CommanderTier(int Number, string Name, int Cost, string Text)
@@ -94,19 +94,17 @@ public static class Commanders
     public static readonly Commander InfantryDoctrine = new("Chris's Infantry Doctrine",
         "Mobile, dug-in infantry that pays for itself.",
     [
-        new CommanderTier(1, "4 CP Infantry", 2,
+        new CommanderTier(1, "Chris's Infantry Doctrine", 2,
             "All infantry may spend 4 CP (instead of 3) per Maneuver Phase. This does not add CP to the team's pool.")
         {
             Effects = [new StatChange(UnitFilter.Infantry, new UpgradeEffect { Name = "4 CP a round", AddCp = 1 })],
         },
-        new CommanderTier(2, "No Fire Production", 1,
+        new CommanderTier(2, "Quartermasters", 1,
             "Toggle No Fire on an infantry unit (1 action) to raise the production of the resource point it holds by one.")
         {
             Effects = [new Production(UnitFilter.Infantry)],
-            Unverified = "Cost 1 XP (the owner wrote \"1CP\"); the toggle costs 1 action like the T-70's; the unit must " +
-                         "stand on a resource point its team holds, and Retreating units do not produce.",
         },
-        new CommanderTier(3, "Cover Defense", 4,
+        new CommanderTier(3, "Hardened Soldiers", 4,
             "All infantry get a Defense die whenever they benefit from cover (map cover, buildings, sandbags). " +
             "Spawns one infantry unit of your choice for free.")
         {
@@ -116,16 +114,15 @@ public static class Commanders
                 new FreeUnit(UnitFilter.Infantry),
             ],
         },
-        new CommanderTier(4, "Paid Healing", 4,
-            "Pay 2 Munitions to heal 1 Health of an infantry unit (Supply Phase). Spawns one infantry unit with all its " +
-            "upgrades for free.")
+        new CommanderTier(4, "Medic Training", 4,
+            "Pay 2 Munitions to heal 1 Health of an infantry unit (Supply Phase); a Retreating unit heals 2. Spawns one " +
+            "infantry unit with all its upgrades for free.")
         {
             Effects =
             [
                 new Ability(AbilityKind.Heal, AbilityTiming.Supply, TwoMunitions) { Units = UnitFilter.Infantry },
                 new FreeUnit(UnitFilter.Infantry) { AllUpgrades = true },
             ],
-            Unverified = "Healing is a Supply Phase purchase, not for Retreating units.",
         },
     ]);
 
@@ -133,14 +130,13 @@ public static class Commanders
     public static readonly Commander EliteVehicleDoctrine = new("Elite Vehicle Doctrine",
         "Hardened vehicles and the Command Panther.",
     [
-        new CommanderTier(1, "Speed for Defense", 2,
-            "A free purchase (it takes a purchase turn in the Supply Phase): a vehicle loses all Speed Dice and gains one " +
-            "Defense die. It may never gain Speed Dice again.")
+        new CommanderTier(1, "Elite Vehicles Doctrine", 2,
+            "A free purchase (it takes a purchase turn in the Supply Phase): a vehicle with a Speed Die loses all Speed Dice " +
+            "and gains one Defense die. It may never gain Speed Dice again.")
         {
             Effects = [new Special(SpecialRule.EliteVehicle)],
-            Unverified = "Any vehicle may be converted, also one without Speed Dice.",
         },
-        new CommanderTier(2, "Paid Repair", 4,
+        new CommanderTier(2, "Crew Self Repair", 4,
             "Spend 2 Munitions to repair 1 Health of a vehicle, in the Supply Phase. Spawns one vehicle of your choice " +
             "from the Tier 1 or Tier 2 building for free.")
         {
@@ -150,21 +146,18 @@ public static class Commanders
                 new Ability(AbilityKind.Heal, AbilityTiming.Supply, TwoMunitions) { Units = UnitFilter.Vehicles },
                 new FreeUnit(new UnitFilter("a vehicle from the Tier 1 or Tier 2 building") { Kind = UnitKind.Vehicle, MaxTier = 2 }),
             ],
-            Unverified = "Each repair is a purchase turn.",
         },
-        new CommanderTier(3, "Command Panther", 5,
+        new CommanderTier(3, "Panther Command Tank", 5,
             "Access to the Command Panther, only available through this commander. Only one may be on the field at a time.")
         {
             RequiresBuilding = 3,
             Effects = [new UnitAccess(CommandPanther)],
         },
-        new CommanderTier(4, "Panther Advance", 1,
+        new CommanderTier(4, "Command Maneuvers", 1,
             "Pay 2 Munitions when activating the Command Panther to move it and all adjacent infantry one hex, as if they " +
             "had a Speed Die.")
         {
             Effects = [new Special(SpecialRule.PantherAdvance)],
-            Unverified = "Once per round; it gives the Panther and each adjacent own infantry unit a Speed Die for this " +
-                         "round (no CP), even an Elite Vehicle.",
         },
     ]);
 

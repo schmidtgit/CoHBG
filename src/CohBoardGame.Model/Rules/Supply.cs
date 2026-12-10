@@ -13,30 +13,36 @@ public readonly record struct RepairOrder(UnitId Mechanic, UnitId Target);
 /// <summary>Supply Phase step 5 (rulebook 7.6): Reinforce and Repair, after pins and retreats are removed.</summary>
 public static class Supply
 {
+    /// <summary>What each adjacent Reinforce unit heals a unit that retreated this round (owner: "+2 heal").</summary>
+    public const int RetreatedReinforce = 2;
+
     /// <summary>
     /// Heals units and returns what was healed. Nothing heals past its maximum health or across a red line.
     /// <list type="bullet">
     /// <item>Reinforce: damaged Infantry gain 1 health for each source: standing in its team's Spawn Area, each adjacent
     /// allied unit with Reinforce, and a transport with Reinforce it rides in. Sources stack. A unit never reinforces
-    /// itself, and Retreating units are not reinforced.</item>
+    /// itself. A unit that retreated this round (<paramref name="retreated"/>, or still Retreating) gains 2 from each
+    /// adjacent Reinforce unit (owner).</item>
     /// <item>Repair (SUP-12): each Wrench repairs one adjacent allied vehicle or emplacement by 1, as
     /// <paramref name="repairs"/> say (one order per Wrench used; two Wrenches may go to two targets or both to one).
     /// Null: each Wrench goes to the most damaged target it can reach (<see cref="AutoRepairs"/>).</item>
     /// </list>
     /// </summary>
     /// <exception cref="InvalidOperationException">A repair the rules do not allow.</exception>
-    public static IReadOnlyList<Healing> ReinforceAndRepair(GameState state, IReadOnlyList<RepairOrder>? repairs = null)
+    public static IReadOnlyList<Healing> ReinforceAndRepair(GameState state, IReadOnlyList<RepairOrder>? repairs = null,
+        IReadOnlySet<UnitId>? retreated = null)
     {
         var gain = new Dictionary<UnitId, int>();
         int Missing(Unit u) => u.Stats.MaxHealth - u.Health - gain.GetValueOrDefault(u.Id);
 
-        foreach (var unit in state.Units.Where(u => u.Type == UnitType.Infantry && !u.Has(UnitStatus.Retreating)).ToList())
+        foreach (var unit in state.Units.Where(u => u.Type == UnitType.Infantry).ToList())
         {
             var at = state.LocationOf(unit);
             var sources = state.Map[at].SpawnArea == unit.Team ? 1 : 0;
             if (unit.CarriedBy is { } carrier && state[carrier].Stats.Has(UnitTraits.Reinforce))
                 sources++;
-            sources += state.Units.Count(r => r.Id != unit.Id && r.Id != unit.CarriedBy && r.Team == unit.Team
+            var perNeighbour = unit.Has(UnitStatus.Retreating) || retreated?.Contains(unit.Id) == true ? RetreatedReinforce : 1;
+            sources += perNeighbour * state.Units.Count(r => r.Id != unit.Id && r.Id != unit.CarriedBy && r.Team == unit.Team
                 && r.Stats.Has(UnitTraits.Reinforce) && !r.Has(UnitStatus.Retreating)
                 && Adjacent(state, state.LocationOf(r), at));
             Add(gain, unit.Id, Math.Min(sources, Missing(unit)));
