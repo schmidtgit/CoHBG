@@ -35,7 +35,7 @@ public sealed partial class PurchasePlanner
             if (candidates.Count == 0)
                 return null;
             var cheapest = candidates.Min(c => c.Tier(1).Cost);
-            return game.EconomyOf(team).Experience >= cheapest ? new ChooseCommander(team, PickCommander(board).Name) : null;
+            return game.EconomyOf(team).Experience >= cheapest ? new ChooseCommander(team, PickCommander(game, team).Name) : null;
         }
         foreach (var tier in CommanderRules.DueFreeUnits(game, team).Select(d => d.Tier).Distinct().Order())
         {
@@ -49,37 +49,17 @@ public sealed partial class PurchasePlanner
     private static IReadOnlyList<Commander> Candidates(Game game, TeamId team) =>
         game.State.HandOf(team) is { } hand ? hand.Cards : Commanders.Universal;
 
-    /// <summary>The commander of the team's hand (or the universal ones) whose tiers are worth most to this army.</summary>
+    /// <summary>
+    /// The commander the team picks: a random card of its hand (or of the universal ones). The pick is logged, so games
+    /// still replay exactly. An arena pick study found no valuation of the cards (by the board, the map's economy, the
+    /// army to come or the enemy's) that beat a random card measurably (CMD-5), and random picks have the AI play every
+    /// commander.
+    /// </summary>
     public Commander PickCommander(Game game, TeamId team)
     {
-        w = _weights.ForGame(game);
-        return PickCommander(new BoardRead(game, team, w));
+        var candidates = Candidates(game, team);
+        return candidates[random.Next(candidates.Count)];
     }
-
-    /// <summary>What each commander the team may pick is worth to it (for the arena's reports and tests).</summary>
-    public IReadOnlyList<(Commander Commander, double Worth)> CommanderWorths(Game game, TeamId team)
-    {
-        w = _weights.ForGame(game);
-        var board = new BoardRead(game, team, w);
-        return [.. Candidates(game, team).Select(c => (c, CommanderWorth(board, c)))];
-    }
-
-    private Commander PickCommander(BoardRead board)
-    {
-        var candidates = Candidates(board.Game, board.Team);
-        var best = candidates[0];
-        var bestWorth = CommanderWorth(board, best);
-        foreach (var other in candidates.Skip(1))
-        {
-            var worth = CommanderWorth(board, other);
-            if (worth > bestWorth)
-                (best, bestWorth) = (other, worth);
-        }
-        return best;
-    }
-
-    private double CommanderWorth(BoardRead board, Commander commander) =>
-        commander.Tiers.Sum(t => TierValue(board, commander, t.Number, picking: true) / Math.Max(1, t.Cost) * Math.Pow(w.CommanderTierDecay, t.Number - 1));
 
     /// <summary>Unlocking, Elite Vehicles, paid healing, exchanges, discounts and trading XP, each with its score (when the team can pay).</summary>
     private IEnumerable<(double Score, GameAction? Action)> CommanderOptions(BoardRead board)
@@ -169,7 +149,7 @@ public sealed partial class PurchasePlanner
 
     /// <summary>A tier's value per XP, scaled like an upgrade's per resource spent.</summary>
     private double UnlockScore(BoardRead board, Commander commander, CommanderTier tier) =>
-        w.UpgradePerCost * w.CommanderTier * TierValue(board, commander, tier.Number, picking: false)
+        w.UpgradePerCost * w.CommanderTier * TierValue(board, commander, tier.Number)
         / Math.Max(0.5, tier.Cost * UnitValues.ExperienceWorth);
 
     /// <summary>
@@ -193,32 +173,24 @@ public sealed partial class PurchasePlanner
 
     /// <summary>
     /// What a tier is worth to the team now, in resource points: the sum of its effects, each valued by its type. Lasting
-    /// effects count over the <see cref="Horizon"/>. <paramref name="picking"/>: judged before the commander is picked, so
-    /// tiers whose building is not up yet count partly, and so do units the faction can still buy. A Table-only tier is
-    /// worth nothing: the computer cannot apply it.
+    /// effects count over the <see cref="Horizon"/>. A Table-only tier is worth nothing: the computer cannot apply it.
     /// </summary>
-    private double TierValue(BoardRead board, Commander commander, int number, bool picking)
+    private double TierValue(BoardRead board, Commander commander, int number)
     {
         var tier = commander.Tier(number);
-        if (tier.Support == SupportLevel.TableOnly)
-            return 0;
-        var built = board.Game.EconomyOf(board.Team).Tier;
-        var waiting = picking && tier.RequiresBuilding > built ? w.CommanderWaiting : 1;
-        return tier.Effects.Sum(e => EffectValue(board, commander, e, picking)) * waiting;
+        return tier.Support == SupportLevel.TableOnly ? 0 : tier.Effects.Sum(e => EffectValue(board, commander, e));
     }
 
     /// <summary>One effect's worth to the team, by its type (see the AI weights named after each type).</summary>
-    private double EffectValue(BoardRead board, Commander commander, CommanderEffect effect, bool picking)
+    private double EffectValue(BoardRead board, Commander commander, CommanderEffect effect)
     {
         var state = board.Game.State;
         var h = Horizon;
         var own = board.Own.Where(u => !u.Has(UnitStatus.Retreating)).ToList();
         return effect switch
         {
-            StatChange change => h * w.CommanderStatValue * (own.Where(change.Units.Matches).Sum(u => StatGain(board, u, change.Change))
-                + (picking ? RosterGain(board, change.Units, change.Change) : 0)),
-            FreeUpgrade free => h * w.CommanderStatValue * (own.Where(free.Units.Matches).Sum(u => Granted(u.Profile, free).Sum(e => UpgradeGain(board, u, e)))
-                + (picking ? RosterGain(board, free.Units, null, free) : 0)),
+            StatChange change => h * w.CommanderStatValue * own.Where(change.Units.Matches).Sum(u => StatGain(board, u, change.Change)),
+            FreeUpgrade free => h * w.CommanderStatValue * own.Where(free.Units.Matches).Sum(u => Granted(u.Profile, free).Sum(e => UpgradeGain(board, u, e))),
             ExtraUpgrade extra => w.CommanderUpgradeValue * own.Where(u => extra.Units.Matches(u.Profile))
                 .Sum(u => extra.Upgrade.Options.Max(o => UpgradeGain(board, u, o))),
             UpgradeChange change => w.CommanderUpgradeValue * own.Where(u => change.Units.Matches(u.Profile)).Sum(u =>
@@ -231,12 +203,12 @@ public sealed partial class PurchasePlanner
             Production production => h * w.ProductionValue * w.ProductionShare * ProductionSites(board, production.Units),
             UnitAccess access => w.CommanderUnitAccess * access.Units.Where(u => u.TableOnlyRule.Length == 0)
                 .Select(u => UnitValues.Of(u) * (AffordableSoon(board, u.Cost) ? 1 : w.CommanderLater)).DefaultIfEmpty(0).Max(),
-            FreeUnit free => w.FreeUnitValue * FreeUnitWorth(board, commander, free, picking) * (free.Recurring ? w.RecurringFreeUnit : 1),
+            FreeUnit free => w.FreeUnitValue * FreeUnitWorth(board, commander, free) * (free.Recurring ? w.RecurringFreeUnit : 1),
             SpawnOption spawn => w.CommanderSpawnValue * board.Game.Setup[board.Team].Faction.Units.Concat(commander.Units)
                 .Where(spawn.Units.Matches).Select(UnitValues.Of).DefaultIfEmpty(0).Max(),
             Ability ability => h * AbilityValue(board, ability),
             Special { Rule: SpecialRule.EliteVehicle } => h * w.EliteSwap * (board.Own.Where(u => u.Type.IsVehicle() && !u.Has(UnitStatus.Retreating))
-                .Sum(v => Math.Max(0, SwapGain(board, v))) + (picking ? RosterVehicles(board) : 0)),
+                .Sum(v => Math.Max(0, SwapGain(board, v)))),
             Special { Rule: SpecialRule.PantherAdvance } => h * w.AdvanceValue * (board.Own.Any(u => u.Profile == Commanders.CommandPanther) ? 1 : w.CommanderLater),
             _ => 0,
         };
@@ -260,32 +232,6 @@ public sealed partial class PurchasePlanner
     /// <summary>What an upgrade slot's price is worth to the team, per point of cost.</summary>
     private static double UpgradeCostWorth(BoardRead board, Unit unit, int slot) =>
         slot >= unit.Profile.Upgrades.Length ? 0 : unit.Profile.Upgrades[slot].Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth * board.Prices.Munitions;
-
-    /// <summary>
-    /// Before the pick: what a change for named units is worth to those the faction can field soon and has none of yet
-    /// (<see cref="AiWeights.CommanderRoster"/> of a rough share of each one's value).
-    /// </summary>
-    private double RosterGain(BoardRead board, UnitFilter units, UpgradeEffect? change, FreeUpgrade? free = null)
-    {
-        if (units.Units.IsEmpty)
-            return 0;
-        var game = board.Game;
-        var tier = game.EconomyOf(board.Team).Tier;
-        return w.CommanderRoster * units.Units
-            .Where(p => p.Tier <= tier + 1 && !board.Own.Any(u => u.Profile == p))
-            .Sum(p => Share(p, change) + (free is null ? 0 : Granted(p, free).Sum(e => Share(p, e))));
-
-        static double Share(UnitProfile p, UpgradeEffect? e)
-        {
-            if (e is null)
-                return 0;
-            var stats = p.BaseStats;
-            var share = (double)e.AddHealth / Math.Max(1, stats.MaxHealth) + 0.5 * e.AddDefenseDice / Math.Max(1, stats.MaxHealth)
-                + 0.3 * e.AddAttacks.Length / Math.Max(1, stats.Attacks.Length) + 0.1 * (e.AddSpeedDice + e.AddCp - e.AddSlow)
-                + ((e.AddTraits & UnitTraits.Camouflage) != 0 ? 0.2 : 0) + 0.05 * (e.AddSight + e.AddRange);
-            return Math.Max(0, share) * UnitValues.Of(p);
-        }
-    }
 
     /// <summary>What a price change saves on the units (or the Tier Building) the team is likely to buy next.</summary>
     private static double PriceSaving(BoardRead board, PriceChange price)
@@ -475,20 +421,6 @@ public sealed partial class PurchasePlanner
         return (best, bestValue);
     }
 
-    /// <summary>
-    /// Before the pick: what the Elite Vehicle swap would be worth to the vehicles the faction can field soon (unlocked
-    /// or one tier away), each <see cref="AiWeights.CommanderRoster"/> of a vehicle on the board with a tenth of its
-    /// value protected.
-    /// </summary>
-    private double RosterVehicles(BoardRead board)
-    {
-        var game = board.Game;
-        var tier = game.EconomyOf(board.Team).Tier;
-        return w.CommanderRoster * game.Setup[board.Team].Faction.Units
-            .Where(p => p.Type.IsVehicle() && p.Tier <= tier + 1)
-            .Sum(p => 0.1 * UnitValues.Of(p));
-    }
-
     /// <summary>The value of the resource a unit could produce, summed over the flags we hold with a producing unit on or next to them.</summary>
     private static double ProductionSites(BoardRead board, UnitFilter units)
     {
@@ -515,22 +447,21 @@ public sealed partial class PurchasePlanner
     }
 
     /// <summary>
-    /// The price of the best unit a free-unit effect could place (its upgrades too when it comes with them).
-    /// <paramref name="picking"/>: also units one tier up, at <see cref="AiWeights.CommanderWaiting"/>.
+    /// The price of the best unit a free-unit effect could place now (its upgrades too when it comes with them).
     /// </summary>
-    private static double FreeUnitWorth(BoardRead board, Commander commander, FreeUnit free, bool picking)
+    private static double FreeUnitWorth(BoardRead board, Commander commander, FreeUnit free)
     {
         var game = board.Game;
         var tier = game.EconomyOf(board.Team).Tier;
         var best = 0.0;
         foreach (var profile in game.Setup[board.Team].Faction.Units.Concat(commander.Units).Distinct())
         {
-            if (!free.Units.Matches(profile) || !Purchasing.WithinLimits(game, board.Team, profile) || profile.Tier > tier + (picking ? 1 : 0))
+            if (!free.Units.Matches(profile) || !Purchasing.WithinLimits(game, board.Team, profile) || profile.Tier > tier)
                 continue;
             var value = UnitValues.Of(profile);
             var slots = free.AllUpgrades ? Enumerable.Range(0, profile.Upgrades.Length) : free.Slots.Where(s => s < profile.Upgrades.Length);
             value += slots.Sum(s => profile.Upgrades[s].Cost * (profile.Upgrades[s].Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth));
-            best = Math.Max(best, profile.Tier > tier ? board.Weights.CommanderWaiting * value : value);
+            best = Math.Max(best, value);
         }
         return best;
     }

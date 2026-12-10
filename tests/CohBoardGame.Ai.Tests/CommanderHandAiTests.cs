@@ -22,7 +22,7 @@ public class CommanderHandAiTests
     }
 
     [Fact]
-    public void The_ai_picks_its_commander_from_its_hand()
+    public void The_ai_picks_a_random_card_of_its_hand()
     {
         var game = New();
         TestBoard.Add(game, Ger, Wehrmacht.Grenadiers, H(3, 0));
@@ -37,9 +37,10 @@ public class CommanderHandAiTests
         var choose = Assert.IsType<ChooseCommander>(planner.Next(game, Ger));
 
         Assert.Contains(pick, game.State.HandOf(Ger)!.Cards);
-        Assert.Equal(pick.Name, choose.Commander);
-        Assert.Equal(3, planner.CommanderWorths(game, Ger).Count);
-        Assert.All(planner.CommanderWorths(game, Ger), w => Assert.True(w.Worth > 0, w.Commander.Name));
+        Assert.Contains(game.State.HandOf(Ger)!.Cards, c => c.Name == choose.Commander);
+        // A random card of the hand: over a few seeds, every one of them.
+        var picks = Enumerable.Range(0, 30).Select(seed => new PurchasePlanner(Quiet, new Random(seed)).PickCommander(game, Ger)).ToHashSet();
+        Assert.Equal(game.State.HandOf(Ger)!.Cards.ToHashSet(), picks);
     }
 
     [Fact]

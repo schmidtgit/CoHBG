@@ -567,13 +567,6 @@ public sealed record AiWeights
 
     // --------------------------------------------------------------- commanders (CMD-1 to CMD-5): one knob per effect type
 
-    /// <summary>
-    /// Picking a commander: how much the units the faction can still buy count next to those on the board (each vehicle
-    /// the roster offers stands in for this share of one on the board), so a vehicle army can pick vehicles before its
-    /// first vehicle arrives.
-    /// </summary>
-    public double CommanderRoster { get; init; } = 0.5;
-
     /// <summary>Weight of a commander tier's value per XP, against XP upgrades (which count by <see cref="UpgradePerCost"/>).</summary>
     public double CommanderTier { get; init; } = 1;
 
@@ -705,17 +698,6 @@ public sealed record AiWeights
 
     /// <summary>Special rule Panther Advance (Elite Vehicle Doctrine tier 4): value per round with the Command Panther in play.</summary>
     public double AdvanceValue { get; init; } = 1;
-
-    /// <summary>Picking a commander: each later tier counts this much less than the one before (it comes later, if at all).</summary>
-    [Share]
-    public double CommanderTierDecay { get; init; } = 0.8;
-
-    /// <summary>
-    /// Picking a commander: the share a tier counts while the Tier Building it needs is not up yet; also a free unit one
-    /// tier above what the team has built.
-    /// </summary>
-    [Share]
-    public double CommanderWaiting { get; init; } = 0.5;
 
     /// <summary>No Fire production: the share of the time an Infantry unit on a flag is expected to produce rather than fight.</summary>
     [Share]

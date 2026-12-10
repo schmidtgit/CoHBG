@@ -508,9 +508,11 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   unit like a purchase but for nothing (`SpawnCommanderUnit`, in the Supply Phase), and every ability is a logged
   action (`UseCommanderAbility` for paid abilities; the universal commanders' own actions stay). A free unit must come
   from a Tier Building the team has built and counts towards the in-play limits (owner). Nothing in the engine or
-  the AI knows a particular commander: both work from the effect types (CMD-14 to CMD-25). The AI picks the card of its
-  hand (without a hand: a universal commander) whose tiers it values most, per XP, later tiers counting less (once it
-  can afford a tier 1); values each tier by its effects' types against XP upgrades (saving XP for a good one), with one
+  the AI knows a particular commander: both work from the effect types (CMD-14 to CMD-25). The AI picks a random card of its
+  hand (without a hand: a universal commander) once it can afford a tier 1 (owner, 2026-12-10: an arena study that
+  played each seed with every card of the hand found no valuation of the cards, by the board, the map's economy, the
+  army to come or the enemy's, that beat a random pick measurably; random picks also have the AI play every
+  commander). It values each tier by its effects' types against XP upgrades (saving XP for a good one), with one
   weight per effect type, never per commander; places the free units; uses Supply Phase abilities as purchases, unit
   abilities as Maneuver steps the evaluator scores, and "start of the Maneuver Phase" abilities (strikes, recon, group
   moves, round buffs) at the start of its first turn when their gain beats their cost; and trades XP after tier 4. The
