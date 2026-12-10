@@ -225,6 +225,13 @@ public class CommanderTests
         var jeep = Add(game, Us, UsForces.WillysJeep, MapLibrary.At(4, 5), HexDirection.East);
         game.State.Put(jeep with { Health = 1 });
         Assert.NotNull(CommanderRules.WhyCannotHeal(game.State, game.State[jeep.Id])); // vehicles need the Elite Vehicle Doctrine
+
+        // Owner: a Retreating unit may be healed too, and heals 2 for the same price.
+        var retreating = Add(game, Us, UsForces.Riflemen, MapLibrary.At(3, 7));
+        game.State.Put(retreating.With(UnitStatus.Retreating, true) with { Health = 1 });
+        munitions = Munitions(game, Us);
+        Assert.Equal(3, CommanderRules.Heal(game, retreating.Id).Health);
+        Assert.Equal(munitions - 2, Munitions(game, Us));
     }
 
     // ------------------------------------------------------------------ Elite Vehicle Doctrine
@@ -239,6 +246,8 @@ public class CommanderTests
         Assert.NotNull(CommanderRules.WhyCannotMakeElite(game.State, wolverine));
         Command(game, Us, Commanders.EliteVehicleDoctrine, 1);
         Assert.NotNull(CommanderRules.WhyCannotMakeElite(game.State, rifles));
+        var panther = Add(game, Us, Commanders.CommandPanther, MapLibrary.At(5, 5), HexDirection.East);
+        Assert.Contains("Speed Die", CommanderRules.WhyCannotMakeElite(game.State, panther)); // owner: it must have one
 
         var elite = CommanderRules.MakeElite(game.State, wolverine.Id);
 
@@ -309,6 +318,8 @@ public class CommanderTests
         game.UpdateEconomy(Us, e => e with { Experience = 1 });
         CommanderRules.Unlock(game, Us, 4);
         Assert.NotNull(CommanderRules.WhyCannotAdvance(game.State, next));
+        Assert.Contains("first CP", CommanderRules.WhyCannotAdvance(game.State, game.State[panther.Id])); // owner: once activated
+        new RotateUnit(panther.Id, 1).Apply(game); // its first CP
         var munitions = Munitions(game, Us);
 
         var group = CommanderRules.Advance(game, panther.Id);
@@ -325,6 +336,7 @@ public class CommanderTests
 
         game.EndRound();
         Assert.Equal(0, game.State[panther.Id].GrantedSpeedDice);
+        new RotateUnit(panther.Id, 1).Apply(game);
         Assert.Null(CommanderRules.WhyCannotAdvance(game.State, game.State[panther.Id]));
     }
 
@@ -413,6 +425,19 @@ public class CommanderTests
 
         history.Do(new ChooseCommander(Us, Commanders.InfantryDoctrine.Name));
         Assert.True(history.Game.State.CommanderOf(Us)!.Is(Commanders.InfantryDoctrine));
+    }
+
+    [Fact]
+    public void Without_core_commanders_hands_and_picks_come_from_the_universal_ones_and_the_sandbox_takes_any()
+    {
+        var history = new GameHistory(GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht));
+        history.Do(new StartMatch(Us, CoreCommanders: false));
+        var game = history.Game;
+
+        Assert.Equal(Commanders.Universal.ToHashSet(), CommanderRules.Deal(Factions.Us, new Random(1), modelledOnly: true, core: false).ToHashSet());
+        Assert.Throws<InvalidOperationException>(() => CommanderRules.SetHand(game, Us, [UsCommanders.Ranger, Commanders.InfantryDoctrine], drawn: true));
+        Assert.Contains("only the universal", Assert.Throws<InvalidOperationException>(() => CommanderRules.Choose(game, Us, UsCommanders.Ranger)).Message);
+        Assert.True(CommanderRules.Choose(game, Us, UsCommanders.Ranger, sandbox: true).Is(UsCommanders.Ranger));
     }
 
     [Fact]

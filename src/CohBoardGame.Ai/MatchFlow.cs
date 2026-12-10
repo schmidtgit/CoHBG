@@ -1,3 +1,5 @@
+using CohBoardGame.Model.Content;
+
 namespace CohBoardGame.Ai;
 
 /// <summary>The parts of a round, in the order they happen.</summary>
@@ -102,7 +104,19 @@ public sealed class MatchFlow
         _ais = history.Setup.Teams.Where(t => ais.ContainsKey(t.Team)).ToDictionary(t => t.Team, t => ais[t.Team]);
         _seededDice = diceSeed is { } seed ? new Random(seed) : null;
         _deck = diceSeed is { } s ? new Random(s ^ 0x5EC0DE) : Random.Shared;
+        _hands = diceSeed is { } h ? new Random(h ^ 0xC0FFEE) : Random.Shared;
     }
+
+    private readonly Random _hands;
+
+    /// <summary>
+    /// Commander hands to deal the computer players instead of drawing them (e.g. the arena's <c>--commander</c>), by
+    /// team. A team with no entry is dealt <see cref="CommanderRules.HandSize"/> fully Modelled cards from its deck.
+    /// </summary>
+    public IReadOnlyDictionary<TeamId, IReadOnlyList<Commander>>? Hands { get; init; }
+
+    /// <summary>Whether the computer players are dealt a commander hand when the match starts (CMD-1).</summary>
+    public bool DealHands { get; init; } = true;
 
     public GameHistory History { get; }
 
@@ -268,6 +282,7 @@ public sealed class MatchFlow
         BuildTier tier => tier.Team,
         BuyUpgrade upgrade => game.State.TryGetUnit(upgrade.Unit, out var unit) ? unit.Team : null,
         UnlockCommanderTier unlock => unlock.Team,
+        UseCommanderAbility use when CommanderRules.AbilityOf(game.State, use.Team, use.Tier) is { When: AbilityTiming.Supply } => use.Team,
         MakeEliteVehicle elite => game.State.TryGetUnit(elite.Unit, out var vehicle) ? vehicle.Team : null,
         CommanderHeal heal => game.State.TryGetUnit(heal.Unit, out var healed) ? healed.Team : null,
         _ => null,
@@ -303,6 +318,15 @@ public sealed class MatchFlow
         var p = Position;
         switch (p.Step)
         {
+            case MatchStep.Start when DealHands && History.Setup.Teams.FirstOrDefault(t => IsAi(t.Team)
+                && Game.State.HandOf(t.Team) is null && Game.State.CommanderOf(t.Team) is null) is { } dealt:
+            {
+                // Computer players are dealt their commander hand first: only fully Modelled commanders (CMD-3).
+                var cards = Hands?.GetValueOrDefault(dealt.Team) ?? CommanderRules.Deal(dealt.Faction, _hands, modelledOnly: true, Game.CoreCommanders);
+                Log(new DrawCommanderHand(dealt.Team, [.. cards.Select(c => c.Name)]));
+                return true;
+            }
+
             case MatchStep.Start:
             {
                 // A wiped board starts again with the same settings.
@@ -490,10 +514,14 @@ public sealed class MatchFlow
         return spent;
     }
 
+    /// <summary>CP the team spent this round so far: its units' and its commander abilities' (the "very first CP").</summary>
+    private int CpSpentThisRound(TeamId team) =>
+        Game.State.Units.Where(u => u.Team == team).Sum(u => u.CpSpent) + (Game.State.CommanderOf(team)?.AbilityCp ?? 0);
+
     /// <summary>The CP the team's units spent in one action, from the game before and after it.</summary>
     private static int CpSpentBy(GameAction action, Game before, Game after, TeamId team)
     {
-        var spent = 0;
+        var spent = Math.Max(0, (after.State.CommanderOf(team)?.AbilityCp ?? 0) - (before.State.CommanderOf(team)?.AbilityCp ?? 0));
         foreach (var unit in before.State.Units.Where(u => u.Team == team))
         {
             if (after.State.TryGetUnit(unit.Id, out var now))
@@ -567,6 +595,10 @@ public sealed class MatchFlow
                 return !mine ? $"{whose} places its starting units now." : buy.Team == team ? null : "Place your own team's units.";
             case ChooseCommander choose:
                 return choose.Team == team ? null : "Choose your own team's commander.";
+            case SetCommanderHand or DrawCommanderHand:
+                return (action is SetCommanderHand set ? set.Team : ((DrawCommanderHand)action).Team) == team ? null : "Enter your own team's hand.";
+            case UseCommanderAbility use:
+                return WhyNotAbility(use, team, p, mine, whose);
             case TradeExperience trade:
                 return trade.Team == team ? null : "Trade your own team's XP.";
             case SpawnCommanderUnit spawn:
@@ -585,6 +617,35 @@ public sealed class MatchFlow
             default:
                 return null; // sandbox adjustments
         }
+    }
+
+    /// <summary>
+    /// When a person may use a commander ability in a match: Supply Phase ones as purchases; "at the start of your Maneuver
+    /// Phase" ones in the team's own Maneuver turn before it spent any CP this round, within the turn's CP; unit ones in its
+    /// Maneuver turn (a unit's "first CP" ones before that unit spent one).
+    /// </summary>
+    private string? WhyNotAbility(UseCommanderAbility use, TeamId team, MatchPosition p, bool mine, string whose)
+    {
+        if (use.Team != team)
+            return "Use your own team's commander.";
+        if (CommanderRules.AbilityOf(Game.State, team, use.Tier) is not { } ability)
+            return CommanderRules.WhyCannotUse(Game, team, use.Tier, use.Unit, use.Hexes, use.Option);
+        if (ability.When == AbilityTiming.Supply)
+        {
+            if (p.Step != MatchStep.Purchases)
+                return $"{Game.State.CommanderOf(team)!.Commander.Tier(use.Tier).Name} is used at the end of the Supply Phase (now: {StepName(p)}).";
+            return mine ? null : $"It is {whose}'s pick.";
+        }
+        if (p.Step != MatchStep.Maneuver || !p.Begun)
+            return $"Commander abilities are used in the team's Maneuver turns (now: {StepName(p)}).";
+        if (!mine)
+            return $"It is {whose}'s turn.";
+        if (ability.When == AbilityTiming.ManeuverStart && CpSpentThisRound(team) > 0)
+            return "This ability takes the team's very first CP of the Maneuver Phase.";
+        var spentBefore = CpSpentThisTurn(team);
+        return spentBefore + ability.Cost.Cp > ManeuverPlanner.CpPerTurn
+            ? $"That needs {ability.Cost.Cp} CP, but only {ManeuverPlanner.CpPerTurn - spentBefore} of this turn's {ManeuverPlanner.CpPerTurn} are left."
+            : CommanderRules.WhyCannotUse(Game, team, use.Tier, use.Unit, use.Hexes, use.Option);
     }
 
     /// <summary>The step in a few words, for messages: "US's turn 2", "the Damage Phase".</summary>
@@ -619,6 +680,7 @@ public sealed class MatchFlow
         PantherAdvance a => a.Unit,
         MakeEliteVehicle a => a.Unit,
         CommanderHeal a => a.Unit,
+        UseCommanderAbility a => a.Unit,
         _ => null,
     };
 
@@ -638,6 +700,9 @@ public sealed class MatchFlow
         UnlockCommanderTier a => a.Team,
         SpawnCommanderUnit a => a.Team,
         TradeExperience a => a.Team,
+        SetCommanderHand a => a.Team,
+        DrawCommanderHand a => a.Team,
+        UseCommanderAbility a => a.Team,
         _ when !IsSandbox(action) && UnitOf(action) is { } id => before.State.TryGetUnit(id, out var unit) ? unit.Team : null,
         _ => null,
     };
@@ -651,7 +716,7 @@ public sealed class MatchFlow
         or BeginTurn or EndTurn or EndRetreats or EndPurchases or ResolveDamage or CollectSupply or CaptureFlag or CollectIncome
         or CheckVictory or FinishRound or StartMatch or EndRound or RestartGame or DrawOperation or PickOperation
         or ChooseCommander or UnlockCommanderTier or SpawnCommanderUnit or ToggleProduction or MakeEliteVehicle
-        or CommanderHeal or PantherAdvance or TradeExperience);
+        or CommanderHeal or PantherAdvance or TradeExperience or SetCommanderHand or DrawCommanderHand or UseCommanderAbility);
 
     // ------------------------------------------------------------------ undo
 

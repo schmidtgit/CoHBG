@@ -95,7 +95,10 @@ public sealed record UnitStats
     /// </summary>
     public int DefenseDice { get; init; }
 
-    public int CpLimit => Math.Max(0, MaxCpPerRound - Slow);
+    /// <summary>CP a round above the usual 3 (a commander's "may spend 4 CP per round").</summary>
+    public int ExtraCp { get; init; }
+
+    public int CpLimit => Math.Max(0, MaxCpPerRound + ExtraCp - Slow);
 
     public bool Has(UnitTraits trait) => (Traits & trait) == trait;
 

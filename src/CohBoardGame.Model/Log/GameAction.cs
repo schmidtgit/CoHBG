@@ -72,6 +72,9 @@ public readonly record struct ActionOutcome(string Text, UnitId? Unit = null);
 [JsonDerivedType(typeof(CommanderHeal), "commanderHeal")]
 [JsonDerivedType(typeof(PantherAdvance), "pantherAdvance")]
 [JsonDerivedType(typeof(TradeExperience), "tradeExperience")]
+[JsonDerivedType(typeof(SetCommanderHand), "setCommanderHand")]
+[JsonDerivedType(typeof(DrawCommanderHand), "drawCommanderHand")]
+[JsonDerivedType(typeof(UseCommanderAbility), "commanderAbility")]
 [JsonDerivedType(typeof(CaptureFlag), "captureFlag")]
 [JsonDerivedType(typeof(CollectIncome), "collectIncome")]
 [JsonDerivedType(typeof(CheckVictory), "checkVictory")]
@@ -234,11 +237,11 @@ public sealed record BuyUpgrade(UnitId Unit, int Slot, int Option = 0, HexCoord?
     public override ActionOutcome Apply(Game game)
     {
         var before = UnitIn(game, Unit);
-        if (Slot < 0 || Slot >= before.Profile.Upgrades.Length || Option < 0 || Option >= before.Profile.Upgrades[Slot].Options.Length)
+        if (Slot < 0 || Slot >= before.Upgrades.Length || Option < 0 || Option >= before.Upgrades[Slot].Options.Length)
             throw new InvalidOperationException($"The {before.Profile.Name} has no such upgrade.");
         var passenger = Purchasing.PassengerDisplacedBy(game, Unit, Slot, Option);
+        var upgrade = before.Upgrades[Slot];
         var unit = Purchasing.BuyUpgrade(game, Unit, Slot, Option, UnloadTo);
-        var upgrade = unit.Profile.Upgrades[Slot];
         var cost = $"{upgrade.Cost} {(upgrade.Kind == UpgradeKind.Experience ? "XP" : "Munitions")}";
         var unloaded = passenger is null ? "" : $" The {passenger.Profile.Name} got out at {LogText.Hex(UnloadTo!.Value)}.";
         return new($"{LogText.Unit(game, unit)}: {upgrade.Options[Option].Name} for {cost}.{unloaded}{LogText.NegativeWarning(game, unit.Team)}", unit.Id);
@@ -367,6 +370,8 @@ public sealed record EndTurn(TeamId Team, int Turn) : GameAction
     public override ActionOutcome Apply(Game game)
     {
         var text = $"{LogText.Team(game, Team)} ends turn {Turn}.";
+        if (CommanderRules.EndTurn(game.State, Team) is > 0 and var lost)
+            text += $" {lost} unused group-move Speed Di{(lost == 1 ? "e is" : "ce are")} gone.";
         if (game.Operation is { Turns: { } turns } op && Turn >= turns && Team != op.Team)
             text += $" That was the last turn: the Operations card shows {op.Card.Top} turns (top) and {op.Card.Bottom} (bottom).";
         return new(text);
@@ -391,7 +396,8 @@ public sealed record ResolveDamage(IReadOnlyList<Assignment> Attacks, string Dic
         var parts = new List<string>();
         foreach (var r in report.Targets)
         {
-            var by = string.Join(", ", r.Attackers.DistinctBy(a => a.Id).Select(a => a.Profile.Name)) + (r.Splashed ? " (incl. HE Splash)" : "");
+            var by = string.Join(", ", r.Attackers.DistinctBy(a => a.Id).Select(a => a.Profile.Name).Concat(r.Struck ? ["a commander strike"] : []))
+                + (r.Splashed ? " (incl. HE Splash)" : "");
             var defense = r.Roll.DefenseDice > 0 ? $", {r.Roll.Blocked} of {r.Roll.DefenseDice} defense blocked" : "";
             var he = r.Pool.HeDice > 0 ? $", HE rolled {r.Roll.HeDamage}" : "";
             parts.Add($"{LogText.Unit(game, r.Target)} at {LogText.Hex(r.Target.Hex!.Value)} −{r.Roll.Damage} from {by}{he}{defense}" +
@@ -517,15 +523,57 @@ public sealed record FinishRound(IReadOnlyList<RepairOrder>? Repairs = null) : G
 
 // ---------------------------------------------------------------------------------------------- commanders (CMD-5 to CMD-13)
 
-/// <summary>The team picks its commander: once, at any time, no switching (CMD-1); <see cref="CommanderRules.Choose"/>.</summary>
-/// <param name="Commander">The commander's name (<see cref="Commanders.Universal"/>).</param>
-public sealed record ChooseCommander(TeamId Team, string Commander) : GameAction
+/// <summary>
+/// The team picks its commander: once, at any time, no switching; from its hand when it has one (CMD-1);
+/// <see cref="CommanderRules.Choose"/>. <see cref="Sandbox"/>: any commander of its deck, hand or not (P-1).
+/// </summary>
+/// <param name="Commander">The commander's name (<see cref="Commanders.All"/>).</param>
+public sealed record ChooseCommander(TeamId Team, string Commander, bool Sandbox = false) : GameAction
 {
     public override ActionOutcome Apply(Game game)
     {
         var commander = Commanders.Named(Commander) ?? throw new InvalidOperationException($"There is no commander called \"{Commander}\".");
-        CommanderRules.Choose(game, Team, commander);
-        return new($"{LogText.Team(game, Team)} chose {commander.Name}.");
+        CommanderRules.Choose(game, Team, commander, Sandbox);
+        return new($"{LogText.Team(game, Team)} chose {commander.Name}{(Sandbox ? " (sandbox)" : "")}.");
+    }
+}
+
+/// <summary>
+/// The commander cards a player drew from the physical deck, typed in (CMD-1); <see cref="CommanderRules.SetHand"/>.
+/// </summary>
+/// <param name="Cards">The commanders' names.</param>
+public sealed record SetCommanderHand(TeamId Team, IReadOnlyList<string> Cards) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var hand = CommanderRules.SetHand(game, Team, LogText.Commanders(Cards), drawn: false);
+        return new($"{LogText.Team(game, Team)} drew {string.Join(", ", hand.Cards.Select(c => c.Name))}.");
+    }
+}
+
+/// <summary>
+/// A hand the tool dealt (a computer player, a drawn game): the cards are in the action, so a replay does not depend on
+/// the random generator; <see cref="CommanderRules.Deal"/> picks them, <see cref="CommanderRules.SetHand"/> applies them.
+/// </summary>
+public sealed record DrawCommanderHand(TeamId Team, IReadOnlyList<string> Cards) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var hand = CommanderRules.SetHand(game, Team, LogText.Commanders(Cards), drawn: true);
+        return new($"{LogText.Team(game, Team)} was dealt {string.Join(", ", hand.Cards.Select(c => c.Name))}.");
+    }
+}
+
+/// <summary>
+/// Uses the paid ability of an unlocked commander tier (<see cref="Ability"/>): on <see cref="Unit"/>, on
+/// <see cref="Hexes"/> (a strike, the EYE die), or the trade <see cref="Option"/>; <see cref="CommanderRules.Use"/>.
+/// </summary>
+public sealed record UseCommanderAbility(TeamId Team, int Tier, UnitId? Unit = null, IReadOnlyList<HexCoord>? Hexes = null, int Option = 0) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var text = CommanderRules.Use(game, Team, Tier, Unit, Hexes, Option);
+        return new($"{LogText.Team(game, Team)} {text}{LogText.NegativeWarning(game, Team)}", Unit);
     }
 }
 
@@ -536,7 +584,8 @@ public sealed record UnlockCommanderTier(TeamId Team, int Tier) : GameAction
     {
         var tier = CommanderRules.Unlock(game, Team, Tier);
         var commander = game.State.CommanderOf(Team)!.Commander;
-        var free = tier.FreeUnit is null ? "" : " Its free unit is ready to place.";
+        var count = tier.FreeUnits.Count();
+        var free = count == 0 ? "" : count == 1 ? " Its free unit is ready to place." : $" Its {count} free units are ready to place.";
         return new($"{LogText.Team(game, Team)} unlocked {commander.Name} tier {tier.Number} ({tier.Name}) for {tier.Cost} XP.{free}{LogText.NegativeWarning(game, Team)}");
     }
 }
@@ -553,7 +602,7 @@ public sealed record SpawnCommanderUnit(TeamId Team, int Tier, string Unit, HexC
     {
         var profile = LogText.Profile(game, Team, Unit);
         var unit = CommanderRules.SpawnFreeUnit(game, Team, Tier, profile, Hex, Facing, Options);
-        var upgrades = unit.PurchasedUpgrades.IsEmpty ? "" : $" with {string.Join(", ", unit.PurchasedUpgrades.Select(p => unit.Profile.Upgrades[p.Slot].Options[p.Option].Name))}";
+        var upgrades = unit.PurchasedUpgrades.IsEmpty ? "" : $" with {string.Join(", ", unit.PurchasedUpgrades.Select(p => (p.Effect ?? unit.Upgrades[p.Slot].Options[p.Option]).Name))}";
         return new($"{LogText.Team(game, Team)} placed a free {profile.Name}{upgrades} at {LogText.Hex(Hex)}{LogText.Inside(game, unit)} (commander tier {Tier}).", unit.Id);
     }
 }
@@ -595,9 +644,10 @@ public sealed record CommanderHeal(UnitId Unit) : GameAction
 {
     public override ActionOutcome Apply(Game game)
     {
+        var before = game.State[Unit].Health;
         var unit = CommanderRules.Heal(game, Unit);
         var verb = unit.Type == UnitType.Infantry ? "healed" : "repaired";
-        return new($"{LogText.Unit(game, unit)} {verb} +1 for {CommanderRules.HealCost} Munitions (now {unit.Health}/{unit.Stats.MaxHealth}).{LogText.NegativeWarning(game, unit.Team)}", unit.Id);
+        return new($"{LogText.Unit(game, unit)} {verb} +{unit.Health - before} for {CommanderRules.HealCost} Munitions (now {unit.Health}/{unit.Stats.MaxHealth}).{LogText.NegativeWarning(game, unit.Team)}", unit.Id);
     }
 }
 
@@ -918,12 +968,16 @@ public static class LogText
     internal static string NegativeWarning(Game game, TeamId team) =>
         game.EconomyOf(team).Stockpile.IsNegative || game.EconomyOf(team).Experience < 0 ? " Stockpile is now negative." : "";
 
-    /// <summary>A unit of the team's faction (or one a universal commander gives access to), by its Building Board name.</summary>
+    /// <summary>A unit of the team's faction (or one a commander of its deck gives access to), by its printed name.</summary>
     public static UnitProfile Profile(Game game, TeamId team, string name)
     {
         var faction = game.Setup[team].Faction;
         return faction.Units.FirstOrDefault(p => p.Name == name)
-            ?? Commanders.Units.FirstOrDefault(p => p.Name == name)
+            ?? Content.Commanders.DeckFor(faction).SelectMany(c => c.Units).FirstOrDefault(p => p.Name == name)
             ?? throw new InvalidOperationException($"{faction.Name} has no unit called \"{name}\".");
     }
+
+    /// <summary>Commanders by name.</summary>
+    public static IReadOnlyList<Commander> Commanders(IEnumerable<string> names) =>
+        [.. names.Select(n => Content.Commanders.Named(n) ?? throw new InvalidOperationException($"There is no commander called \"{n}\"."))];
 }

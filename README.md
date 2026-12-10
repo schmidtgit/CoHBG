@@ -112,11 +112,14 @@ Pick the map, each team's faction and who plays them:
   first three Tier 1 infantry are free). *Free placement* puts it anywhere it can stand, to match the table.
 - **Economy** card: stockpiles with income per round, XP, built tier and "Build" for the next Tier Building; ± buttons
   to correct anything by hand. **End round** collects income and restores CP.
-- **Commanders** card: pick one of the two universal commanders (any time), see its tiers (✓ unlocked, 🔒 locked,
-  UNVERIFIED notes), **Unlock tier N** for XP (a purchase in a match), place each tier's **Free unit** on a
-  highlighted spawn hex, and trade 2 XP for a resource after tier 4. The selected unit shows its abilities: No Fire
-  production on a point, paid heal or repair, Speed Dice → +1 Defense (★ on the token) and Panther Advance; in a
-  match each is allowed only in the team's own step (the button's tooltip says why not).
+- **Commanders** card: enter the 3 commander cards you drew from your faction's deck (or **Draw for me**; the computer
+  is dealt its own), pick one of them (any time; without a hand, a universal commander), see every tier's text (✓
+  unlocked, 🔒 locked, UNVERIFIED notes, **Table-only** parts to apply with Adjust), **Unlock tier N** for XP (a
+  purchase in a match), place each tier's **Free unit** on a highlighted spawn hex, use the team's abilities (strikes
+  and recon are aimed by tapping hexes) and trade 2 XP for a resource after tier 4. Commander units appear in the buy
+  menu once unlocked. The selected unit shows its abilities: No Fire production on a point, paid heal or repair, a
+  free move, going prone, Speed Dice → +1 Defense (★ on the token) and Panther Advance; in a match each is allowed
+  only in the team's own step (the button's tooltip says why not).
 - **Reposition**: move a unit anywhere for free, to match the table.
 - Barbed wire, tank traps, sandbags, flag owners, remove; line of sight per team; New round restores CP.
 - **Adjust (sandbox)** on the selected unit: health, extra actions this round, sight, range, attack dice, pinned,
@@ -316,8 +319,10 @@ hex, every turn, dice) is too big to search, so it is cut down:
   `Evaluator` pulls trucks towards good sites when the building is affordable at the coming Supply Phase. DAK buys
   an SdKfz 250 together with Infantry that spawns into it for 2 Manpower less (FAC-7) when that Infantry is worth
   buying at the lower price; the half-track's score counts the saving and its rider.
-- **Universal commanders.** With XP for a tier 1 it picks the commander whose tiers are worth most to its faction and
-  board (`InfantryDoctrine`, `EliteDoctrine`). A tier competes with XP upgrades by what it adds over the next rounds
+- **Commanders.** It is dealt 3 fully Modelled commanders of its faction's deck and, with XP for a tier 1, picks the
+  card whose tiers are worth most to its army. Every tier is valued by its effect types, one weight per type
+  (`CommanderStatValue`, `CommanderUnitAccess`, `StrikeValue`, `GroupMoveValue`, ...; a Table-only tier is worth
+  nothing), never per commander. A tier competes with XP upgrades by what it adds over the next rounds
   (`CommanderTier`, `CommanderHorizon`), and a good tier it cannot yet afford holds back cheaper XP upgrades
   (`CommanderSaving`). Free units are picked and placed like purchases. In its moves, Infantry count the 4th CP; a
   squad on a point it can produce on takes the No Fire die when the income (`ProductionValue`, scored by the
@@ -422,7 +427,11 @@ dotnet run --project src/CohBoardGame.Arena -c Release -- human do --file my.jso
 ```
 
 To watch a game, open the viewer, choose **Load a game file** on the setup screen, and step through the log. Not
-modelled yet: building damage and faction commanders (see RULES.md).
+modelled yet: building damage, smoke and the other Table-only commander tiers (see RULES.md CMD-3).
+
+The arena deals both sides a commander hand from each game's seed (so in training the candidate and the champion get
+the same hands); `--commander NAME` makes every side whose deck has it play that commander. The play summary and
+`stats` list, per commander, how often it was drawn, picked, won with, its tiers unlocked and abilities used.
 
 **Operations Deck.** The AI that draws the card counts the turns of 3 CP it wants this round (each unit with a step
 worth taking wants that step's CP; a set-up mortar or MG in position wants none), and picks the option closest to it,
@@ -433,7 +442,8 @@ played.
 
 ## Units
 
-Six factions from the core set and expansions (no faction commanders; the two universal ones are in `Commanders`): `UsForces`, `Wehrmacht`, `British`, `Soviet`, `Okw`
+Six factions from the core set and expansions (their core-set commanders are in `Content/Commanders/*`, the two
+universal ones in `Commanders`; see docs/commanders): `UsForces`, `Wehrmacht`, `British`, `Soviet`, `Okw`
 and `Dak`, registered in `Factions`, each with 3 Tier Buildings (Tier 2 costs 1 Manpower + 2 Fuel, Tier 3 costs
 1 Manpower + 3 Fuel for everyone).
 

@@ -48,16 +48,121 @@ internal static class BehaviourStats
         public int Heals;
         public int Advances;
         public int Trades;
+        public readonly Dictionary<string, int> Abilities = [];      // paid abilities used, by kind
+    }
+
+    /// <summary>What happened to one commander over many games.</summary>
+    private sealed class CommanderTally
+    {
+        public int Drawn;
+        public int Picked;
+        public int PickedWhenDrawn;
+        public int Won;
+        public readonly int[] Unlocked = new int[5];
+        public int Abilities;
+    }
+
+    /// <summary>
+    /// Per commander: how often it was drawn, picked (and picked when drawn), won when picked, each tier unlocked, and the
+    /// abilities used, over the games' logs.
+    /// </summary>
+    public static string CommanderReport(IEnumerable<GameRecord> records)
+    {
+        var tallies = new SortedDictionary<string, CommanderTally>(StringComparer.Ordinal);
+        var games = 0;
+        foreach (var record in records)
+        {
+            games++;
+            CountCommanders(record, tallies);
+        }
+        return CommanderText(tallies, games);
+    }
+
+    private static void CountCommanders(GameRecord record, SortedDictionary<string, CommanderTally> tallies)
+    {
+        CommanderTally Of(string name) => tallies.TryGetValue(name, out var t) ? t : tallies[name] = new CommanderTally();
+        var history = new GameHistory(record.ToSetup());
+        var hands = new Dictionary<TeamId, IReadOnlyList<string>>();
+        foreach (var logged in record.Actions)
+        {
+            var action = logged.Action;
+            try
+            {
+                history.Do(action);
+            }
+            catch (InvalidOperationException)
+            {
+                break;
+            }
+            var state = history.Game.State;
+            string? CommanderOf(TeamId team) => state.CommanderOf(team)?.Commander.Name;
+            switch (action)
+            {
+                case DrawCommanderHand draw:
+                    hands[draw.Team] = draw.Cards;
+                    foreach (var card in draw.Cards)
+                        Of(card).Drawn++;
+                    break;
+                case SetCommanderHand set:
+                    hands[set.Team] = set.Cards;
+                    foreach (var card in set.Cards)
+                        Of(card).Drawn++;
+                    break;
+                case ChooseCommander choose:
+                    Of(choose.Commander).Picked++;
+                    if (hands.TryGetValue(choose.Team, out var hand) && hand.Contains(choose.Commander))
+                        Of(choose.Commander).PickedWhenDrawn++;
+                    break;
+                case UnlockCommanderTier unlock when CommanderOf(unlock.Team) is { } name && unlock.Tier is >= 1 and <= 4:
+                    Of(name).Unlocked[unlock.Tier]++;
+                    break;
+                case UseCommanderAbility use when CommanderOf(use.Team) is { } name:
+                    Of(name).Abilities++;
+                    break;
+                case CommanderHeal or MakeEliteVehicle or PantherAdvance or ToggleProduction or TradeExperience:
+                    var team = action switch
+                    {
+                        TradeExperience t => t.Team,
+                        CommanderHeal h when state.TryGetUnit(h.Unit, out var u) => u.Team,
+                        MakeEliteVehicle e when state.TryGetUnit(e.Unit, out var u) => u.Team,
+                        PantherAdvance a when state.TryGetUnit(a.Unit, out var u) => u.Team,
+                        ToggleProduction p when state.TryGetUnit(p.Unit, out var u) => u.Team,
+                        _ => (TeamId?)null,
+                    };
+                    if (team is { } owner && CommanderOf(owner) is { } user)
+                        Of(user).Abilities++;
+                    break;
+            }
+        }
+        if (history.Game.Winner is { } winner && history.Game.State.CommanderOf(winner) is { } won)
+            Of(won.Commander.Name).Won++;
+    }
+
+    private static string CommanderText(SortedDictionary<string, CommanderTally> tallies, int games)
+    {
+        var c = CultureInfo.InvariantCulture;
+        var text = new StringBuilder();
+        text.AppendLine(c, $"Commanders ({games} games, {tallies.Values.Count(t => t.Picked > 0)} different ones picked):");
+        foreach (var (name, t) in tallies.OrderByDescending(p => p.Value.Picked).ThenByDescending(p => p.Value.Drawn).ThenBy(p => p.Key, StringComparer.Ordinal))
+        {
+            var pickRate = t.Drawn == 0 ? "" : string.Create(c, $" ({100.0 * t.PickedWhenDrawn / t.Drawn:0}% of draws)");
+            var winRate = t.Picked == 0 ? "" : string.Create(c, $", won {t.Won} of {t.Picked} ({100.0 * t.Won / t.Picked:0}%)");
+            text.AppendLine(c, $"  {name}: drawn {t.Drawn}, picked {t.Picked}{pickRate}{winRate}, tiers unlocked " +
+                $"{t.Unlocked[1]}/{t.Unlocked[2]}/{t.Unlocked[3]}/{t.Unlocked[4]}, abilities used {t.Abilities}");
+        }
+        return text.ToString();
     }
 
     public static string Run(string directory)
     {
         var tallies = new SortedDictionary<string, Tally>(StringComparer.Ordinal);
+        var commanders = new SortedDictionary<string, CommanderTally>(StringComparer.Ordinal);
         var files = Directory.GetFiles(directory, "game-*.json").OrderBy(f => f, StringComparer.Ordinal).ToList();
         var problems = new List<string>();
         foreach (var file in files)
         {
             var record = GameRecord.FromJson(File.ReadAllText(file));
+            CountCommanders(record, commanders);
             var history = new GameHistory(record.ToSetup());
             Tally Of(TeamId team) => Get(tallies, history.Setup[team].Faction.Name);
             foreach (var team in history.Setup.Teams)
@@ -81,7 +186,7 @@ internal static class BehaviourStats
             if (history.Game.Winner is { } winner)
                 Of(winner).Wins++;
         }
-        return Report(tallies, files.Count, problems);
+        return Report(tallies, files.Count, problems) + Environment.NewLine + CommanderText(commanders, files.Count);
     }
 
     private static Tally Get(SortedDictionary<string, Tally> tallies, string faction)
@@ -215,6 +320,9 @@ internal static class BehaviourStats
             case TradeExperience trade:
                 of(trade.Team).Trades++;
                 break;
+            case UseCommanderAbility use when CommanderRules.AbilityOf(before.State, use.Team, use.Tier) is { } ability:
+                Add(of(use.Team).Abilities, ability.Kind.ToString());
+                break;
             case CollectIncome income:
                 of(income.Team).Producing += CommanderRules.Production(before.State, income.Team) is var made ? made.Manpower + made.Fuel + made.Munitions : 0;
                 break;
@@ -257,7 +365,8 @@ internal static class BehaviourStats
             text.AppendLine(c, $"  MG set-ups {t.MgSetUps}, pins {t.Pins}, overwatch damage {t.OverwatchDamage}");
             text.AppendLine(c, $"  commander: {List(t.Commanders, Int)}; {CommanderTiers(t)}");
             text.AppendLine(c, $"  commander abilities: {t.FreeUnits} free units, {t.ProductionOn} production toggles ({t.Producing} resources produced), " +
-                $"{t.EliteSwaps} elite vehicles, {t.Heals} paid heals/repairs, {t.Advances} Panther advances, {t.Trades} XP trades");
+                $"{t.EliteSwaps} elite vehicles, {t.Heals} paid heals/repairs, {t.Advances} Panther advances, {t.Trades} XP trades, " +
+                $"{List(t.Abilities, Int)}");
             text.AppendLine(c, $"  damage by unit: {List(t.Damage, Dec)}");
             text.AppendLine(c, $"  kills by unit: {List(t.Kills, Dec)}");
             text.AppendLine(c, $"  lost: {List(t.Lost, Int)}");

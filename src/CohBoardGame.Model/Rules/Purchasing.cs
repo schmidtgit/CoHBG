@@ -17,17 +17,25 @@ public static class Purchasing
 
     /// <summary>
     /// How many of one vehicle a team may have in play at once: 2 of each Tier 3 vehicle, 3 of each other vehicle
-    /// (rulebook 7.4). Infantry and Emplacements are unlimited. Vehicles sharing a chassis are not modelled yet.
+    /// (rulebook 7.4). Infantry and Emplacements are unlimited. Vehicles sharing a chassis (a commander's "Uses the
+    /// Sherman Chassis") share the limit: <see cref="ChassisInPlay"/>.
     /// </summary>
     public static int VehicleLimit(int tier) => tier >= 3 ? 2 : 3;
 
     public static int InPlay(Game game, TeamId team, UnitProfile profile) =>
         game.State.Units.Count(u => u.Team == team && u.Profile == profile);
 
+    /// <summary>The chassis a vehicle counts under: its <see cref="UnitProfile.Chassis"/>, or its own name.</summary>
+    public static string ChassisOf(UnitProfile profile) => profile.Chassis.Length > 0 ? profile.Chassis : profile.Name;
+
+    /// <summary>The team's vehicles in play on the same chassis as this one (itself included).</summary>
+    public static int ChassisInPlay(Game game, TeamId team, UnitProfile profile) =>
+        game.State.Units.Count(u => u.Team == team && (u.Profile == profile || ChassisOf(u.Profile) == ChassisOf(profile)));
+
     /// <summary>Whether one more of this unit may be in play (its own limit and the vehicle limits).</summary>
     public static bool WithinLimits(Game game, TeamId team, UnitProfile profile) =>
         (profile.MaxInPlay is not { } limit || InPlay(game, team, profile) < limit)
-        && (!profile.Type.IsVehicle() || InPlay(game, team, profile) < VehicleLimit(profile.Tier));
+        && (!profile.Type.IsVehicle() || ChassisInPlay(game, team, profile) < VehicleLimit(profile.Tier));
 
     /// <summary>One of the team's three starting Infantry: a Tier 1 Infantry unit while free spawns remain.</summary>
     public static bool IsFreeStartingUnit(Game game, TeamId team, UnitProfile profile) =>
@@ -38,7 +46,10 @@ public static class Purchasing
     {
         if (IsFreeStartingUnit(game, team, profile))
             return default;
-        var price = profile.Cost;
+        if (hex is { } at && OptionFor(game, team, profile, at) is { } option)
+            return option.Option.Price;
+        var price = profile.Cost + CommanderRules.PriceChange(game.State, team, profile);
+        price = new ResourceAmounts(Math.Max(0, price.Manpower), Math.Max(0, price.Fuel), Math.Max(0, price.Munitions), price.Victory);
         if (hex is { } h && profile.Type == UnitType.Infantry && EmptyTransport(game.State, h, game.Setup[team].Player) is { } transport
             && transport.SpawnedInRound == game.Round)
         {
@@ -57,6 +68,72 @@ public static class Purchasing
     /// </list>
     /// </summary>
     public static IReadOnlySet<HexCoord> SpawnHexes(Game game, TeamId team, UnitProfile profile)
+    {
+        var options = CommanderRules.SpawnOptions(game.State, team, profile).ToList();
+        if (options.Count == 0)
+            return NormalSpawnHexes(game, team, profile);
+        var hexes = options.Any(o => o.Option.Only) ? [] : new HashSet<HexCoord>(NormalSpawnHexes(game, team, profile));
+        foreach (var (tier, option) in options)
+            hexes.UnionWith(OptionHexes(game, team, profile, tier, option));
+        return hexes;
+    }
+
+    /// <summary>
+    /// Where a commander's <see cref="SpawnOption"/> lets the unit appear now (none once it was used up this round): any
+    /// hex the team sees that is not a building, or next to an empty standard building.
+    /// </summary>
+    public static IReadOnlySet<HexCoord> OptionHexes(Game game, TeamId team, UnitProfile profile, int tier, SpawnOption option)
+    {
+        var state = game.State;
+        if (CommanderRules.SpawnsThisRound(state, team, tier) >= option.PerRound)
+            return new HashSet<HexCoord>();
+        IEnumerable<HexCoord> candidates = option.Place switch
+        {
+            SpawnPlace.VisibleNonBuilding => Visibility.SeenByTeam(state, team).Where(h => state.StructureAt(h) == StructureKind.None),
+            _ => state.Map.Tiles.Where(t => state.StructureAt(t.Coord) == StructureKind.Building && !state.UnitsOn(t.Coord).Any())
+                .SelectMany(t => state.Map.Neighbors(t.Coord)).Where(h => state.StructureAt(h) == StructureKind.None),
+        };
+        return candidates.Where(h => CanStandOn(state, h, profile.Type)).ToHashSet();
+    }
+
+    /// <summary>
+    /// Every hex the unit may spawn on now, with what it costs there (<see cref="PriceOf"/> for each, computed once: a
+    /// commander's spawn option prices the hexes only it opens).
+    /// </summary>
+    public static IReadOnlyDictionary<HexCoord, ResourceAmounts> SpawnOffers(Game game, TeamId team, UnitProfile profile)
+    {
+        var options = CommanderRules.SpawnOptions(game.State, team, profile).ToList();
+        if (options.Count == 0)
+            return SpawnHexes(game, team, profile).ToDictionary(h => h, h => PriceOf(game, team, profile, h));
+        var offers = new Dictionary<HexCoord, ResourceAmounts>();
+        if (!options.Any(o => o.Option.Only))
+        {
+            foreach (var hex in NormalSpawnHexes(game, team, profile))
+                offers[hex] = PriceOf(game, team, profile, hex);
+        }
+        foreach (var (tier, option) in options)
+        {
+            foreach (var hex in OptionHexes(game, team, profile, tier, option))
+                offers.TryAdd(hex, IsFreeStartingUnit(game, team, profile) ? default : option.Price);
+        }
+        return offers;
+    }
+
+    /// <summary>The commander spawn option a unit would use to appear on this hex, or null for a normal spawn.</summary>
+    public static (int Tier, SpawnOption Option)? OptionFor(Game game, TeamId team, UnitProfile profile, HexCoord hex)
+    {
+        var options = CommanderRules.SpawnOptions(game.State, team, profile).ToList();
+        if (options.Count == 0 || (!options.Any(o => o.Option.Only) && NormalSpawnHexes(game, team, profile).Contains(hex)))
+            return null;
+        foreach (var option in options)
+        {
+            if (OptionHexes(game, team, profile, option.Tier, option.Option).Contains(hex))
+                return option;
+        }
+        return null;
+    }
+
+    private static IReadOnlySet<HexCoord> NormalSpawnHexes(Game game, TeamId team, UnitProfile profile)
     {
         var state = game.State;
         var player = game.Setup[team].Player;
@@ -98,7 +175,8 @@ public static class Purchasing
     /// Buys and spawns a unit on <paramref name="hex"/> (into an empty own transport there, for Infantry). Units that
     /// appear next to a spawn point are Slowed for their first round; emplacements use up one of the builder's Wrenches.
     /// </summary>
-    public static Unit Spawn(Game game, TeamId team, UnitProfile profile, HexCoord hex, HexDirection? facing = null, UnitId? builder = null)
+    public static Unit Spawn(Game game, TeamId team, UnitProfile profile, HexCoord hex, HexDirection? facing = null, UnitId? builder = null,
+        bool pairs = true)
     {
         var setup = game.Setup[team];
         var state = game.State;
@@ -112,8 +190,8 @@ public static class Purchasing
             throw new InvalidOperationException($"{profile.Name} needs the Tier {profile.Tier} building ({setup.Faction.Building(profile.Tier).Name}).");
         if (profile.MaxInPlay is { } limit && state.Units.Count(u => u.Team == team && u.Profile == profile) >= limit)
             throw new InvalidOperationException($"Only {limit} {profile.Name} may be in play at a time.");
-        if (profile.Type.IsVehicle() && InPlay(game, team, profile) >= VehicleLimit(profile.Tier))
-            throw new InvalidOperationException($"Only {VehicleLimit(profile.Tier)} {profile.Name} may be in play at a time.");
+        if (profile.Type.IsVehicle() && ChassisInPlay(game, team, profile) >= VehicleLimit(profile.Tier))
+            throw new InvalidOperationException($"Only {VehicleLimit(profile.Tier)} {ChassisOf(profile)} may be in play at a time.");
         if (!SpawnHexes(game, team, profile).Contains(hex))
         {
             throw new InvalidOperationException(profile.Type == UnitType.Emplacement
@@ -124,6 +202,7 @@ public static class Purchasing
 
         var free = IsFreeStartingUnit(game, team, profile);
         var price = PriceOf(game, team, profile, hex);
+        var route = OptionFor(game, team, profile, hex);
         Unit unit;
         if (profile.Type == UnitType.Infantry && !CanStandOn(state, hex, profile.Type) && EmptyTransport(state, hex, setup.Player) is { } transport)
         {
@@ -137,9 +216,15 @@ public static class Purchasing
         unit = unit with { SpawnedInRound = game.Round };
         if (profile.Type == UnitType.Emplacement)
             UseBuilder(game, team, profile, hex, builder);
+        else if (route is { } option)
+            unit = unit.With(option.Option.Slow >= 2 ? UnitStatus.DoubleSlowed : UnitStatus.Slowed, true); // a commander's drop
         else if (state.Map[hex].SpawnArea != team)
             unit = unit.With(UnitStatus.Slowed, true); // next to a spawn point
         state.Put(unit);
+        if (route is { } used)
+            CommanderRules.CountSpawn(state, team, used.Tier);
+        if (pairs && profile.Pair)
+            CommanderRules.AddPairedSquad(state, team, profile);
 
         game.UpdateEconomy(team, e => free
             ? e with { FreeSpawns = e.FreeSpawns - 1 }
@@ -153,7 +238,9 @@ public static class Purchasing
     public static Unit? PassengerDisplacedBy(Game game, UnitId id, int slot, int option = 0)
     {
         var unit = game.State[id];
-        var effect = unit.Profile.Upgrades[slot].Options[option];
+        if (slot < 0 || slot >= unit.Upgrades.Length || option < 0 || option >= unit.Upgrades[slot].Options.Length)
+            return null;
+        var effect = unit.Upgrades[slot].Options[option];
         return (effect.RemoveTraits & UnitTraits.Transport) != 0 ? game.State.PassengerOf(id) : null;
     }
 
@@ -170,11 +257,18 @@ public static class Purchasing
             Unload(game.State, passenger, unloadTo);
         }
         game.State.Put(unit);
-        var upgrade = unit.Profile.Upgrades[slot];
+        var upgrade = unit.Upgrades[slot];
         game.UpdateEconomy(unit.Team, e => upgrade.Kind == UpgradeKind.Experience
             ? e with { Experience = e.Experience - upgrade.Cost }
             : e with { Stockpile = e.Stockpile - ResourceAmounts.Of(ResourceType.Munitions, upgrade.Cost) });
         return unit;
+    }
+
+    /// <summary>What a Tier Building costs the team (a commander may make it cheaper; never below nothing).</summary>
+    public static ResourceAmounts BuildingPrice(Game game, TeamId team, TierBuilding building)
+    {
+        var price = building.Cost + CommanderRules.BuildingPriceChange(game.State, team, building.Tier);
+        return new ResourceAmounts(Math.Max(0, price.Manpower), Math.Max(0, price.Fuel), Math.Max(0, price.Munitions));
     }
 
     /// <summary>The next Tier Building the team can build, or null when all are built.</summary>
@@ -230,7 +324,8 @@ public static class Purchasing
             state.Put(placed);
         }
 
-        game.UpdateEconomy(team, e => e with { Tier = Math.Max(e.Tier, building.Tier), Stockpile = e.Stockpile - building.Cost });
+        var cost = BuildingPrice(game, team, building);
+        game.UpdateEconomy(team, e => e with { Tier = Math.Max(e.Tier, building.Tier), Stockpile = e.Stockpile - cost });
         return building;
     }
 

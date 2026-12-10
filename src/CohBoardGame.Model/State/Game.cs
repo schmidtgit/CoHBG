@@ -154,8 +154,8 @@ public sealed class Game
     public void UpdateEconomy(TeamId team, Func<Economy, Economy> change) => _economies[team] = change(_economies[team]);
 
     /// <summary>
-    /// What the team collects each Supply Phase: base income plus its flags (and +1 per producing unit under the
-    /// Infantry Doctrine, <see cref="CommanderRules.Production"/>).
+    /// What the team collects each Supply Phase: base income plus its flags (and +1 per producing unit under a commander's
+    /// No Fire production, <see cref="CommanderRules.Production"/>).
     /// </summary>
     public ResourceAmounts Income(TeamId team) => BaseIncome + State.FlagIncome(team) + CommanderRules.Production(State, team);
 
@@ -256,14 +256,18 @@ public sealed class Game
         if (Operation is { } played)
             _operationsDiscard.Add(played.Card);
         Operation = null;
+        CommanderRules.NewRound(State, Setup.Teams.Select(t => t.Team));
+        var retreated = State.Units.Where(u => u.Has(UnitStatus.Retreating)).Select(u => u.Id).ToHashSet();
         foreach (var unit in State.Units.ToList())
         {
             var refreshed = CommandPoints.Refresh(unit).With(UnitStatus.Pinned, false).With(UnitStatus.Retreating, false);
             if (unit.Has(UnitStatus.Slowed) && unit.SpawnedInRound < Round)
                 refreshed = refreshed.With(UnitStatus.Slowed, false);
+            if (unit.Has(UnitStatus.DoubleSlowed) && unit.SpawnedInRound < Round)
+                refreshed = refreshed.With(UnitStatus.DoubleSlowed, false);
             State.Put(refreshed);
         }
-        var healed = Supply.ReinforceAndRepair(State, repairs);
+        var healed = Supply.ReinforceAndRepair(State, repairs, retreated);
         Round++;
         return healed;
     }

@@ -32,7 +32,9 @@ public static class UnitValues
         var value = Of(unit.Profile);
         foreach (var bought in unit.PurchasedUpgrades)
         {
-            var upgrade = unit.Profile.Upgrades[bought.Slot];
+            if (bought.Slot >= unit.Upgrades.Length)
+                continue;
+            var upgrade = unit.Upgrades[bought.Slot];
             value += upgrade.Cost * (upgrade.Kind == UpgradeKind.Experience ? ExperienceWorth : MunitionsWorth);
         }
         return value;

@@ -455,6 +455,8 @@ html, body {
 .round { font-weight: 400; color: var(--muted); font-size: .9em; }
 .unload-target { fill: rgba(230, 120, 0, .22); stroke: #d26a00; stroke-width: 3; stroke-dasharray: 5 3; }
 .spawn-target { fill: rgba(255, 215, 0, .25); stroke: #c9a200; stroke-width: 3; stroke-dasharray: 5 3; }
+.strike-aim { fill: rgba(220, 40, 20, .25); stroke: #c0281a; stroke-width: 3; pointer-events: none; }
+.strike-pending { fill: rgba(220, 40, 20, .12); stroke: #c0281a; stroke-width: 2; stroke-dasharray: 3 3; pointer-events: none; }
 .picker button.locked { opacity: .55; }
 
 /* Buying: a list of the faction's units with their price and board stats. */
@@ -506,6 +508,12 @@ html, body {
 .commanders .tier-unverified { color: #8a5a00; font-size: .75rem; font-style: italic; }
 .commanders .commander-option summary { cursor: pointer; font-size: .85rem; font-weight: 700; }
 .commanders .commander-option summary small { font-weight: 400; color: var(--muted); }
+.commanders .tier-table-only { margin-top: .15rem; padding: .15rem .35rem; border-left: 3px solid #b06000; background: rgba(176, 96, 0, .08); font-size: .75rem; }
+.commanders .tier-note { display: block; color: var(--muted); }
+.commanders .hand-line { margin: .2rem 0; font-size: .85rem; }
+.commanders .hand-entry { display: flex; flex-direction: column; gap: .25rem; margin: .3rem 0; }
+.commanders .hand-entry select { width: 100%; max-width: 100%; min-width: 0; font-size: .85rem; }
+.commanders .team-ability .label { text-transform: none; letter-spacing: 0; }
 .commander-ability .label { text-transform: none; letter-spacing: 0; }
 .free-unit h2 { margin-bottom: .2rem; }
 .unit .elite-mark { font-size: 11px; fill: #f2c200; stroke: #111; stroke-width: .6; text-anchor: middle; }

@@ -11,6 +11,9 @@ namespace CohBoardGame.Model.State;
 /// </summary>
 public readonly record struct BuildingRef(int BuildingId, HexCoord? DestroyedHex);
 
+/// <summary>Off-map damage a commander placed on a hex at the start of the Maneuver Phase, dealt in the Damage Phase.</summary>
+public sealed record PendingStrike(TeamId Team, HexCoord Hex, System.Collections.Immutable.ImmutableArray<AttackDie> Dice, string Source);
+
 /// <summary>
 /// Everything on the board that changes during play: the units and the per-hex state, on top of a
 /// shared immutable <see cref="GameMap"/>. Units and hex states are immutable values, so
@@ -28,6 +31,9 @@ public sealed class GameState
     private readonly Dictionary<HexCoord, UnitId> _holders;    // hex -> unit standing there (not assaulting)
     private readonly Dictionary<HexCoord, UnitId> _assaulters; // hex -> unit assaulting it
     private readonly Dictionary<TeamId, CommanderState> _commanders = [];
+    private readonly Dictionary<TeamId, CommanderHand> _hands = [];
+    private readonly List<PendingStrike> _strikes = [];
+    private readonly List<(TeamId Team, HexCoord Hex)> _recon = [];
     private int _nextUnitId;
     private int _destroyedStructures;
 
@@ -58,6 +64,10 @@ public sealed class GameState
         var copy = new GameState(Map, new(_units), new(_hexes), new(_holders), new(_assaulters), _nextUnitId) { _destroyedStructures = _destroyedStructures };
         foreach (var (team, commander) in _commanders)
             copy._commanders[team] = commander;
+        foreach (var (team, hand) in _hands)
+            copy._hands[team] = hand;
+        copy._strikes.AddRange(_strikes);
+        copy._recon.AddRange(_recon);
         return copy;
     }
 
@@ -113,7 +123,7 @@ public sealed class GameState
         return unit;
     }
 
-    private Unit NewUnit(UnitProfile profile, PlayerId owner, TeamId team) => new()
+    private Unit NewUnit(UnitProfile profile, PlayerId owner, TeamId team) => Rules.CommanderRules.Stamp(CommanderOf(team), new Unit
     {
         Id = new UnitId(_nextUnitId),
         Owner = owner,
@@ -122,8 +132,7 @@ public sealed class GameState
         Stats = profile.BaseStats,
         Health = profile.BaseStats.MaxHealth,
         Status = profile.RequiresSetUp ? UnitStatus.NoFire : UnitStatus.None,
-        Bonuses = Rules.CommanderRules.TeamBonuses(CommanderOf(team), profile.Type),
-    };
+    }, spawning: true);
 
     /// <summary>Inserts or replaces a unit (by id), checking the board invariants.</summary>
     public void Put(Unit unit)
@@ -206,19 +215,49 @@ public sealed class GameState
     public CommanderState? CommanderOf(TeamId team) => _commanders.GetValueOrDefault(team);
 
     /// <summary>
-    /// Sets a team's commander card and gives its units the team-wide bonuses of the unlocked tiers (units spawned later
-    /// get them too). Rules are in <see cref="Rules.CommanderRules"/>.
+    /// Sets a team's commander card and gives its units what the unlocked tiers change for them (units spawned later get
+    /// it too): <see cref="Rules.CommanderRules.Stamp"/>.
     /// </summary>
     public void SetCommander(TeamId team, CommanderState commander)
     {
         _commanders[team] = commander;
         foreach (var unit in _units.Values.Where(u => u.Team == team).ToList())
         {
-            var bonuses = (unit.Bonuses & ~Rules.CommanderRules.TeamWide) | Rules.CommanderRules.TeamBonuses(commander, unit.Type);
-            if (bonuses != unit.Bonuses)
-                _units[unit.Id] = unit with { Bonuses = bonuses };
+            var stamped = Rules.CommanderRules.Stamp(commander, unit, spawning: false);
+            if (stamped != unit)
+                _units[unit.Id] = stamped;
         }
     }
+
+    /// <summary>The commander cards the team drew (CMD-1), or null when none were entered.</summary>
+    public CommanderHand? HandOf(TeamId team) => _hands.GetValueOrDefault(team);
+
+    public void SetHand(TeamId team, CommanderHand? hand)
+    {
+        if (hand is null)
+            _hands.Remove(team);
+        else
+            _hands[team] = hand;
+    }
+
+    // ------------------------------------------------------------------ commander abilities this round
+
+    /// <summary>Off-map strikes placed this round, dealt in the Damage Phase.</summary>
+    public IReadOnlyList<PendingStrike> Strikes => _strikes;
+
+    public void AddStrike(PendingStrike strike) => _strikes.Add(strike);
+
+    public void ClearStrikes() => _strikes.Clear();
+
+    /// <summary>Hexes each team's recon (EYE die) shows this round, with their neighbours.</summary>
+    public IReadOnlyList<(TeamId Team, HexCoord Hex)> Recon => _recon;
+
+    public void AddRecon(TeamId team, HexCoord hex) => _recon.Add((team, hex));
+
+    public void ClearRecon() => _recon.Clear();
+
+    /// <summary>Whether the team's recon shows this hex this round.</summary>
+    public bool ReconSees(TeamId team, HexCoord hex) => _recon.Any(r => r.Team == team && r.Hex.DistanceTo(hex) <= 1);
 
     // ------------------------------------------------------------------ hexes
 

@@ -152,6 +152,11 @@ public class LogTests
             new SpawnCommanderUnit(Us, 4, "Riflemen", hex, HexDirection.East, [1, 0]), new SpawnCommanderUnit(Ger, 2, "Kubelwagen", hex),
             new ToggleProduction(new UnitId(1), ResourceType.Fuel), new ToggleProduction(new UnitId(1)), new MakeEliteVehicle(new UnitId(2)),
             new CommanderHeal(new UnitId(1)), new PantherAdvance(new UnitId(3)), new TradeExperience(Ger, ResourceType.Munitions),
+            new ChooseCommander(Ger, "Festung Armor Doctrine", Sandbox: true),
+            new SetCommanderHand(Us, ["Airborne Company", "Ranger Company", "Elite Vehicle Doctrine"]),
+            new DrawCommanderHand(Ger, ["Spearhead Doctrine", "Festung Armor Doctrine", "Chris's Infantry Doctrine"]),
+            new UseCommanderAbility(Us, 4, Hexes: [hex, MapLibrary.At(5, 3)]), new UseCommanderAbility(Us, 2, new UnitId(1)),
+            new UseCommanderAbility(Ger, 1, Option: 1),
             new CaptureFlag(hex), new CollectIncome(Ger), new CheckVictory(),
         ];
         var record = GameRecord.For(NewHistory().Setup, actions.Select(a => new LoggedAction(1, "", a)).ToList());
@@ -161,7 +166,7 @@ public class LogTests
         Assert.Equal(record.ToJson(), read.ToJson()); // lists inside actions compare by reference, so compare the text
         Assert.Equal(actions.Select(a => a.GetType()), read.Actions.Select(a => a.Action.GetType()));
         static bool Plain(GameAction a) => a is not ResolveDamage and not BuildDefenses and not SpawnCommanderUnit { Options: not null }
-            and not FinishRound { Repairs: not null };
+            and not FinishRound { Repairs: not null } and not SetCommanderHand and not DrawCommanderHand and not UseCommanderAbility { Hexes: not null };
         Assert.Equal(actions.Where(Plain), read.Actions.Select(a => a.Action).Where(Plain));
         Assert.Equal([new RepairOrder(new UnitId(1), new UnitId(2))], read.Actions.Select(a => a.Action).OfType<FinishRound>().Last().Repairs);
         var derivedTypes = typeof(GameAction).Assembly.GetTypes().Count(t => t.IsSubclassOf(typeof(GameAction)) && !t.IsAbstract);

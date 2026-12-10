@@ -154,6 +154,12 @@ public sealed partial class BoardSession
                 return;
             }
         }
+        if (Aimed is { } aim)
+        {
+            Aim(aim, hex);
+            Refresh();
+            return;
+        }
         if (PlacingFree is { } placing)
         {
             if (SpawnTargets.Contains(hex))
@@ -212,6 +218,7 @@ public sealed partial class BoardSession
         History.Seek(position);
         Unloading = null;
         PlacingFree = null;
+        Aimed = null;
         Message = null;
         Refresh();
     }
@@ -615,8 +622,10 @@ public sealed partial class BoardSession
         SeenByTeam2 = Visibility.SeenByTeam(State, Team2);
         RefreshTrails();
         // A free commander unit waits to be placed only while its tier still has one (not after an undo, say).
-        if (PlacingFree is { } placing && (!History.AtEnd || CommanderOf(placing.Team) is not { } c || !c.FreeUnits.Contains(placing.Tier)))
+        if (PlacingFree is { } placing && (!History.AtEnd || !CommanderRules.DueFreeUnits(Game, placing.Team).Any(d => d.Tier == placing.Tier)))
             PlacingFree = null;
+        if (!History.AtEnd)
+            Aimed = null;
         SpawnTargets = PlacingFree is { } free ? Purchasing.SpawnHexes(Game, free.Team, free.Profile)
             : Tool == Tool.Add && BuyMode && Purchasing.WithinLimits(Game, AddTeam, PlaceProfile) ? Purchasing.SpawnHexes(Game, AddTeam, PlaceProfile)
             : new HashSet<HexCoord>();
