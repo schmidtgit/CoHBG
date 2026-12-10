@@ -36,6 +36,12 @@ public enum MatchStep
     /// <summary>Purchases, one at a time in turn order, until both teams are done.</summary>
     Purchases,
 
+    /// <summary>
+    /// Supply step 5, when people have a choice to make (<see cref="Supply.HasRepairChoice"/>): where their Wrenches go
+    /// (SUP-12). They close it with <see cref="MatchFlow.CloseRepairs"/>, which ends the round.
+    /// </summary>
+    Repairs,
+
     /// <summary>Both teams are done buying: the round ends.</summary>
     EndOfRound,
 
@@ -59,12 +65,13 @@ public readonly record struct MatchPosition(MatchStep Step, TeamId? Team = null,
 /// <item>Damage: machine guns first (pins), then everything else; the dice are rolled only after every team has
 /// committed, and stored in the log.</item>
 /// <item>Supply: each flag that changes hands, each team's income, the check for the end of the game (one log line each),
-/// then purchases one at a time in turn order until both teams pass, then the end of the round.</item>
+/// then purchases one at a time in turn order until both teams pass, then the end of the round with every team's
+/// repairs (people choose theirs first when they have a choice: <see cref="MatchStep.Repairs"/>).</item>
 /// </list>
 /// <see cref="Advance"/> does the next thing that is not up to a person: an AI decision (one Maneuver step, one purchase,
 /// ...) or the bookkeeping between steps. People act through ordinary actions on the <see cref="History"/> (check them
 /// with <see cref="WhyNot"/> first) and close their steps with <see cref="CloseTurn"/>, <see cref="CloseRetreats"/>,
-/// <see cref="ClosePurchases"/> and <see cref="RollDamage"/>; <see cref="Undo"/> takes back their last action. With no
+/// <see cref="ClosePurchases"/>, <see cref="CommitTargets"/> and <see cref="RollDamage"/>; <see cref="Undo"/> takes back their last action. With no
 /// AI at all, two people play every step (the viewer's table companion).
 /// <para>
 /// The AIs only ever get copies of the game: the one way they change it is through the actions the flow commits for
@@ -86,6 +93,8 @@ public sealed class MatchFlow
     private int _aiSteps;
     private List<Assignment>? _machineGuns;
     private int _machineGunsAt = -1;
+    private List<Assignment>? _targets;
+    private int _targetsAt = -1;
 
     public MatchFlow(GameHistory history, IReadOnlyDictionary<TeamId, IGameAi> ais, int? diceSeed = null)
     {
@@ -203,7 +212,9 @@ public sealed class MatchFlow
             var open = order.Where(t => !done.Contains(t)).ToList();
             return open.Count switch
             {
-                0 => new(MatchStep.EndOfRound),
+                0 => History.Setup.Teams.Any(t => !IsAi(t.Team) && Supply.HasRepairChoice(game.State, t.Team))
+                    ? new(MatchStep.Repairs)
+                    : new(MatchStep.EndOfRound),
                 1 => new(MatchStep.Purchases, open[0]),
                 _ => new(MatchStep.Purchases, picks[open[0]] <= picks[open[1]] ? open[0] : open[1]),
             };
@@ -425,12 +436,28 @@ public sealed class MatchFlow
             }
 
             case MatchStep.EndOfRound:
-                Log(new FinishRound());
+                Log(new FinishRound(RepairsWith([])));
                 return true;
 
             default:
                 return false;
         }
+    }
+
+    /// <summary>
+    /// If <see cref="Advance"/> is to ask an AI for a Maneuver step, lets it think first without blocking (see
+    /// <see cref="IGameAi.ThinkAsync"/>): the viewer calls this before Advance, so a long search keeps the page alive.
+    /// </summary>
+    public async Task ThinkAsync(Func<Task> pause, CancellationToken cancel = default)
+    {
+        var p = Position;
+        if (p.Step != MatchStep.Maneuver || !p.Begun || p.Team is not { } team || !IsAi(team))
+            return;
+        if (_aiTurn != (Game.Round, team, p.Turn))
+            BeginAiTurn(team, p.Turn);
+        var cpLeft = ManeuverPlanner.CpPerTurn - CpSpentThisTurn(team);
+        if (cpLeft >= 0 && _aiSteps < MaxStepsPerTurn)
+            await _ais[team].ThinkAsync(View, team, cpLeft, pause, cancel);
     }
 
     private void BeginAiTurn(TeamId team, int turn)
@@ -567,6 +594,7 @@ public sealed class MatchFlow
         MatchStep.Damage or MatchStep.FailedAssault => "the Damage Phase",
         MatchStep.Supply => "the Supply Phase",
         MatchStep.Purchases => $"{Name(p.Team!.Value)}'s purchase",
+        MatchStep.Repairs => "the repairs",
         MatchStep.EndOfRound => "the end of the round",
         _ => "the game is over",
     };
@@ -658,6 +686,8 @@ public sealed class MatchFlow
         // A commitment belongs to the log position it was made at; the log may grow back to it with another board.
         _machineGuns = null;
         _machineGunsAt = -1;
+        _targets = null;
+        _targetsAt = -1;
     }
 
     /// <summary>Whether a person (not the computer, not the match itself) took this action.</summary>
@@ -696,6 +726,41 @@ public sealed class MatchFlow
         Log(new EndPurchases(team));
     }
 
+    /// <summary>
+    /// People are done choosing their repairs (<see cref="MatchStep.Repairs"/>): the AIs choose theirs, and the round ends
+    /// with all of them (<see cref="FinishRound"/>). <paramref name="people"/>: one order per Wrench used, for every
+    /// mechanic of the people's teams (a mechanic left out does not repair).
+    /// </summary>
+    public void CloseRepairs(IReadOnlyList<RepairOrder> people)
+    {
+        if (Position.Step != MatchStep.Repairs)
+            throw new InvalidOperationException("It is not the time for repairs.");
+        if (people.Any(r => !Game.State.TryGetUnit(r.Mechanic, out var m) || IsAi(m.Team)))
+            throw new InvalidOperationException("Choose repairs for your own units only.");
+        var orders = RepairsWith(people);
+        Supply.ReinforceAndRepair(Game.State.Clone(), orders); // throws if the rules refuse one
+        Log(new FinishRound(orders));
+    }
+
+    /// <summary>
+    /// Every team's repairs for the end of the round: each AI's own choice, and for people <paramref name="people"/> where
+    /// they had a choice, else the only outcome there is (<see cref="Supply.AutoRepairs"/>).
+    /// </summary>
+    private List<RepairOrder> RepairsWith(IReadOnlyList<RepairOrder> people)
+    {
+        var orders = new List<RepairOrder>();
+        foreach (var team in History.Setup.Teams.Select(t => t.Team))
+        {
+            if (IsAi(team))
+                orders.AddRange(_ais[team].Repairs(View, team));
+            else if (Position.Step == MatchStep.Repairs && Supply.HasRepairChoice(Game.State, team))
+                orders.AddRange(people.Where(r => Game.State[r.Mechanic].Team == team));
+            else
+                orders.AddRange(Supply.AutoRepairs(Game.State, team));
+        }
+        return orders;
+    }
+
     /// <summary>Whether any machine gun on the board is set up to fire (then Damage step 1 comes first).</summary>
     public bool MachineGunsReady => Game.State.Units.Any(DamagePhase.IsPinningMachineGun);
 
@@ -718,23 +783,43 @@ public sealed class MatchFlow
         return DamagePhase.Pins(state, _machineGuns);
     }
 
+    /// <summary>Damage step 2's targets once committed (people's and the AIs'; the machine guns not included), or null.</summary>
+    public IReadOnlyList<Assignment>? CommittedTargets => _targetsAt == History.Position ? _targets : null;
+
     /// <summary>
-    /// Damage step 2: the people's other targets (pinned units and machine guns left out); the AIs commit theirs; then,
-    /// and only then, the dice are rolled, and the phase is logged. A plan the rules refuse is reported (people) or
-    /// dropped (AIs only).
+    /// Damage step 2: the people's other targets (pinned units and machine guns left out); the AIs commit theirs at the
+    /// same time, so people see every target before <see cref="RollDamage"/> rolls the dice. A plan of people's the
+    /// rules refuse is reported here; an AI-only plan is checked when the dice are rolled.
     /// </summary>
-    public ResolveDamage RollDamage(IReadOnlyList<Assignment> people)
+    public IReadOnlyList<Assignment> CommitTargets(IReadOnlyList<Assignment> people)
     {
         if (Position.Step != MatchStep.Damage)
             throw new InvalidOperationException("It is not the Damage Phase.");
         var state = Game.State;
         if (CommittedMachineGuns is null)
             CommitMachineGuns([]);
-        var machineGuns = _machineGuns!;
-        var pinned = DamagePhase.Pins(state, machineGuns);
+        var pinned = DamagePhase.Pins(state, _machineGuns!);
         var ours = people.Where(a => state.TryGetUnit(a.Attacker, out var u) && !DamagePhase.IsPinningMachineGun(u) && !pinned.Contains(a.Attacker));
         var theirs = History.Setup.Teams.Where(t => IsAi(t.Team)).SelectMany(t => _ais[t.Team].Targets(View, t.Team, pinned));
-        var attacks = machineGuns.Concat(ours).Concat(theirs).ToList();
+        var targets = ours.Concat(theirs).ToList();
+        if (History.Setup.Teams.Any(t => !IsAi(t.Team)))
+            DamagePhase.Resolve(Game.Clone(), [.. _machineGuns!, .. targets], new RandomDice(new Random(0))); // throws if refused
+        _targets = targets;
+        _targetsAt = History.Position;
+        return targets;
+    }
+
+    /// <summary>
+    /// Damage steps 3-4: rolls the dice for every committed target (committing step 2 first, with
+    /// <paramref name="people"/>'s targets, if <see cref="CommitTargets"/> was not called), and logs the phase. A plan the
+    /// rules refuse is reported (people); with AIs only, the attacks the rules refuse are dropped and the rest fire.
+    /// </summary>
+    public ResolveDamage RollDamage(IReadOnlyList<Assignment> people)
+    {
+        if (Position.Step != MatchStep.Damage)
+            throw new InvalidOperationException("It is not the Damage Phase.");
+        var targets = CommittedTargets ?? CommitTargets(people);
+        var attacks = _machineGuns!.Concat(targets).ToList();
 
         // Resolve on a copy to roll exactly the dice needed, then log the phase with them.
         var dice = new RandomDice(_seededDice);
@@ -746,14 +831,39 @@ public sealed class MatchFlow
         {
             if (History.Setup.Teams.Any(t => !IsAi(t.Team)))
                 throw;
-            _problems.Add($"Round {Game.Round}: damage plan refused ({e.Message}); no attacks this phase.");
-            attacks = [];
+            // AIs only: keep the attacks the rules take (in order) and drop the others, so one bad assignment does not
+            // cancel everyone's fire.
+            var kept = new List<Assignment>();
+            foreach (var attack in attacks)
+            {
+                try
+                {
+                    DamagePhase.Resolve(Game.Clone(), [.. kept, attack], new RandomDice(new Random(0)));
+                    kept.Add(attack);
+                }
+                catch (InvalidOperationException)
+                {
+                }
+            }
             dice = new RandomDice(_seededDice);
+            try
+            {
+                DamagePhase.Resolve(Game.Clone(), kept, dice);
+            }
+            catch (InvalidOperationException)
+            {
+                kept = []; // refused with these dice after all
+                dice = new RandomDice(_seededDice);
+            }
+            _problems.Add($"Round {Game.Round}: damage plan refused ({e.Message}); {attacks.Count - kept.Count} of {attacks.Count} attacks dropped.");
+            attacks = kept;
         }
         var resolve = new ResolveDamage(attacks, dice.Rolled);
         Log(resolve);
         _machineGuns = null;
         _machineGunsAt = -1;
+        _targets = null;
+        _targetsAt = -1;
         return resolve;
     }
 

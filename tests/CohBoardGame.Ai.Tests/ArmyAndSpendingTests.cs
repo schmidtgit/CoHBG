@@ -40,7 +40,7 @@ public class ArmyAndSpendingTests
     [Fact]
     public void A_tank_destroyer_moving_up_counts_for_the_tanks_it_faces()
     {
-        var soviet = AiWeights.ForFaction("Soviet");
+        var soviet = TestWeights.Soviet;
         var mixed = soviet with { ThreatMix = 1 };
 
         var againstTanks = PresenceGain(mixed, enemyTanks: true);
@@ -76,7 +76,7 @@ public class ArmyAndSpendingTests
     public void Resources_piling_up_cost_less_to_spend_and_scarce_ones_their_worth()
     {
         var game = ShortOfManpower();
-        var soviet = AiWeights.ForFaction("Soviet");
+        var soviet = TestWeights.Soviet;
 
         var prices = ResourcePrices.Of(game, Sov, soviet);
 
@@ -89,14 +89,32 @@ public class ArmyAndSpendingTests
     [Fact]
     public void Short_of_manpower_the_ai_spends_its_spare_munitions()
     {
-        var soviet = AiWeights.ForFaction("Soviet");
+        var soviet = TestWeights.Soviet;
 
         var hoarding = new PurchasePlanner(soviet with { SurplusPricing = 0 }, new Random(1)).Next(ShortOfManpower(), Sov);
         var spending = new PurchasePlanner(soviet, new Random(1)).Next(ShortOfManpower(), Sov);
 
-        Assert.Null(hoarding);
+        // At full worth the Munitions stay unspent (it saves, or builds a Tier Building with its Manpower and Fuel).
+        Assert.IsNotType<BuyUpgrade>(hoarding);
         var upgrade = Assert.IsType<BuyUpgrade>(spending);
         var game = ShortOfManpower();
         Assert.Equal(UpgradeKind.Munitions, game.State[upgrade.Unit].Profile.Upgrades[upgrade.Slot].Kind);
+    }
+
+    [Fact]
+    public void A_unit_a_tier_up_is_within_reach_only_with_the_resources_for_its_tier_building_too()
+    {
+        var faction = Factions.Wehrmacht;
+        var unit = faction.Units.First(p => p.Tier == 3);
+        Assert.True(PurchasePlanner.WithinReach(faction, 3, default, unit, hasTruck: false)); // unlocked
+        Assert.False(PurchasePlanner.WithinReach(faction, 2, unit.Cost + new ResourceAmounts(Fuel: 2), unit, hasTruck: false)); // Tier 3 costs 1 MP + 3 Fuel
+        Assert.True(PurchasePlanner.WithinReach(faction, 2, unit.Cost + Factions.Tier3Cost, unit, hasTruck: false));
+        Assert.False(PurchasePlanner.WithinReach(faction, 1, unit.Cost + Factions.Tier2Cost + Factions.Tier3Cost, unit, hasTruck: false)); // two tiers up
+
+        // OKW builds its next tier by converting a supply truck: without one, no resources are enough.
+        var okw = Factions.Okw;
+        var tier3 = okw.Units.First(p => p.Tier == 3);
+        Assert.False(PurchasePlanner.WithinReach(okw, 2, tier3.Cost + Factions.Tier3Cost, tier3, hasTruck: false));
+        Assert.True(PurchasePlanner.WithinReach(okw, 2, tier3.Cost + Factions.Tier3Cost, tier3, hasTruck: true));
     }
 }

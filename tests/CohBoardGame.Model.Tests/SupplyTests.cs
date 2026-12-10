@@ -83,4 +83,81 @@ public class SupplyTests
         Assert.Equal(2, game.State[bunker.Id].Health);
         Assert.Equal(3, game.State[pios.Id].Health);
     }
+
+    [Fact]
+    public void Two_wrenches_repair_one_unit_by_two_or_two_units_by_one_as_the_player_chooses()
+    {
+        var game = NewGame();
+        var pios = game.State.AddUnit(Okw.Sturmpioneers, game.Setup[T2].Player, T2, MapLibrary.At(9, 6)); // 2 wrenches
+        var truck = Wounded(game, T2, Wehrmacht.SdKfz222, MapLibrary.At(10, 6), damage: 2);
+        var kubel = Wounded(game, T2, Wehrmacht.Kubelwagen, MapLibrary.At(9, 5), damage: 1);
+        Assert.True(Supply.HasRepairChoice(game.State, T2));
+
+        var both = game.Clone();
+        both.FinishRound([new RepairOrder(pios.Id, truck.Id), new RepairOrder(pios.Id, truck.Id)]);
+        Assert.Equal(truck.Stats.MaxHealth, both.State[truck.Id].Health);
+        Assert.Equal(kubel.Health, both.State[kubel.Id].Health);
+
+        var split = game.Clone();
+        split.FinishRound([new RepairOrder(pios.Id, truck.Id), new RepairOrder(pios.Id, kubel.Id)]);
+        Assert.Equal(truck.Health + 1, split.State[truck.Id].Health);
+        Assert.Equal(kubel.Stats.MaxHealth, split.State[kubel.Id].Health);
+
+        var none = game.Clone();
+        none.FinishRound([]); // a Wrench left out is not used
+        Assert.Equal(truck.Health, none.State[truck.Id].Health);
+    }
+
+    [Fact]
+    public void A_repair_the_rules_do_not_allow_is_refused()
+    {
+        var game = NewGame();
+        var rifles = game.State.AddUnit(UsForces.Riflemen, game.Setup[T1].Player, T1, MapLibrary.At(4, 8)); // 1 wrench
+        var sherman = Wounded(game, T1, UsForces.Sherman, MapLibrary.At(4, 7), damage: 1, HexDirection.East);
+        var far = Wounded(game, T1, UsForces.Sherman, MapLibrary.At(8, 2), damage: 1, HexDirection.East);
+        var enemy = Wounded(game, T2, Wehrmacht.Kubelwagen, MapLibrary.At(5, 8), damage: 1);
+        var hurt = Wounded(game, T1, UsForces.Riflemen, MapLibrary.At(3, 8), damage: 1); // infantry: reinforced, not repaired
+
+        void Refused(params RepairOrder[] orders) =>
+            Assert.Throws<InvalidOperationException>(() => Supply.ReinforceAndRepair(game.State.Clone(), orders));
+        Refused(new RepairOrder(rifles.Id, sherman.Id), new RepairOrder(rifles.Id, sherman.Id)); // one Wrench
+        Refused(new RepairOrder(rifles.Id, far.Id));
+        Refused(new RepairOrder(rifles.Id, enemy.Id));
+        Refused(new RepairOrder(rifles.Id, hurt.Id));
+        Refused(new RepairOrder(sherman.Id, sherman.Id)); // no Wrench
+
+        var pios = game.State.AddUnit(Okw.Sturmpioneers, game.Setup[T2].Player, T2, MapLibrary.At(6, 8));
+        Refused(new RepairOrder(pios.Id, enemy.Id), new RepairOrder(pios.Id, enemy.Id)); // past its maximum health
+    }
+
+    [Fact]
+    public void A_unit_repairs_from_inside_a_transport_but_not_the_transport_itself()
+    {
+        var game = NewGame();
+        var jeep = Wounded(game, T1, UsForces.WillysJeep, MapLibrary.At(4, 8), damage: 1);
+        var rifles = game.State.AddPassenger(UsForces.Riflemen, game.Setup[T1].Player, T1, jeep.Id);
+        var sherman = Wounded(game, T1, UsForces.Sherman, MapLibrary.At(4, 7), damage: 2, HexDirection.East);
+
+        Assert.Equal([sherman.Id], Supply.RepairTargets(game.State, rifles).Select(u => u.Id));
+        Assert.False(Supply.HasRepairChoice(game.State, T1)); // one Wrench, one target
+        Assert.Throws<InvalidOperationException>(() => Supply.ReinforceAndRepair(game.State.Clone(), [new RepairOrder(rifles.Id, jeep.Id)]));
+        game.FinishRound([new RepairOrder(rifles.Id, sherman.Id)]);
+        Assert.Equal(sherman.Health + 1, game.State[sherman.Id].Health);
+        Assert.Equal(jeep.Health, game.State[jeep.Id].Health);
+    }
+
+    [Fact]
+    public void Only_a_real_alternative_is_a_repair_choice()
+    {
+        var game = NewGame();
+        var pios = game.State.AddUnit(Okw.Sturmpioneers, game.Setup[T2].Player, T2, MapLibrary.At(9, 6));
+        Assert.False(Supply.HasRepairChoice(game.State, T2)); // nothing to repair
+        var car = Wounded(game, T2, Wehrmacht.SdKfz222, MapLibrary.At(10, 6), damage: 1);
+        Wounded(game, T2, Wehrmacht.Kubelwagen, MapLibrary.At(9, 5), damage: 1);
+        Assert.False(Supply.HasRepairChoice(game.State, T2)); // two Wrenches fully heal both either way
+        game.State.Put(game.State[car.Id] with { Health = 1 });
+        Assert.True(Supply.HasRepairChoice(game.State, T2));
+        Assert.Equal(2, Supply.AutoRepairs(game.State, T2).Count);
+        Assert.Equal(pios.Id, Supply.AutoRepairs(game.State, T2)[0].Mechanic);
+    }
 }

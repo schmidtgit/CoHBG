@@ -135,10 +135,166 @@ public class TargetingTests
         Assert.Contains(plan.Assignments, x => x.Attacker == a.Id);
         Assert.Contains(plan.Assignments, x => x.Attacker == b.Id);
     }
+
+    [Fact]
+    public void A_heavy_vehicle_with_he_splash_splits_its_damage_between_two_targets()
+    {
+        // A StuG III D (fixed HE with Splash, fixed AI) facing a hurt Sherman and Riflemen, both in its arc: its AI
+        // cannot hurt the tank, so the HE goes at the tank and the AI at the Riflemen (DMG-2).
+        var game = TestBoard.New();
+        var state = game.State;
+        var stug = TestBoard.Add(game, Ger, Dak.StugIIID, TestBoard.H(2, 0), HexDirection.West);
+        var front = stug.Hex!.Value.Neighbor(HexDirection.West);
+        var tank = TestBoard.Add(game, Us, UsForces.Sherman, front.Neighbor(HexDirection.West.Rotate(1)));
+        state.Put(tank with { Health = 1 });
+        var rifles = TestBoard.Add(game, Us, UsForces.Riflemen, front.Neighbor(HexDirection.West.Rotate(-1)));
+
+        var plan = Targeting.Plan(state, Ger, AiWeights.Default, Visibility.SeenByTeam(state, Ger));
+
+        Assert.Contains(plan.Assignments, x => x.Attacker == stug.Id && x.Only == DamageType.HighExplosive);
+        Assert.Contains(plan.Assignments, x => x.Attacker == stug.Id && x.Only == DamageType.AntiInfantry && x.Target == rifles.Id);
+        DamagePhase.Resolve(game.Clone(), plan.Assignments, new RandomDice(new Random(1))); // the rules take it
+    }
+
+    [Fact]
+    public void A_thorough_plan_puts_each_damage_type_where_it_works_and_finds_the_sure_kill()
+    {
+        // Three Riflemen and a Sherman (AP, AI, AI) can all reach Grenadiers (4 health) and a Kubelwagen (2): the AI dice
+        // together destroy the Grenadiers for certain, while a Kubelwagen resists AI. Shot by shot, every die chased the
+        // Kubelwagen; the thorough search puts the AI on the Infantry and the AP on the vehicle.
+        var game = TestBoard.New();
+        var state = game.State;
+        var rifles = new[] { TestBoard.H(-1, 0), TestBoard.H(-1, 1), TestBoard.H(0, 1) }
+            .Select(h => TestBoard.Add(game, Us, UsForces.Riflemen, h)).ToList();
+        var sherman = TestBoard.Add(game, Us, UsForces.Sherman, TestBoard.H(0, -1), HexDirection.East);
+        var grenadiers = TestBoard.Add(game, Ger, Wehrmacht.Grenadiers, TestBoard.H(1, 0));
+        var kubelwagen = TestBoard.Add(game, Ger, Wehrmacht.Kubelwagen, TestBoard.H(1, -1));
+        var seen = Visibility.SeenByTeam(state, Us);
+
+        var plan = Targeting.Plan(state, Us, AiWeights.Default, seen, thorough: true);
+
+        Assert.Contains(new Assignment(sherman.Id, grenadiers.Id, DamageType.AntiInfantry), plan.Assignments);
+        Assert.Contains(new Assignment(sherman.Id, kubelwagen.Id, DamageType.ArmorPiercing), plan.Assignments);
+        Assert.Equal(2, plan.Assignments.Count(a => a.Target == grenadiers.Id && rifles.Any(r => r.Id == a.Attacker)));
+        Assert.Equal(1, plan.KillChance[grenadiers.Id], 6);
+        Assert.True(plan.ExpectedValue >= Targeting.Plan(state, Us, AiWeights.Default, seen).ExpectedValue);
+        DamagePhase.Resolve(game.Clone(), plan.Assignments, new RandomDice(new Random(1))); // the rules take it
+    }
+
+    [Fact]
+    public void A_thorough_plan_builds_on_dice_already_placed()
+    {
+        // The machine guns' committed fire already destroys the hurt Grenadiers for certain: the Riflemen shoot the others.
+        var game = TestBoard.New();
+        var state = game.State;
+        var mg = TestBoard.Add(game, Us, UsForces.MachineGunTeam, TestBoard.H(-1, 1));
+        var rifles = TestBoard.Add(game, Us, UsForces.Riflemen, TestBoard.H(-1, 0));
+        var hurt = TestBoard.Add(game, Ger, Wehrmacht.Grenadiers, TestBoard.H(1, 0));
+        state.Put(hurt with { Health = 1 });
+        var healthy = TestBoard.Add(game, Ger, Wehrmacht.Grenadiers, TestBoard.H(0, 1));
+        var seen = Visibility.SeenByTeam(state, Us);
+        Assert.Equal(hurt.Id, Assert.Single(Targeting.Plan(state, Us, AiWeights.Default, seen, attackers: u => u.Id == rifles.Id, thorough: true).Assignments).Target);
+
+        var placed = new Dictionary<UnitId, IReadOnlyList<Hit>> { [hurt.Id] = [new Hit(mg, [new AttackDie(DamageType.AntiInfantry)])] };
+        var plan = Targeting.Plan(state, Us, AiWeights.Default, seen, attackers: u => u.Id == rifles.Id, thorough: true, alreadyPlaced: new AssignedDice(placed, new Dictionary<HexCoord, int>()));
+
+        Assert.Equal(healthy.Id, Assert.Single(plan.Assignments).Target);
+    }
+
+    [Fact]
+    public void Our_own_unit_caught_in_our_splash_costs_its_worth_but_no_vp()
+    {
+        // Only kills by the other side score: losing a unit to our own HE Splash hands the enemy nothing.
+        var game = TestBoard.New();
+        var mortar = TestBoard.Add(game, Us, UsForces.Riflemen, TestBoard.H(-2, 0));
+        var own = TestBoard.Add(game, Us, UsForces.Riflemen, TestBoard.H(0, 0));
+        game.State.Put(own with { Health = 1 });
+        own = game.State[own.Id];
+        var hit = new Hit(mortar, [new AttackDie(DamageType.AntiInfantry), new AttackDie(DamageType.AntiInfantry)]);
+        var w = AiWeights.Default;
+
+        var scored = Targeting.Value(game.State, own, [hit], w);
+        var unscored = Targeting.Value(game.State, own, [hit], w, scoresVp: false);
+        var kill = Combat.KillChance(Combat.Odds(Combat.PoolAgainst(game.State, own, [hit])), own.Health);
+        Assert.True(kill > 0);
+        Assert.Equal(kill * Evaluator.KillVp(game.State, own, w), scored - unscored, 6);
+    }
+
+    [Fact]
+    public void Two_machine_guns_on_one_target_earn_its_pin_once()
+    {
+        // A unit is pinned only once: the second MG on it adds damage, not another pin.
+        var game = TestBoard.New();
+        var state = game.State;
+        foreach (var hex in new[] { TestBoard.H(2, 0), TestBoard.H(3, 0) })
+        {
+            var mg = TestBoard.Add(game, Ger, Wehrmacht.Mg42Team, hex, HexDirection.West);
+            state.Put(mg.With(UnitStatus.NoFire, false)); // set up, facing the Riflemen
+        }
+        var rifles = TestBoard.Add(game, Us, UsForces.Riflemen, TestBoard.H(0, 0));
+        TargetPlan Plan(double pin) => Targeting.Plan(state, Ger, AiWeights.Default with { Pin = pin }, Visibility.SeenByTeam(state, Ger),
+            attackers: DamagePhase.IsPinningMachineGun, machineGunsPin: true);
+
+        var without = Plan(0);
+        var with = Plan(2);
+        Assert.Equal(2, without.Assignments.Count(a => a.Target == rifles.Id));
+        Assert.Equal(2, with.Assignments.Count(a => a.Target == rifles.Id));
+        Assert.Equal(2 * rifles.Stats.Attacks.Length, with.ExpectedValue - without.ExpectedValue, 6);
+    }
 }
 
 public class WeightsTests
 {
+    [Fact]
+    public void A_trained_minimum_gain_cannot_make_the_ai_pass_its_turns()
+    {
+        // Self-play pushed the Wehrmacht's to 1.9: it then ended turn after turn with CP left and its reserves at home.
+        Assert.Equal(0.5, AiWeights.FromJson("""{ "MinimumGain": 1.9 }""").MinimumGain);
+        Assert.InRange(AiWeights.ForFaction("Wehrmacht").MinimumGain, 0, 0.5);
+        Assert.Equal(0.5, (AiWeights.Default with { MinimumGain = 3 }).Bounded().MinimumGain);
+    }
+
+    [Fact]
+    public void Trained_knobs_stay_within_ten_times_their_default_and_lifetime_bonuses_within_their_bounds()
+    {
+        // Self-play pushed the British CamouflageLife to 72 (default 0.8): camouflaged units then scored 70 times their price.
+        var loaded = AiWeights.FromJson("""{ "CamouflageLife": 72, "PowerPerCost": 1000, "Pin": 0.0001, "LeadCaution": 9 }""");
+        Assert.Equal(3, loaded.CamouflageLife);
+        Assert.Equal(AiWeights.Default.PowerPerCost * AiWeights.DefaultRange, loaded.PowerPerCost, 9);
+        Assert.Equal(AiWeights.Default.Pin / AiWeights.DefaultRange, loaded.Pin, 9);
+        Assert.Equal(3, loaded.LeadCaution);
+        Assert.Equal(0, AiWeights.FromJson("""{ "FixedGunArc": 0 }""").FixedGunArc); // 0 switches a term off, and stays off
+        Assert.Equal(AiWeights.Default, AiWeights.Default.Bounded()); // the defaults are within every bound
+        foreach (var knob in AiWeights.Knobs)
+        {
+            var (min, max) = AiWeights.Bounds(knob);
+            Assert.InRange((double)knob.GetValue(AiWeights.Default)!, min, max);
+        }
+    }
+
+    [Fact]
+    public void While_more_turns_follow_cp_spread_over_units_beats_cp_poured_into_one()
+    {
+        var game = TestBoard.New();
+        var units = Enumerable.Range(0, 3).Select(i => TestBoard.Add(game, TestBoard.Us, UsForces.Riflemen, TestBoard.H(-3 + i, 3))).ToList();
+        static double Spread(Game g, TurnContext turn)
+        {
+            var terms = new Dictionary<string, double>();
+            Evaluator.Score(g, TestBoard.Us, AiWeights.Default with { Noise = 0 }, new EvalContext(g, TestBoard.Us, turn), terms);
+            return terms.GetValueOrDefault("spread");
+        }
+        var poured = game.Clone();
+        poured.State.Put(units[0] with { CpSpent = 3 });
+        var spread = game.Clone();
+        foreach (var unit in units)
+            spread.State.Put(unit with { CpSpent = 1 });
+
+        var early = TurnContext.For(1, 4, weGoFirst: true);
+        Assert.Equal(0, Spread(spread, early));
+        Assert.Equal(-6 * AiWeights.Default.Spread, Spread(poured, early), 6);
+        Assert.Equal(0, Spread(poured, TurnContext.For(4, 4, weGoFirst: true))); // the last turn: nothing left to follow up
+    }
+
     [Fact]
     public void Weights_save_and_load_and_mutate()
     {
@@ -697,6 +853,50 @@ public class MatchFlowTests
         }
     }
 
+    /// <summary>Adds a target for a unit that does not exist to the honest AI's damage plan.</summary>
+    private sealed class GhostTargetAi(IGameAi honest) : IGameAi
+    {
+        public IReadOnlyList<Assignment>? Honest { get; private set; }
+
+        public string Name => honest.Name;
+        public GameAction StartingUnit(Game game, TeamId team) => honest.StartingUnit(game, team);
+        public OperationSide PickOperation(Game game, TeamId team) => honest.PickOperation(game, team);
+        public void BeginTurn(Game game, TeamId team, TurnContext turn) => honest.BeginTurn(game, team, turn);
+        public IReadOnlyList<GameAction>? NextManeuver(Game game, TeamId team, int cpLeft) => honest.NextManeuver(game, team, cpLeft);
+        public IReadOnlyList<GameAction> FinalRetreats(Game game, TeamId team) => honest.FinalRetreats(game, team);
+        public IReadOnlyList<Assignment> MachineGunTargets(Game game, TeamId team) => honest.MachineGunTargets(game, team);
+        public GameAction? NextPurchase(Game game, TeamId team) => honest.NextPurchase(game, team);
+        public HexCoord RetreatAfterFailedAssault(Game game, TeamId team, UnitId unit, IReadOnlySet<HexCoord> options) =>
+            honest.RetreatAfterFailedAssault(game, team, unit, options);
+
+        public IReadOnlyList<Assignment> Targets(Game game, TeamId team, IReadOnlySet<UnitId> pinned)
+        {
+            var targets = honest.Targets(game, team, pinned);
+            if (Honest is not null || targets.Count == 0)
+                return targets;
+            Honest = targets;
+            return [.. targets, new Assignment(new UnitId(999_999), targets[0].Target)];
+        }
+    }
+
+    [Fact]
+    public void With_ais_only_a_refused_attack_is_dropped_and_the_others_still_fire()
+    {
+        var setup = GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht);
+        var ghost = new GhostTargetAi(new HeuristicAi(AiWeights.Default, 3));
+        var flow = new MatchFlow(new GameHistory(setup),
+            new Dictionary<TeamId, IGameAi> { [setup.Team1.Team] = ghost, [setup.Team2.Team] = new HeuristicAi(AiWeights.Default, 4) }, diceSeed: 3);
+
+        for (var i = 0; i < 5000 && !flow.History.Log.Any(l => l.Action is ResolveDamage r && ghost.Honest is { } h && h.All(r.Attacks.Contains)); i++)
+            Assert.True(flow.Advance());
+
+        var resolved = flow.History.Log.Select(l => l.Action).OfType<ResolveDamage>().Last();
+        Assert.NotNull(ghost.Honest);
+        Assert.All(ghost.Honest!, a => Assert.Contains(a, resolved.Attacks));
+        Assert.DoesNotContain(resolved.Attacks, a => a.Attacker == new UnitId(999_999));
+        Assert.Contains(flow.Problems, p => p.Contains("damage plan refused") && p.Contains("1 of"));
+    }
+
     [Fact]
     public void An_ai_step_the_table_rules_refuse_is_taken_back_whole()
     {
@@ -738,5 +938,127 @@ public class MatchFlowTests
         flow.History.Do(new AdjustExperience(us, 2)); // the log is as long again, with another board
 
         Assert.Null(flow.CommittedMachineGuns);
+    }
+
+    [Fact]
+    public void People_see_the_ais_targets_before_the_dice_are_rolled()
+    {
+        var setup = GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var (us, ger) = (setup.Team1.Team, setup.Team2.Team);
+        history.Do(new StartMatch(us));
+        var rifles = history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(2, 3))).Unit!.Value;
+        var grenadiers = history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(3, 3))).Unit!.Value;
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        history.Do(new EndRetreats(us));
+        history.Do(new EndRetreats(ger));
+        var flow = new MatchFlow(history, new Dictionary<TeamId, IGameAi> { [ger] = new HeuristicAi(AiWeights.Default, 5) }, diceSeed: 5);
+        Assert.Equal(MatchStep.Damage, flow.Position.Step);
+
+        var targets = flow.CommitTargets([new Assignment(rifles, grenadiers)]);
+        Assert.Contains(targets, a => a.Attacker == grenadiers && a.Target == rifles); // the AI's, shown before any die
+        Assert.Same(targets, flow.CommittedTargets);
+        Assert.DoesNotContain(history.Log, l => l.Action is ResolveDamage);
+
+        var rolled = flow.RollDamage([]); // the committed targets, the person's included
+        Assert.Equal(targets, rolled.Attacks);
+        Assert.Null(flow.CommittedTargets);
+    }
+}
+
+/// <summary>
+/// Heavy vehicles' facing: Frontal Armor (5.7) against the enemy's AP, fixed guns that fire only into the front arc
+/// while the turret fires all round, and turning as part of a move (MOV-5).
+/// </summary>
+public class FrontalArmorTests
+{
+    private static readonly AiWeights Quiet = AiWeights.Default with { Noise = 0 };
+
+    [Fact]
+    public void An_enemy_heavy_s_fixed_guns_threaten_only_its_front_arc_until_it_turns()
+    {
+        var game = TestBoard.New();
+        TestBoard.Add(game, TestBoard.Ger, Wehrmacht.PanzerIV, TestBoard.H(0, 0), HexDirection.East); // turret AP AP, fixed AI
+        var ahead = TestBoard.Add(game, TestBoard.Us, UsForces.Riflemen, TestBoard.H(2, 0));
+        var behind = TestBoard.Add(game, TestBoard.Us, UsForces.Riflemen, TestBoard.H(-2, 0));
+        var turret = 2 * UnitValues.DieAgainst(DamageType.ArmorPiercing, UnitType.Infantry);
+        var fixedGun = UnitValues.DieAgainst(DamageType.AntiInfantry, UnitType.Infantry);
+
+        var settled = ThreatMap.Against(game.State, TestBoard.Us, enemyTurnsLeft: 0);
+        Assert.Equal(turret + fixedGun, settled.DangerTo(game.State, ahead), 6);
+        Assert.Equal(turret, settled.DangerTo(game.State, behind), 6);
+
+        // With a turn left it can turn its fixed gun round, which costs CP like a move (at the weight of one).
+        var moving = ThreatMap.Against(game.State, TestBoard.Us, afterMoving: 0.5, enemyTurnsLeft: 1);
+        Assert.Equal(turret + 0.5 * fixedGun, moving.DangerTo(game.State, behind), 6);
+
+        // With its CP (and Speed Die) spent this round it cannot turn: the fixed gun stays on its front arc.
+        var tank = game.State.Units.Single(u => u.Team == TestBoard.Ger);
+        game.State.Put(tank with { CpSpent = CommandPoints.Limit(tank), SpeedDiceUsed = tank.Stats.SpeedDice });
+        var spent = ThreatMap.Against(game.State, TestBoard.Us, afterMoving: 0.5, enemyTurnsLeft: 1);
+        Assert.Equal(turret, spent.DangerTo(game.State, behind), 6);
+        Assert.Equal(turret + fixedGun, spent.DangerTo(game.State, ahead), 6);
+    }
+
+    [Fact]
+    public void A_heavy_vehicle_s_fixed_guns_pull_its_front_towards_the_enemy()
+    {
+        var game = TestBoard.New();
+        var panzer = TestBoard.Add(game, TestBoard.Ger, Wehrmacht.PanzerIV, TestBoard.H(0, 0), HexDirection.East);
+        TestBoard.Add(game, TestBoard.Us, UsForces.Riflemen, TestBoard.H(4, 0)); // one hex out of range, in front
+        double FixedArc(Game g)
+        {
+            var terms = new Dictionary<string, double>();
+            Evaluator.Score(g, TestBoard.Ger, Quiet, new EvalContext(g, TestBoard.Ger, TurnContext.For(1, 4, weGoFirst: true), Quiet), terms);
+            return terms.GetValueOrDefault("fixed arc");
+        }
+        var away = game.Clone();
+        away.State.Put(panzer with { Facing = HexDirection.West });
+
+        Assert.True(FixedArc(game) > 0);
+        Assert.Equal(0, FixedArc(away));
+    }
+
+    [Fact]
+    public void A_heavy_vehicle_facing_the_enemy_s_ap_guns_is_in_less_danger_than_one_showing_its_rear()
+    {
+        var game = TestBoard.New();
+        var facing = TestBoard.Add(game, TestBoard.Us, UsForces.Sherman, TestBoard.H(0, 0), HexDirection.East);
+        TestBoard.Add(game, TestBoard.Ger, Wehrmacht.PanzerIV, TestBoard.H(2, 0)); // 2 AP from where it stands
+        var threat = ThreatMap.Against(game.State, TestBoard.Us, enemyTurnsLeft: 0);
+
+        var front = threat.DangerTo(game.State, facing);
+        var rear = threat.DangerTo(game.State, facing with { Facing = HexDirection.West });
+
+        Assert.Equal(2, rear, 6);
+        Assert.Equal(2 - DefenseMatrix.FrontalArmorDice * Combat.BlockChance, front, 6);
+    }
+
+    [Fact]
+    public void A_heavy_vehicle_moves_and_ends_its_step_facing_the_enemy_armor_that_can_come_for_it()
+    {
+        var game = TestBoard.New();
+        var sherman = TestBoard.Add(game, TestBoard.Us, UsForces.Sherman, TestBoard.H(-2, 0), HexDirection.NorthEast);
+        var panzer = TestBoard.Add(game, TestBoard.Ger, Wehrmacht.PanzerIV, TestBoard.H(4, 0));
+        var context = new EvalContext(game, TestBoard.Us, TurnContext.For(1, 4, weGoFirst: true), Quiet);
+        var planner = new ManeuverPlanner(Quiet, new Random(1));
+
+        var (_, steps) = planner.Ranked(game, TestBoard.Us, 1, context);
+        Assert.Contains(steps, s => s.Step is [MoveUnit { Facing: not null }]);
+
+        var step = planner.Next(game, TestBoard.Us, cpLeft: 1, context);
+        var trial = game.Clone();
+        foreach (var action in step!)
+            action.Apply(trial);
+        var moved = trial.State[sherman.Id];
+        Assert.True(FiringArc.FrontalArmorApplies(moved.Hex!.Value, moved.Facing!.Value, panzer.Hex!.Value),
+            $"{string.Join(", ", step)} leaves it facing {moved.Facing} at {moved.Hex}");
     }
 }

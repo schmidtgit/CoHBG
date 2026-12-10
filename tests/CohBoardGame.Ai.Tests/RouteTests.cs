@@ -62,7 +62,7 @@ public class RouteTests
         state.UpdateHex(Trap, h => h with { TankTrap = true });
         state.UpdateHex(MapLibrary.At(6, 9), h => h with { TankTrap = true });
 
-        var targets = new HeuristicAi(AiWeights.ForFaction("Soviet"), 1).Targets(game, Sov, new HashSet<UnitId>());
+        var targets = new HeuristicAi(TestWeights.Soviet, 1).Targets(game, Sov, new HashSet<UnitId>());
 
         Assert.Contains(targets, a => a.Attacker == car.Id && a.Hex is { } hex && (hex == Trap || hex == MapLibrary.At(6, 9)));
     }
@@ -77,7 +77,7 @@ public class RouteTests
         var own = MapLibrary.At(7, 7);
         state.UpdateHex(own, h => h with { Controller = Sov, TankTrap = true });
 
-        var targets = new HeuristicAi(AiWeights.ForFaction("Soviet"), 1).Targets(game, Sov, new HashSet<UnitId>());
+        var targets = new HeuristicAi(TestWeights.Soviet, 1).Targets(game, Sov, new HashSet<UnitId>());
 
         Assert.DoesNotContain(targets, a => a.Attacker == car.Id && a.Hex == own);
     }

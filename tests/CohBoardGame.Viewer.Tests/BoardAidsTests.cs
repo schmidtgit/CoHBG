@@ -100,7 +100,7 @@ public class BoardAidsTests : BunitContext
         Assert.Empty(cut.FindAll("g.trail.now"));
 
         // The arrows can be switched off.
-        cut.FindAll("label.check").First(l => l.TextContent.Contains("Move arrows")).QuerySelector("input")!.Change(false);
+        cut.FindAll("label.check").First(l => l.TextContent.Contains("Round history")).QuerySelector("input")!.Change(false);
         Assert.Empty(cut.FindAll("g.trail"));
     }
 
@@ -183,5 +183,96 @@ public class BoardAidsTests : BunitContext
         Assert.Equal(xp - 2, session.EconomyOf(us).Experience);
         Assert.Equal(fuel + 1, session.EconomyOf(us).Stockpile.Fuel);
         Assert.Contains("traded 2 XP for 1 Fuel", string.Join("\n", cut.FindAll(".log .entries li").Select(l => l.TextContent)));
+    }
+
+    [Fact]
+    public void A_unit_destroyed_and_an_assault_that_failed_are_marked_like_the_moves_earlier_turns_faint()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var (us, ger) = (setup.Team1.Team, setup.Team2.Team);
+        var (from, target) = (MapLibrary.At(2, 3), MapLibrary.At(3, 3));
+        history.Do(new StartMatch(us));
+        var rifles = history.Do(new PlaceUnit(us, UsForces.Riflemen.Name, from)).Unit!.Value;
+        var shooter = history.Do(new PlaceUnit(us, UsForces.Riflemen.Name, MapLibrary.At(2, 5))).Unit!.Value;
+        history.Do(new PlaceUnit(ger, Wehrmacht.Grenadiers.Name, target));
+        var doomed = history.Do(new PlaceUnit(ger, Wehrmacht.Grenadiers.Name, MapLibrary.At(3, 5))).Unit!.Value;
+        history.Do(new AdjustHealth(doomed, 1 - Wehrmacht.Grenadiers.BaseStats.MaxHealth));
+        history.Do(new BeginTurn(us, 1));
+        history.Do(new MoveUnit(rifles, target));
+        history.Do(new ResolveDamage([new Model.Rules.Assignment(shooter, doomed)]));
+        history.Do(new EndTurn(us, 1));
+        history.Do(new BeginTurn(ger, 1));
+        history.Do(new ResolveAssault(rifles, from));
+        var session = new BoardSession(history);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+
+        // The Grenadiers destroyed in an earlier turn: a faint crossed-out counter on their hex.
+        var loss = Assert.Single(session.Losses);
+        Assert.Equal((doomed, MapLibrary.At(3, 5), false), (loss.Unit.Id, loss.Hex, loss.ThisTurn));
+        var mark = cut.Find("g.loss");
+        Assert.Contains("team-2", mark.ClassName);
+        Assert.Contains("earlier", mark.ClassName);
+        Assert.Contains("Grenadiers (Wehrmacht) destroyed here in the Damage Phase", Hex(cut, MapLibrary.At(3, 5)).QuerySelector("title")!.TextContent);
+
+        // The Riflemen's assault failed this turn: a bold struck-through assault, named on the hex they assaulted.
+        var failed = Assert.Single(session.FailedAssaults);
+        Assert.Equal((target, from, true), (failed.Target, failed.RetreatTo, failed.ThisTurn));
+        Assert.Contains("now", cut.Find("g.failed-assault.team-1").ClassName);
+        Assert.Contains("assault on (3,3) failed in the Damage Phase: fell back to (2,3)", Hex(cut, target).QuerySelector("title")!.TextContent);
+
+        // Removing a unit by hand is not a loss; the Round history switch hides the marks.
+        history.Do(new RemoveUnit(shooter));
+        session.Refresh();
+        cut.Render();
+        Assert.Single(session.Losses);
+        cut.FindAll("label.check").First(l => l.TextContent.Contains("Round history")).QuerySelector("input")!.Change(false);
+        Assert.Empty(cut.FindAll("g.loss"));
+        Assert.Empty(cut.FindAll("g.failed-assault"));
+    }
+
+    [Fact]
+    public void Buying_shows_units_with_a_limit_and_a_unit_at_its_limit_cannot_be_placed()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var us = setup.Team1.Team;
+        history.Do(new SetTier(us, 3));
+        history.Do(new PlaceUnit(us, UsForces.Major.Name, MapLibrary.At(2, 3)));
+        var session = new BoardSession(history);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        Button(cut, "Add unit");
+        Button(cut, "Buy");
+
+        IElement Choice(string name) => cut.FindAll(".picker .unit-choice").First(b => b.QuerySelector(".choice-name")!.TextContent.Contains(name));
+        Assert.Equal("1/1", Choice("Major").QuerySelector(".in-play")!.TextContent);
+        Assert.Contains("full", Choice("Major").ClassName);
+        Assert.Equal("0/2", Choice("Sherman").QuerySelector(".in-play")!.TextContent); // a Tier 3 vehicle: 2 at a time
+        Assert.Null(Choice("Riflemen").QuerySelector(".in-play"));                    // infantry: no limit
+
+        Choice("Major").Click();
+        Assert.Empty(cut.FindAll("polygon.spawn-target"));
+        Assert.Contains("only 1 may be in play at a time", cut.Find(".controls").TextContent);
+    }
+
+    [Fact]
+    public void Only_a_special_upgrade_earns_the_veteran_chevrons()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var us = setup.Team1.Team;
+        var rifles = history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(0, 1))).Unit!.Value;
+        var major = history.Do(new PlaceUnit(us, "Major", MapLibrary.At(0, 3))).Unit!.Value;
+        history.Do(new BuyUpgrade(rifles, 0, 0)); // XP: +1 AP, a plain stat
+        history.Do(new BuyUpgrade(rifles, 1, 1)); // Munitions: +1 AI
+        history.Do(new BuyUpgrade(major, 1));     // Munitions: +2 Sight, spots Camo
+        var cut = Render<BoardView>(p => p.Add(v => v.S, new BoardSession(history)));
+        Assert.DoesNotContain(cut.FindAll("g.badge title"), t => t.TextContent.StartsWith("Special upgrade"));
+
+        history.Do(new BuyUpgrade(major, 0)); // XP: the Major's spawn point, printed with veteran chevrons
+        cut.Render();
+        var badge = Assert.Single(cut.FindAll("g.badge"), b => b.QuerySelector("title")!.TextContent.StartsWith("Special upgrade"));
+        Assert.Contains("Spawn point", badge.TextContent);
+        Assert.Equal("icons/veteran.webp", badge.QuerySelector("image")!.GetAttribute("href"));
     }
 }

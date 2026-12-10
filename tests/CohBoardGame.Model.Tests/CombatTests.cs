@@ -78,6 +78,52 @@ public class DamagePhaseTests
     private static IReadOnlySet<HexCoord> Seen(Game game, TeamId team) => Visibility.SeenByTeam(game.State, team);
 
     [Fact]
+    public void Every_die_a_unit_places_counts_even_when_its_dice_are_alike()
+    {
+        // An AT Gun's two AP dice destroy a Kubelwagen (2 health, no resistance to AP, no defense dice), and a Sherman's
+        // two AI dice, aimed on their own, destroy Grenadiers with 2 health in the open: nothing is rolled.
+        var game = NewGame();
+        var at = SetUp(game, Add(game, Us, UsForces.AtGun, H(0, 0)), HexDirection.East);
+        var kubelwagen = Add(game, Ger, Wehrmacht.Kubelwagen, H(1, 0));
+        var sherman = Add(game, Us, UsForces.Sherman, H(0, 1), HexDirection.East);
+        var grens = Add(game, Ger, Wehrmacht.Grenadiers, H(1, 1));
+        game.State.Put(grens with { Health = 2 });
+
+        var report = DamagePhase.Resolve(game, [
+            new Assignment(at.Id, kubelwagen.Id),
+            new Assignment(sherman.Id, grens.Id, DamageType.AntiInfantry),
+        ], new RecordedDice(""));
+
+        Assert.Equal(2, report.Targets.Single(t => t.Target.Id == kubelwagen.Id).Pool.Direct);
+        Assert.Equal(2, report.Targets.Single(t => t.Target.Id == grens.Id).Pool.Direct);
+        Assert.Equal(2, report.Destroyed.Count);
+    }
+
+    [Fact]
+    public void A_target_immune_to_all_the_dice_cannot_be_targeted()
+    {
+        // DMG-7: Riflemen (AI only) can't shoot a Panzer IV, nor a Sherman aiming only its AI; the Sherman's whole pool
+        // can (its AP hurts), its AI dice going along and doing nothing.
+        var game = NewGame();
+        var riflemen = Add(game, Us, UsForces.Riflemen, H(0, 0));
+        var sherman = Add(game, Us, UsForces.Sherman, H(0, 1), HexDirection.East);
+        var panzer = Add(game, Ger, Wehrmacht.PanzerIV, H(1, 0), HexDirection.West);
+        var seen = Seen(game, Us);
+
+        Assert.Empty(Combat.DiceAgainst(game.State, riflemen, panzer, seen));
+        Assert.True(Combat.IsImmune(game.State, riflemen, panzer, seen));
+        Assert.Empty(Combat.DiceAgainst(game.State, sherman, panzer, seen, DamageType.AntiInfantry));
+        Assert.Equal(3, Combat.DiceAgainst(game.State, sherman, panzer, seen).Count);
+        Assert.False(Combat.IsImmune(game.State, sherman, panzer, seen));
+
+        var refused = Assert.Throws<InvalidOperationException>(() =>
+            DamagePhase.Resolve(game.Clone(), [new Assignment(riflemen.Id, panzer.Id)], new RecordedDice("")));
+        Assert.Contains("immune", refused.Message);
+        Assert.Throws<InvalidOperationException>(() =>
+            DamagePhase.Resolve(game.Clone(), [new Assignment(sherman.Id, panzer.Id, DamageType.AntiInfantry)], new RecordedDice("")));
+    }
+
+    [Fact]
     public void Infantry_get_their_best_cover_but_none_while_assaulting()
     {
         var game = NewGame(b => b.SetCover(H(1, 0), CoverLevel.Heavy, HexDirection.West));
@@ -184,6 +230,27 @@ public class DamagePhaseTests
             new Assignment(tank.Id, grens.Id, DamageType.AntiInfantry)], new RandomDice(new Random(1)));
         Assert.Throws<InvalidOperationException>(() => DamagePhase.Resolve(game.Clone(), [
             new Assignment(rifles.Id, car.Id), new Assignment(rifles.Id, grens.Id)], new RecordedDice("")));
+    }
+
+    [Fact]
+    public void A_heavy_vehicle_with_he_splash_shells_with_its_he_and_aims_its_other_dice_elsewhere()
+    {
+        var game = NewGame();
+        var stug = Add(game, Ger, Dak.StugIIID, H(0, 0), HexDirection.East); // fixed HE (splash) and fixed AI
+        var left = Add(game, Us, UsForces.Riflemen, H(2, -1));
+        var right = Add(game, Us, UsForces.Riflemen, H(1, 1));
+        game.State.UpdateHex(H(1, 0), h => h with { BarbedWire = true });
+
+        // The HE shells the Riflemen on the left (and the hexes around them); the AI goes to the other Riflemen.
+        var split = DamagePhase.Resolve(game.Clone(), [
+            new Assignment(stug.Id, left.Id, DamageType.HighExplosive),
+            new Assignment(stug.Id, right.Id, DamageType.AntiInfantry)], new RandomDice(new Random(1)));
+        Assert.Contains(split.Targets, t => t.Target.Id == left.Id && t.Splashed);
+        Assert.Contains(split.Targets, t => t.Target.Id == right.Id && !t.Splashed);
+
+        // Its AI aimed at a hex shoots the wire there: it is not a second HE Splash (which would hit both Riflemen).
+        var wire = DamagePhase.Resolve(game.Clone(), [new Assignment(stug.Id, Only: DamageType.AntiInfantry, Hex: H(1, 0))], new RandomDice(new Random(1)));
+        Assert.Empty(wire.Targets);
     }
 
     [Fact]

@@ -137,8 +137,11 @@ public sealed record BuyUnit(TeamId Team, string Unit, HexCoord Hex, HexDirectio
     }
 }
 
-/// <summary>Moves a unit by the rules (CP, terrain, assaults, getting in and out of transports); <see cref="Movement.Move"/>.</summary>
-public sealed record MoveUnit(UnitId Unit, HexCoord To) : GameAction
+/// <summary>
+/// Moves a unit by the rules (CP, terrain, assaults, getting in and out of transports); <see cref="Movement.Move"/>. A heavy
+/// vehicle moving to a free hex may name the <see cref="Facing"/> it ends with (null: that of its cheapest way there).
+/// </summary>
+public sealed record MoveUnit(UnitId Unit, HexCoord To, HexDirection? Facing = null) : GameAction
 {
     public override ActionOutcome Apply(Game game)
     {
@@ -147,16 +150,19 @@ public sealed record MoveUnit(UnitId Unit, HexCoord To) : GameAction
         var range = Movement.RangeOf(game.State, unit);
         if (!range.CanReach(To) || range.CostTo(To) == 0)
             throw new InvalidOperationException($"The {unit.Profile.Name} cannot move to {LogText.Hex(To)} now.");
-        var cost = range.CostTo(To);
+        // A heavy vehicle may name the facing it ends with (MOV-5: it turns before or after a step for the same CP).
+        if (Facing is { } facing && (!unit.Type.HasPermanentFacing() || To == from || !range.FacingsAt(To).ContainsKey(facing)))
+            throw new InvalidOperationException($"The {unit.Profile.Name} cannot end on {LogText.Hex(To)} facing {facing} now.");
+        var cost = Facing is { } end ? range.CostTo(To, end) : range.CostTo(To);
         var embarks = range.Embarks.ContainsKey(To) && !range.Destinations.ContainsKey(To);
         var assaults = range.Assaults.ContainsKey(To) && !range.Destinations.ContainsKey(To);
-        var overwatch = Overwatch.DamageAlong(game.State, unit, range.PathTo(To), embarks, assaults);
-        var moved = Movement.Move(game.State, range, To);
+        var overwatch = Overwatch.DamageAlong(game.State, unit, Facing is { } ending ? range.PathTo(To, ending) : range.PathTo(To), embarks, assaults);
+        var moved = Movement.Move(game.State, range, To, Facing);
         var name = LogText.Unit(game, moved);
         var text = moved.Has(UnitStatus.Assaulting) ? $"{name} assaults {LogText.Hex(To)} ({cost} CP)."
             : moved.CarriedBy is { } transport ? $"{name} got into the {game.State[transport].Profile.Name} at {LogText.Hex(To)} ({cost} CP)."
             : unit.CarriedBy is not null ? $"{name} got out at {LogText.Hex(To)} ({cost} CP)."
-            : $"{name} moved {LogText.Hex(from)} → {LogText.Hex(To)} ({cost} CP).";
+            : $"{name} moved {LogText.Hex(from)} → {LogText.Hex(To)}{(Facing is { } faced ? $", facing {faced}" : "")} ({cost} CP).";
         if (overwatch > 0)
         {
             moved = moved with { Health = Math.Max(0, moved.Health - overwatch) };
@@ -488,15 +494,23 @@ public sealed record EndPurchases(TeamId Team) : GameAction
     public override ActionOutcome Apply(Game game) => new($"{LogText.Team(game, Team)} is done buying.");
 }
 
-/// <summary>Supply Phase step 5 and the end of the round; <see cref="Game.FinishRound"/>.</summary>
-public sealed record FinishRound : GameAction
+/// <summary>
+/// Supply Phase step 5 and the end of the round; <see cref="Game.FinishRound"/>. <see cref="Repairs"/>: one order per
+/// Wrench used, as the teams chose them (SUP-12); null (games logged before) puts each Wrench on the most damaged target.
+/// </summary>
+public sealed record FinishRound(IReadOnlyList<RepairOrder>? Repairs = null) : GameAction
 {
     public override ActionOutcome Apply(Game game)
     {
         var round = game.Round;
-        var healed = game.FinishRound();
+        var before = game.State.Clone();
+        var healed = game.FinishRound(Repairs);
         var heals = string.Join(", ", healed.Select(h => $"{LogText.Unit(game, game.State[h.Unit])} +{h.Amount}"));
-        return new($"Round {round} ends: pins and retreats cleared, CP restored.{(heals.Length > 0 ? $" Healed: {heals}." : "")}");
+        var repairs = Repairs is null ? "" : string.Join(", ", Repairs
+            .GroupBy(r => (r.Mechanic, r.Target))
+            .Select(g => $"{LogText.Unit(game, before[g.Key.Mechanic])} → {before[g.Key.Target].Profile.Name}{(g.Count() > 1 ? $" ×{g.Count()}" : "")}"));
+        return new($"Round {round} ends: pins and retreats cleared, CP restored.{(heals.Length > 0 ? $" Healed: {heals}." : "")}" +
+            (repairs.Length > 0 ? $" Repairs: {repairs}." : ""));
     }
 }
 

@@ -14,11 +14,35 @@ public sealed record AiWeights
 {
     // --------------------------------------------------------------- position (Evaluator)
 
-    /// <summary>Value of one Victory Point already scored.</summary>
+    /// <summary>
+    /// Value of one VP, however it comes: already scored, for a kill (either side's), from a Victory flag
+    /// (<see cref="VictoryIncome"/>) or the Victory flag bonus. Every VP counts the same: it is what wins the game.
+    /// </summary>
     public double VictoryPoint { get; init; } = 6;
 
-    /// <summary>Value of +1 VP income per round (Victory flags), per remaining round of a typical game.</summary>
-    public double VictoryIncome { get; init; } = 9;
+    /// <summary>
+    /// How much each later Supply Phase's VP from a Victory flag counts, against the one before: the chance the flag is
+    /// still ours by then (1/3: the next round's VP counts a third, the one after a ninth; a flag taken early in the game
+    /// is then worth 1.5 VP).
+    /// </summary>
+    [Share]
+    public double FlagHold { get; init; } = 1 / 3.0;
+
+    /// <summary>
+    /// Not a knob: the value of +1 VP per round (a Victory flag): the VP it scores at the coming Supply Phase, and at
+    /// each later one until the game probably ends (<see cref="GamePhase.RoundsLeft"/>) as likely as <see cref="FlagHold"/>
+    /// makes it, each at <see cref="VictoryPoint"/>. In the last round a Victory flag is worth the 1 VP it scores.
+    /// </summary>
+    [JsonIgnore]
+    public double VictoryIncome
+    {
+        get
+        {
+            var hold = Math.Clamp(FlagHold, 0, 0.99);
+            var rounds = Math.Max(1, Phase?.RoundsLeft ?? double.PositiveInfinity);
+            return VictoryPoint * (1 - Math.Pow(hold, rounds)) / (1 - hold);
+        }
+    }
 
     /// <summary>Value of +1 Manpower / Fuel / Munitions income per round.</summary>
     public double ManpowerIncome { get; init; } = 3;
@@ -29,9 +53,11 @@ public sealed record AiWeights
     public double Material { get; init; } = 1;
 
     /// <summary>Share of a unit's value that depends on its health (the rest is kept while it lives).</summary>
+    [Share]
     public double HealthShare { get; init; } = 0.6;
 
     /// <summary>Unspent resources, relative to their price in units (below 1 so the AI spends).</summary>
+    [Share]
     public double Stockpile { get; init; } = 0.4;
 
     /// <summary>Pull of flags the team does not hold on its capturing units, scaled by the flag's income value.</summary>
@@ -50,6 +76,14 @@ public sealed record AiWeights
     public double Exposure { get; init; } = 0.45;
 
     /// <summary>
+    /// How the score changes caution: <see cref="Exposure"/> and <see cref="LossAversion"/> are multiplied by
+    /// e^(LeadCaution × lead), the lead being our VP margin over the VP the leader still needs to win (between -1 and 1).
+    /// Ahead, the AI risks less; behind, it takes the chances it needs. 0: the score does not change caution.
+    /// </summary>
+    [Bounds(0, 3)]
+    public double LeadCaution { get; init; } = 0.7;
+
+    /// <summary>
     /// Next round's reach: enemy value our units could hit after moving, minus ours the enemy could (per resource point).
     /// Gets idle units and loaded transports moving towards the fight.
     /// </summary>
@@ -61,11 +95,24 @@ public sealed record AiWeights
     /// </summary>
     public double ThreatMovers { get; init; } = 1;
 
+    /// <summary>
+    /// How much an enemy that must move to hit a heavy vehicle, and now stands in its front arc, counts as firing into its
+    /// Frontal Armor (it may drive round to the flank). Enemies that can fire from where they stand count in full.
+    /// </summary>
+    [Share]
+    public double FrontFromMovers { get; init; } = 0.5;
+
     /// <summary>How much weapon teams count as flag capturers (they belong behind the line, set up).</summary>
     public double WeaponTeamCapture { get; init; } = 0.3;
 
     /// <summary>Value of a weapon team being set up with something worth shooting in its arc (per resource point of targets).</summary>
     public double ArcCoverage { get; init; } = 0.15;
+
+    /// <summary>
+    /// The same for a heavy vehicle's fixed guns (they fire only into its front arc; its turret fires all round): enemy
+    /// value inside their arc and range, per resource point of targets.
+    /// </summary>
+    public double FixedGunArc { get; init; } = 0.15;
 
     /// <summary>Bonus for Infantry standing in cover against the enemy (per static cover die).</summary>
     public double Cover { get; init; } = 0.6;
@@ -77,16 +124,27 @@ public sealed record AiWeights
     /// Chance an enemy unit that can still act this round moves out of our fire before the Damage Phase (it discounts
     /// the damage we expect to deal it).
     /// </summary>
+    [Share]
     public double Evasion { get; init; } = 0.4;
 
     /// <summary>Chance enemy Infantry escapes our fire in the final retreat step (they can always retreat for free, at a price).</summary>
+    [Share]
     public double RetreatEvasion { get; init; } = 0.15;
 
     /// <summary>The same for our own units that we can still move later this round (kept small: dodging costs CP).</summary>
+    [Share]
     public double OwnEvasion { get; init; } = 0.15;
 
     /// <summary>Value of each action our units can still use later this round (keeps options open, splits moves).</summary>
     public double Flexibility { get; init; } = 0.1;
+
+    /// <summary>
+    /// While more turns may follow this round, the cost of putting several CP into one unit rather than spreading them
+    /// (per unit, CP spent × (CP spent − 1): the first CP of each unit is free, a third costs 4 more). Moving many units
+    /// a little keeps each of them able to follow up later in the round, and gives the enemy more to answer.
+    /// </summary>
+    [Bounds(0, 0.5)]
+    public double Spread { get; init; } = 0.05;
 
     /// <summary>Value of a set-up machine gun covering a flag (per point of the flag's income value): Overwatch and pins deny it.</summary>
     public double MachineGunDenial { get; init; } = 0.5;
@@ -107,6 +165,7 @@ public sealed record AiWeights
     public double Fortify { get; init; } = 0.35;
 
     /// <summary>When the game will likely end this round, units count this much (VP are all that is left).</summary>
+    [Share]
     public double EndgameMaterial { get; init; } = 0.5;
 
     // --------------------------------------------------------------- game phase (GamePhase, AtPhase)
@@ -157,6 +216,7 @@ public sealed record AiWeights
     /// that take flags; 1: against the enemy's units as they are, each type by its share of their value). An anti-tank
     /// unit facing an army of vehicles then counts for what it can do to them, and moves up instead of idling at its spawn.
     /// </summary>
+    [Share]
     public double ThreatMix { get; init; } = 1;
 
     /// <summary>
@@ -183,12 +243,14 @@ public sealed record AiWeights
     /// How much a resource's value to a team follows its need for it (0: fixed values; 1: fully): a resource the team's
     /// faction spends much of but collects little of is worth more to it, and taking that flag from it hurts it more.
     /// </summary>
+    [Share]
     public double ResourceNeed { get; init; } = 0.5;
 
     /// <summary>
     /// How much wire and tank traps on a flag count by the enemy units that could actually come for it soon (0: by the
     /// share of the enemy army they stop, wherever it is).
     /// </summary>
+    [Share]
     public double FortifyReach { get; init; } = 1;
 
     /// <summary>
@@ -220,8 +282,8 @@ public sealed record AiWeights
 
     /// <summary>
     /// The weights adjusted for how near the end the game is: resources (income, stockpiles, XP, and saving instead of
-    /// buying) lose their value over the last rounds; in the endgame VP count more (scored, from kills, from Victory
-    /// flags: at least the VP it scores), a kill scores a full VP, and units count less for themselves.
+    /// buying) lose their value over the last rounds; in the endgame VP count more (all of them alike: scored, from kills,
+    /// from Victory flags) and units count less for themselves.
     /// </summary>
     public AiWeights AtPhase(GamePhase phase)
     {
@@ -241,10 +303,6 @@ public sealed record AiWeights
             ExperienceGain = ExperienceGain * r,
             PurchaseThreshold = PurchaseThreshold * r,
             VictoryPoint = vp,
-            // A Victory flag is worth at least the VP it scores now; never less than before (weights that value scored
-            // VP little would otherwise stop caring about Victory flags just when they decide the game).
-            VictoryIncome = VictoryIncome + Math.Max(0, vp - VictoryIncome) * e,
-            KillBonus = KillBonus + (1 - KillBonus) * e,
             Material = Material * worth,
             UnitWorth = worth,
         };
@@ -252,8 +310,13 @@ public sealed record AiWeights
 
     // --------------------------------------------------------------- damage (Targeting)
 
-    /// <summary>Value of destroying a unit on top of the damage (it scores a VP).</summary>
-    public double KillBonus { get; init; } = 0.6;
+    /// <summary>
+    /// What a sure kill is worth, on top of what the exchange counts it for: the unit (and any passenger) off the board
+    /// and its VP, times its kill chance and the chance it stays to be shot (it can no longer move away or retreat),
+    /// squared, so a sure kill counts in full and a coin flip a quarter. Ours count against. A sure kill is banked; a
+    /// possible one the enemy can still deny.
+    /// </summary>
+    public double SureKill { get; init; } = 0.5;
 
     /// <summary>Value of the 1 XP for each different enemy unit damaged.</summary>
     public double ExperienceGain { get; init; } = 0.7;
@@ -282,13 +345,19 @@ public sealed record AiWeights
 
     // --------------------------------------------------------------- moves (Maneuver)
 
-    /// <summary>A move must improve the position by this much, or the unit keeps its CP.</summary>
+    /// <summary>
+    /// A move must improve the position by this much, or the unit keeps its CP. Capped at 0.5: self-play pushed the
+    /// Wehrmacht's to 1.9, and it then passed turn after turn with its reserves at home. Against another AI waiting pays;
+    /// against people, units that move out put pressure on them (and bait mistakes).
+    /// </summary>
+    [Bounds(0, 0.5)]
     public double MinimumGain { get; init; } = 0.15;
 
     /// <summary>Random noise added to each move's score, so games differ.</summary>
     public double Noise { get; init; } = 0.1;
 
     /// <summary>Infantry at or below this share of health may retreat when threatened.</summary>
+    [Share]
     public double RetreatHealth { get; init; } = 0.34;
 
     /// <summary>
@@ -306,6 +375,7 @@ public sealed record AiWeights
     public double PowerPerCost { get; init; } = 14;
 
     /// <summary>How much vehicles the enemy could field soon count, as a share of their value.</summary>
+    [Share]
     public double FutureThreat { get; init; } = 0.35;
 
     /// <summary>Bonus for units that can capture flags while the team has few of them for the flags it lacks.</summary>
@@ -353,12 +423,46 @@ public sealed record AiWeights
     /// Extra lifetime of a camouflaged unit (a share of its normal one): it can only be shot by enemies next to it or by
     /// Spots-Camo units.
     /// </summary>
+    [Bounds(0, 3)]
     public double CamouflageLife { get; init; } = 0.8;
+
+    /// <summary>
+    /// Extra lifetime of a unit with more range than much of the enemy army (a share of its normal one, times the share
+    /// of enemy dice on units of shorter range): a sniper or a mortar fires from where most guns cannot fire back.
+    /// </summary>
+    [Bounds(0, 3)]
+    public double Standoff { get; init; } = 0.5;
+
+    /// <summary>
+    /// Value of a unit that sees further than most (per hex of Sight above 2, at most <see cref="SpotterSight"/>) for each
+    /// point of our fire that needs a spotter: the dice of our units that reach past what they see themselves (mortars, a
+    /// Major), each by the share of its range beyond its own sight.
+    /// </summary>
+    public double SpotterValue { get; init; } = 0.5;
+
+    /// <summary>How many hexes of Sight above 2 count for <see cref="SpotterValue"/> at most.</summary>
+    public double SpotterSight { get; init; } = 2;
+
+    /// <summary>
+    /// For <see cref="Standoff"/>: the share of the enemy's fire a longer-ranged unit is taken to outrange while the enemy
+    /// has no units on the board to tell.
+    /// </summary>
+    [Share]
+    public double OutrangedUnknown { get; init; } = 0.5;
+
+    /// <summary>
+    /// Extra lifetime of a unit the enemy can barely hurt, now or with the best answer it can buy by next round (a tank
+    /// while the enemy has no anti-tank weapon unlocked or affordable): times how much less the enemy's fire, with that
+    /// answer, does to its type than to Infantry.
+    /// </summary>
+    [Bounds(0, 3)]
+    public double Unanswered { get; init; } = 0.5;
 
     /// <summary>
     /// Extra lifetime of Infantry that will spawn into one of our empty transports (a share of its normal one): a passenger
     /// cannot be targeted, yet fires out, and rides fast.
     /// </summary>
+    [Bounds(0, 3)]
     public double PassengerLife { get; init; } = 0.6;
 
     /// <summary>
@@ -375,6 +479,7 @@ public sealed record AiWeights
     public double SpawnLater { get; init; } = 0.35;
 
     /// <summary>A second weapon team among the three starting Infantry counts this much (one is usually right).</summary>
+    [Share]
     public double StartingWeaponTeams { get; init; } = 0.35;
 
     /// <summary>
@@ -384,12 +489,14 @@ public sealed record AiWeights
     public double EmplacementRisk { get; init; } = 2;
 
     /// <summary>How much that risk also shortens an emplacement's useful life (scales down its fighting value; 0 to 1).</summary>
+    [Share]
     public double EmplacementFragility { get; init; } = 0.3;
 
     /// <summary>Value of building an emplacement on a flag (it captures it), per point of the flag's income value.</summary>
     public double EmplacementOnFlag { get; init; } = 0.8;
 
     /// <summary>Late in the game, fast units and flag takers gain this share of their score (slow ones lose it).</summary>
+    [Share]
     public double LateGameMobility { get; init; } = 0.3;
 
     /// <summary>Do not buy anything that scores below this; save instead.</summary>
@@ -403,6 +510,7 @@ public sealed record AiWeights
     public double SurplusPricing { get; init; } = 1;
 
     /// <summary>Each unit of the same kind already owned makes another one less attractive by this factor.</summary>
+    [Share]
     public double Variety { get; init; } = 0.85;
 
     // --------------------------------------------------------------- OKW Tier Buildings, spawn discounts (OKW, DAK)
@@ -430,6 +538,7 @@ public sealed record AiWeights
     /// A supply truck bought to become a Tier Building: this share of the building's desire (truck included in its cost)
     /// is added to the truck, less what converting a truck already on the map would score.
     /// </summary>
+    [Share]
     public double TierTruck { get; init; } = 0.8;
 
     /// <summary>
@@ -496,10 +605,26 @@ public sealed record AiWeights
     public double ProductionValue { get; init; } = 1;
 
     /// <summary>Share of a free commander unit's price that its tier counts.</summary>
+    [Share]
     public double FreeUnitValue { get; init; } = 0.8;
 
     /// <summary>Weight of paid healing and repair (2 Munitions for 1 Health), against Munitions upgrades.</summary>
     public double HealValue { get; init; } = 1;
+
+    /// <summary>
+    /// How much the health our Wrenches will restore at the end of the round counts (SUP-12), as a share of the unit value
+    /// it brings back: a damaged vehicle next to an engineer, or an engineer next to it. Below 1: the round may still move
+    /// them apart, or the Damage Phase destroy one.
+    /// </summary>
+    [Share]
+    public double RepairValue { get; init; } = 0.5;
+
+    /// <summary>
+    /// Choosing repairs (SUP-12): how much more a Wrench counts on a unit the enemy can reach, by the share of its health
+    /// that reach would take (0: only the unit's value decides).
+    /// </summary>
+    [Bounds(0, 3)]
+    public double RepairThreat { get; init; } = 1;
 
     /// <summary>Elite Vehicle Doctrine tier 1: weight of the Defense die a vehicle gains for its Speed Dice.</summary>
     public double EliteSwap { get; init; } = 1;
@@ -517,27 +642,33 @@ public sealed record AiWeights
     public double AdvanceValue { get; init; } = 1;
 
     /// <summary>Picking a commander: each later tier counts this much less than the one before (it comes later, if at all).</summary>
+    [Share]
     public double CommanderTierDecay { get; init; } = 0.8;
 
     /// <summary>
     /// Picking a commander: the share a tier counts while the Tier Building it needs is not up yet; also a free unit one
     /// tier above what the team has built.
     /// </summary>
+    [Share]
     public double CommanderWaiting { get; init; } = 0.5;
 
     /// <summary>No Fire production: the share of the time an Infantry unit on a flag is expected to produce rather than fight.</summary>
+    [Share]
     public double ProductionShare { get; init; } = 0.5;
 
     /// <summary>Paid healing and repair tiers: the share of the hurt units' healing the team is expected to buy.</summary>
+    [Share]
     public double PaidHealShare { get; init; } = 0.5;
 
     /// <summary>
     /// The Command Panther tier when the Panther cannot be paid for within two rounds, and Panther Advance without the
     /// Panther in play: the share of their value that counts.
     /// </summary>
+    [Share]
     public double CommanderLater { get; init; } = 0.3;
 
     /// <summary>The Elite Vehicle swap for a vehicle without Speed Dice (it loses nothing): this share of its value.</summary>
+    [Share]
     public double EliteNoSpeedGain { get; init; } = 0.05;
 
     /// <summary>With every tier unlocked: weight of trading 2 XP for the resource the team needs most.</summary>
@@ -552,14 +683,17 @@ public sealed record AiWeights
     /// The trained weights for a faction (embedded from <c>Weights/</c> in this library), or <see cref="Default"/> if
     /// it has not been trained. Knobs added after training keep their default values.
     /// </summary>
-    public static AiWeights ForFaction(string faction)
+    public static AiWeights ForFaction(string faction) => Trained.GetOrAdd(FileName(faction), static file =>
     {
-        using var stream = typeof(AiWeights).Assembly.GetManifestResourceStream("Weights." + FileName(faction));
+        using var stream = typeof(AiWeights).Assembly.GetManifestResourceStream("Weights." + file);
         if (stream is null)
             return Default;
         using var reader = new StreamReader(stream);
         return FromJson(reader.ReadToEnd());
-    }
+    });
+
+    /// <summary>The embedded weights, read once (a turn search asks for the enemy's every turn).</summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, AiWeights> Trained = new();
 
     public string ToJson() => JsonSerializer.Serialize(this, AiWeightsJson.Default.AiWeights);
 
@@ -574,8 +708,51 @@ public sealed record AiWeights
         {
             foreach (var (name, value) in saved)
                 merged[name] = value?.DeepClone();
+            // Saved before every VP counted the same: a Victory flag's income had its own knob, and a scored VP, which
+            // never changes during a turn, drifted to almost nothing in training (0.8 against 40 per flag). What was
+            // trained is the flag's worth: a VP takes the value that keeps it (early in the game, when it counted most).
+            if (saved["VictoryIncome"]?.GetValue<double>() is { } flag)
+            {
+                var hold = Math.Clamp(merged[nameof(FlagHold)]!.GetValue<double>(), 0, 0.99);
+                merged[nameof(VictoryPoint)] = flag * (1 - hold);
+            }
         }
-        return merged.Deserialize(AiWeightsJson.Default.AiWeights) ?? Default;
+        return (merged.Deserialize(AiWeightsJson.Default.AiWeights) ?? Default).Bounded();
+    }
+
+    /// <summary>
+    /// The values a knob may take: its <see cref="BoundsAttribute"/>; 0 to 1 for a share, chance or fading factor
+    /// (<see cref="ShareAttribute"/>), past which its formula stops making sense; for the others within
+    /// <see cref="DefaultRange"/> times their default either way (in <see cref="Bounded"/>, 0 stays 0: a term switched
+    /// off). Self-play tuning moves knobs without limit (a log-normal step each time), and a knob it pushed far enough can
+    /// take over the AI's choices against people (a Variety above 1 had the Soviets buy nothing but Conscripts; a
+    /// CamouflageLife of 72 made camouflage worth 70 times a unit's price).
+    /// </summary>
+    public static (double Min, double Max) Bounds(PropertyInfo knob)
+    {
+        if (knob.GetCustomAttribute<BoundsAttribute>() is { } bounds)
+            return (bounds.Min, bounds.Max);
+        if (knob.IsDefined(typeof(ShareAttribute)))
+            return (0, 1);
+        var standard = (double)knob.GetValue(Default)!;
+        return standard > 0 ? (standard / DefaultRange, standard * DefaultRange) : (double.NegativeInfinity, double.PositiveInfinity);
+    }
+
+    /// <summary>How far training may take a knob with no bounds of its own from its default: this many times either way.</summary>
+    public const double DefaultRange = 10;
+
+    /// <summary>A copy with every knob within its <see cref="Bounds"/> (trained weights are loaded and mutated through this).</summary>
+    public AiWeights Bounded()
+    {
+        var copy = this with { };
+        foreach (var knob in Knobs)
+        {
+            var (min, max) = Bounds(knob);
+            var value = (double)knob.GetValue(this)!;
+            // Exactly 0 switches a term off (set by hand: a log-normal step never gets there, nor away): it stays off.
+            knob.SetValue(copy, value == 0 && min > 0 ? 0 : Math.Clamp(value, min, max));
+        }
+        return copy;
     }
 
     /// <summary>The numeric knobs by name (for tuning). <see cref="Noise"/> and <see cref="ReachNow"/> (the scale) are left alone.</summary>
@@ -586,7 +763,8 @@ public sealed record AiWeights
 
     /// <summary>
     /// A copy with some knobs (each with chance <paramref name="share"/>, at least one) multiplied by e^(spread·N(0,1)):
-    /// a log-normal step, so weights stay positive and small and large values move alike.
+    /// a log-normal step, so weights stay positive and small and large values move alike; then held within their
+    /// <see cref="Bounds"/>.
     /// </summary>
     public AiWeights Mutate(Random random, double spread, double share = 1)
     {
@@ -604,11 +782,28 @@ public sealed record AiWeights
             var knob = Knobs[random.Next(Knobs.Count)];
             knob.SetValue(copy, (double)knob.GetValue(this)! * Math.Exp(spread * Gaussian(random)));
         }
-        return copy;
+        return copy.Bounded();
     }
 
     private static double Gaussian(Random random) =>
         Math.Sqrt(-2 * Math.Log(1 - random.NextDouble())) * Math.Cos(2 * Math.PI * random.NextDouble());
+}
+
+/// <summary>
+/// Marks a knob that is a share, a chance or a factor that fades something (0 to 1): training keeps it within 0..1.
+/// </summary>
+[AttributeUsage(AttributeTargets.Property)]
+public sealed class ShareAttribute : Attribute;
+
+/// <summary>
+/// The values a knob may take, for one whose trained value can turn against play with people (training keeps it within
+/// them, and saved weights are read through them).
+/// </summary>
+[AttributeUsage(AttributeTargets.Property)]
+public sealed class BoundsAttribute(double min, double max) : Attribute
+{
+    public double Min { get; } = min;
+    public double Max { get; } = max;
 }
 
 /// <summary>Source-generated JSON for the weights (works when the viewer is trimmed for the browser).</summary>

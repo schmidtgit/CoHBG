@@ -42,6 +42,15 @@ public class ViewerTests : BunitContext
         Hex(cut, column, row).Click();
     }
 
+    /// <summary>Builds the side's next Tier Building from the buy panel, where it heads its tier's units.</summary>
+    private static void BuildTier(IRenderedComponent<Home> cut, string side, string building)
+    {
+        Button(cut, "Add unit");
+        cut.FindAll("button.team-button").First(b => b.TextContent == side).Click();
+        Button(cut, "Buy");
+        cut.FindAll(".picker .tier-head").Single(h => h.TextContent.Contains(building)).QuerySelector("button.build")!.Click();
+    }
+
     private static string Economy(IRenderedComponent<Home> cut, int team) =>
         cut.FindAll(".team-economy")[team - 1].TextContent;
 
@@ -64,7 +73,7 @@ public class ViewerTests : BunitContext
 
         Place(cut, "US", "M1 57mm AT Gun", 0, 7, buy: true);
         Assert.Contains("needs the Tier 2 building", cut.Find(".info").TextContent);
-        cut.FindAll(".team-economy button").First(b => b.TextContent.StartsWith("Build Company Command Post")).Click();
+        BuildTier(cut, "US", "Company Command Post");
         Assert.Contains("Tier 2", Economy(cut, 1));
         Place(cut, "US", "M1 57mm AT Gun", 0, 7, buy: true);
         Assert.Contains("Stockpile is now negative", cut.Find(".info").TextContent);
@@ -185,13 +194,13 @@ public class ViewerTests : BunitContext
 
         Place(cut, "British", "Infantry Section", 2, 3);
         Button(cut, "End round"); // the section may build from the next round
-        cut.FindAll(".team-economy")[0].QuerySelectorAll("button").First(b => b.TextContent.StartsWith("Build Platoon Command Post")).Click();
+        BuildTier(cut, "British", "Platoon Command Post");
         Place(cut, "British", "Mortar Emplacement", 3, 3, buy: true);
         Assert.Contains("bought Mortar Emplacement", cut.Find(".info").TextContent);
         Assert.Single(cut.FindAll(".unit.emplacement"));
 
         Place(cut, "OKW", "SWS Supply Truck", 10, 4);
-        cut.FindAll(".team-economy")[1].QuerySelectorAll("button").First(b => b.TextContent.StartsWith("Build OKW Battlegroup")).Click();
+        BuildTier(cut, "OKW", "OKW Battlegroup");
         Assert.Contains("built the OKW Battlegroup", cut.Find(".info").TextContent);
         Assert.Equal(2, cut.FindAll(".unit.emplacement").Count);
         Assert.Contains("Tier 2", cut.FindAll(".team-economy")[1].TextContent);
@@ -203,7 +212,7 @@ public class ViewerTests : BunitContext
         var cut = StartGame(team2: "OKW");
         Place(cut, "OKW", "SWS Supply Truck", 10, 4);
         Place(cut, "OKW", "Volksgrenadiers", 10, 4); // rides in the truck
-        cut.FindAll(".team-economy")[1].QuerySelectorAll("button").First(b => b.TextContent.StartsWith("Build OKW Battlegroup")).Click();
+        BuildTier(cut, "OKW", "OKW Battlegroup");
 
         Assert.Contains("must get out", cut.Find(".info").TextContent);
         Assert.NotEmpty(cut.FindAll("polygon.unload-target"));
@@ -272,7 +281,7 @@ public class ViewerTests : BunitContext
     {
         var cut = StartGame(team2: "OKW");
         Place(cut, "OKW", "SWS Supply Truck", 10, 4);
-        cut.FindAll(".team-economy")[1].QuerySelectorAll("button").First(b => b.TextContent.StartsWith("Build OKW Battlegroup")).Click();
+        BuildTier(cut, "OKW", "OKW Battlegroup");
         Button(cut, "Select");
         Hex(cut, 10, 4).Click();
         cut.FindAll(".sandbox button").First(b => b.TextContent == "+AI").Click();
@@ -285,7 +294,7 @@ public class ViewerTests : BunitContext
     {
         var cut = StartGame(team2: "DAK");
         Button(cut, "End round");
-        cut.FindAll(".team-economy")[1].QuerySelectorAll("button").First(b => b.TextContent.StartsWith("Build DAK Mechanized Kompanie")).Click();
+        BuildTier(cut, "DAK", "DAK Mechanized Kompanie");
         Place(cut, "DAK", "SdKfz 250 Half-track", 12, 1, buy: true);
         Place(cut, "DAK", "Assault Grenadiers", 12, 1, buy: true); // spawned into the new half-track: 2 Manpower off
         Assert.Contains("bought Assault Grenadiers at", Info(cut));

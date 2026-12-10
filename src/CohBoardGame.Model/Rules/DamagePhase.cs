@@ -21,6 +21,15 @@ public sealed record DamageReport(
     IReadOnlyList<HexCoord> DefensesDestroyed);
 
 /// <summary>
+/// The dice a set of assignments places in the Damage Phase, before anything is rolled: on each unit, and on each hex
+/// (battlefield defenses fall to 2 dice assigned on their hex, DamagePhase).
+/// </summary>
+public sealed record AssignedDice(IReadOnlyDictionary<UnitId, IReadOnlyList<Hit>> OnUnits, IReadOnlyDictionary<HexCoord, int> OnHexes)
+{
+    public static AssignedDice None { get; } = new(new Dictionary<UnitId, IReadOnlyList<Hit>>(), new Dictionary<HexCoord, int>());
+}
+
+/// <summary>
 /// The Damage Phase (rulebook 5.0): (1) set-up machine guns place damage and pin Infantry; (2) flags are neutralized,
 /// all other damage is placed, and each team gains 1 XP plus 1 per enemy unit it placed relevant damage on; (3-4)
 /// defenders roll and damage is applied, all at once; (5) destroyed units are removed (1 VP to the other team unless
@@ -124,19 +133,7 @@ public static class DamagePhase
                 pinned.Any(p => p.Id == hit.Id), hit.IsDestroyed, group.Any(p => p.Splash >= 0)));
         }
 
-        // Battlefield defenses share 2 flat health: 2 or more damage assigned to anything on the hex removes them all
-        // (HE misses count). A splash shot counts once per hex it covers.
-        var assigned = new Dictionary<HexCoord, int>();
-        void Assign(HexCoord hex, int dice) => assigned[hex] = assigned.GetValueOrDefault(hex) + dice;
-        foreach (var p in placed.Where(p => p.Splash < 0))
-            Assign(p.Target.Hex!.Value, p.Dice.Count(d => Combat.IsRelevant(p.Target, d)));
-        foreach (var shot in shots)
-        {
-            foreach (var hex in Combat.SplashArea(state, shot.Center))
-                Assign(hex, shot.Dice.Count);
-        }
-        foreach (var shot in onDefenses)
-            Assign(shot.Hex, shot.Dice.Count);
+        var assigned = DiceOnHexes(state, placed, shots, onDefenses);
         var defensesDestroyed = assigned
             .Where(p => p.Value >= Defenses.FlatHealth && state.HexAt(p.Key).HasBattlefieldDefenses)
             .Select(p => p.Key)
@@ -193,7 +190,7 @@ public static class DamagePhase
             {
                 if ((a.Target is null) == (a.Hex is null))
                     throw new InvalidOperationException($"The {attacker.Profile.Name} needs one target: a unit, or a hex to shell with HE Splash.");
-                if (a.Hex is { } hex && !Combat.HasSplash(attacker) && !state.HexAt(hex).HasBattlefieldDefenses)
+                if (a.Hex is { } hex && !Shells(attacker, a) && !state.HexAt(hex).HasBattlefieldDefenses)
                     throw new InvalidOperationException($"Only HE Splash, or an attack on battlefield defenses, can target a hex (not the {attacker.Profile.Name}).");
             }
             if (list.Count == 1 && list[0].Only is null)
@@ -203,6 +200,9 @@ public static class DamagePhase
         }
     }
 
+    /// <summary>Whether a hex assignment shells it with HE Splash, rather than shooting the hex's defenses.</summary>
+    public static bool Shells(Unit attacker, Assignment a) => Combat.Shells(attacker, a.Only);
+
     /// <summary>
     /// Places one assignment's dice. HE from an HE Splash unit becomes a splash shot centred on the target (or the hex)
     /// that hits every visible unit around it; its other dice go to the target as usual. Any other unit may shoot a
@@ -211,38 +211,100 @@ public static class DamagePhase
     private static void Place(GameState state, Assignment a, IReadOnlyDictionary<TeamId, IReadOnlySet<HexCoord>> seen,
         List<Placed> placed, List<SplashShot> shots, List<DefenseShot> onDefenses)
     {
+        if (TryPlace(state, a, seen[state[a.Attacker].Team], placed, shots, onDefenses) is { } refused)
+            throw new InvalidOperationException(refused);
+    }
+
+    /// <summary>
+    /// The dice each unit would take from these assignments, placed as <see cref="Resolve"/> places them: a unit's dice on
+    /// its target, HE Splash on every visible unit around its centre (its own side's included). Shots at defenses, and
+    /// assignments that could not be placed, add nothing. For forecasts: nothing is rolled and nothing changes.
+    /// </summary>
+    public static IReadOnlyDictionary<UnitId, IReadOnlyList<Hit>> HitsOn(GameState state, IEnumerable<Assignment> assignments,
+        Func<TeamId, IReadOnlySet<HexCoord>> seenBy) => Assigned(state, assignments, seenBy).OnUnits;
+
+    /// <summary>
+    /// What these assignments place, as <see cref="Resolve"/> places them, before anything is rolled: the dice on each unit
+    /// (<see cref="HitsOn"/>) and the dice on each hex (<see cref="DiceOnHexes"/>, for battlefield defenses).
+    /// </summary>
+    public static AssignedDice Assigned(GameState state, IEnumerable<Assignment> assignments, Func<TeamId, IReadOnlySet<HexCoord>> seenBy)
+    {
+        var placed = new List<Placed>();
+        var shots = new List<SplashShot>();
+        var onDefenses = new List<DefenseShot>();
+        foreach (var a in assignments)
+        {
+            if (state.TryGetUnit(a.Attacker, out var attacker))
+                TryPlace(state, a, seenBy(attacker.Team), placed, shots, onDefenses);
+        }
+        var onUnits = placed.GroupBy(p => p.Target.Id).ToDictionary(g => g.Key,
+            g => (IReadOnlyList<Hit>)[.. g.Select(p => new Hit(p.Attacker, p.Dice, p.Splash >= 0))]);
+        return new AssignedDice(onUnits, DiceOnHexes(state, placed, shots, onDefenses));
+    }
+
+    /// <summary>
+    /// Battlefield defenses share 2 flat health: 2 or more damage assigned to anything on the hex removes them all (HE
+    /// misses count). The dice assigned on each hex: each unit's relevant dice, splash once per hex it covers, and shots
+    /// at the defenses.
+    /// </summary>
+    private static Dictionary<HexCoord, int> DiceOnHexes(GameState state, List<Placed> placed, List<SplashShot> shots, List<DefenseShot> onDefenses)
+    {
+        var assigned = new Dictionary<HexCoord, int>();
+        void Assign(HexCoord hex, int dice) => assigned[hex] = assigned.GetValueOrDefault(hex) + dice;
+        foreach (var p in placed.Where(p => p.Splash < 0))
+            Assign(p.Target.Hex!.Value, p.Dice.Count(d => Combat.IsRelevant(p.Target, d)));
+        foreach (var shot in shots)
+        {
+            foreach (var hex in Combat.SplashArea(state, shot.Center))
+                Assign(hex, shot.Dice.Count);
+        }
+        foreach (var shot in onDefenses)
+            Assign(shot.Hex, shot.Dice.Count);
+        return assigned;
+    }
+
+    /// <summary>Places one assignment's dice (see <see cref="Place"/>); returns why it can't, or null.</summary>
+    private static string? TryPlace(GameState state, Assignment a, IReadOnlySet<HexCoord> sight,
+        List<Placed> placed, List<SplashShot> shots, List<DefenseShot> onDefenses)
+    {
         var attacker = state[a.Attacker];
-        var sight = seen[attacker.Team];
         IReadOnlyList<AttackDie> dice;
         Unit? target = null;
         HexCoord center;
-        if (a.Hex is { } defended && !Combat.HasSplash(attacker))
+        if (a.Hex is { } defended && !Shells(attacker, a))
         {
             dice = sight.Contains(defended) ? Combat.DiceAt(state, attacker, defended, a.Only) : [];
             if (dice.Count == 0)
-                throw new InvalidOperationException($"The {attacker.Profile.Name} ({attacker.Id}) cannot shoot the defenses at {defended}.");
+                return $"The {attacker.Profile.Name} ({attacker.Id}) cannot shoot the defenses at {defended}.";
             onDefenses.Add(new DefenseShot(attacker, defended, dice));
-            return;
+            return null;
         }
         if (a.Hex is { } hex)
         {
             dice = Combat.SplashDiceAt(state, attacker, hex, sight);
             if (dice.Count == 0)
-                throw new InvalidOperationException($"The {attacker.Profile.Name} ({attacker.Id}) cannot shell {hex}.");
+                return $"The {attacker.Profile.Name} ({attacker.Id}) cannot shell {hex}.";
             center = hex;
         }
         else
         {
-            if (!state.TryGetUnit(a.Target!.Value, out target))
-                throw new InvalidOperationException($"There is no unit {a.Target} to attack.");
+            if (a.Target is not { } id || !state.TryGetUnit(id, out target))
+                return $"There is no unit {a.Target} to attack.";
             dice = Combat.DiceAgainst(state, attacker, target, sight, a.Only);
             if (dice.Count == 0)
-                throw new InvalidOperationException($"The {attacker.Profile.Name} ({attacker.Id}) cannot attack the {target.Profile.Name} ({target.Id}).");
+            {
+                return Combat.IsImmune(state, attacker, target, sight, a.Only)
+                    ? $"The {target.Profile.Name} ({target.Id}) is immune to the {attacker.Profile.Name}'s ({attacker.Id}) damage (DMG-7)."
+                    : $"The {attacker.Profile.Name} ({attacker.Id}) cannot attack the {target.Profile.Name} ({target.Id}).";
+            }
             center = target.Hex!.Value;
         }
 
-        var splash = Combat.HasSplash(attacker) ? dice.Where(d => d.Type == DamageType.HighExplosive).ToList() : [];
-        var direct = dice.Except(splash).ToList();
+        // Split by type, keeping every die: dice are values, so a unit's two AP dice are equal (a set operation such as
+        // Except would merge them into one).
+        var shells = Combat.HasSplash(attacker);
+        var splash = shells ? dice.Where(d => d.Type == DamageType.HighExplosive).ToList() : [];
+        var direct = shells ? dice.Where(d => d.Type != DamageType.HighExplosive).ToList() : [.. dice];
         if (splash.Count > 0)
         {
             shots.Add(new SplashShot(attacker, center, splash));
@@ -251,5 +313,6 @@ public static class DamagePhase
         }
         if (direct.Count > 0 && target is not null)
             placed.Add(new Placed(attacker, target, direct));
+        return null;
     }
 }

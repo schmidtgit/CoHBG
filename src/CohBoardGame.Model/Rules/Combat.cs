@@ -62,18 +62,31 @@ public static class Combat
     /// The attacker's dice that may hit the target from where they stand: in range (Close Range Firepower only at
     /// range 0-1; units that cannot fire at range 1 cannot fire into their own hex), not past a building unless
     /// indirect, inside the Firing Arc for arc-limited dice, and only of type <paramref name="only"/> if given.
-    /// Empty if the target cannot be attacked at all.
+    /// Empty if the target cannot be attacked at all, which includes a target immune to every one of those dice (DMG-7).
     /// </summary>
     public static IReadOnlyList<AttackDie> DiceAgainst(GameState state, Unit attacker, Unit target,
         IReadOnlySet<HexCoord> seenByAttackerTeam, DamageType? only = null)
     {
-        if (!CanAttack(attacker) || target.Team == attacker.Team || target.Hex is not { } to
-            || !IsSpotted(state, target, attacker.Team, seenByAttackerTeam))
-        {
-            return [];
-        }
-        return DiceAt(state, attacker, to, only);
+        var dice = Reaching(state, attacker, target, seenByAttackerTeam, only);
+        return dice.Any(d => IsRelevant(target, d)) ? dice : [];
     }
+
+    /// <summary>
+    /// Whether the attacker could reach the target (sight, range, arc) but the target is immune to every die it would
+    /// place, so it may not be targeted (DMG-7): Riflemen at a tank, a flamethrower at a heavy vehicle.
+    /// </summary>
+    public static bool IsImmune(GameState state, Unit attacker, Unit target, IReadOnlySet<HexCoord> seenByAttackerTeam, DamageType? only = null)
+    {
+        var dice = Reaching(state, attacker, target, seenByAttackerTeam, only);
+        return dice.Count > 0 && !dice.Any(d => IsRelevant(target, d));
+    }
+
+    private static IReadOnlyList<AttackDie> Reaching(GameState state, Unit attacker, Unit target,
+        IReadOnlySet<HexCoord> seenByAttackerTeam, DamageType? only) =>
+        !CanAttack(attacker) || target.Team == attacker.Team || target.Hex is not { } to
+            || !IsSpotted(state, target, attacker.Team, seenByAttackerTeam)
+            ? []
+            : DiceAt(state, attacker, to, only);
 
     /// <summary>
     /// The attacker's dice that reach <paramref name="to"/> from where it stands (range, buildings, arcs), whatever is
@@ -109,6 +122,12 @@ public static class Combat
 
     /// <summary>HE Splash turns all of a unit's HE into splash (DFN-8).</summary>
     public static bool HasSplash(Unit unit) => unit.Stats.Has(UnitTraits.HeSplash);
+
+    /// <summary>
+    /// Whether the unit's dice of <paramref name="only"/> (null: all of them) shell a hex with HE Splash. A heavy vehicle
+    /// with HE Splash that splits its damage by type (DMG-2) shells only with its HE; its other types shoot like anyone's.
+    /// </summary>
+    public static bool Shells(Unit unit, DamageType? only) => HasSplash(unit) && only is null or DamageType.HighExplosive;
 
     /// <summary>
     /// The HE dice a splash unit can drop on <paramref name="center"/>: any hex its team sees, in range and arc (and

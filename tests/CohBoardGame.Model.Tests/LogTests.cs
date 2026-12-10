@@ -101,6 +101,30 @@ public class LogTests
     }
 
     [Fact]
+    public void A_heavy_vehicle_s_move_may_name_its_facing_and_older_saves_without_it_read_the_same()
+    {
+        var h = NewHistory();
+        var tank = h.Do(new PlaceUnit(Us, UsForces.Sherman.Name, OpenHexes(h.Game).First(), HexDirection.East)).Unit!.Value;
+        var rifles = h.Do(new PlaceUnit(Us, UsForces.Riflemen.Name, OpenHexes(h.Game).Skip(3).First())).Unit!.Value;
+        var range = Movement.RangeOf(h.Game.State, h.Game.State[tank]);
+        // A 1 CP step that ends facing another way than the cheapest path to that hex would.
+        var (to, facing) = range.Destinations.Where(d => d.Value == 1).Select(d => d.Key)
+            .SelectMany(hex => range.FacingsAt(hex).Where(f => f.Value == 1 && f.Key != range.FacingAt(hex)).Select(f => (hex, f.Key)))
+            .First();
+
+        var moved = h.Do(new MoveUnit(tank, to, facing));
+        Assert.Equal(facing, h.Game.State[tank].Facing);
+        Assert.Contains($", facing {facing} (1 CP)", moved.Text);
+        // Only a heavy vehicle names its facing.
+        var step = Movement.RangeOf(h.Game.State, h.Game.State[rifles]).Destinations.First(d => d.Value == 1).Key;
+        Assert.Throws<InvalidOperationException>(() => h.Do(new MoveUnit(rifles, step, HexDirection.East)));
+
+        // A move without a facing is saved without one, as before.
+        var json = GameRecord.For(h.Setup, [new LoggedAction(1, "", new MoveUnit(rifles, step))]).ToJson();
+        Assert.DoesNotContain("facing", json.Split("\"moveUnit\"")[1].Split('}')[0]);
+    }
+
+    [Fact]
     public void Every_kind_of_action_survives_a_round_trip()
     {
         var hex = MapLibrary.At(4, 3);
@@ -108,7 +132,7 @@ public class LogTests
         [
             new EndRound(), new RestartGame(),
             new BuyUnit(Us, "Riflemen", hex, HexDirection.West, new UnitId(4)), new PlaceUnit(Ger, "Grenadiers", hex),
-            new MoveUnit(new UnitId(1), hex), new SetUpUnit(new UnitId(1), HexDirection.SouthEast), new PackUpUnit(new UnitId(1)),
+            new MoveUnit(new UnitId(1), hex), new MoveUnit(new UnitId(1), hex, HexDirection.NorthWest), new SetUpUnit(new UnitId(1), HexDirection.SouthEast), new PackUpUnit(new UnitId(1)),
             new RotateUnit(new UnitId(1), -1), new ResolveAssault(new UnitId(1), hex), new ResolveAssault(new UnitId(1)),
             new BuyUpgrade(new UnitId(1), 1, 2, hex), new BuildTier(Ger, 3, new UnitId(7), hex), new RepositionUnit(new UnitId(1), hex),
             new RemoveUnit(new UnitId(1)), new SetBarbedWire(hex, true), new SetTankTrap(hex, false), new SetSandbags(hex, HexDirection.NorthEast),
@@ -120,7 +144,7 @@ public class LogTests
             new AdjustStockpile(Us, ResourceType.Munitions, 5), new AdjustExperience(Ger, -1), new SetTier(Us, 3),
             new StartMatch(Ger, 18), new BeginTurn(Us, 2), new EndTurn(Us, 2), new EndRetreats(Ger), new ResolveDamage([new Assignment(new UnitId(1), new UnitId(2)),
                 new Assignment(new UnitId(3), new UnitId(2), DamageType.ArmorPiercing)], "SFIAPH"),
-            new CollectSupply(), new EndPurchases(Ger), new FinishRound(), new RetreatUnit(new UnitId(1), hex),
+            new CollectSupply(), new EndPurchases(Ger), new FinishRound(), new FinishRound([new RepairOrder(new UnitId(1), new UnitId(2))]), new RetreatUnit(new UnitId(1), hex),
             new BuildDefenses(new UnitId(1), [new DefensePiece(DefenseKind.BarbedWire), new DefensePiece(DefenseKind.Sandbags, HexDirection.West)]),
             new ToggleCaptureMode(new UnitId(2)), new StartMatch(Us, 21, OperationsDeck: true), new DrawOperation(Us, new OperationCard(3, 5)),
             new PickOperation(Us, OperationSide.Bottom),
@@ -136,8 +160,10 @@ public class LogTests
 
         Assert.Equal(record.ToJson(), read.ToJson()); // lists inside actions compare by reference, so compare the text
         Assert.Equal(actions.Select(a => a.GetType()), read.Actions.Select(a => a.Action.GetType()));
-        Assert.Equal(actions.Where(a => a is not ResolveDamage and not BuildDefenses and not SpawnCommanderUnit { Options: not null }),
-            read.Actions.Select(a => a.Action).Where(a => a is not ResolveDamage and not BuildDefenses and not SpawnCommanderUnit { Options: not null }));
+        static bool Plain(GameAction a) => a is not ResolveDamage and not BuildDefenses and not SpawnCommanderUnit { Options: not null }
+            and not FinishRound { Repairs: not null };
+        Assert.Equal(actions.Where(Plain), read.Actions.Select(a => a.Action).Where(Plain));
+        Assert.Equal([new RepairOrder(new UnitId(1), new UnitId(2))], read.Actions.Select(a => a.Action).OfType<FinishRound>().Last().Repairs);
         var derivedTypes = typeof(GameAction).Assembly.GetTypes().Count(t => t.IsSubclassOf(typeof(GameAction)) && !t.IsAbstract);
         Assert.Equal(derivedTypes, actions.Select(a => a.GetType()).Distinct().Count());
     }
