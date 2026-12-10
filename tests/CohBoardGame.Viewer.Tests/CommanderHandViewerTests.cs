@@ -95,4 +95,41 @@ public class CommanderHandViewerTests : BunitContext
         Assert.Contains("Vehicles may pay 2 Munitions to deploy Smoke", tiers[1].TextContent);
         Assert.Empty(tiers[2].QuerySelectorAll(".tier-table-only"));
     }
+
+    [Fact]
+    public void A_line_strike_is_aimed_at_its_centre_and_turned_by_tapping_it_again()
+    {
+        var setup = GameSetup.Create(Maps.AcrossTheDon, Factions.Dak, Factions.Us);
+        var team = setup.Team1.Team;
+        var history = new GameHistory(setup);
+        history.Do(new ChooseCommander(team, DakCommanders.ArmoredAirpower.Name));
+        history.Game.UpdateEconomy(team, e => e with { Tier = 3 });
+        history.Do(new AdjustExperience(team, 6));
+        for (var tier = 1; tier <= 3; tier++)
+            history.Do(new UnlockCommanderTier(team, tier));
+        var session = new BoardSession(history);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+
+        session.UseAbility(team, 3);
+        cut.Render();
+        Assert.True(cut.FindAll(".card button").First(b => b.TextContent.Trim() == "Strike").HasAttribute("disabled"));
+        var center = MapLibrary.At(6, 5);
+        session.Click(center);
+        cut.Render();
+        var first = session.Aimed!.Hexes.ToHashSet();
+        Assert.Equal(3, first.Count);
+        Assert.Contains(center, first);
+        Assert.Equal(3, cut.FindAll("polygon.strike-aim").Count);
+
+        session.Click(center); // turns the line
+        var turned = session.Aimed!.Hexes.ToHashSet();
+        Assert.Contains(center, turned);
+        Assert.False(turned.SetEquals(first));
+
+        cut.Render();
+        cut.FindAll(".card button").First(b => b.TextContent.Trim() == "Strike").Click();
+        Assert.Null(session.Aimed);
+        Assert.Equal(turned, history.Game.State.Strikes.Select(s => s.Hex).ToHashSet());
+        Assert.Equal(3, cut.FindAll("polygon.strike-pending").Count);
+    }
 }

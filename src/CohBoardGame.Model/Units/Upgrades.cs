@@ -86,6 +86,12 @@ public sealed record UnitUpgrade(UpgradeKind Kind, int Cost, ImmutableArray<Upgr
     /// </summary>
     public int? Excludes { get; init; }
 
+    /// <summary>
+    /// Options a commander gave the unit for free while the slot's other options stay on sale ("may still purchase their
+    /// Speed die upgrade"): they cannot be bought. The options keep their places, so a bought option's index never shifts.
+    /// </summary>
+    public ImmutableArray<int> Given { get; init; } = [];
+
     public override string ToString() => $"{Kind} {Cost}: {string.Join(" or ", Options)}";
 }
 
@@ -163,6 +169,8 @@ public static class UnitUpgrades
             throw new ArgumentOutOfRangeException(nameof(option), $"{upgrade} has no option {option}.");
         if (unit.WhyCannotPurchase(slot) is { } why)
             throw new InvalidOperationException(why);
+        if (upgrade.Given.Contains(option))
+            throw new InvalidOperationException($"The {unit.Profile.Name} already has {upgrade.Options[option]} from its commander.");
         return unit.Gain(slot, option, upgrade.Options[option]);
     }
 

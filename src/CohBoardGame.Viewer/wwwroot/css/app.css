@@ -367,6 +367,8 @@ html, body {
 .round { font-weight: 400; color: var(--muted); font-size: .9em; }
 .unload-target { fill: rgba(230, 120, 0, .22); stroke: #d26a00; stroke-width: 3; stroke-dasharray: 5 3; }
 .spawn-target { fill: rgba(255, 215, 0, .25); stroke: #c9a200; stroke-width: 3; stroke-dasharray: 5 3; }
+.strike-aim { fill: rgba(220, 40, 20, .25); stroke: #c0281a; stroke-width: 3; pointer-events: none; }
+.strike-pending { fill: rgba(220, 40, 20, .12); stroke: #c0281a; stroke-width: 2; stroke-dasharray: 3 3; pointer-events: none; }
 .picker button.locked { opacity: .55; }
 
 /* Buying: a list of the faction's units with their price and board stats. */

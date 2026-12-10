@@ -395,7 +395,8 @@ public sealed record ResolveDamage(IReadOnlyList<Assignment> Attacks, string Dic
         var parts = new List<string>();
         foreach (var r in report.Targets)
         {
-            var by = string.Join(", ", r.Attackers.DistinctBy(a => a.Id).Select(a => a.Profile.Name)) + (r.Splashed ? " (incl. HE Splash)" : "");
+            var by = string.Join(", ", r.Attackers.DistinctBy(a => a.Id).Select(a => a.Profile.Name).Concat(r.Struck ? ["a commander strike"] : []))
+                + (r.Splashed ? " (incl. HE Splash)" : "");
             var defense = r.Roll.DefenseDice > 0 ? $", {r.Roll.Blocked} of {r.Roll.DefenseDice} defense blocked" : "";
             var he = r.Pool.HeDice > 0 ? $", HE rolled {r.Roll.HeDamage}" : "";
             parts.Add($"{LogText.Unit(game, r.Target)} at {LogText.Hex(r.Target.Hex!.Value)} −{r.Roll.Damage} from {by}{he}{defense}" +

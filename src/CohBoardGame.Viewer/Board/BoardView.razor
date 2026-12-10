@@ -179,6 +179,14 @@
             {
                 <polygon class="spawn-target" points="@L.Polygon(hex, 4)" />
             }
+            @foreach (var strike in S.State.Strikes)
+            {
+                <polygon class="strike-pending team-@strike.Team.Value" points="@L.Polygon(strike.Hex, 3)"><title>@strike.Source: @strike.Dice.Length dice in the Damage Phase</title></polygon>
+            }
+            @foreach (var hex in S.Aimed?.Hexes ?? [])
+            {
+                <polygon class="strike-aim" points="@L.Polygon(hex, 4)" />
+            }
             @if (S.Unloading is { } unloading)
             {
                 foreach (var hex in unloading.Hexes)
@@ -734,7 +742,7 @@
                         else if (building is not null && building == nextBuilding && (FreeTools || S.IsHuman(S.AddTeam)))
                         {
                             <button class="build" title="@(building.Emplacement is null ? $"Build the {building.Name}: unlocks Tier {tier.Key}" : $"Build the {building.Name} (converts a supply truck: the selected one, or your only one): unlocks Tier {tier.Key}")"
-                                    disabled="@(!CanBuyNow)" @onclick="() => S.BuildNextTier(S.AddTeam)">Build (@building.Cost)</button>
+                                    disabled="@(!CanBuyNow)" @onclick="() => S.BuildNextTier(S.AddTeam)">Build (@Purchasing.BuildingPrice(S.Game, S.AddTeam, building))</button>
                         }
                         else
                         {
@@ -742,7 +750,7 @@
                         }
                         @foreach (var lost in Purchasing.RebuildableBuildings(S.Game, S.AddTeam).Where(b => b.Tier == tier.Key && (FreeTools || S.IsHuman(S.AddTeam))))
                         {
-                            <button class="build" title="Its emplacement was destroyed; convert another supply truck" disabled="@(!CanBuyNow)" @onclick="() => S.Build(S.AddTeam, lost)">Rebuild (@lost.Cost)</button>
+                            <button class="build" title="Its emplacement was destroyed; convert another supply truck" disabled="@(!CanBuyNow)" @onclick="() => S.Build(S.AddTeam, lost)">Rebuild (@Purchasing.BuildingPrice(S.Game, S.AddTeam, lost))</button>
                         }
                     </div>
                     @foreach (var profile in tier)
@@ -842,8 +850,19 @@
         {
             <div class="card free-unit">
                 <h2>@(S.CommanderOf(aim.Team)?.Commander.Tier(aim.Tier).Name ?? "Ability") · aim</h2>
-                <p class="hint">Tap @aim.Needed hex@(aim.Needed == 1 ? "" : "es in a line") (@aim.Hexes.Count picked; tap one again to drop it).</p>
-                <div class="buttons"><button @onclick="S.CancelAim">Cancel</button></div>
+                @if (aim.Needed <= 1)
+                {
+                    <p class="hint">Tap the hex.</p>
+                    <div class="buttons"><button @onclick="S.CancelAim">Cancel</button></div>
+                }
+                else
+                {
+                    <p class="hint">Tap the centre of the @aim.Needed hexes; tap it again to turn the line (three ways).</p>
+                    <div class="buttons">
+                        <button disabled="@(aim.Center is null)" @onclick="S.ConfirmAim">Strike</button>
+                        <button @onclick="S.CancelAim">Cancel</button>
+                    </div>
+                }
             </div>
         }
         @if (S.PlacingFree is { } placing)
@@ -1188,21 +1207,24 @@
                     </div>
                 }
 
-                @if (!u.Profile.Upgrades.IsEmpty)
+                @if (!u.Upgrades.IsEmpty)
                 {
                     <div class="upgrades">
-                        @for (var slot = 0; slot < u.Profile.Upgrades.Length; slot++)
+                        @for (var slot = 0; slot < u.Upgrades.Length; slot++)
                         {
                             var i = slot;
-                            var upgrade = u.Profile.Upgrades[i];
+                            var upgrade = u.Upgrades[i];
                             var bought = u.PurchasedUpgrades.FirstOrDefault(p => p.Slot == i);
+                            var notBuyable = u.WhyCannotPurchase(i);
                             <div class="buttons">
-                                <span class="label">@(upgrade.Kind == UpgradeKind.Experience ? "XP" : "Muni") @upgrade.Cost</span>
+                                <span class="label">@(upgrade.Kind == UpgradeKind.Experience ? "XP" : "Muni") @upgrade.Cost@(i >= u.Profile.Upgrades.Length ? " · commander" : "")</span>
                                 @for (var option = 0; option < upgrade.Options.Length; option++)
                                 {
                                     var j = option;
                                     var has = u.HasPurchased(i) && bought.Option == j;
-                                    <button class="@(has ? "on" : "")" disabled="@(u.HasPurchased(i) || !S.CanCommand(u) || !CanBuyNow)" @onclick="() => S.Purchase(i, j)">@(has ? "✓ " : "")@if (UpgradeIcon(upgrade.Options[j]) is { } icon){<img class="upgrade-icon" src="@icon" alt="" />}@upgrade.Options[j].Name</button>
+                                    var given = upgrade.Given.Contains(j);
+                                    <button class="@(has || given ? "on" : "")" disabled="@(notBuyable is not null || given || !S.CanCommand(u) || !CanBuyNow)"
+                                            title="@(given ? "Given by the commander" : u.HasPurchased(i) ? null : notBuyable)" @onclick="() => S.Purchase(i, j)">@(has || given ? "✓ " : "")@if (UpgradeIcon(upgrade.Options[j]) is { } icon){<img class="upgrade-icon" src="@icon" alt="" />}@upgrade.Options[j].Name@(given ? " (commander)" : "")</button>
                                 }
                             </div>
                         }
@@ -1265,7 +1287,7 @@
                 <div class="team-economy">
                     <div class="team-head">
                         <b class="team-text-@id.Value">@team.Faction.Name@(S.AiTeams.Contains(id) ? " (computer)" : S.Human == id ? " (you)" : "")</b>
-                        <span>Tier @e.Tier · @team.Faction.Building(e.Tier).Name@(next is null ? "" : $" · next: {next.Name} ({next.Cost}), built from Buy unit")</span>
+                        <span>Tier @e.Tier · @team.Faction.Building(e.Tier).Name@(next is null ? "" : $" · next: {next.Name} ({Purchasing.BuildingPrice(S.Game, id, next)}), built from Buy unit")</span>
                     </div>
                     <div class="stockpile">
                         @foreach (var type in Enum.GetValues<ResourceType>())
@@ -1680,11 +1702,12 @@
     {
         var locked = !Purchasing.IsUnlocked(S.Game, S.AddTeam, profile);
         var free = S.BuyMode && Purchasing.IsFreeStartingUnit(S.Game, S.AddTeam, profile);
-        var lacking = S.BuyMode && !free && !locked && !Affordable(stock, profile.Cost);
+        var price = Purchasing.PriceOf(S.Game, S.AddTeam, profile); // with the commander's changes (a drop elsewhere has its own)
+        var lacking = S.BuyMode && !free && !locked && !Affordable(stock, price);
         var limit = InPlayLimit(profile);
         var inPlay = Purchasing.InPlay(S.Game, S.AddTeam, profile);
         var full = S.BuyMode && !Purchasing.WithinLimits(S.Game, S.AddTeam, profile);
-        var tip = $"{profile.Name} (tier {profile.Tier}, {profile.Cost})" + (locked ? ": locked" : full ? $": only {limit} may be in play at a time" : lacking ? ": not enough resources" : "");
+        var tip = $"{profile.Name} (tier {profile.Tier}, {price})" + (locked ? ": locked" : full ? $": only {limit} may be in play at a time" : lacking ? ": not enough resources" : "");
         <button class="unit-choice @(S.PlaceProfile == profile ? "on" : "") @(locked ? "locked" : "") @(full ? "full" : "") @(lacking ? "short" : "")"
                 title="@tip"
                 @onclick="() => { S.PlaceProfile = profile; S.Refresh(); }">
@@ -1696,9 +1719,9 @@
                 }
                 else
                 {
-                    @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions }.Where(t => profile.Cost[t] > 0))
+                    @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions }.Where(t => price[t] > 0))
                     {
-                        <span class="cost-part @(stock[type] < profile.Cost[type] ? "missing" : "")"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@profile.Cost[type]</span>
+                        <span class="cost-part @(stock[type] < price[type] ? "missing" : "")"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@price[type]</span>
                     }
                 }
             </span>
@@ -1883,7 +1906,8 @@
         var left = new Dictionary<UnitId, bool>();
         foreach (var unit in S.State.Units.Where(u => u.Team == team && u.Hex is not null))
         {
-            var open = Enumerable.Range(0, unit.Profile.Upgrades.Length).Where(i => !unit.HasPurchased(i)).Select(i => unit.Profile.Upgrades[i]).ToList();
+            var open = Enumerable.Range(0, unit.Upgrades.Length).Where(i => unit.WhyCannotPurchase(i) is null)
+                .Select(i => unit.Upgrades[i]).Where(u => u.Given.Length < u.Options.Length).ToList();
             if (open.Count > 0)
                 left[unit.Id] = open.Any(u => (u.Kind == UpgradeKind.Experience ? e.Experience : e.Stockpile[ResourceType.Munitions]) >= u.Cost);
         }
@@ -1911,7 +1935,9 @@
             yield return ("icons/retreat.webp", "Retreating");
         if (unit.Stats.Has(UnitTraits.Camouflage))
             yield return ("icons/camo.webp", "Camouflage");
-        var special = unit.PurchasedUpgrades.Select(b => unit.Profile.Upgrades[b.Slot].Options[b.Option]).Where(IsSpecial).ToList();
+        var special = unit.PurchasedUpgrades
+            .Select(b => b.Effect ?? (b.Slot < unit.Upgrades.Length && b.Option < unit.Upgrades[b.Slot].Options.Length ? unit.Upgrades[b.Slot].Options[b.Option] : null))
+            .OfType<UpgradeEffect>().Where(IsSpecial).ToList();
         if (special.Count > 0)
             yield return ("icons/veteran.webp", $"Special upgrade: {string.Join(", ", special.Select(e => e.Name))}");
     }

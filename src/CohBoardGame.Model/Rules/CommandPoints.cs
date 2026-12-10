@@ -36,7 +36,7 @@ public static class CommandPoints
 
     /// <summary>The unit at the start of a new round: all CP and Speed Dice back (Speed Dice given for a round are gone).</summary>
     public static Unit Refresh(Unit unit) =>
-        unit with { CpSpent = 0, SpeedDiceUsed = 0, ConstructionsThisRound = 0, GrantedSpeedDice = 0, ExpiringSpeedDice = 0, SpeedBoosted = false };
+        unit with { CpSpent = 0, SpeedDiceUsed = 0, ConstructionsThisRound = 0, GrantedSpeedDice = 0, ExpiringSpeedDice = 0, SpeedGrants = SpeedGrant.None };
 
     /// <summary>
     /// The unit at the end of its team's Maneuver turn: Speed Dice a group move gave it are gone, used or not (owner); its

@@ -163,7 +163,7 @@ public sealed partial class PurchasePlanner
         if (wanted.Count == 0)
             return 0;
         var price = wanted.Average(p => Math.Max(1, (p.Cost - ability.Discount).Manpower));
-        var buys = Math.Min(3, Math.Max(1, stock.Manpower / price));
+        var buys = Math.Min(w.DiscountMaxBuys, Math.Max(1, stock.Manpower / price));
         return buys * ResourceWorth(board, ability.Discount);
     }
 
@@ -222,7 +222,7 @@ public sealed partial class PurchasePlanner
             ExtraUpgrade extra => w.CommanderUpgradeValue * own.Where(u => extra.Units.Matches(u.Profile))
                 .Sum(u => extra.Upgrade.Options.Max(o => UpgradeGain(board, u, o))),
             UpgradeChange change => w.CommanderUpgradeValue * own.Where(u => change.Units.Matches(u.Profile)).Sum(u =>
-                (change.Slot < u.Profile.Upgrades.Length && !u.HasPurchased(change.Slot) ? -change.CostDelta : 0) * UpgradeCostWorth(board, u, change.Slot)
+                (change.Slot < u.Profile.Upgrades.Length && !u.HasPurchased(change.Slot) ? -change.CostDelta * UpgradeCostWorth(board, u, change.Slot) : 0)
                 + (change.Adds is { } adds ? UpgradeGain(board, u, adds) : 0)),
             PriceChange price => w.CommanderPriceValue * PriceSaving(board, price),
             SituationalDefense defense => h * w.CommanderDefenseValue * own.Where(defense.Units.Matches)
@@ -231,7 +231,7 @@ public sealed partial class PurchasePlanner
             Production production => h * w.ProductionValue * w.ProductionShare * ProductionSites(board, production.Units),
             UnitAccess access => w.CommanderUnitAccess * access.Units.Where(u => u.TableOnlyRule.Length == 0)
                 .Select(u => UnitValues.Of(u) * (AffordableSoon(board, u.Cost) ? 1 : w.CommanderLater)).DefaultIfEmpty(0).Max(),
-            FreeUnit free => w.FreeUnitValue * FreeUnitWorth(board, commander, free, picking) * (free.Recurring ? 1.5 : 1),
+            FreeUnit free => w.FreeUnitValue * FreeUnitWorth(board, commander, free, picking) * (free.Recurring ? w.RecurringFreeUnit : 1),
             SpawnOption spawn => w.CommanderSpawnValue * board.Game.Setup[board.Team].Faction.Units.Concat(commander.Units)
                 .Where(spawn.Units.Matches).Select(UnitValues.Of).DefaultIfEmpty(0).Max(),
             Ability ability => h * AbilityValue(board, ability),
@@ -259,7 +259,7 @@ public sealed partial class PurchasePlanner
 
     /// <summary>What an upgrade slot's price is worth to the team, per point of cost.</summary>
     private static double UpgradeCostWorth(BoardRead board, Unit unit, int slot) =>
-        unit.Profile.Upgrades[slot].Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth * board.Prices.Munitions;
+        slot >= unit.Profile.Upgrades.Length ? 0 : unit.Profile.Upgrades[slot].Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth * board.Prices.Munitions;
 
     /// <summary>
     /// Before the pick: what a change for named units is worth to those the faction can field soon and has none of yet
@@ -324,17 +324,17 @@ public sealed partial class PurchasePlanner
         {
             AbilityKind.Heal => w.HealValue * w.PaidHealShare * units.Where(u => u.Health < u.Stats.MaxHealth && !HealsAnyway(state, u)).Sum(u => HealGain(board, u)),
             AbilityKind.SpeedBoost => w.SpeedBoostValue * units.Select(u => UpgradeGain(board, u, SpeedDie) - cost).Where(g => g > 0)
-                .OrderByDescending(g => g).Take(2).Sum(),
-            AbilityKind.Prone => w.ProneValue * units.Sum(u => 0.3 * UpgradeGain(board, u, new UpgradeEffect { Name = "prone", AddDefenseDice = 2 })),
+                .OrderByDescending(g => g).Take((int)Math.Round(w.SpeedBoostUses)).Sum(),
+            AbilityKind.Prone => w.ProneValue * units.Sum(u => w.ProneShare * UpgradeGain(board, u, new UpgradeEffect { Name = "prone", AddDefenseDice = 2 })),
             AbilityKind.Exchange => w.ExchangeValue * Math.Max(0, ability.Trades.Max(t => board.Needs.ValueOf(t.Get, w) - board.Needs.ValueOf(t.Give, w))),
-            AbilityKind.PurchaseDiscount => w.PurchaseDiscountValue * Math.Max(0, 1.5 * ResourceWorth(board, ability.Discount) - cost),
+            AbilityKind.PurchaseDiscount => w.PurchaseDiscountValue * Math.Max(0, w.DiscountBuys * ResourceWorth(board, ability.Discount) - cost),
             _ => Math.Max(0, OpeningGain(board, ability).Gain - cost),
         };
     }
 
     /// <summary>What an ability's use costs the team: its CP (<see cref="AiWeights.AbilityCpWorth"/> each), resources and Health.</summary>
     private double AbilityCostWorth(BoardRead board, Ability ability) =>
-        ability.Cost.Cp * w.AbilityCpWorth + ResourceWorth(board, ability.Cost.Resources) + ability.Cost.Health * 2;
+        ability.Cost.Cp * w.AbilityCpWorth + ResourceWorth(board, ability.Cost.Resources) + ability.Cost.Health * w.AbilityHealthWorth;
 
     /// <summary>
     /// A start-of-Maneuver ability used now: what it gains (weighted by its kind's weight) and how (the hexes of a strike
@@ -365,7 +365,7 @@ public sealed partial class PurchasePlanner
             }
             case AbilityKind.Recon:
             {
-                var (hex, value) = ReconTarget(state, team);
+                var (hex, value) = ReconTarget(state, team, w.ReconShare);
                 return (w.ReconValue * value, hex is { } h ? [h] : null);
             }
             default:
@@ -454,7 +454,7 @@ public sealed partial class PurchasePlanner
     /// The hex for a recon EYE die: where it shows the most enemy value our units could then reach and do not see (or
     /// cannot spot through camouflage) now.
     /// </summary>
-    internal static (HexCoord? Hex, double Value) ReconTarget(GameState state, TeamId team)
+    internal static (HexCoord? Hex, double Value) ReconTarget(GameState state, TeamId team, double share)
     {
         var seen = Visibility.SeenByTeam(state, team);
         var hidden = state.Units.Where(u => u.Team != team && u.Hex is { } hex
@@ -468,7 +468,7 @@ public sealed partial class PurchasePlanner
         {
             var value = hidden.Where(u => u.Hex!.Value.DistanceTo(center) <= 1
                     && shooters.Any(s => s.Hex!.Value.DistanceTo(u.Hex!.Value) <= s.Stats.Range + BoardRead.Moves(s)))
-                .Sum(u => 0.25 * UnitValues.Of(u));
+                .Sum(u => share * UnitValues.Of(u));
             if (value > bestValue)
                 (best, bestValue) = (center, value);
         }

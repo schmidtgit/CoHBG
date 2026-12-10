@@ -70,6 +70,19 @@ public sealed record UnitProfile
     public bool RequiresSetUp => IsWeaponTeam || BaseStats.Has(UnitTraits.SetsUp) || (Type == UnitType.Emplacement && !BaseStats.Attacks.IsEmpty);
 }
 
+/// <summary>Commander abilities that give a unit a Speed Die (each once a round per unit).</summary>
+[Flags]
+public enum SpeedGrant : byte
+{
+    None = 0,
+    /// <summary>Panther Advance (Elite Vehicle Doctrine tier 4).</summary>
+    Advance = 1 << 0,
+    /// <summary>A speed boost: "when spending a first CP cube on X, pay ... to move it again".</summary>
+    Boost = 1 << 1,
+    /// <summary>A group move: "all X make an immediate free Move".</summary>
+    GroupMove = 1 << 2,
+}
+
 /// <summary>Status dice on a unit.</summary>
 [Flags]
 public enum UnitStatus : byte
@@ -182,10 +195,12 @@ public sealed record Unit
     public int GrantedSpeedDice { get; init; }
 
     /// <summary>
-    /// A commander ability gave it a Speed Die this round (Panther Advance, a speed boost, a group move): each is once a
-    /// round, even after the die itself expired at the end of the turn.
+    /// The commander abilities that gave it a Speed Die this round: each is once a round per unit, even after a group
+    /// move's die expired at the end of the turn.
     /// </summary>
-    public bool SpeedBoosted { get; init; }
+    public SpeedGrant SpeedGrants { get; init; }
+
+    public bool Has(SpeedGrant grant) => (SpeedGrants & grant) == grant;
 
     /// <summary>
     /// Of <see cref="GrantedSpeedDice"/>, those a group move gave ("all Infantry make an immediate free Move"): used in

@@ -163,6 +163,8 @@ public sealed partial class PurchasePlanner(AiWeights weights, Random random)
                     continue;
                 for (var option = 0; option < upgrade.Options.Length; option++)
                 {
+                    if (upgrade.Given.Contains(option))
+                        continue;
                     if (Purchasing.PassengerDisplacedBy(game, unit.Id, slot, option) is not null || CostsTheDiscountSeat(game, unit, upgrade.Options[option]))
                         continue;
                     var gain = UpgradeGain(board, unit, upgrade.Options[option]);

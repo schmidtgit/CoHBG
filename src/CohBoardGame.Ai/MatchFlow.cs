@@ -639,7 +639,7 @@ public sealed class MatchFlow
         if (ability.When == AbilityTiming.ManeuverStart && CpSpentThisRound(team) > 0)
             return "This ability takes the team's very first CP of the Maneuver Phase.";
         var spentBefore = CpSpentThisTurn(team);
-        return spentBefore + ability.Cost.Cp > ManeuverPlanner.CpPerTurn && ability.Kind != AbilityKind.Prone
+        return spentBefore + ability.Cost.Cp > ManeuverPlanner.CpPerTurn
             ? $"That needs {ability.Cost.Cp} CP, but only {ManeuverPlanner.CpPerTurn - spentBefore} of this turn's {ManeuverPlanner.CpPerTurn} are left."
             : CommanderRules.WhyCannotUse(Game, team, use.Tier, use.Unit, use.Hexes, use.Option);
     }

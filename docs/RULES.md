@@ -478,8 +478,9 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   hand is kept in the game: typed in from the physical deck (`SetCommanderHand`) or drawn by the tool
   (`DrawCommanderHand`, the cards in the action so a replay needs no random generator); hands are open (owner). With a
   hand the pick must be one of its cards; without one (old saved games, a free board) any card of the deck; the
-  sandbox may take any card of the deck (`ChooseCommander` with `Sandbox`). Computer players are dealt only fully
-  Modelled commanders (CMD-3). Tournament play (draw 4, ban 1 of the opponent's) is not modelled: the owner asked for
+  sandbox may take any card of the deck (`ChooseCommander` with `Sandbox`). A hand is entered once (undo to enter
+  another). Computer players are dealt only fully Modelled commanders (CMD-3); if their deck has fewer than 3, the hand
+  is short. Tournament play (draw 4, ban 1 of the opponent's) is not modelled: the owner asked for
   the 3-card draw first.
   `[R 8.2, Owner · done (tournament ban: todo) · CommanderRules.SetHand, CommanderRules.Deal, CommanderRules.Choose, SetCommanderHand, DrawCommanderHand, ChooseCommander; Ai.MatchFlow deals the computer's hand; Viewer "Commanders" card]`
 - **CMD-2** Commander tiers unlock left to right by spending XP; some need a Tier Building. After tier 4, 2 XP may be
@@ -569,7 +570,8 @@ team's units of a kind (a `UnitFilter`: a type, weapon teams, named units, or a 
 - **CMD-16** Lasting changes: a stat change (Health, Defense, Speed, Slow, Sight, CP limit, Wrenches, traits, dice) or
   printed upgrades given for free reach the team's units of the kind in play and those spawned later, once each
   (Health raised with the maximum); "for new units only" cards only the later ones. A free option of an "OR" slot may
-  leave the other option on sale. They are part of the unit's board stats (not "adjusted").
+  leave the other option on sale (the free one keeps its place in the slot, shown as given, and cannot be bought).
+  They are part of the unit's board stats (not "adjusted").
   `[Card · done · StatChange, FreeUpgrade, CommanderRules.Stamp]`
 - **CMD-17** Upgrades: a commander adds upgrades a unit may buy (after its printed ones; one may exclude a printed slot),
   or makes a printed one cheaper or give more; a unit that bought it before gets the extra too (owner, also for cards
@@ -590,7 +592,8 @@ team's units of a kind (a `UnitFilter`: a type, weapon teams, named units, or a 
   any CP (in a match: in its own turn; their CP come out of that turn's 3); "when spending a first CP on a unit" ones
   once a round per unit before it spent a CP; Supply Phase ones as purchases. On a free board any time.
   `[Card · done · Ability, CommanderRules.Use, CommanderRules.WhyCannotUse, Ai.MatchFlow.WhyNotAbility]`
-- **CMD-22** Strikes: the targeted hexes (1, or 3 in a line) each take the card's dice in the Damage Phase, on every
+- **CMD-22** Strikes: the targeted hexes (1, or 3 in a line, given in any order; the viewer aims a line at its centre
+  hex and turns it when the centre is tapped again) each take the card's dice in the Damage Phase, on every
   unit there, camouflaged or not, the striking team's own too (owner: hex-targeted off-map artillery causes friendly
   fire), with no vision needed, no XP, only building cover and no Frontal Armor (CMD-3); killing an enemy scores VP, an
   own unit destroyed only by its own strike gives no VP (as HE Splash, ruling 23); on an empty hex they hit its
@@ -602,8 +605,10 @@ team's units of a kind (a `UnitFilter`: a type, weapon teams, named units, or a 
   kind a Speed Die that must be used in that turn, before or after the unit's CP: it is gone at the end of the team's
   turn (owner; `EndTurn` notes unused ones in the log; it counts as used before the unit's own Speed Dice). A speed
   boost gives one unit (paid in Munitions or its Health), and Panther Advance the Panther and the Infantry next to it, a
-  Speed Die for the round. Each is once a round per unit. A round buff gives the units of the kind Defense dice or Camouflage until the round
-  ends; going prone costs 1 CP and gives heavy cover from every side (even assaulted, not in a building), no more CP,
+  Speed Die for the round. Each ability is once a round per unit, apart from the others (a group move does not use up a
+  speed boost). A round buff gives the units of the kind Defense dice or Camouflage until the round
+  ends (a trait the unit has otherwise stays); going prone costs 1 CP (a Speed Die may pay it, owner; in a match it
+  counts towards the turn's 3) and gives heavy cover from every side (even assaulted, not in a building), no more CP,
   moves or retreats this round. Exchanges trade resources; production toggles No Fire for income (CMD-7).
   `[Card · done · AbilityKind, Unit.GrantedSpeedDice, Unit.RoundBonus, UnitStatus.Prone, Production]`
 - **CMD-25** Pairs and chassis: a unit bought as a pair (Osttruppen, the NKVD Conscripts) leaves its second squad to be

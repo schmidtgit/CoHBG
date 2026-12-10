@@ -48,7 +48,10 @@ public static class CommanderRules
         var faction = game.Setup[team].Faction;
         if (game.State.CommanderOf(team) is { } picked)
             throw new InvalidOperationException($"{faction.Name} already picked {picked.Commander.Name}.");
-        if (cards.Count != HandSize)
+        if (game.State.HandOf(team) is not null)
+            throw new InvalidOperationException($"{faction.Name} already has its hand (undo to enter another).");
+        // A dealt hand may be short when the deck it is dealt from is (a computer player's, of Modelled cards only).
+        if (drawn ? cards.Count is < 1 or > HandSize : cards.Count != HandSize)
             throw new InvalidOperationException($"A hand has {HandSize} commander cards, not {cards.Count}.");
         if (cards.Distinct().Count() != cards.Count)
             throw new InvalidOperationException("The deck has each commander once.");
@@ -206,16 +209,16 @@ public static class CommanderRules
             }
         }
 
-        // An option given for free while the others stay on sale is no longer on sale.
+        // An option given for free while the others stay on sale is no longer on sale (it keeps its place in the slot).
         foreach (var (_, _, free) in commander.Active<FreeUpgrade>())
         {
             if (!free.OthersBuyable || !free.Units.Matches(unit))
                 continue;
-            foreach (var grant in Grants(free, unit.Profile).Where(g => g.Slot < slots.Count && !stamped.HasPurchased(g.Slot)))
+            foreach (var grant in Grants(free, unit.Profile).Where(g => g.Slot < slots.Count))
             {
                 var slot = slots[grant.Slot];
-                if (grant.Option < slot.Options.Length && slot.Options.Length > 1)
-                    slots[grant.Slot] = slot with { Options = slot.Options.RemoveAt(grant.Option) };
+                if (grant.Option < slot.Options.Length && !slot.Given.Contains(grant.Option))
+                    slots[grant.Slot] = slot with { Given = slot.Given.Add(grant.Option) };
             }
         }
         foreach (var (_, _, extra) in commander.Active<ExtraUpgrade>())
@@ -613,7 +616,7 @@ public static class CommanderRules
             return $"Needs tier 4 of the {Commanders.EliteVehicleDoctrine.Name}.";
         if (unit.Hex is null || unit.Has(UnitStatus.Retreating) || unit.Has(UnitStatus.Assaulting))
             return $"The {unit.Profile.Name} cannot advance now.";
-        if (unit.SpeedBoosted)
+        if (unit.Has(SpeedGrant.Advance))
             return $"The {unit.Profile.Name} has already advanced this round.";
         return null;
     }
@@ -639,7 +642,7 @@ public static class CommanderRules
         var panther = game.State[id];
         if (WhyCannotAdvance(game.State, panther) is { } why)
             throw new InvalidOperationException(why);
-        var group = AdvanceGroup(game.State, panther).Select(u => u with { GrantedSpeedDice = u.GrantedSpeedDice + 1, SpeedBoosted = true }).ToList();
+        var group = AdvanceGroup(game.State, panther).Select(u => u with { GrantedSpeedDice = u.GrantedSpeedDice + 1, SpeedGrants = u.SpeedGrants | SpeedGrant.Advance }).ToList();
         foreach (var unit in group)
             game.State.Put(unit);
         game.UpdateEconomy(panther.Team, e => e with { Stockpile = e.Stockpile - ResourceAmounts.Of(ResourceType.Munitions, AdvanceCost) });
@@ -652,20 +655,37 @@ public static class CommanderRules
     public static Ability? AbilityOf(GameState state, TeamId team, int tier) =>
         state.CommanderOf(team) is { } c && c.Has(tier) && tier >= 1 && tier <= c.Commander.Tiers.Length ? c.Commander.Tier(tier).Ability : null;
 
-    /// <summary>Whether two or three hexes are consecutive: each next to the one before, in a straight line.</summary>
+    /// <summary>Whether the hexes, in any order, are consecutive hexes of one straight line.</summary>
     public static bool InLine(IReadOnlyList<HexCoord> hexes)
     {
         if (hexes.Count <= 1)
             return true;
-        if (hexes[0].DirectionTo(hexes[1]) is not { } direction)
+        if (hexes.Distinct().Count() != hexes.Count)
             return false;
-        for (var i = 1; i < hexes.Count; i++)
+        foreach (var start in hexes)
         {
-            if (hexes[i - 1].Neighbor(direction) != hexes[i])
-                return false;
+            foreach (var direction in HexDirections.All)
+            {
+                var line = Enumerable.Range(0, hexes.Count).Select(i => Step(start, direction, i)).ToHashSet();
+                if (line.SetEquals(hexes))
+                    return true;
+            }
         }
-        return true;
+        return false;
     }
+
+    /// <summary>The hex <paramref name="steps"/> steps from <paramref name="from"/> towards <paramref name="direction"/>.</summary>
+    public static HexCoord Step(HexCoord from, HexDirection direction, int steps)
+    {
+        var hex = from;
+        for (var i = 0; i < steps; i++)
+            hex = hex.Neighbor(direction);
+        return hex;
+    }
+
+    /// <summary>A strike line of <paramref name="length"/> hexes centred on <paramref name="center"/> (towards one of 3 axes).</summary>
+    public static IReadOnlyList<HexCoord> LineThrough(HexCoord center, HexDirection axis, int length) =>
+        [.. Enumerable.Range(0, length).Select(i => Step(Step(center, axis.Opposite(), length / 2), axis, i))];
 
     /// <summary>The units a team-wide ability (GroupMove, RoundBuff) reaches now.</summary>
     public static IReadOnlyList<Unit> AbilityUnits(GameState state, TeamId team, Ability ability) =>
@@ -704,7 +724,7 @@ public static class CommanderRules
                     return $"The {unit.Profile.Name} cannot move now.";
                 if (unit.CpSpent > 0)
                     return $"Only before the {unit.Profile.Name} spends its first CP this round.";
-                if (unit.SpeedBoosted)
+                if (unit.Has(SpeedGrant.Boost))
                     return $"The {unit.Profile.Name} already moved again this round.";
                 if (ability.Cost.Health > 0 && unit.Health <= ability.Cost.Health)
                     return $"The {unit.Profile.Name} has too little Health left.";
@@ -763,7 +783,7 @@ public static class CommanderRules
             case AbilityKind.SpeedBoost:
             {
                 var unit = state[unitId!.Value];
-                state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, SpeedBoosted = true, Health = unit.Health - ability.Cost.Health });
+                state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, SpeedGrants = unit.SpeedGrants | SpeedGrant.Boost, Health = unit.Health - ability.Cost.Health });
                 done = $"the {unit.Profile.Name} moves again for free this round";
                 break;
             }
@@ -778,7 +798,7 @@ public static class CommanderRules
             {
                 var units = AbilityUnits(state, team, ability);
                 foreach (var unit in units)
-                    state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, ExpiringSpeedDice = unit.ExpiringSpeedDice + 1, SpeedBoosted = true });
+                    state.Put(unit with { GrantedSpeedDice = unit.GrantedSpeedDice + 1, ExpiringSpeedDice = unit.ExpiringSpeedDice + 1, SpeedGrants = unit.SpeedGrants | SpeedGrant.GroupMove });
                 done = $"{units.Count} {ability.Units?.Text ?? "units"} get a free move to use this turn";
                 break;
             }
@@ -842,19 +862,26 @@ public static class CommanderRules
         return plain with { Stats = bonus.ApplyTo(plain.Stats), RoundBonus = bonus };
     }
 
-    /// <summary>The unit with this round's bonus taken off (Defense dice and traits it gave).</summary>
-    public static Unit WithoutRoundBonus(Unit unit) => unit.RoundBonus is not { } bonus
-        ? unit
-        : unit with
+    /// <summary>
+    /// The unit with this round's bonus taken off (Defense dice and traits it gave); a trait it has otherwise (an upgrade
+    /// bought since, its commander) stays.
+    /// </summary>
+    public static Unit WithoutRoundBonus(Unit unit)
+    {
+        if (unit.RoundBonus is not { } bonus)
+            return unit;
+        var plain = unit with { RoundBonus = null };
+        var kept = plain.BoardStats().Traits & bonus.AddTraits;
+        return plain with
         {
             Stats = unit.Stats with
             {
                 DefenseDice = Math.Max(0, unit.Stats.DefenseDice - bonus.AddDefenseDice),
-                Traits = unit.Stats.Traits & ~bonus.AddTraits,
+                Traits = (unit.Stats.Traits & ~bonus.AddTraits) | kept,
                 Sight = unit.Stats.Sight - bonus.AddSight,
             },
-            RoundBonus = null,
         };
+    }
 
     // ------------------------------------------------------------------ the end of a turn and of the round
 

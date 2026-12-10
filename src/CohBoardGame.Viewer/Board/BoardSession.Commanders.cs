@@ -57,8 +57,17 @@ public sealed partial class BoardSession
 
     // ------------------------------------------------------------------ abilities
 
-    /// <summary>A strike or recon being aimed: the player taps the hexes (a line for a 3-hex strike).</summary>
-    public sealed record AbilityAim(TeamId Team, int Tier, int Needed, IReadOnlyList<HexCoord> Hexes);
+    /// <summary>
+    /// A strike or recon being aimed. One hex: a tap uses it. A line: a tap picks its centre, another tap on the centre turns
+    /// it (three ways), and <see cref="ConfirmAim"/> uses it.
+    /// </summary>
+    public sealed record AbilityAim(TeamId Team, int Tier, int Needed, HexCoord? Center = null, int Axis = 0)
+    {
+        private static readonly HexDirection[] Axes = [HexDirection.East, HexDirection.NorthEast, HexDirection.NorthWest];
+
+        /// <summary>The hexes it would hit now (none before a centre is picked).</summary>
+        public IReadOnlyList<HexCoord> Hexes => Center is not { } center ? [] : Needed <= 1 ? [center] : CommanderRules.LineThrough(center, Axes[Axis % Axes.Length], Needed);
+    }
 
     /// <summary>The ability the next taps aim (null: none).</summary>
     public AbilityAim? Aimed { get; private set; }
@@ -68,8 +77,10 @@ public sealed partial class BoardSession
     {
         if (CommanderRules.AbilityOf(State, team, tier) is { Kind: AbilityKind.Strike or AbilityKind.Recon } ability)
         {
-            Aimed = new AbilityAim(team, tier, ability.Kind == AbilityKind.Recon ? 1 : ability.Hexes, []);
-            Message = ability.Kind == AbilityKind.Recon ? "Tap the hex for the EYE die." : $"Tap {Aimed.Needed} hex{(Aimed.Needed == 1 ? "" : "es in a line")} to strike.";
+            Aimed = new AbilityAim(team, tier, ability.Kind == AbilityKind.Recon ? 1 : ability.Hexes);
+            Message = ability.Kind == AbilityKind.Recon ? "Tap the hex for the EYE die."
+                : Aimed.Needed == 1 ? "Tap the hex to strike."
+                : $"Tap the centre of the {Aimed.Needed} hexes to strike; tap it again to turn the line, then Strike.";
             Refresh();
             return;
         }
@@ -83,18 +94,26 @@ public sealed partial class BoardSession
         Refresh();
     }
 
-    /// <summary>A tap while aiming: adds the hex; with all of them, the ability is used.</summary>
+    /// <summary>A tap while aiming: one hex is used at once; a line's centre is picked, or turned when tapped again.</summary>
     private void Aim(AbilityAim aim, HexCoord hex)
     {
-        var hexes = aim.Hexes.Contains(hex) ? [.. aim.Hexes.Where(h => h != hex)] : aim.Hexes.Append(hex).ToList();
-        if (hexes.Count < aim.Needed)
+        if (aim.Needed <= 1)
         {
-            Aimed = aim with { Hexes = hexes };
-            Message = $"{hexes.Count} of {aim.Needed} hexes picked.";
+            Aimed = null;
+            Do(new UseCommanderAbility(aim.Team, aim.Tier, Hexes: [hex]), select: false);
             return;
         }
-        Aimed = null;
-        Do(new UseCommanderAbility(aim.Team, aim.Tier, Hexes: hexes), select: false);
+        Aimed = aim.Center == hex ? aim with { Axis = aim.Axis + 1 } : aim with { Center = hex, Axis = 0 };
+        Message = "Tap the centre again to turn the line, another hex to move it, or Strike.";
+    }
+
+    /// <summary>Uses the aimed line strike on the hexes shown.</summary>
+    public void ConfirmAim()
+    {
+        if (Aimed is not { Center: not null } aim)
+            return;
+        if (Do(new UseCommanderAbility(aim.Team, aim.Tier, Hexes: aim.Hexes), select: false))
+            Aimed = null;
     }
 
     /// <summary>Unlocks the team's next commander tier for its XP; a tier with a free unit starts placing it.</summary>

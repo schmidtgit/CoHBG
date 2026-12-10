@@ -647,6 +647,31 @@ public sealed record AiWeights
     /// <summary>What one team CP spent on an ability is worth (it is not spent on a move), in resource points.</summary>
     public double AbilityCpWorth { get; init; } = 1;
 
+    /// <summary>What one point of a unit's Health spent on an ability (Emergency War Speed) is worth, in resource points.</summary>
+    public double AbilityHealthWorth { get; init; } = 2;
+
+    /// <summary>Paid ability <c>SpeedBoost</c>: how many units a round it is expected to boost (its best uses count).</summary>
+    [Bounds(1, 4)]
+    public double SpeedBoostUses { get; init; } = 2;
+
+    /// <summary>Paid ability <c>Prone</c>: the share of the round's danger a prone unit is expected to sit out.</summary>
+    [Share]
+    public double ProneShare { get; init; } = 0.3;
+
+    /// <summary>Paid ability <c>PurchaseDiscount</c>: units of the kind expected to be bought in a Supply Phase it is used in.</summary>
+    public double DiscountBuys { get; init; } = 1.5;
+
+    /// <summary>Paid ability <c>PurchaseDiscount</c>: at most this many purchases counted towards using it now.</summary>
+    [Bounds(1, 6)]
+    public double DiscountMaxBuys { get; init; } = 3;
+
+    /// <summary>Paid ability <c>Recon</c>: the share of a hidden enemy unit's value that seeing it is worth.</summary>
+    [Share]
+    public double ReconShare { get; init; } = 0.25;
+
+    /// <summary>A recurring free unit ("whenever you do not have one in play") counts this many times a one-off free unit.</summary>
+    public double RecurringFreeUnit { get; init; } = 1.5;
+
     /// <summary>Share of a free commander unit's price that its tier counts.</summary>
     [Share]
     public double FreeUnitValue { get; init; } = 0.8;

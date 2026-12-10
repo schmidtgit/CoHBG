@@ -105,6 +105,32 @@ public class CommanderHandAiTests
     }
 
     [Fact]
+    public void Going_prone_counts_towards_the_turn_s_three_cp()
+    {
+        var setup = GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var us = setup.Team1.Team;
+        history.Do(new StartMatch(us));
+        var rifles = history.Do(new PlaceUnit(us, UsForces.Riflemen.Name, MapLibrary.At(3, 5))).Unit!.Value;
+        var other = history.Do(new PlaceUnit(us, UsForces.Riflemen.Name, MapLibrary.At(3, 7))).Unit!.Value;
+        history.Do(new ChooseCommander(us, UsCommanders.Ranger.Name));
+        history.Do(new AdjustExperience(us, 2));
+        history.Do(new UnlockCommanderTier(us, 1));
+        history.Do(new UnlockCommanderTier(us, 2));
+        history.Do(new AdjustExperience(setup.Team2.Team, 0));
+        foreach (var team in setup.Teams)
+            history.Game.UpdateEconomy(team.Team, e => e with { FreeSpawns = 0 });
+        var flow = new MatchFlow(history, new Dictionary<TeamId, IGameAi>()) { DealHands = false };
+        history.Do(new BeginTurn(us, 1));
+        Assert.Null(flow.WhyNot(new UseCommanderAbility(us, 2, rifles), us));
+        foreach (var step in Movement.RangeOf(history.Game.State, history.Game.State[other]).Destinations.Where(d => d.Value == 3).Take(1))
+            history.Do(new MoveUnit(other, step.Key));
+
+        Assert.Equal(3, flow.CpSpentThisTurn(us));
+        Assert.Contains("CP", flow.WhyNot(new UseCommanderAbility(us, 2, rifles), us));
+    }
+
+    [Fact]
     public void Saved_weights_from_before_the_effect_types_still_load()
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);

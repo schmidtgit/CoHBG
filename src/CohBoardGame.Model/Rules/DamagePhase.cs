@@ -7,7 +7,8 @@ using CohBoardGame.Model.Units;
 namespace CohBoardGame.Model.Rules;
 
 /// <summary>What happened to one attacked unit.</summary>
-public sealed record TargetResult(Unit Target, IReadOnlyList<Unit> Attackers, DefensePool Pool, DamageRoll Roll, bool Pinned, bool Destroyed, bool Splashed = false);
+public sealed record TargetResult(Unit Target, IReadOnlyList<Unit> Attackers, DefensePool Pool, DamageRoll Roll, bool Pinned, bool Destroyed, bool Splashed = false,
+    bool Struck = false);
 
 /// <summary>Everything a Damage Phase did.</summary>
 public sealed record DamageReport(
@@ -165,7 +166,7 @@ public static class DamagePhase
             if (group.Any(p => p.Attacker.Team != target.Team))
                 hitByEnemy.Add(target.Id);
             results.Add(new TargetResult(hit, group.Where(p => !p.OffMap).Select(p => p.Attacker).DistinctBy(a => a.Id).ToList(), pool, roll,
-                pinned.Any(p => p.Id == hit.Id), hit.IsDestroyed, group.Any(p => p.Splash >= 0)));
+                pinned.Any(p => p.Id == hit.Id), hit.IsDestroyed, group.Any(p => p.Splash >= 0), group.Any(p => p.OffMap)));
         }
 
         var assigned = DiceOnHexes(state, placed, shots, onDefenses);

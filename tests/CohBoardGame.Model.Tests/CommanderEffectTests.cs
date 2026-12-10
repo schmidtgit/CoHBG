@@ -84,6 +84,11 @@ public class CommanderEffectTests
         Assert.Throws<InvalidOperationException>(() => CommanderRules.Choose(game, T2, UsCommanders.Armor)); // not its deck
         CommanderRules.Choose(game, T1, UsCommanders.Ranger);
         Assert.Throws<InvalidOperationException>(() => CommanderRules.SetHand(game, T1, [UsCommanders.Armor, UsCommanders.Airborne, UsCommanders.Ranger], drawn: false));
+        var redraw = NewGame(Factions.Us, Factions.Wehrmacht);
+        CommanderRules.SetHand(redraw, T1, [UsCommanders.Ranger, UsCommanders.Airborne, Commanders.EliteVehicleDoctrine], drawn: false);
+        Assert.Throws<InvalidOperationException>(() => CommanderRules.SetHand(redraw, T1, [UsCommanders.Armor, UsCommanders.Airborne, UsCommanders.Ranger], drawn: true)); // no redraws
+        CommanderRules.SetHand(redraw, T2, [WehrmachtCommanders.Festung, WehrmachtCommanders.Spearhead], drawn: true); // a short deck deals fewer
+        Assert.Throws<InvalidOperationException>(() => CommanderRules.SetHand(NewGame(Factions.Us, Factions.Wehrmacht), T1, [UsCommanders.Ranger, UsCommanders.Airborne], drawn: false));
         // Without a hand any card of the deck may be picked (old games, free boards); the sandbox overrides the hand.
         CommanderRules.Choose(game, T2, WehrmachtCommanders.Spearhead);
         var other = NewGame(Factions.Us, Factions.Wehrmacht);
@@ -150,10 +155,17 @@ public class CommanderEffectTests
 
         var heavy = game.State[luchs.Id];
         Assert.Equal(1, heavy.Stats.DefenseDice);
-        Assert.Equal(["Speed Die"], heavy.Upgrades[1].Options.Select(o => o.Name));
+        Assert.Equal(["Speed Die", "+1 Defense"], heavy.Upgrades[1].Options.Select(o => o.Name)); // the options keep their places
+        Assert.Equal([1], heavy.Upgrades[1].Given.ToArray());
+        Assert.Throws<InvalidOperationException>(() => Purchasing.BuyUpgrade(game, luchs.Id, 1, 1)); // given: not on sale
         var fast = Purchasing.BuyUpgrade(game, luchs.Id, 1, 0);
         Assert.Equal((1, 1), (fast.Stats.DefenseDice, fast.Stats.SpeedDice));
         Assert.Throws<InvalidOperationException>(() => Purchasing.BuyUpgrade(game, luchs.Id, 1, 0));
+        // A later unlock restamps the unit: the bought option still names the Speed Die.
+        game.UpdateEconomy(T1, e => e with { Experience = 4 });
+        CommanderRules.Unlock(game, T1, 3);
+        var later = game.State[luchs.Id];
+        Assert.Equal("Speed Die", later.Upgrades[1].Options[later.PurchasedUpgrades.Single(p => p.Slot == 1).Option].Name);
     }
 
     [Fact]
@@ -328,6 +340,20 @@ public class CommanderEffectTests
     }
 
     [Fact]
+    public void A_strike_alone_is_named_in_the_damage_log()
+    {
+        var game = NewGame(Factions.Dak, Factions.Us);
+        var tank = Add(game, T2, UsForces.Sherman, MapLibrary.At(6, 5), HexDirection.West);
+        Command(game, T1, DakCommanders.ArmoredAirpower, 3);
+        new UseCommanderAbility(T1, 3, Hexes: [MapLibrary.At(5, 5), MapLibrary.At(6, 5), MapLibrary.At(7, 5)]).Apply(game);
+
+        var text = new ResolveDamage([], "").Apply(game).Text;
+
+        Assert.Contains("from a commander strike", text);
+        Assert.Equal(UsForces.Sherman.BaseStats.MaxHealth - 2, game.State[tank.Id].Health);
+    }
+
+    [Fact]
     public void A_strike_hits_every_unit_on_its_hexes_in_the_damage_phase_with_no_xp_and_no_frontal_armor()
     {
         var game = NewGame(Factions.Dak, Factions.Us);
@@ -336,6 +362,8 @@ public class CommanderEffectTests
         Command(game, T1, DakCommanders.ArmoredAirpower, 3);
         var line = new[] { MapLibrary.At(5, 5), MapLibrary.At(6, 5), MapLibrary.At(7, 5) };
         Assert.True(CommanderRules.InLine(line));
+        Assert.True(CommanderRules.InLine([line[1], line[2], line[0]])); // in any order
+        Assert.Equal(line.ToHashSet(), CommanderRules.LineThrough(line[1], HexDirection.East, 3).ToHashSet());
         Assert.NotNull(CommanderRules.WhyCannotUse(game, T1, 3, hexes: [line[0], line[2]]));
         Assert.NotNull(CommanderRules.WhyCannotUse(game, T1, 3, hexes: [line[0], MapLibrary.At(6, 4), line[2]])); // not a line
         var before = Stock(game, T1);
@@ -351,6 +379,7 @@ public class CommanderEffectTests
 
         Assert.Equal(UsForces.Sherman.BaseStats.MaxHealth - 2, game.State[tank.Id].Health);
         Assert.Equal(Dak.PanzerIII.BaseStats.MaxHealth - 2, game.State[own.Id].Health); // hit too
+        Assert.True(report.Targets.Single(t => t.Target.Id == tank.Id).Struck);
         Assert.Equal(1, report.Experience[T1]); // the round's 1 XP only: none for the strike
         Assert.Empty(game.State.Strikes);
     }
@@ -391,6 +420,7 @@ public class CommanderEffectTests
         new UseCommanderAbility(T1, 4, carrier.Id).Apply(brits);
         Assert.DoesNotContain("gone", new EndTurn(T1, 1).Apply(brits).Text);
         Assert.Equal(1, brits.State[carrier.Id].GrantedSpeedDice);
+        Assert.Equal(SpeedGrant.Boost, brits.State[carrier.Id].SpeedGrants); // each ability once a round, on its own
     }
 
     [Fact]
@@ -435,6 +465,13 @@ public class CommanderEffectTests
         dak.EndRound();
         Assert.False(dak.State[gun.Id].Stats.Has(UnitTraits.Camouflage));
         Assert.Equal(0, dak.State[gun.Id].Stats.DefenseDice);
+        // A trait the unit got otherwise while the buff lasted stays when it ends.
+        var pak = Add(dak, T1, Dak.Panzerjaeger, MapLibrary.At(3, 7)); // Panzerjaeger: Munitions 4, Camouflage (slot 2)
+        dak.State.Put(dak.State[pak.Id] with { RoundBonus = new UpgradeEffect { Name = "buff", AddTraits = UnitTraits.Camouflage },
+            Stats = pak.Stats with { Traits = pak.Stats.Traits | UnitTraits.Camouflage } });
+        Purchasing.BuyUpgrade(dak, pak.Id, 2);
+        dak.EndRound();
+        Assert.True(dak.State[pak.Id].Stats.Has(UnitTraits.Camouflage));
 
         var brits = NewGame(Factions.British, Factions.Us);
         var carrier = Add(brits, T1, British.UniversalCarrier, MapLibrary.At(3, 5));
