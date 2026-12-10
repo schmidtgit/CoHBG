@@ -148,6 +148,10 @@ public sealed partial class BoardSession
                 Try(() => pending.Complete(hex));
                 return;
             }
+            else if (UnitsAt(hex).Any(RetreatsOnTap))
+            {
+                Unloading = null; // another of their Infantry, in the final retreats: it retreats instead (below)
+            }
             else
             {
                 Message = $"Tap a highlighted hex for the {pending.Unit.Profile.Name}, or Cancel.";
@@ -178,6 +182,12 @@ public sealed partial class BoardSession
         switch (Tool)
         {
             case Tool.Select: SelectOrMove(hex); break;
+            // A unit never spawns on an occupied hex: while buying, a tap on a unit selects it (for its upgrades, say)
+            // and leaves the Buy tool, so there is no need to switch to Select first.
+            case Tool.Add when BuyMode && !SpawnTargets.Contains(hex) && UnitsAt(hex).Count > 0:
+                Tool = Tool.Select;
+                SelectNext(hex);
+                break;
             case Tool.Add: if (BuyMode) BuyUnit(hex); else AddUnit(hex, Setup[AddTeam]); break;
             case Tool.Reposition: RepositionOrSelect(hex); break;
             case Tool.BarbedWire: Do(new SetBarbedWire(hex, !State.HexAt(hex).BarbedWire)); break;
@@ -439,6 +449,8 @@ public sealed partial class BoardSession
         }
         _facingChoice = null;
         SelectNext(hex);
+        if (Selected is { } tapped && RetreatsOnTap(tapped))
+            StartRetreat(); // in the final retreats, tapping Infantry is pressing Retreat…
     }
 
     private (UnitId Unit, int Version, HexCoord Hex, IReadOnlyDictionary<HexDirection, int> Facings)? _facingChoice;

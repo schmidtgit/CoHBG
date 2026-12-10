@@ -722,9 +722,11 @@ public sealed class MatchFlow
 
     /// <summary>
     /// How many actions at the end of the log <see cref="Undo"/> would take back (0: none): the last thing a person did
-    /// (a move, a purchase, a sandbox change, ending a step), with the next turn's start if it began by itself. Dice rolls,
-    /// the computer's moves and the steps the match runs itself (supply, the end of a round, drawing an Operations card)
-    /// are not undone this way; stepping back in the log still shows any earlier point.
+    /// (a move, a purchase, a sandbox change, ending a step), with the next turn's start if it began by itself, and the
+    /// AIs' purchase picks that followed it (an AI picks right after the person, so a purchase could not be taken back
+    /// otherwise; it picks again). Dice rolls, the computer's moves and the steps the match runs itself (supply, the end
+    /// of a round, drawing an Operations card) are not undone this way; stepping back in the log still shows any earlier
+    /// point.
     /// </summary>
     public int UndoCount
     {
@@ -735,7 +737,7 @@ public sealed class MatchFlow
             var log = History.Log;
             var start = MatchStart();
             var i = log.Count - 1;
-            while (i > start && log[i].Action is BeginTurn)
+            while (i > start && (log[i].Action is BeginTurn || IsAisPick(log[i].Action, History.GameAt(i))))
                 i--;
             return i > start && i >= 0 && IsPersons(log[i].Action, History.GameAt(i)) ? log.Count - i : 0;
         }
@@ -758,6 +760,10 @@ public sealed class MatchFlow
         _targets = null;
         _targetsAt = -1;
     }
+
+    /// <summary>Whether an AI took this action in its purchase picks (a purchase, or ending its purchases).</summary>
+    private bool IsAisPick(GameAction action, Game before) =>
+        (action is EndPurchases end ? end.Team : Buyer(before, action)) is { } team && IsAi(team);
 
     /// <summary>Whether a person (not the computer, not the match itself) took this action.</summary>
     private bool IsPersons(GameAction action, Game before) => action switch

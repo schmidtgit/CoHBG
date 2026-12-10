@@ -35,10 +35,11 @@ Pick the map, each team's faction and who plays them:
 
 - **Two people at the table**: both teams take turns on one device, and the board runs the rulebook's round
   (`MatchFlow` with no AI). The header across the top shows the round, the phase (Setup, Maneuver, Damage,
-  Supply), the Operation picked, whose turn it is with its 3 CP as pips (hover for the step in full), and the step's
+  Supply), whose turn it is with its 3 CP as pips (hover for the step in full), and the step's
   buttons: the Operations
   card's **Top** / **Bottom**, **End turn**, **Done retreating**, **Next** in the Damage Phase, **Done buying**, plus
-  **↶ Undo** for the last thing a person did. Moves outside a team's turn or over its 3 CP are refused with the
+  **↶ Undo** for the last thing a person did (a purchase with the computer's picks after it: it picks again; the buy
+  panel has **↶ Undo** too). Moves outside a team's turn or over its 3 CP are refused with the
   reason. Tapping a destination for a heavy vehicle shows an arrow for each way it can end facing there: straight on
   or turned one tick either side, as each step may turn once, before or after it moves, for the same CP (turning
   further is **Turn left** / **Turn right**, 1 CP a tick); tapping the hex again takes the cheapest way. A heavy
@@ -56,7 +57,7 @@ Pick the map, each team's faction and who plays them:
   **End round** collects income by hand.
 - **Me against the computer**: you play one team, the AI the other (any of the six factions). The match
   runs the rulebook's round (`MatchFlow`): turn order, your free starting Infantry, four Maneuver turns each with
-  3 CP per turn (the card shows what is left; **End turn**), final retreats (**Retreat…** on your Infantry, **Done
+  3 CP per turn (the card shows what is left; **End turn**), final retreats (tap your Infantry, then where it goes; **Done
   retreating**), the Damage Phase, supply, purchases one at a time (**Done buying**) and the end of the round, where
   your Wrenches repair (when they could go more than one way, a **Repairs** card lists each Wrench with the damaged
   vehicles and emplacements next to it, filled in with the AI's pick and marked 🔧+1 on the board; **Next** ends the
@@ -76,12 +77,11 @@ Pick the map, each team's faction and who plays them:
   are shown). Then **Next** locks your other targets in and the computer shows its own (its shots in its colour, its
   dice next to your units, the kill chances in the card); **Next** again rolls the dice. Your targets are assigned for
   you when none of your units has anything to shoot at, and the roll happens at once when nobody fires. Its moves are highlighted (yellow ring) and drawn as arrows;
-  **Watch / Fast / Pause** set its pace
-  (*Pause* plays one step per **Next**). In each Maneuver turn the computer thinks for up to a minute and a half
-  (*thinking… 12s*), in the background, so the page stays usable; undoing or moving something by hand meanwhile
+  it plays on by itself, with a short pause before each move. In each Maneuver turn the computer thinks for up to a
+  minute and a half (*Thinking… 12s*, in the header's button row, with **Undo** beside it), in the background, so the page stays usable; undoing or moving something by hand meanwhile
   makes it think again. Moves outside your step are refused with the reason. *Sandbox tools* brings back the hand
   tools. Saved games remember which side the computer plays.
-- **Watch the computer play itself**: both teams are AIs.
+- **Watch the computer play itself**: both teams are AIs; each **Next** (in the header) plays its next move.
 
 - **Select**: tap a unit to see its movement (green, CP cost; ⚡ marks a free Speed Die, gold when the move is all
   free), transports it can get into (blue ring), assaults (orange) and what it can attack this round (red); in a
@@ -90,12 +90,15 @@ Pick the map, each team's faction and who plays them:
   targets the enemy it shares the hex with in an Assault, or the wire or tank traps of the hex it assaults. When an
   assault fails, the unit that falls back is ringed and labelled "Retreats", with arrows to the hexes one step back.
 - **Header**: a full-width bar over the board, as in an RTS: team 1 on the left and team 2 on the right (crest,
-  stockpiles with income, XP, VP; the team whose step it is lit up), the round, phase and step in the middle. Once a
+  stockpiles with income, XP, VP; the team whose step it is lit up), the round, phase and step in the middle, with
+  one row for the step's buttons or the computer's thinking; it keeps its size as the steps go by. The round's
+  Operation is in the match card. Once a
   team's commander is complete, its side offers **2 XP → 1** Manpower, Fuel or Munitions (CMD-2). Below it the map
   fills the window and the controls scroll on the right; on phones the page scrolls under the header.
 - **Units** show their health inside a heart in their type's colour (green Infantry, yellow light vehicle, red heavy
-  vehicle, purple emplacement), one icon per attack die along the bottom (AI, AP, HE, Flame), status icons top
-  left (ready / not ready for units that must set up to fire, assaulting, pinned, retreating, camouflage, veteran),
+  vehicle, purple emplacement), one icon per attack die along the bottom (sorted AI, AP, HE, Flame, as are the dice placed on a unit in the
+  Damage Phase), status icons top left (ready / not ready for units that must set up to fire, assaulting, pinned,
+  retreating, camouflage, defense dice, veteran),
   and down the left their range when it is more than the usual 2 and HE Splash. Icons are in `wwwroot/icons`.
 - **Move arrows** show the round's moves in each team's colour, from a dot where the unit started to an arrowhead
   where it stopped (a unit's moves one after another in a turn are one arrow): this turn's bold, earlier turns'

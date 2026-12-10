@@ -39,7 +39,7 @@ public class VersusComputerTests : BunitContext
     {
         var cut = Render<Home>(); // a person (team 1) against the computer (team 2) is the default
         cut.Find("button.start").Click();
-        Button(cut, "Fast");
+        cut.FindComponent<BoardView>().Instance.ComputerPause = TimeSpan.Zero; // no pause to follow the computer's steps
         return cut;
     }
 
@@ -76,7 +76,7 @@ public class VersusComputerTests : BunitContext
         if (Step(cut).Contains("You drew an Operations card"))
             Tap(cut, () => cut.FindAll("button.primary").First(b => b.TextContent.StartsWith("Top: ", StringComparison.Ordinal)));
         else
-            Assert.Matches("Operation · (short|long) · [2-5]–[3-5] turns", cut.Find(".hud .operation").TextContent);
+            Assert.Matches(@"picked the (short|long) Operation \([2-5]–[3-5] turns\)\.", cut.Find(".match-card .operation").TextContent);
 
         // Turn 1: 3 CP across the team.
         cut.WaitForAssertion(() => Assert.Matches("Your turn 1 of [2-5](–[3-5])?: 3 of 3 CP left", Step(cut)), Patience);
@@ -691,21 +691,55 @@ public class VersusComputerTests : BunitContext
     }
 
     [Fact]
+    public void Undo_takes_back_a_purchase_with_the_computers_pick_after_it()
+    {
+        UnitId rifles = default;
+        var (history, us, ger) = ToDamage((h, us, ger) =>
+        {
+            rifles = h.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(0, 1))).Unit!.Value;
+            h.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(12, 1)));
+        }, _ => { });
+        history.Do(new ResolveDamage([]));
+        var flow = new Ai.MatchFlow(history, new Dictionary<TeamId, Ai.IGameAi> { [ger] = new Ai.HeuristicAi(Ai.AiWeights.Default, 1) }, diceSeed: 1);
+        for (var i = 0; i < 200 && !(flow.Position.Step == Ai.MatchStep.Purchases && flow.Position.Team == us); i++)
+            Assert.True(flow.Advance(), $"stuck at {flow.Position}");
+
+        history.Do(new AdjustStockpile(us, Model.Map.ResourceType.Munitions, 10));
+        var buy = new BuyUpgrade(rifles, 1, 1);
+        history.Do(buy);
+        var bought = history.Log.Count;
+        for (var i = 0; i < 50 && flow.Position.Step == Ai.MatchStep.Purchases && flow.Position.Team == ger; i++)
+            Assert.True(flow.Advance());
+        Assert.True(history.Log.Count > bought, "The computer made no pick.");
+
+        // The computer picked at once; Undo still takes back the purchase, and its pick with it.
+        Assert.Equal(buy, flow.Undoable?.Action);
+        flow.Undo();
+        Assert.Equal(bought - 1, history.Log.Count);
+        Assert.Equal(Ai.MatchStep.Purchases, flow.Position.Step);
+        Assert.Equal(us, flow.Position.Team);
+    }
+
+    [Fact]
     public void Watching_the_computer_only_sandbox_tools_change_the_board()
     {
         var cut = Render<Home>();
         cut.FindAll(".teams > div")[0].QuerySelector("button.seg.computer")!.Click();
         cut.Find("button.start").Click();
-        Button(cut, "Pause");
+        Assert.DoesNotContain(cut.FindAll("button"), b => b.TextContent.Trim() is "Watch" or "Fast" or "Pause");
         var session = cut.FindComponent<BoardView>().Instance.S;
         var deadline = DateTime.UtcNow + Patience;
+        // Each Next, in the header's button row, plays one of the computer's moves; in between it waits.
         while (session.State.Units.Count == 0)
         {
             Assert.True(DateTime.UtcNow < deadline, "The computer placed no unit.");
+            cut.WaitForAssertion(() => Assert.False(cut.Find(".hud .hud-actions button.next-step").HasAttribute("disabled")), Patience);
             Button(cut, "Next ▶");
         }
-        // Paused, the header says so and offers Next.
-        cut.WaitForAssertion(() => Assert.Contains("The computer is paused", cut.Find(".hud .ai-status.paused").TextContent), Patience);
+        cut.WaitForAssertion(() => Assert.False(cut.Find(".hud .hud-actions button.next-step").HasAttribute("disabled")), Patience);
+        var logged = session.Log.Count;
+        Thread.Sleep(300);
+        Assert.Equal(logged, session.Log.Count);
 
         var unit = session.State.Units.First(u => u.Hex is not null);
         var (column, row) = MapLibrary.BoardPosition(unit.Hex!.Value);

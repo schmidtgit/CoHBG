@@ -148,6 +148,76 @@ public class TableMatchTests : BunitContext
     }
 
     [Fact]
+    public void Buying_a_tap_on_a_unit_selects_it_for_its_upgrades()
+    {
+        var (history, us, ger) = NewMatch();
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(0, 1)));
+        history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(12, 1)));
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        history.Do(new EndRetreats(us));
+        history.Do(new EndRetreats(ger));
+
+        var session = new BoardSession(history, table: true);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        Assert.Equal(Ai.MatchStep.Purchases, session.Position?.Step);
+        var buyer = session.Position!.Value.Team!.Value;
+        var unit = session.State.Units.Single(u => u.Team == buyer);
+
+        // With the buy panel open, the unit is tapped: no unit is bought onto its hex, it is selected instead.
+        Button(cut, "Buy unit");
+        Assert.Equal(Tool.Add, session.Tool);
+        var units = session.State.Units.Count;
+        Hex(cut, unit.Hex!.Value).Click();
+        Assert.Equal(units, session.State.Units.Count);
+        Assert.Equal(Tool.Select, session.Tool);
+        Assert.Equal(unit.Id, session.Selected?.Id);
+        Assert.NotEmpty(cut.FindAll(".upgrades button"));
+    }
+
+    [Fact]
+    public void In_the_final_retreats_tapping_infantry_starts_its_retreat()
+    {
+        var (history, us, ger) = NewMatch();
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(5, 3)));
+        history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(8, 3)));
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+
+        var session = new BoardSession(history, table: true);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        Assert.Equal(Ai.MatchStep.FinalRetreats, session.Position?.Step);
+        var retreating = session.Position!.Value.Team!.Value;
+        var unit = session.State.Units.Single(u => u.Team == retreating);
+
+        // One tap on the unit: no Retreat… to press, the hexes it may retreat to are up.
+        Hex(cut, unit.Hex!.Value).Click();
+        var pick = Assert.IsType<BoardSession.PendingPick>(session.Unloading);
+        Assert.Equal(unit.Id, pick.Unit.Id);
+        var to = pick.Hexes.First();
+        Hex(cut, to).Click();
+        Assert.Equal(to, session.State[unit.Id].Hex);
+        Assert.Contains(history.Log, l => l.Action is RetreatUnit r && r.Unit == unit.Id);
+
+        // Retreated, it is only selected when tapped again.
+        Hex(cut, to).Click();
+        Assert.Null(session.Unloading);
+        Assert.Equal(unit.Id, session.Selected?.Id);
+    }
+
+    [Fact]
     public void The_supply_phase_captures_flags_collects_income_and_scores_step_by_step()
     {
         var (history, us, ger) = NewMatch();

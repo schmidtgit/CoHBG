@@ -233,19 +233,18 @@ public sealed partial class BoardSession
     }
 
     /// <summary>
-    /// The header's Operation chip: the side picked and the turns as the person knows them (exact, or the side's range);
-    /// its title tells the whole story, with the cards discarded so far. Null before it is picked or without the deck.
+    /// The match card's note on this round's Operation (<see cref="OperationText"/>), with the cards discarded so far.
+    /// The header's turn count ("turn 2 of 3–5") already says what the person knows of it. Null before it is picked or
+    /// without the deck.
     /// </summary>
-    public (string Label, string Title)? OperationChip()
+    public string? OperationNote()
     {
-        if (OperationText() is not { } text || Game.Operation is not { Side: { } side } op)
+        if (OperationText() is not { } text)
             return null;
-        var (min, max) = Operations.Range(side);
-        var turns = Humans.Count == 0 || op.Team == Human ? $"{op.Card.Turns(side)}" : $"{min}–{max}";
         var discarded = Game.OperationsDiscard.Count > 0
             ? $" Discarded cards (top/bottom): {string.Join(", ", Game.OperationsDiscard.Select(c => $"{c.Top}/{c.Bottom}"))}."
             : "";
-        return ($"Operation · {(side == OperationSide.Top ? "short" : "long")} · {turns} turns", text + discarded);
+        return text + discarded;
     }
 
     /// <summary>
@@ -308,6 +307,13 @@ public sealed partial class BoardSession
         }
         return false;
     }
+
+    /// <summary>
+    /// In the person's final retreats, whether a tap on this unit starts its retreat at once (as Retreat… would): their
+    /// Infantry that has not retreated this round. Pulling units back is all the step is for.
+    /// </summary>
+    public bool RetreatsOnTap(Unit unit) => History.AtEnd && IsHumanStep(MatchStep.FinalRetreats) && CanCommand(unit)
+        && unit.Team == Position?.Team && unit.Type == UnitType.Infantry && !unit.Has(UnitStatus.Retreating);
 
     /// <summary>The selected Infantry retreats (free): the person taps where, among the hexes towards a Retreat Point.</summary>
     public void StartRetreat()

@@ -275,4 +275,22 @@ public class BoardAidsTests : BunitContext
         Assert.Contains("Spawn point", badge.TextContent);
         Assert.Equal("icons/veteran.webp", badge.QuerySelector("image")!.GetAttribute("href"));
     }
+
+    [Fact]
+    public void Attack_dice_are_sorted_and_defense_dice_show_as_a_badge()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        var ger = setup.Team2.Team;
+        var car = history.Do(new PlaceUnit(ger, "SdKfz 222", MapLibrary.At(12, 3))).Unit!.Value; // printed AP, AI
+        var cut = Render<BoardView>(p => p.Add(v => v.S, new BoardSession(history)));
+        Assert.Equal(["icons/damage-infantry.webp", "icons/damage-armor.webp"],
+            cut.FindAll("g.dice image.die").Select(i => i.GetAttribute("href")));
+        Assert.DoesNotContain(cut.FindAll("g.badge image"), i => i.GetAttribute("href") == "icons/defence.webp");
+
+        history.Do(new BuyUpgrade(car, 1, 1)); // Munitions: a Defense die
+        cut.Render();
+        var badge = Assert.Single(cut.FindAll("g.badge"), b => b.QuerySelector("image")!.GetAttribute("href") == "icons/defence.webp");
+        Assert.Contains("1 defense die", badge.TextContent);
+    }
 }

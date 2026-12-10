@@ -15,7 +15,9 @@
 
 <div class="viewer">
     @* The header across the top, as in an RTS: team 1 on the left, the round, phase and whose step it is in the middle
-       (with the step's main button), team 2 on the right. *@
+       (with the step's main button), team 2 on the right. The middle is three rows of fixed size whatever the step, so
+       the header does not jump about as the match goes on: the phases, whose step it is, and one row for the step's
+       buttons or the computer's thinking (with Undo beside either). *@
     @{ var hudMatch = S.Flow; var hudAt = hudMatch?.Position; var turn = hudAt is { } hudPosition ? Turn(hudPosition) : null; }
     <header class="hud @(hudMatch is not null ? "turn-banner" : "") @(turn is { } t ? $"team-{t.Team.Value}" : "") @(turn?.Yours == true ? "yours" : "")">
         @HudTeam(S.Team1, turn?.Team)
@@ -28,19 +30,15 @@
                     {
                         <span class="phase @(on ? "on" : "")">@label</span>
                     }
-                    @if (S.OperationChip() is { } operation)
-                    {
-                        <span class="operation" title="@operation.Title">@operation.Label</span>
-                    }
                 }
                 else
                 {
                     <span class="phase on">Free board</span>
                 }
             </div>
-            @if (turn is { } whose)
-            {
-                <div class="whose-row">
+            <div class="whose-row">
+                @if (turn is { } whose)
+                {
                     <span class="whose"><b>@S.TeamName(whose.Team)</b>@(S.Human == whose.Team ? " (you)" : S.AiTeams.Contains(whose.Team) ? " (computer)" : "") · @whose.What</span>
                     @if (whose.Cp is { } cp)
                     {
@@ -52,83 +50,83 @@
                             <b>@cp</b>&nbsp;of @ManeuverPlanner.CpPerTurn CP left
                         </span>
                     }
-                </div>
-            }
-            else if (hudAt?.Step == MatchStep.Repairs)
-            {
-                <div class="whose-row"><span class="whose">Repairs · @(S.AtTable ? "both teams pick" : "pick") where each Wrench repairs 1 health</span></div>
-            }
-            else if (hudAt?.Step == MatchStep.Damage)
-            {
-                <div class="whose-row"><span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first · " : "Step 2: every other unit · ")@(S.TargetsRevealed ? "the computer's targets are in" : S.AtTable ? "both teams assign their damage" : "assign your damage")</span></div>
-            }
-            else if (S.Game.Winner is { } won)
-            {
-                <div class="whose-row"><span class="whose">Game over: <b class="team-text-@won.Value">@S.TeamName(won)</b> wins</span></div>
-            }
-            else if (hudMatch is null)
-            {
-                <div class="whose-row"><span class="whose">@S.State.Map.Name</span></div>
-            }
-            @if (hudAt is { } step)
-            {
-                @if (S.History.AtEnd && (S.Acting is not null && step.Step is MatchStep.Maneuver or MatchStep.FinalRetreats or MatchStep.Purchases
-                                         || S.OperationToPick is not null || DamageStep || S.RepairStep || S.Undoable is not null))
-                {
-                    <div class="buttons">
-                        @if (S.OperationToPick is { } card)
-                        {
-                            var other = S.AtTable ? "The other team" : "The computer";
-                            <button class="primary" title="@other only learns: short, 2–4 turns" @onclick="() => S.PickOperation(OperationSide.Top)">Top: @card.Top turns</button>
-                            <button class="primary" title="@other only learns: long, 3–5 turns" @onclick="() => S.PickOperation(OperationSide.Bottom)">Bottom: @card.Bottom turns</button>
-                        }
-                        @if (DamageStep)
-                        {
-                            <button class="primary" title="@NextDamageTitle" @onclick="S.Fire">Next</button>
-                        }
-                        @if (S.RepairStep)
-                        {
-                            <button class="primary" title="Repair as listed (the computer repairs too) and end the round" @onclick="S.FinishRepairs">Next</button>
-                        }
-                        @if (S.Acting is not null && step.Step == MatchStep.Maneuver && step.Begun)
-                        {
-                            <button class="primary" @onclick="S.EndHumanStep">End turn @step.Turn</button>
-                        }
-                        @if (S.Acting is not null && step.Step == MatchStep.FinalRetreats)
-                        {
-                            <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
-                        }
-                        @if (S.Acting is not null && step.Step == MatchStep.Purchases)
-                        {
-                            <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
-                        }
-                        @if (S.Undoable is { } last)
-                        {
-                            <button class="undo" title="Take back: @last.Text" @onclick="S.Undo">↶ Undo</button>
-                        }
-                    </div>
                 }
-            }
-            @* What the computer is doing, so a long think never looks like a hang. The spinner is a CSS animation: it
-               keeps turning even while the search holds the page, between the once-a-second updates of the time. *@
-            @if (ComputerStatus() is { } ai)
-            {
-                <div class="ai-status @ai.Kind" title="@ai.Title" role="status">
-                    @if (ai.Kind is "thinking" or "playing")
+                else if (hudAt?.Step == MatchStep.Repairs)
+                {
+                    <span class="whose">Repairs · @(S.AtTable ? "both teams pick" : "pick") where each Wrench repairs 1 health</span>
+                }
+                else if (hudAt?.Step == MatchStep.Damage)
+                {
+                    <span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first · " : "Step 2: every other unit · ")@(S.TargetsRevealed ? "the computer's targets are in" : S.AtTable ? "both teams assign their damage" : "assign your damage")</span>
+                }
+                else if (S.Game.Winner is { } won)
+                {
+                    <span class="whose">Game over: <b class="team-text-@won.Value">@S.TeamName(won)</b> wins</span>
+                }
+                else if (hudMatch is null)
+                {
+                    <span class="whose">@S.State.Map.Name</span>
+                }
+            </div>
+            @* The step's buttons, or what the computer is doing (so a long think never looks like a hang), with Undo
+               beside them. The spinner is a CSS animation: it keeps turning even while the search holds the page,
+               between the once-a-second updates of the time. *@
+            <div class="buttons hud-actions">
+                @if (hudAt is { } step && S.History.AtEnd)
+                {
+                    @if (ComputerStatus() is { } ai)
                     {
-                        <span class="spinner" aria-hidden="true"></span>
+                        @if (ai.Next)
+                        {
+                            <button class="primary next-step" title="@NextStepTitle" disabled="@(computerPlaying || S.ThinkingSince is not null)" @onclick="StepComputer">Next ▶</button>
+                        }
+                        @if (ai.Text is not null)
+                        {
+                            <span class="ai-status @ai.Kind" title="@ai.Title" role="status">
+                                @if (ai.Kind is "thinking" or "playing")
+                                {
+                                    <span class="spinner" aria-hidden="true"></span>
+                                }
+                                <span>@ai.Text</span>
+                                @if (ai.Progress is { } progress)
+                                {
+                                    <span class="ai-progress" aria-hidden="true"><span style="width: @F(progress * 100)%"></span></span>
+                                }
+                            </span>
+                        }
                     }
-                    <span>@ai.Text</span>
-                    @if (ai.Progress is { } progress)
+                    @if (S.OperationToPick is { } card)
                     {
-                        <span class="ai-progress" aria-hidden="true"><span style="width: @F(progress * 100)%"></span></span>
+                        var other = S.AtTable ? "The other team" : "The computer";
+                        <button class="primary" title="@other only learns: short, 2–4 turns" @onclick="() => S.PickOperation(OperationSide.Top)">Top: @card.Top turns</button>
+                        <button class="primary" title="@other only learns: long, 3–5 turns" @onclick="() => S.PickOperation(OperationSide.Bottom)">Bottom: @card.Bottom turns</button>
                     }
-                    @if (ai.Kind is "paused" or "stuck")
+                    @if (DamageStep)
                     {
-                        <button @onclick="StepComputer">Next ▶</button>
+                        <button class="primary" title="@NextDamageTitle" @onclick="S.Fire">Next</button>
                     }
-                </div>
-            }
+                    @if (S.RepairStep)
+                    {
+                        <button class="primary" title="Repair as listed (the computer repairs too) and end the round" @onclick="S.FinishRepairs">Next</button>
+                    }
+                    @if (S.Acting is not null && step.Step == MatchStep.Maneuver && step.Begun)
+                    {
+                        <button class="primary" @onclick="S.EndHumanStep">End turn @step.Turn</button>
+                    }
+                    @if (S.Acting is not null && step.Step == MatchStep.FinalRetreats)
+                    {
+                        <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
+                    }
+                    @if (S.Acting is not null && step.Step == MatchStep.Purchases)
+                    {
+                        <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
+                    }
+                    @if (S.Undoable is { } last)
+                    {
+                        <button class="undo" title="Take back: @last.Text" @onclick="S.Undo">↶ Undo</button>
+                    }
+                }
+            </div>
         </div>
         @HudTeam(S.Team2, turn?.Team)
     </header>
@@ -419,19 +417,19 @@
                         <image href="@HealthIcon(unit.Type)" x="@F(x + 4)" y="@F(y - 23)" width="22" height="22" />
                         <text class="hp-text" x="@F(x + 15)" y="@F(y - 10)">@unit.Health</text>
                     </g>
-                    @* One icon per attack die along the bottom edge: AI, AP, HE, Flame. *@
+                    @* One icon per attack die along the bottom edge, sorted: AI, AP, HE, Flame. *@
                     @if (!unit.Stats.Attacks.IsEmpty)
                     {
-                        var dice = unit.Stats.Attacks;
+                        var dice = unit.Stats.Attacks.OrderBy(d => d.Type).ToList();
                         var size = 12.0;
-                        var left = x - (dice.Length * (size + 1) - 1) / 2;
+                        var left = x - (dice.Count * (size + 1) - 1) / 2;
                         var top = y + BodyHalfHeight(unit.Type) - 5;
                         // A heavy vehicle's fixed dice are framed (they fire only into its front arc; the rest are on
                         // the turret). While one of its damage types is aimed, its other dice fade.
                         var heavy = unit.Type == UnitType.HeavyVehicle;
                         DamageType? aimedType = S.Aiming is { } aimed && aimed.Unit == unit.Id ? aimed.Only : null;
                         <g class="dice"><title>Attack: @AttackText(unit.Stats, unit.Type)@FixedNote(unit)</title>
-                            @for (var i = 0; i < dice.Length; i++)
+                            @for (var i = 0; i < dice.Count; i++)
                             {
                                 <image class="die @(dice[i].Indirect ? "indirect" : "") @(aimedType is { } aimedOnly && dice[i].Type != aimedOnly ? "idle" : "")" href="@DamageIcon(dice[i].Type)" x="@F(left + i * (size + 1))" y="@F(top)" width="@F(size)" height="@F(size)" />
                                 @if (heavy && dice[i].Fixed)
@@ -449,7 +447,7 @@
                             <image href="@reach[i].Icon" x="@F(x - 33)" y="@F(y - 10 + i * 15)" width="15" height="15" />
                         </g>
                     }
-                    @* Status along the top left: set up or not (units that must set up to fire), assaulting, pinned, retreating, camouflage, a special upgrade (veteran chevrons). *@
+                    @* Status along the top left: set up or not (units that must set up to fire), assaulting, pinned, retreating, camouflage, defense dice, a special upgrade (veteran chevrons). *@
                     @{ var badges = Badges(unit, pinned.Contains(unit.Id)).ToList(); }
                     @for (var i = 0; i < badges.Count; i++)
                     {
@@ -472,7 +470,7 @@
                     {
                         @* A die with a question mark: an upgrade still to buy (faded: not enough Munitions or XP for any yet). *@
                         var (ux, uy) = (x + 17, y + (unit.Production is not null || unit.Has(CommanderBonus.EliteArmor) ? 11 : 0));
-                        <g class="upgrade-left @(payable ? "" : "unpaid")"><title>@(payable ? "An upgrade to buy: select the unit" : "An upgrade still to buy, once there is enough Munitions or XP")</title>
+                        <g class="upgrade-left @(payable ? "" : "unpaid")"><title>@(payable ? "An upgrade to buy: tap the unit" : "An upgrade still to buy, once there is enough Munitions or XP")</title>
                             <rect x="@F(ux)" y="@F(uy)" width="12" height="12" rx="2.5" />
                             <text x="@F(ux + 6)" y="@F(uy + 9.5)">?</text>
                         </g>
@@ -524,8 +522,9 @@
                     continue;
                 var (tx, ty) = UnitSpot(hit);
                 var top = ty + BodyHalfHeight(hit.Type) + 9;
-                var shown = Math.Min(tray.Attack.Count, 6);
-                var more = tray.Attack.Count - shown;
+                var placed = tray.Attack.Order().ToList(); // sorted: AI, AP, HE, Flame
+                var shown = Math.Min(placed.Count, 6);
+                var more = placed.Count - shown;
                 var damage = tray.Rolled is { } rolled ? $"−{rolled.Damage}" : "";
                 var defense = tray.Rolled is { } roll ? (roll.DefenseDice > 0 ? $"{roll.Blocked}/{roll.DefenseDice}" : "") : tray.Defense > 0 || tray.MoreDefense ? $"{tray.Defense}{(tray.MoreDefense ? "+" : "")}" : "";
                 var front = tray.Rolled is null ? shown * 10 + (more > 0 ? 3 + $"+{more}".Length * 5.4 : 0) : damage.Length * 6.2;
@@ -540,7 +539,7 @@
                     {
                         @for (var i = 0; i < shown; i++)
                         {
-                            <image href="@DamageIcon(tray.Attack[i])" x="@F(left + 3 + i * 10)" y="@F(top + 2)" width="9" height="9" />
+                            <image href="@DamageIcon(placed[i])" x="@F(left + 3 + i * 10)" y="@F(top + 2)" width="9" height="9" />
                         }
                         @if (more > 0)
                         {
@@ -637,8 +636,12 @@
         @if (S.Flow is { } flow)
         {
             @* What the step is and whose it is are in the header (its tooltip has the whole of it); this card keeps the
-               step's extra buttons and the computer's pace. *@
+               round's Operation and the step's extra buttons. *@
             <div class="match-card">
+                @if (S.OperationNote() is { } operation)
+                {
+                    <p class="hint operation">@operation</p>
+                }
                 @if (S.History.AtEnd)
                 {
                     <div class="buttons">
@@ -652,20 +655,6 @@
                 else
                 {
                     <p class="hint">You are looking back in the log. The match goes on from the latest action (⏭); an action from here discards the later ones.</p>
-                }
-                @if (S.VersusAi)
-                {
-                <div class="buttons pace">
-                    <span class="label">Computer</span>
-                    @foreach (var (value, label, title) in Paces)
-                    {
-                        <button class="@(pace == value ? "on" : "")" title="@title" @onclick="() => SetPace(value)">@label</button>
-                    }
-                    @if (pace == Pace.Step && S.AiCanAdvance)
-                    {
-                        <button @onclick="StepComputer" disabled="@(S.ThinkingSince is not null)">Next ▶</button>
-                    }
-                </div>
                 }
                 @if (computerProblem is not null)
                 {
@@ -720,6 +709,10 @@
             }
             <div class="buttons buy-head">
                 <button class="back" title="Stop buying and go back to selecting units" @onclick="() => { S.Tool = Tool.Select; S.Refresh(); }">← Back</button>
+                @if (S.Undoable is { } undoable)
+                {
+                    <button class="undo" title="Take back: @undoable.Text" @onclick="S.Undo">↶ Undo</button>
+                }
                 @{ var stock = S.EconomyOf(S.AddTeam).Stockpile; }
                 <span class="label">@S.TeamName(S.AddTeam) has</span>
                 @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
@@ -1576,7 +1569,7 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!computerPlaying && pace != Pace.Step && S.AiCanAdvance)
+        if (!computerPlaying && AutoPlay && computerProblem is null && S.AiCanAdvance)
             _ = PlayComputer();
         if (S.History.Version == savedVersion)
             return;
@@ -1610,17 +1603,18 @@
 
     // ------------------------------------------------------------------ playing against the computer
 
-    /// <summary>How the computer's steps are shown: one by one with a pause, at full speed, or one per tap.</summary>
-    private enum Pace { Watch, Fast, Step }
+    /// <summary>
+    /// The pause before each of the computer's decisions against a person, to follow them on the board (the match's own
+    /// steps between them take a third of it). Tests set it to zero.
+    /// </summary>
+    public TimeSpan ComputerPause { get; set; } = TimeSpan.FromMilliseconds(700);
 
-    private static readonly (Pace Pace, string Label, string Title)[] Paces =
-    [
-        (Pace.Watch, "Watch", "Play the computer's steps one by one, with a pause to follow them"),
-        (Pace.Fast, "Fast", "Play the computer's steps at full speed"),
-        (Pace.Step, "Pause", "Stop after each step: Next plays the computer's next one"),
-    ];
+    /// <summary>
+    /// Against a person the computer plays its part by itself, one step after another; when it plays both sides, Next
+    /// plays each of its moves, so the match can be followed at the person's pace.
+    /// </summary>
+    private bool AutoPlay => S.Humans.Count > 0;
 
-    private Pace pace = Pace.Watch;
     private bool computerPlaying;
     private bool disposed;
     private string? computerProblem;
@@ -1934,6 +1928,8 @@
             yield return ("icons/retreat.webp", "Retreating");
         if (unit.Stats.Has(UnitTraits.Camouflage))
             yield return ("icons/camo.webp", "Camouflage");
+        if (unit.Stats.DefenseDice > 0)
+            yield return ("icons/defence.webp", $"Defense: rolls {unit.Stats.DefenseDice} defense {(unit.Stats.DefenseDice == 1 ? "die" : "dice")} when hit");
         var special = unit.PurchasedUpgrades
             .Select(b => b.Effect ?? (b.Slot < unit.Upgrades.Length && b.Option < unit.Upgrades[b.Slot].Options.Length ? unit.Upgrades[b.Slot].Options[b.Option] : null))
             .OfType<UpgradeEffect>().Where(IsSpecial).ToList();
@@ -2009,34 +2005,31 @@
         };
     }
 
-    private void SetPace(Pace value)
-    {
-        pace = value;
-        computerProblem = null;
-    }
-
-    /// <summary>Plays the computer's part until it is the person's step (or the game ends), pausing between steps.</summary>
+    /// <summary>
+    /// Against a person: plays the computer's part until it is the person's step (or the game ends), pausing between
+    /// steps. It stops if the computer gets stuck, until Next.
+    /// </summary>
     private async Task PlayComputer()
     {
         computerPlaying = true;
         try
         {
-            while (!disposed && pace != Pace.Step && S.AiCanAdvance)
+            while (!disposed && AutoPlay && computerProblem is null && S.AiCanAdvance)
             {
-                await Task.Delay(pace == Pace.Fast ? 1 : S.Position is { } p && BoardSession.IsDecision(p) ? 700 : 200);
-                if (disposed || pace == Pace.Step || !S.AiCanAdvance)
+                var pause = S.Position is { } p && BoardSession.IsDecision(p) ? ComputerPause : ComputerPause / 3.5;
+                await Task.Delay(pause > TimeSpan.Zero ? pause : TimeSpan.FromMilliseconds(1));
+                if (disposed || !S.AiCanAdvance)
                     break;
                 if (!await S.ThinkAsync(PauseThinking))
                     continue; // the board changed while it thought: think again
-                if (disposed || pace == Pace.Step || !S.AiCanAdvance)
+                if (disposed || !S.AiCanAdvance)
                     break;
                 S.AdvanceAi();
                 StateHasChanged();
             }
         }
-        catch (Exception e) when (e is InvalidOperationException or ArgumentException or KeyNotFoundException or NullReferenceException or IndexOutOfRangeException)
+        catch (Exception e) when (IsStuck(e))
         {
-            pace = Pace.Step;
             computerProblem = $"The computer got stuck ({e.Message}). Use Next to try again, or Sandbox tools to sort out the board.";
         }
         finally
@@ -2047,19 +2040,45 @@
         }
     }
 
+    private static bool IsStuck(Exception e) =>
+        e is InvalidOperationException or ArgumentException or KeyNotFoundException or NullReferenceException or IndexOutOfRangeException;
+
+    private const string NextStepTitle = "Play the computer's next move (with the match's own steps before it: beginning a turn, supply, the end of a round)";
+
+    /// <summary>
+    /// Next: the match's own steps up to the computer's next move, then that move, so each tap shows something on the
+    /// board (ending a turn, its retreats or its purchases goes on to the move after it). Against a person, after the
+    /// computer got stuck, it tries again and then plays on by itself.
+    /// </summary>
     private async Task StepComputer()
     {
-        if (S.ThinkingSince is not null)
+        if (computerPlaying || S.ThinkingSince is not null)
             return;
+        computerPlaying = true;
+        computerProblem = null;
         try
         {
-            computerProblem = null;
-            if (await S.ThinkAsync(PauseThinking) && !disposed && S.AiCanAdvance)
-                S.AdvanceAi();
+            while (!disposed && S.AiCanAdvance)
+            {
+                var decision = S.Position is { } p && BoardSession.IsDecision(p);
+                if (!await S.ThinkAsync(PauseThinking) || disposed || !S.AiCanAdvance)
+                    break; // the board changed while it thought (an undo, a hand adjustment): stop here
+                var logged = S.AdvanceAi();
+                if (logged.Count == 0 || decision && !logged.All(l => l.Action is EndTurn or EndRetreats or EndPurchases))
+                    break;
+                StateHasChanged();
+                await Task.Yield();
+            }
         }
-        catch (Exception e) when (e is InvalidOperationException or ArgumentException or KeyNotFoundException or NullReferenceException or IndexOutOfRangeException)
+        catch (Exception e) when (IsStuck(e))
         {
-            computerProblem = $"The computer got stuck ({e.Message}).";
+            computerProblem = $"The computer got stuck ({e.Message}). Use Next to try again, or Sandbox tools to sort out the board.";
+        }
+        finally
+        {
+            computerPlaying = false;
+            if (!disposed)
+                StateHasChanged();
         }
     }
 
@@ -2082,31 +2101,31 @@
     }
 
     /// <summary>
-    /// What the computer is doing, for the header: thinking (with its time against the budget for a Maneuver turn),
-    /// playing its steps, paused (Pause is on, Next plays its next step) or stuck. Null when it is not its move.
+    /// What the computer is doing, for the header's button row: thinking (with its time against the budget for a
+    /// Maneuver turn), playing its steps (against a person) or stuck, as <c>Text</c> (null: nothing to say); and whether
+    /// Next is offered (when it plays both sides, or to try again once stuck). Null when it is not its move.
     /// </summary>
-    private (string Kind, string Text, string Title, double? Progress)? ComputerStatus()
+    private (string Kind, string? Text, string Title, double? Progress, bool Next)? ComputerStatus()
     {
         if (!S.VersusAi || !S.History.AtEnd)
             return null;
+        var stepping = !AutoPlay;
         if (S.ThinkingSince is { } since)
         {
             var seconds = (DateTime.UtcNow - since).TotalSeconds;
             var budget = BoardSession.AiSearch.Seconds;
             var turn = S.Position?.Step == MatchStep.Maneuver && budget > 0;
-            return ("thinking", $"The computer is thinking… {(int)seconds}s",
-                turn ? $"Planning its turn, and its best plans against your likely reply: up to {budget:0} seconds a turn." : "Working out its next step.",
-                turn ? Math.Min(1, seconds / budget) : null);
+            return ("thinking", $"Thinking… {(int)seconds}s",
+                turn ? $"The computer plans its turn, and its best plans against the likely reply: up to {budget:0} seconds a turn." : "The computer works out its next step.",
+                turn ? Math.Min(1, seconds / budget) : null, stepping);
         }
         if (computerPlaying)
-            return ("playing", "The computer is playing…", "It plays its steps one at a time (Pause, in the match card, stops after each).", null);
+            return ("playing", stepping ? null : "Playing…", "The computer plays its steps one at a time.", null, stepping);
         if (!S.AiCanAdvance)
             return null;
         if (computerProblem is not null)
-            return ("stuck", "The computer got stuck", computerProblem, null);
-        return pace == Pace.Step
-            ? ("paused", "The computer is paused", "Pause is on: Next plays its next step (Watch or Fast, in the match card, lets it play on).", null)
-            : null;
+            return ("stuck", "The computer got stuck", computerProblem, null, true);
+        return stepping ? ("next", null, NextStepTitle, null, true) : null;
     }
 
     public void Dispose() => disposed = true;
@@ -2131,7 +2150,7 @@
             MatchStep.Maneuver when mine && p.Begun => $"Your turn {p.Turn} of {S.TurnsText(p.Turn)}: {S.CpLeftThisTurn} of {ManeuverPlanner.CpPerTurn} CP left. Tap a unit, then where it goes (green), what it assaults (orange) or the transport it gets into (blue).",
             MatchStep.Maneuver when mine => $"Your turn {p.Turn} of {S.TurnsText(p.Turn)} is starting…",
             MatchStep.Maneuver => $"{who}: turn {p.Turn} of {S.TurnsText(p.Turn)}…",
-            MatchStep.FinalRetreats when mine => "Final retreats: select Infantry and press Retreat… to pull it back, or Done retreating.",
+            MatchStep.FinalRetreats when mine => "Final retreats: tap Infantry to pull it back, then where it goes (towards a Retreat Point), or Done retreating.",
             MatchStep.FinalRetreats => $"{who}: final retreats…",
             MatchStep.Damage when S.Human is not null => S.MachineGunStep ? "Damage Phase, step 1: pick your machine guns' targets, then Next."
                 : S.TargetsRevealed ? "Damage Phase, step 2: the computer's targets are on the board. Next rolls the dice."
@@ -2142,7 +2161,7 @@
                 : "Your assault failed: pick where the unit retreats to.",
             MatchStep.FailedAssault => $"{who}: a failed assault retreats…",
             MatchStep.Supply => "Supply: flags are captured and income collected…",
-            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit or Tier Building (Buy unit), upgrade (units marked ? on the board: select one) or commander tier (Commanders), then the computer picks. Done buying when you have finished.",
+            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit or Tier Building (Buy unit), upgrade (units marked ? on the board: tap one) or commander tier (Commanders), then the computer picks. Done buying when you have finished.",
             MatchStep.Purchases => $"{who} is buying…",
             MatchStep.Repairs => "Repairs: each Wrench repairs one adjacent vehicle or emplacement by 1. Pick where yours go in the list (filled in with a suggestion), then Next ends the round; the computer repairs its own.",
             MatchStep.EndOfRound => "The round ends…",
@@ -2164,7 +2183,7 @@
             MatchStep.Operation => $"{first}{team} draws an Operations card…",
             MatchStep.Maneuver when p.Begun => $"{team}, turn {p.Turn} of {S.TurnsText(p.Turn)}: {S.CpLeftThisTurn} of {ManeuverPlanner.CpPerTurn} CP left. Tap a unit, then where it goes (green), what it assaults (orange) or the transport it gets into (blue). End turn when done; then {other} moves.",
             MatchStep.Maneuver => $"{team}'s turn {p.Turn} is starting…",
-            MatchStep.FinalRetreats => $"Final retreats, {team}: select Infantry and press Retreat… to pull it back, or Done retreating.",
+            MatchStep.FinalRetreats => $"Final retreats, {team}: tap Infantry to pull it back, then where it goes (towards a Retreat Point), or Done retreating.",
             MatchStep.Damage => S.MachineGunStep
                 ? "Damage Phase, step 1: assign the set-up machine guns' targets (both teams), then Next fires them."
                 : "Damage Phase, step 2: assign every other unit's target (both teams), then Next rolls the dice.",
@@ -2173,7 +2192,7 @@
                 : $"{team}'s assault failed: pick where the unit retreats to.",
             MatchStep.Supply => "Supply Phase: flags are captured, income collected and VP scored…",
             MatchStep.Repairs => "Repairs, both teams: each Wrench repairs one adjacent vehicle or emplacement by 1. Pick where they go in the list (filled in with a suggestion), then Next ends the round.",
-            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit or Tier Building (Buy unit), upgrade (units marked ? on the board: select one) or commander tier (Commanders){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
+            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit or Tier Building (Buy unit), upgrade (units marked ? on the board: tap one) or commander tier (Commanders){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
             MatchStep.EndOfRound => "The round ends…",
             _ => S.Game.Winner is { } winner ? $"{name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
         };
@@ -2181,7 +2200,7 @@
 
     private static string VersusHint(Tool tool) => tool switch
     {
-        Tool.Add => "Pick a unit, then tap a highlighted spawn hex (in your purchases, or for your starting infantry).",
+        Tool.Add => "Pick a unit, then tap a highlighted spawn hex (in your purchases, or for your starting infantry). Tap one of your units to select it, for its upgrades.",
         _ => "Tap a unit to see where it can move and attack; in your turn, tap a highlighted hex to move it.",
     };
 
