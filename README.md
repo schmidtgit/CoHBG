@@ -403,6 +403,9 @@ dotnet run --project src/CohBoardGame.Arena -c Release -- league --games 4 --out
 dotnet run --project src/CohBoardGame.Arena -c Release -- league --games 8 --vs-dir tuning/weights-round4 --out tuning
 # Behaviour per faction over a folder of game logs: purchases, transports and passengers firing out, MG pins, damage by unit
 dotnet run --project src/CohBoardGame.Arena -c Release -- stats --out games
+# Pick study: each seed played with each card of a side's commander hand forced (same map, hands, dice), against the
+# AI's own pick: how often it picks the best card, and each commander's advantage per map (picks/picks.txt)
+dotnet run --project src/CohBoardGame.Arena -c Release -- picks --games 4 --out picks
 # Why the AI did something: the position before action 120 of a log, the best steps and how each score term changed
 dotnet run --project src/CohBoardGame.Arena -c Release -- explain --log games/game-001.json --at 120 --top 8
 # How long the AI thinks: every Maneuver turn of a log played again at a search level, timed and compared with greedy

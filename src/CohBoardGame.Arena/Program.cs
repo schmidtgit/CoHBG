@@ -17,6 +17,10 @@ using CohBoardGame.Model.Rules;
 //   stats:  dotnet run --project src/CohBoardGame.Arena -c Release -- stats --out games
 //           Replays the logs in --out and counts what each faction did: units bought, transports and passengers firing
 //           out, machine guns, damage and kills by unit; and per commander: drawn, picked, won, tiers and abilities.
+//   picks:  dotnet run --project src/CohBoardGame.Arena -c Release -- picks --games 2 --out picks
+//           Pick study: each seed is played with both sides picking their commander as usual, then once for each card
+//           of each side's hand forced (same map, hands and dice). Reports how the AI's pick compares with a random
+//           card and the best one, and each commander's advantage over the rest of its hands, overall and per map.
 //   bench:  dotnet run --project src/CohBoardGame.Arena -c Release -- bench --log games/game-001-....json --search deep
 //           Times the AI's Maneuver decisions at every turn start in a log.
 //   explain: dotnet run --project src/CohBoardGame.Arena -c Release -- explain --log games/game-001-....json --at 57
@@ -66,8 +70,11 @@ switch (command)
     case "bench":
         Bench(options);
         break;
+    case "picks":
+        Picks(options);
+        break;
     default:
-        Console.Error.WriteLine($"Unknown command {command}: use play, train, league, stats, explain or bench.");
+        Console.Error.WriteLine($"Unknown command {command}: use play, train, league, stats, explain, bench or picks.");
         return 1;
 }
 return 0;
@@ -117,6 +124,62 @@ static void Play(Options options)
     Console.WriteLine();
     Console.Write(commanders);
     Console.WriteLine($"Summary written to {Path.Combine(options.Out, "summary.txt")}");
+}
+
+/// <summary>
+/// The pick study (<see cref="PickStudy"/>): per pairing and game index one trial (a seed, a map, sides alternating), played
+/// once as usual and once for each card of each side's hand forced for that side. The dice come from the trial's seed in
+/// every game of it, so the games differ only by the picks and what follows from them. No game logs are kept.
+/// </summary>
+static void Picks(Options options)
+{
+    var weights = options.Factions.ToDictionary(f => f.Name, f => Load(options.WeightsDir, f));
+    var trials = Pairings(options.Factions, mirrors: false)
+        .SelectMany(p => Enumerable.Range(0, options.Games).Select(i => i % 2 == 0 ? p : (p.B, p.A)))
+        .Select((p, i) => (Index: i, Left: p.Item1, Right: p.Item2, Seed: options.Seed * 1000 + i, Map: options.MapFor(i / 2)))
+        .ToList();
+    var hands = trials.ToDictionary(t => t.Index, t =>
+    {
+        var setup = GameSetup.Create(t.Map, t.Left, t.Right);
+        return (IReadOnlyDictionary<string, IReadOnlyList<string>>)setup.Teams.ToDictionary(team => team.Faction.Name,
+            team => (IReadOnlyList<string>)[.. CommanderRules.Deal(team.Faction, new Random(t.Seed * 31 + team.Team.Value), modelledOnly: true).Select(c => c.Name)]);
+    });
+    var jobs = trials.SelectMany(t => new (string? Faction, string? Card)[] { (null, null) }
+            .Concat(hands[t.Index].SelectMany(h => h.Value.Select(card => (Faction: (string?)h.Key, Card: (string?)card))))
+            .Select(f => (Trial: t, Faction: f.Faction, Card: f.Card)))
+        .ToList();
+    Console.WriteLine($"Pick study: {trials.Count} trials, {jobs.Count} games ({string.Join(", ", options.Factions.Select(f => f.Name))}) on {options.MapNames}, seed {options.Seed}");
+
+    var games = new ConcurrentBag<PickStudy.Game>();
+    var done = 0;
+    Parallel.ForEach(jobs, new ParallelOptions { MaxDegreeOfParallelism = options.Parallel }, job =>
+    {
+        var t = job.Trial;
+        var faction = job.Faction;
+        var card = job.Card;
+        var setup = GameSetup.Create(t.Map, t.Left, t.Right);
+        var forced = faction is null ? null : new Dictionary<TeamId, Commander>
+        {
+            [setup.Teams.First(team => team.Faction.Name == faction).Team] = Commanders.Named(card!)!,
+        };
+        var fight = Fight(t.Map, t.Left, t.Right, weights[t.Left.Name], weights[t.Right.Name], t.Seed, options.MaxRounds, t.Seed, !options.FirstGame,
+            options.Search, options.Search, forcedCommanders: forced);
+        var game = fight.Match.History.Game;
+        games.Add(new PickStudy.Game(t.Index, t.Map.Name, t.Left.Name, t.Right.Name, card, faction,
+            setup.Teams.ToDictionary(team => team.Faction.Name, team => game.VictoryPoints(team.Team)), fight.Winner,
+            setup.Teams.ToDictionary(team => team.Faction.Name, team => game.State.CommanderOf(team.Team)?.Commander.Name), fight.Trouble is not null));
+        var n = Interlocked.Increment(ref done);
+        if (fight.Trouble is not null)
+            Console.WriteLine($"  trouble in trial {t.Index} ({t.Left.Name} vs {t.Right.Name}, {card ?? "as usual"}): {fight.Trouble.Detail}");
+        if (n % 25 == 0 || n == jobs.Count)
+            Console.WriteLine($"  {n}/{jobs.Count} games");
+    });
+
+    var report = PickStudy.Report([.. games.OrderBy(g => g.Trial)], hands);
+    File.WriteAllText(Path.Combine(options.Out, "picks.txt"), report);
+    Console.WriteLine();
+    Console.Write(report);
+    Console.WriteLine($"Written to {Path.Combine(options.Out, "picks.txt")}");
 }
 
 /// <summary>
@@ -661,15 +724,16 @@ static int GameSeed(long run, long generation, long batch, long slot)
 
 // A game between two AIs; Trouble says what went wrong, if anything (a crash scores as a draw).
 static (string Line, Match Match, string? Winner, Trouble? Trouble) Fight(MapEntry map, Faction left, Faction right, AiWeights wLeft, AiWeights wRight, int seed, int maxRounds,
-    int? diceSeed, bool operationsDeck, SearchLimits searchLeft, SearchLimits searchRight, string? commander = null)
+    int? diceSeed, bool operationsDeck, SearchLimits searchLeft, SearchLimits searchRight, string? commander = null,
+    IReadOnlyDictionary<TeamId, Commander>? forcedCommanders = null)
 {
     var setup = GameSetup.Create(map, left, right);
     // Commander hands come from the game seed (CMD-1): in training the candidate and the champion are dealt the same
     // hands, as they roll the same dice. Computer players are only dealt fully Modelled commanders.
     var hands = setup.Teams.ToDictionary(t => t.Team, t => CommanderRules.Deal(t.Faction, new Random(seed * 31 + t.Team.Value), modelledOnly: true));
-    var forced = commander is null ? null : setup.Teams
+    var forced = forcedCommanders ?? (commander is null ? null : setup.Teams
         .Where(t => Commanders.DeckFor(t.Faction).Any(c => c.Name.Equals(commander, StringComparison.OrdinalIgnoreCase)))
-        .ToDictionary(t => t.Team, t => Commanders.DeckFor(t.Faction).First(c => c.Name.Equals(commander, StringComparison.OrdinalIgnoreCase)));
+        .ToDictionary(t => t.Team, t => Commanders.DeckFor(t.Faction).First(c => c.Name.Equals(commander, StringComparison.OrdinalIgnoreCase))));
     // Each side's turn search plays the other's replies with the weights it actually plays with.
     var match = new Match(setup, new HeuristicAi(wLeft, seed * 7 + 1, search: searchLeft, opponent: wRight),
         new HeuristicAi(wRight, seed * 7 + 2, search: searchRight, opponent: wLeft), diceSeed)

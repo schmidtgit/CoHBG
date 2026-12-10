@@ -509,8 +509,17 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   action (`UseCommanderAbility` for paid abilities; the universal commanders' own actions stay). A free unit must come
   from a Tier Building the team has built and counts towards the in-play limits (owner). Nothing in the engine or
   the AI knows a particular commander: both work from the effect types (CMD-14 to CMD-25). The AI picks the card of its
-  hand (without a hand: a universal commander) whose tiers it values most, per XP, later tiers counting less (once it
-  can afford a tier 1); values each tier by its effects' types against XP upgrades (saving XP for a good one), with one
+  hand (without a hand: a universal commander) worth most over the rest of the game, once it can afford a tier 1. It
+  judges each card against what the team can expect (`Ai.GameProjection`): its income from the map (each resource
+  point by how much nearer its own spawn than the enemy's; the library's average on a map whose points give no
+  resources), the rounds left and the army that income buys (the Fuel deciding how many and how heavy the vehicles
+  are). Each tier counts from the round its XP and Tier Building are expected, its lasting effects for the rounds
+  left, later rounds counting less, less the XP upgrades its XP would buy. Upgrades for units the team will have few
+  of count little; a free unit counts more when its price is in a resource the team is short of; a Munitions ability
+  or a new Munitions upgrade only as often as the Munitions left after the army's own upgrades pay for it. The
+  enemy's army is projected the same way, with its commander's units (its pick, or before it the card of its open
+  hand it would likely take): units and added dice count more the better their damage suits that army (AP against
+  tanks, AI against infantry). In the game it values each tier by its effects' types against XP upgrades (saving XP for a good one), with one
   weight per effect type, never per commander; places the free units; uses Supply Phase abilities as purchases, unit
   abilities as Maneuver steps the evaluator scores, and "start of the Maneuver Phase" abilities (strikes, recon, group
   moves, round buffs) at the start of its first turn when their gain beats their cost; and trades XP after tier 4. The

@@ -61,25 +61,278 @@ public sealed partial class PurchasePlanner
     {
         w = _weights.ForGame(game);
         var board = new BoardRead(game, team, w);
-        return [.. Candidates(game, team).Select(c => (c, CommanderWorth(board, c)))];
+        var enemy = EnemyMix(board);
+        return [.. Candidates(game, team).Select(c => (c, CommanderWorth(board, c, enemy, null)))];
     }
 
     private Commander PickCommander(BoardRead board)
     {
         var candidates = Candidates(board.Game, board.Team);
+        var enemy = EnemyMix(board);
         var best = candidates[0];
-        var bestWorth = CommanderWorth(board, best);
+        var bestWorth = CommanderWorth(board, best, enemy, null);
         foreach (var other in candidates.Skip(1))
         {
-            var worth = CommanderWorth(board, other);
+            var worth = CommanderWorth(board, other, enemy, null);
             if (worth > bestWorth)
                 (best, bestWorth) = (other, worth);
         }
         return best;
     }
 
-    private double CommanderWorth(BoardRead board, Commander commander) =>
-        commander.Tiers.Sum(t => TierValue(board, commander, t.Number, picking: true) / Math.Max(1, t.Cost) * Math.Pow(w.CommanderTierDecay, t.Number - 1));
+    /// <summary>
+    /// What a commander is worth to the team over the rest of the game, judged against what the team can expect
+    /// (<see cref="GameProjection"/>: the map's income, the rounds left, the army it buys). Each tier in order, from the
+    /// round it is expected to unlock (its XP gathered at <see cref="GameProjection.XpPerRound"/> a round, its Tier
+    /// Building up <see cref="AiWeights.RoundsPerBuilding"/> rounds a building later): its one-off effects once and its
+    /// lasting ones each round left, everything a round ahead counting <see cref="AiWeights.CommanderDiscount"/> as much,
+    /// less what its XP would buy as XP upgrades instead (<see cref="AiWeights.CommanderXpCost"/>). Tiers unlock in
+    /// order, so the worth is the best total of the first tiers: a poor tier counts against a good one behind it.
+    /// </summary>
+    private double CommanderWorth(BoardRead board, Commander commander, IReadOnlyDictionary<UnitType, double>? enemy, List<string>? detail)
+    {
+        var projection = GameProjection.Of(board.Game, board.Team, w, commander.Units);
+        var at = 0.0;
+        var xp = 0;
+        var total = 0.0;
+        var best = 0.0;
+        foreach (var tier in commander.Tiers)
+        {
+            xp += tier.Cost;
+            var xpRounds = Math.Max(0, xp - projection.Experience) / projection.XpPerRound;
+            var buildRounds = Math.Max(0, tier.RequiresBuilding - projection.BuildingTier) * w.RoundsPerBuilding;
+            at = Math.Max(at, Math.Max(xpRounds, buildRounds));
+            var rounds = projection.RoundsLeft - at;
+            if (rounds <= 0)
+                break;
+            var (once, perRound) = tier.Support == SupportLevel.TableOnly ? (0.0, 0.0) : PickValue(board, commander, tier, projection, at, enemy);
+            var net = Math.Pow(w.CommanderDiscount, at) * (once + perRound * RoundsWorth(rounds)) - tier.Cost * UnitValues.ExperienceWorth * w.CommanderXpCost;
+            total += net;
+            best = Math.Max(best, total);
+            detail?.Add(FormattableString.Invariant($"tier {tier.Number} {tier.Name}: from round +{at:0.0}, {rounds:0.0} rounds, once {once:0.0}, a round {perRound:0.00}, net {net:+0.0;-0.0}"));
+        }
+        return best;
+    }
+
+    /// <summary>How a commander's worth adds up, tier by tier (for the arena's reports and tests).</summary>
+    public string CommanderWorthDetail(Game game, TeamId team, Commander commander)
+    {
+        w = _weights.ForGame(game);
+        var lines = new List<string>();
+        var board = new BoardRead(game, team, w);
+        var enemy = EnemyMix(board);
+        var worth = CommanderWorth(board, commander, enemy, lines);
+        var mix = string.Join(", ", enemy.OrderByDescending(p => p.Value).Select(p => FormattableString.Invariant($"{p.Key} {p.Value:P0}")));
+        return $"{commander.Name}: {worth:0.0} (enemy army: {mix})\n  " + string.Join("\n  ", lines);
+    }
+
+    /// <summary>
+    /// The make-up of the army the enemy is expected to field (<see cref="GameProjection"/> for its side): its faction's
+    /// units and its commander's, the one it picked or, before its pick, the card of its hand it would most likely take
+    /// (judged as this AI would judge its own, without the enemy). Hands are open (CMD-1).
+    /// </summary>
+    private IReadOnlyDictionary<UnitType, double> EnemyMix(BoardRead board)
+    {
+        var game = board.Game;
+        var enemy = game.Setup.Teams.First(t => t.Team != board.Team).Team;
+        var commander = game.State.CommanderOf(enemy)?.Commander;
+        if (commander is null && game.State.HandOf(enemy) is { Cards.Length: > 0 } hand)
+        {
+            var theirs = new BoardRead(game, enemy, w);
+            commander = hand.Cards.MaxBy(c => CommanderWorth(theirs, c, null, null));
+        }
+        return GameProjection.Of(game, enemy, w, commander?.Units).Mix;
+    }
+
+    /// <summary>Rounds of a lasting effect, each a round later counting <see cref="AiWeights.CommanderDiscount"/> as much.</summary>
+    private double RoundsWorth(double rounds) =>
+        w.CommanderDiscount >= 1 ? rounds : (1 - Math.Pow(w.CommanderDiscount, rounds)) / (1 - w.CommanderDiscount);
+
+    /// <summary>
+    /// Picking: a tier's effects by type against the projection, as a one-off worth and a worth per round. Units in play
+    /// count as they are; units still to come (<see cref="GameProjection.ToCome"/>, so few tanks on a map with little Fuel)
+    /// by <see cref="ProfileShare"/>, <see cref="AiWeights.CommanderArmy"/> as much. A free unit is worth more when its
+    /// price is in resources the team is short of, and access to a unit less (<see cref="AiWeights.ScarcityPremium"/>); a
+    /// paid ability, or a new upgrade bought with Munitions, only as often as the Munitions left after the army's own
+    /// upgrades pay for it. Units and added dice that match the enemy's expected army (<paramref name="enemy"/>: AP against
+    /// a tank army) count more, poor matches less (<see cref="GameProjection.Matchup(UnitProfile, IReadOnlyDictionary{UnitType, double})"/>
+    /// to the power <see cref="AiWeights.CounterWeight"/>).
+    /// </summary>
+    private (double Once, double PerRound) PickValue(BoardRead board, Commander commander, CommanderTier tier, GameProjection p, double at,
+        IReadOnlyDictionary<UnitType, double>? enemy)
+    {
+        // Everything here is in resource points (a unit's price, shares of it), so no term can outgrow the others with
+        // the trained weights of the in-game evaluator.
+        double Counter(UnitProfile unit) => enemy is null ? 1 : Math.Pow(GameProjection.Matchup(unit, enemy), w.CounterWeight);
+        double Share(UnitProfile unit, UpgradeEffect e) => ProfileShare(unit, e, enemy);
+        var state = board.Game.State;
+        var own = board.Own.Where(u => !u.Has(UnitStatus.Retreating)).ToList();
+        // Units of a kind: those in play now, and those to come (CommanderArmy as much).
+        double Army(UnitFilter units, Func<UnitProfile, double> each, bool newOnly = false) =>
+            (newOnly ? 0 : own.Where(units.Matches).Sum(u => each(u.Profile)))
+            + w.CommanderArmy * p.ToCome.Where(c => units.Matches(c.Key)).Sum(c => c.Value * each(c.Key));
+        double Premium(ResourceAmounts cost) => Math.Pow(p.ScarcityOf(cost), w.ScarcityPremium);
+        var once = 0.0;
+        var perRound = 0.0;
+        foreach (var effect in tier.Effects)
+        {
+            switch (effect)
+            {
+                case StatChange change:
+                    perRound += w.CommanderStatValue * Army(change.Units, x => Share(x, change.Change), change.NewOnly);
+                    break;
+                case FreeUpgrade free:
+                    perRound += w.CommanderStatValue * Army(free.Units, x => Granted(x, free).Sum(e => Share(x, e)), free.NewOnly);
+                    break;
+                case ExtraUpgrade extra:
+                {
+                    // Bought with Munitions: only as many as the Munitions left after the army's own upgrades pay for.
+                    var takers = Army(extra.Units, _ => 1);
+                    var paid = extra.Upgrade.Kind == UpgradeKind.Munitions && extra.Upgrade.Cost > 0
+                        ? Math.Min(1, p.MunitionsSlack * p.RoundsLeft / Math.Max(1, takers * extra.Upgrade.Cost))
+                        : 1;
+                    once += paid * w.CommanderUpgradeValue * Army(extra.Units, x => extra.Upgrade.Options.Max(o => Share(x, o)));
+                    break;
+                }
+                case UpgradeChange change:
+                    once += w.CommanderUpgradeValue * Army(change.Units, x => (change.Slot < x.Upgrades.Length ? -change.CostDelta * UpgradeCostWorth(board, x, change.Slot) : 0)
+                        + (change.Adds is { } adds ? Share(x, adds) : 0));
+                    break;
+                case PriceChange price:
+                    once += w.CommanderPriceValue * (price.BuildingTier is { } cheaper
+                        ? (p.BuildingTier < cheaper ? -UnitValues.Of(price.Delta) : 0)
+                        : -UnitValues.Of(price.Delta) * p.ToCome.Where(c => price.Units?.Matches(c.Key) == true).Sum(c => c.Value));
+                    break;
+                case SituationalDefense defense:
+                {
+                    var dice = new UpgradeEffect { Name = "situational defense", AddDefenseDice = defense.Dice };
+                    perRound += w.CommanderDefenseValue * (own.Where(defense.Units.Matches)
+                            .Sum(u => Share(u.Profile, dice) * (InSituation(state, u, defense.When) ? 1 : w.SituationShare))
+                        + w.SituationShare * w.CommanderArmy * p.ToCome.Where(c => defense.Units.Matches(c.Key)).Sum(c => c.Value * Share(c.Key, dice)));
+                    break;
+                }
+                case Production production:
+                    perRound += w.ProductionValue * w.ProductionShare * PickProduction(board, production.Units, p);
+                    break;
+                case UnitAccess access:
+                    once += w.CommanderUnitAccess * access.Units.Where(u => u.TableOnlyRule.Length == 0)
+                        .Select(u => UnitValues.Of(u) * Counter(u) / Premium(u.Cost)).DefaultIfEmpty(0).Max();
+                    break;
+                case FreeUnit free:
+                {
+                    // Its building may be up by the time the tier unlocks.
+                    var building = Math.Min(3, p.BuildingTier + (int)(at / Math.Max(0.5, w.RoundsPerBuilding)));
+                    var best = 0.0;
+                    foreach (var profile in board.Game.Setup[board.Team].Faction.Units.Concat(commander.Units).Distinct())
+                    {
+                        if (free.Units.Matches(profile) && Purchasing.WithinLimits(board.Game, board.Team, profile)
+                            && profile.Tier <= Math.Max(building, tier.RequiresBuilding))
+                        {
+                            best = Math.Max(best, FreeProfileWorth(profile, free) * Premium(profile.Cost) * Counter(profile));
+                        }
+                    }
+                    once += w.FreeUnitValue * best * (free.Recurring ? w.RecurringFreeUnit : 1);
+                    break;
+                }
+                case SpawnOption spawn:
+                    once += w.CommanderSpawnValue * board.Game.Setup[board.Team].Faction.Units.Concat(commander.Units)
+                        .Where(spawn.Units.Matches).Select(u => UnitValues.Of(u) * Counter(u)).DefaultIfEmpty(0).Max();
+                    break;
+                case Ability ability:
+                {
+                    var munitions = ability.Cost.Resources.Munitions;
+                    perRound += PickAbility(board, ability, p, enemy, Army) * (munitions > 0 ? Math.Min(1, p.MunitionsSlack / munitions) : 1);
+                    break;
+                }
+                case Special { Rule: SpecialRule.EliteVehicle }:
+                    perRound += w.EliteSwap * Army(UnitFilter.Vehicles, x => x.BaseStats.SpeedDice > 0
+                        ? Math.Max(0, Share(x, DefenseDie) - w.EliteMobilityLoss * Share(x, new UpgradeEffect { Name = "speed", AddSpeedDice = x.BaseStats.SpeedDice }))
+                        : 0);
+                    break;
+                case Special { Rule: SpecialRule.PantherAdvance }:
+                    // The Panther and the infantry next to it move a hex each round.
+                    perRound += w.AdvanceValue * (p.Army.GetValueOrDefault(Commanders.CommandPanther) > 0 ? 1 : w.CommanderLater)
+                        * Math.Max(0, 2 * Share(Commanders.CommandPanther, SpeedDie) - UnitValues.MunitionsWorth * CommanderRules.AdvanceCost);
+                    break;
+            }
+        }
+        return (once, perRound);
+    }
+
+    /// <summary>
+    /// Picking: a paid ability's worth a round in resource points, by its kind: what it gives the units it reaches (in
+    /// play and to come), less what a use costs; a strike by its dice against the enemy's expected army.
+    /// </summary>
+    private double PickAbility(BoardRead board, Ability ability, GameProjection p, IReadOnlyDictionary<UnitType, double>? enemy,
+        Func<UnitFilter, Func<UnitProfile, double>, bool, double> army)
+    {
+        var units = ability.Units ?? new UnitFilter("units");
+        var cost = ability.Cost.Cp * w.AbilityCpWorth + UnitValues.Of(ability.Cost.Resources) + ability.Cost.Health * w.AbilityHealthWorth;
+        double Scarce(ResourceAmounts r) => r.Manpower * Math.Pow(p.Scarcity.Manpower, w.ScarcityPremium)
+            + UnitValues.FuelWorth * r.Fuel * Math.Pow(p.Scarcity.Fuel, w.ScarcityPremium)
+            + UnitValues.MunitionsWorth * r.Munitions * Math.Pow(p.Scarcity.Munitions, w.ScarcityPremium);
+        switch (ability.Kind)
+        {
+            case AbilityKind.Heal:
+            {
+                // About one heal a round (each is a purchase turn): a point of Health of an average unit it reaches, its
+                // share of the unit and HealthShare more for keeping it alive, less the price.
+                var count = army(units, _ => 1, false);
+                if (count <= 0)
+                    return 0;
+                var gain = army(units, x => Math.Max(0, UnitValues.Of(x) * (1 + w.HealthShare) / Math.Max(1, x.BaseStats.MaxHealth) - cost), false) / count;
+                return w.HealValue * w.PaidHealShare * Math.Min(1, count) * gain;
+            }
+            case AbilityKind.SpeedBoost:
+            {
+                var gains = board.Game.Setup[board.Team].Faction.Units.Where(units.Matches).Select(x => ProfileShare(x, SpeedDie) - cost).Where(g => g > 0);
+                return w.SpeedBoostValue * gains.OrderByDescending(g => g).Take((int)Math.Round(w.SpeedBoostUses)).Sum();
+            }
+            case AbilityKind.GroupMove:
+                return w.GroupMoveValue * Math.Max(0, army(units, x => ProfileShare(x, SpeedDie), false) - cost);
+            case AbilityKind.RoundBuff:
+                return w.RoundBuffValue * Math.Max(0, army(units, x => ProfileShare(x, ability.Buff!), false) - cost);
+            case AbilityKind.Prone:
+                return w.ProneValue * w.ProneShare * army(units, x => ProfileShare(x, new UpgradeEffect { Name = "prone", AddDefenseDice = 2 }), false);
+            case AbilityKind.Strike:
+            {
+                var mix = enemy is { Count: > 0 } ? enemy : GameProjection.AverageMix;
+                var damage = ability.Dice.Sum(d => mix.Sum(t => t.Value * UnitValues.DieAgainst(d.Type, t.Key)));
+                return w.StrikeValue * Math.Max(0, ability.Hexes * w.StrikeStayChance * damage * GameProjection.ValuePerHealth - cost);
+            }
+            case AbilityKind.Recon:
+                return w.ReconValue * Math.Max(0, ReconTarget(board.Game.State, board.Team, w.ReconShare).Value - cost);
+            case AbilityKind.Exchange:
+                return w.ExchangeValue * Math.Max(0, ability.Trades.Max(t => Scarce(t.Get) - Scarce(t.Give)));
+            case AbilityKind.PurchaseDiscount:
+                return w.PurchaseDiscountValue * Math.Max(0, w.DiscountBuys * UnitValues.Of(ability.Discount) - cost);
+            default:
+                return 0;
+        }
+    }
+
+    /// <summary>
+    /// Picking: what producing units would add a round, in resource points: for each flag the team holds with one of
+    /// them on or next to it, the resource it would raise (the scarcest one counting most).
+    /// </summary>
+    private double PickProduction(BoardRead board, UnitFilter units, GameProjection p)
+    {
+        var state = board.Game.State;
+        var total = 0.0;
+        foreach (var flag in MapKnowledge.For(state.Map).Flags)
+        {
+            var resources = CommanderRules.ProducibleAt(state, board.Team, flag);
+            if (resources.Count == 0 || !board.Own.Any(u => units.Matches(u) && state.LocationOf(u).DistanceTo(flag) <= 1))
+                continue;
+            total += resources.Max(r => r switch
+            {
+                ResourceType.Fuel => UnitValues.FuelWorth * Math.Pow(p.Scarcity.Fuel, w.ScarcityPremium),
+                ResourceType.Munitions => UnitValues.MunitionsWorth * Math.Pow(p.Scarcity.Munitions, w.ScarcityPremium),
+                _ => Math.Pow(p.Scarcity.Manpower, w.ScarcityPremium),
+            });
+        }
+        return total;
+    }
 
     /// <summary>Unlocking, Elite Vehicles, paid healing, exchanges, discounts and trading XP, each with its score (when the team can pay).</summary>
     private IEnumerable<(double Score, GameAction? Action)> CommanderOptions(BoardRead board)
@@ -169,7 +422,7 @@ public sealed partial class PurchasePlanner
 
     /// <summary>A tier's value per XP, scaled like an upgrade's per resource spent.</summary>
     private double UnlockScore(BoardRead board, Commander commander, CommanderTier tier) =>
-        w.UpgradePerCost * w.CommanderTier * TierValue(board, commander, tier.Number, picking: false)
+        w.UpgradePerCost * w.CommanderTier * TierValue(board, commander, tier.Number)
         / Math.Max(0.5, tier.Cost * UnitValues.ExperienceWorth);
 
     /// <summary>
@@ -193,36 +446,29 @@ public sealed partial class PurchasePlanner
 
     /// <summary>
     /// What a tier is worth to the team now, in resource points: the sum of its effects, each valued by its type. Lasting
-    /// effects count over the <see cref="Horizon"/>. <paramref name="picking"/>: judged before the commander is picked, so
-    /// tiers whose building is not up yet count partly, and so do units the faction can still buy. A Table-only tier is
-    /// worth nothing: the computer cannot apply it.
+    /// effects count over the <see cref="Horizon"/>. (Picking a commander values its tiers by <see cref="PickValue"/>.)
+    /// A Table-only tier is worth nothing: the computer cannot apply it.
     /// </summary>
-    private double TierValue(BoardRead board, Commander commander, int number, bool picking)
+    private double TierValue(BoardRead board, Commander commander, int number)
     {
         var tier = commander.Tier(number);
-        if (tier.Support == SupportLevel.TableOnly)
-            return 0;
-        var built = board.Game.EconomyOf(board.Team).Tier;
-        var waiting = picking && tier.RequiresBuilding > built ? w.CommanderWaiting : 1;
-        return tier.Effects.Sum(e => EffectValue(board, commander, e, picking)) * waiting;
+        return tier.Support == SupportLevel.TableOnly ? 0 : tier.Effects.Sum(e => EffectValue(board, commander, e));
     }
 
     /// <summary>One effect's worth to the team, by its type (see the AI weights named after each type).</summary>
-    private double EffectValue(BoardRead board, Commander commander, CommanderEffect effect, bool picking)
+    private double EffectValue(BoardRead board, Commander commander, CommanderEffect effect)
     {
         var state = board.Game.State;
         var h = Horizon;
         var own = board.Own.Where(u => !u.Has(UnitStatus.Retreating)).ToList();
         return effect switch
         {
-            StatChange change => h * w.CommanderStatValue * (own.Where(change.Units.Matches).Sum(u => StatGain(board, u, change.Change))
-                + (picking ? RosterGain(board, change.Units, change.Change) : 0)),
-            FreeUpgrade free => h * w.CommanderStatValue * (own.Where(free.Units.Matches).Sum(u => Granted(u.Profile, free).Sum(e => UpgradeGain(board, u, e)))
-                + (picking ? RosterGain(board, free.Units, null, free) : 0)),
+            StatChange change => h * w.CommanderStatValue * own.Where(change.Units.Matches).Sum(u => StatGain(board, u, change.Change)),
+            FreeUpgrade free => h * w.CommanderStatValue * own.Where(free.Units.Matches).Sum(u => Granted(u.Profile, free).Sum(e => UpgradeGain(board, u, e))),
             ExtraUpgrade extra => w.CommanderUpgradeValue * own.Where(u => extra.Units.Matches(u.Profile))
                 .Sum(u => extra.Upgrade.Options.Max(o => UpgradeGain(board, u, o))),
             UpgradeChange change => w.CommanderUpgradeValue * own.Where(u => change.Units.Matches(u.Profile)).Sum(u =>
-                (change.Slot < u.Profile.Upgrades.Length && !u.HasPurchased(change.Slot) ? -change.CostDelta * UpgradeCostWorth(board, u, change.Slot) : 0)
+                (change.Slot < u.Profile.Upgrades.Length && !u.HasPurchased(change.Slot) ? -change.CostDelta * UpgradeCostWorth(board, u.Profile, change.Slot) : 0)
                 + (change.Adds is { } adds ? UpgradeGain(board, u, adds) : 0)),
             PriceChange price => w.CommanderPriceValue * PriceSaving(board, price),
             SituationalDefense defense => h * w.CommanderDefenseValue * own.Where(defense.Units.Matches)
@@ -231,12 +477,12 @@ public sealed partial class PurchasePlanner
             Production production => h * w.ProductionValue * w.ProductionShare * ProductionSites(board, production.Units),
             UnitAccess access => w.CommanderUnitAccess * access.Units.Where(u => u.TableOnlyRule.Length == 0)
                 .Select(u => UnitValues.Of(u) * (AffordableSoon(board, u.Cost) ? 1 : w.CommanderLater)).DefaultIfEmpty(0).Max(),
-            FreeUnit free => w.FreeUnitValue * FreeUnitWorth(board, commander, free, picking) * (free.Recurring ? w.RecurringFreeUnit : 1),
+            FreeUnit free => w.FreeUnitValue * FreeUnitWorth(board, commander, free) * (free.Recurring ? w.RecurringFreeUnit : 1),
             SpawnOption spawn => w.CommanderSpawnValue * board.Game.Setup[board.Team].Faction.Units.Concat(commander.Units)
                 .Where(spawn.Units.Matches).Select(UnitValues.Of).DefaultIfEmpty(0).Max(),
             Ability ability => h * AbilityValue(board, ability),
             Special { Rule: SpecialRule.EliteVehicle } => h * w.EliteSwap * (board.Own.Where(u => u.Type.IsVehicle() && !u.Has(UnitStatus.Retreating))
-                .Sum(v => Math.Max(0, SwapGain(board, v))) + (picking ? RosterVehicles(board) : 0)),
+                .Sum(v => Math.Max(0, SwapGain(board, v)))),
             Special { Rule: SpecialRule.PantherAdvance } => h * w.AdvanceValue * (board.Own.Any(u => u.Profile == Commanders.CommandPanther) ? 1 : w.CommanderLater),
             _ => 0,
         };
@@ -247,7 +493,7 @@ public sealed partial class PurchasePlanner
     {
         var gain = UpgradeGain(board, unit, change with { AddCp = 0 });
         if (change.AddCp > 0)
-            gain += w.FourCpValue * UpgradeGain(board, unit, new UpgradeEffect { Name = "more CP", AddSpeedDice = change.AddCp });
+            gain += w.ExtraCpValue * UpgradeGain(board, unit, new UpgradeEffect { Name = "more CP", AddSpeedDice = change.AddCp });
         return gain;
     }
 
@@ -258,33 +504,22 @@ public sealed partial class PurchasePlanner
         .Select(g => profile.Upgrades[g.Slot].Options[g.Option]);
 
     /// <summary>What an upgrade slot's price is worth to the team, per point of cost.</summary>
-    private static double UpgradeCostWorth(BoardRead board, Unit unit, int slot) =>
-        slot >= unit.Profile.Upgrades.Length ? 0 : unit.Profile.Upgrades[slot].Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth * board.Prices.Munitions;
+    private static double UpgradeCostWorth(BoardRead board, UnitProfile profile, int slot) =>
+        slot >= profile.Upgrades.Length ? 0 : profile.Upgrades[slot].Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth * board.Prices.Munitions;
 
     /// <summary>
-    /// Before the pick: what a change for named units is worth to those the faction can field soon and has none of yet
-    /// (<see cref="AiWeights.CommanderRoster"/> of a rough share of each one's value).
+    /// A rough share of a unit's value that a change gives it, for units not on the board yet (picking a commander):
+    /// Health and Defense by the Health they protect, attack dice by the dice it has (and how they match the enemy's
+    /// army, <paramref name="enemy"/>), mobility, Camouflage, sight and range.
     /// </summary>
-    private double RosterGain(BoardRead board, UnitFilter units, UpgradeEffect? change, FreeUpgrade? free = null)
+    private double ProfileShare(UnitProfile p, UpgradeEffect e, IReadOnlyDictionary<UnitType, double>? enemy = null)
     {
-        if (units.Units.IsEmpty)
-            return 0;
-        var game = board.Game;
-        var tier = game.EconomyOf(board.Team).Tier;
-        return w.CommanderRoster * units.Units
-            .Where(p => p.Tier <= tier + 1 && !board.Own.Any(u => u.Profile == p))
-            .Sum(p => Share(p, change) + (free is null ? 0 : Granted(p, free).Sum(e => Share(p, e))));
-
-        static double Share(UnitProfile p, UpgradeEffect? e)
-        {
-            if (e is null)
-                return 0;
-            var stats = p.BaseStats;
-            var share = (double)e.AddHealth / Math.Max(1, stats.MaxHealth) + 0.5 * e.AddDefenseDice / Math.Max(1, stats.MaxHealth)
-                + 0.3 * e.AddAttacks.Length / Math.Max(1, stats.Attacks.Length) + 0.1 * (e.AddSpeedDice + e.AddCp - e.AddSlow)
-                + ((e.AddTraits & UnitTraits.Camouflage) != 0 ? 0.2 : 0) + 0.05 * (e.AddSight + e.AddRange);
-            return Math.Max(0, share) * UnitValues.Of(p);
-        }
+        var stats = p.BaseStats;
+        var dice = e.AddAttacks.Sum(d => enemy is null ? 1 : Math.Pow(GameProjection.Matchup(d.Type, enemy), w.CounterWeight));
+        var share = (double)e.AddHealth / Math.Max(1, stats.MaxHealth) + 0.5 * e.AddDefenseDice / Math.Max(1, stats.MaxHealth)
+            + 0.3 * dice / Math.Max(1, stats.Attacks.Length) + 0.1 * (e.AddSpeedDice + w.ExtraCpValue * e.AddCp - e.AddSlow)
+            + ((e.AddTraits & UnitTraits.Camouflage) != 0 ? 0.2 : 0) + 0.05 * (e.AddSight + e.AddRange);
+        return Math.Max(0, share) * UnitValues.Of(p);
     }
 
     /// <summary>What a price change saves on the units (or the Tier Building) the team is likely to buy next.</summary>
@@ -475,20 +710,6 @@ public sealed partial class PurchasePlanner
         return (best, bestValue);
     }
 
-    /// <summary>
-    /// Before the pick: what the Elite Vehicle swap would be worth to the vehicles the faction can field soon (unlocked
-    /// or one tier away), each <see cref="AiWeights.CommanderRoster"/> of a vehicle on the board with a tenth of its
-    /// value protected.
-    /// </summary>
-    private double RosterVehicles(BoardRead board)
-    {
-        var game = board.Game;
-        var tier = game.EconomyOf(board.Team).Tier;
-        return w.CommanderRoster * game.Setup[board.Team].Faction.Units
-            .Where(p => p.Type.IsVehicle() && p.Tier <= tier + 1)
-            .Sum(p => 0.1 * UnitValues.Of(p));
-    }
-
     /// <summary>The value of the resource a unit could produce, summed over the flags we hold with a producing unit on or next to them.</summary>
     private static double ProductionSites(BoardRead board, UnitFilter units)
     {
@@ -515,24 +736,27 @@ public sealed partial class PurchasePlanner
     }
 
     /// <summary>
-    /// The price of the best unit a free-unit effect could place (its upgrades too when it comes with them).
-    /// <paramref name="picking"/>: also units one tier up, at <see cref="AiWeights.CommanderWaiting"/>.
+    /// The price of the best unit a free-unit effect could place now (its upgrades too when it comes with them).
     /// </summary>
-    private static double FreeUnitWorth(BoardRead board, Commander commander, FreeUnit free, bool picking)
+    private static double FreeUnitWorth(BoardRead board, Commander commander, FreeUnit free)
     {
         var game = board.Game;
         var tier = game.EconomyOf(board.Team).Tier;
         var best = 0.0;
         foreach (var profile in game.Setup[board.Team].Faction.Units.Concat(commander.Units).Distinct())
         {
-            if (!free.Units.Matches(profile) || !Purchasing.WithinLimits(game, board.Team, profile) || profile.Tier > tier + (picking ? 1 : 0))
-                continue;
-            var value = UnitValues.Of(profile);
-            var slots = free.AllUpgrades ? Enumerable.Range(0, profile.Upgrades.Length) : free.Slots.Where(s => s < profile.Upgrades.Length);
-            value += slots.Sum(s => profile.Upgrades[s].Cost * (profile.Upgrades[s].Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth));
-            best = Math.Max(best, profile.Tier > tier ? board.Weights.CommanderWaiting * value : value);
+            if (free.Units.Matches(profile) && Purchasing.WithinLimits(game, board.Team, profile) && profile.Tier <= tier)
+                best = Math.Max(best, FreeProfileWorth(profile, free));
         }
         return best;
+    }
+
+    /// <summary>A free unit's price, with the upgrades it comes with.</summary>
+    private static double FreeProfileWorth(UnitProfile profile, FreeUnit free)
+    {
+        var slots = free.AllUpgrades ? Enumerable.Range(0, profile.Upgrades.Length) : free.Slots.Where(s => s < profile.Upgrades.Length);
+        return UnitValues.Of(profile)
+            + slots.Sum(s => profile.Upgrades[s].Cost * (profile.Upgrades[s].Kind == UpgradeKind.Experience ? UnitValues.ExperienceWorth : UnitValues.MunitionsWorth));
     }
 
     /// <summary>Whether the stockpile plus two rounds of income pays for it.</summary>

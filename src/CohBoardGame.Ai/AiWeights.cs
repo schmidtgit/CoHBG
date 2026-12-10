@@ -568,11 +568,10 @@ public sealed record AiWeights
     // --------------------------------------------------------------- commanders (CMD-1 to CMD-5): one knob per effect type
 
     /// <summary>
-    /// Picking a commander: how much the units the faction can still buy count next to those on the board (each vehicle
-    /// the roster offers stands in for this share of one on the board), so a vehicle army can pick vehicles before its
-    /// first vehicle arrives.
+    /// Picking a commander: how much the units the team is expected to buy (<see cref="GameProjection.ToCome"/>) count next
+    /// to those on the board, so a vehicle army can pick vehicles before its first vehicle arrives.
     /// </summary>
-    public double CommanderRoster { get; init; } = 0.5;
+    public double CommanderArmy { get; init; } = 0.5;
 
     /// <summary>Weight of a commander tier's value per XP, against XP upgrades (which count by <see cref="UpgradePerCost"/>).</summary>
     public double CommanderTier { get; init; } = 1;
@@ -588,9 +587,11 @@ public sealed record AiWeights
 
     /// <summary>
     /// A stat change that raises a unit's CP limit (4 CP Infantry, Ranger Endurance Training): what an extra CP a round is
-    /// worth to the unit, as a share of a Speed Die's mobility (it adds no CP to the team's turns).
+    /// worth to the unit, as a share of a Speed Die's mobility. Small: it adds no CP to the team's turns, so it only counts
+    /// when the team puts more than 3 CP into one unit in a round (the pick study found 4 CP Infantry little better than an
+    /// average card). Replaces FourCpValue, which trained weights set when it was the only such card.
     /// </summary>
-    public double FourCpValue { get; init; } = 0.6;
+    public double ExtraCpValue { get; init; } = 0.25;
 
     /// <summary>
     /// No Fire production (a <c>Production</c> effect): value of a producing unit's extra resource this Supply Phase (per
@@ -706,16 +707,59 @@ public sealed record AiWeights
     /// <summary>Special rule Panther Advance (Elite Vehicle Doctrine tier 4): value per round with the Command Panther in play.</summary>
     public double AdvanceValue { get; init; } = 1;
 
-    /// <summary>Picking a commander: each later tier counts this much less than the one before (it comes later, if at all).</summary>
+    // --------------------------------------------------------------- picking a commander (GameProjection)
+
+    /// <summary>Picking a commander: rounds a game lasts (the projection's rounds left, fewer when VP end it sooner).</summary>
+    [Bounds(4, 12)]
+    public double ExpectedGameRounds { get; init; } = 7;
+
+    /// <summary>Picking a commander: XP a team gathers a round (1 a Damage Phase plus the enemy units it damages, XP-1).</summary>
+    [Bounds(1, 5)]
+    public double XpPerRound { get; init; } = 2.5;
+
+    /// <summary>Picking a commander: rounds until each further Tier Building is up (when a tier needing it can unlock).</summary>
+    [Bounds(0.5, 4)]
+    public double RoundsPerBuilding { get; init; } = 1.5;
+
+    /// <summary>Picking a commander: what a round later counts, as a share of now (a tier's effects, the rounds they last).</summary>
     [Share]
-    public double CommanderTierDecay { get; init; } = 0.8;
+    public double CommanderDiscount { get; init; } = 0.85;
 
     /// <summary>
-    /// Picking a commander: the share a tier counts while the Tier Building it needs is not up yet; also a free unit one
-    /// tier above what the team has built.
+    /// Picking a commander: the share of a tier's XP counted against it (at <see cref="UnitValues.ExperienceWorth"/>),
+    /// for the XP upgrades it would have bought instead.
     /// </summary>
+    public double CommanderXpCost { get; init; } = 1;
+
+    /// <summary>
+    /// Picking a commander: a free unit is worth its price times (scarcity of its resources)^this, and access to a unit
+    /// its value divided by it: a free heavy where Fuel is short is worth more, a heavy to buy less.
+    /// </summary>
+    [Bounds(0, 2)]
+    public double ScarcityPremium { get; init; } = 0.5;
+
+    /// <summary>Picking a commander: the share of the expected army's Munitions upgrades bought (the rest is slack for abilities).</summary>
     [Share]
-    public double CommanderWaiting { get; init; } = 0.5;
+    public double UpgradeMunitionsShare { get; init; } = 0.6;
+
+    /// <summary>
+    /// Picking a commander: how much more of the game a team holds a resource point nearer its spawn than the enemy's
+    /// (0: every point half the game; 1: by the ratio of the distances; above: sharper).
+    /// </summary>
+    [Bounds(0, 3)]
+    public double HoldSharpness { get; init; } = 1.5;
+
+    /// <summary>
+    /// Picking a commander: how much a unit's (or added dice's) match against the enemy's expected army counts, as the
+    /// power of the matchup (0: not at all; 1: in proportion). The enemy army is its faction's on this map, with its
+    /// commander's units (picked, or its likeliest card).
+    /// </summary>
+    [Bounds(0, 2)]
+    public double CounterWeight { get; init; } = 1;
+
+    /// <summary>Picking a commander: the share of the time a unit is in a situational Defense bonus's situation (in cover, near a point...).</summary>
+    [Share]
+    public double SituationShare { get; init; } = 0.5;
 
     /// <summary>No Fire production: the share of the time an Infantry unit on a flag is expected to produce rather than fight.</summary>
     [Share]
