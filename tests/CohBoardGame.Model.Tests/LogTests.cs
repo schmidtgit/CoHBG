@@ -142,7 +142,7 @@ public class LogTests
             new AdjustRange(new UnitId(1), -1), new AddAttack(new UnitId(1), DamageType.ArmorPiercing), new RemoveAttack(new UnitId(1)),
             new SetStatus(new UnitId(1), UnitStatus.Retreating, false), new ResetStats(new UnitId(1)),
             new AdjustStockpile(Us, ResourceType.Munitions, 5), new AdjustExperience(Ger, -1), new SetTier(Us, 3),
-            new StartMatch(Ger, 18), new BeginTurn(Us, 2), new EndTurn(Us, 2), new EndRetreats(Ger), new ResolveDamage([new Assignment(new UnitId(1), new UnitId(2)),
+            new StartMatch(Ger, 18), new BeginTurn(Us, 2), new EndTurn(Us, 2), new EndRetreats(Ger), new EndSmoke(Us), new SetSmoke(hex, true), new SetSmoke(hex, false), new ResolveDamage([new Assignment(new UnitId(1), new UnitId(2)),
                 new Assignment(new UnitId(3), new UnitId(2), DamageType.ArmorPiercing)], "SFIAPH"),
             new CollectSupply(), new EndPurchases(Ger), new FinishRound(), new FinishRound([new RepairOrder(new UnitId(1), new UnitId(2))]), new RetreatUnit(new UnitId(1), hex),
             new BuildDefenses(new UnitId(1), [new DefensePiece(DefenseKind.BarbedWire), new DefensePiece(DefenseKind.Sandbags, HexDirection.West)]),

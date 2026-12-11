@@ -17,7 +17,7 @@ public static class Overwatch
         state.Units.Where(mg => mg.Team != mover.Team && DamagePhase.IsPinningMachineGun(mg) && mg.Hex is { } at
             && mg.Facing is { } facing && FiringArc.Contains(at, facing, hex)
             && at.DistanceTo(hex) <= mg.Stats.Range && at.DistanceTo(hex) >= Math.Min(mg.Stats.MinRange, 1)
-            && !LineOfSight.IsBlockedByBuildings(state, at, hex)
+            && !LineOfSight.IsBlockedByBuildings(state, at, hex) && !Smoke.Blocks(state, at, hex)
             && (!mover.Stats.Has(UnitTraits.Camouflage) || IsCamoSpotted(state, mg.Team, hex)));
 
     /// <summary>
@@ -48,7 +48,7 @@ public static class Overwatch
     }
 
     private static bool IsCamoSpotted(GameState state, TeamId team, HexCoord hex) =>
-        state.ReconSees(team, hex) || state.Units.Any(u => u.Team == team && !u.Has(UnitStatus.Retreating)
+        state.ReconSees(team, hex) || state.Units.Any(u => u.Team == team && !u.Has(UnitStatus.Retreating) && !state.IsSmoked(state.LocationOf(u))
             && (state.LocationOf(u).DistanceTo(hex) <= 1
                 || (u.Stats.Has(UnitTraits.SpotsCamo) && Visibility.SeenBy(state, u).Contains(hex))));
 }

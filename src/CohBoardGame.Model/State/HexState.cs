@@ -26,6 +26,9 @@ public readonly record struct HexState
     /// <summary>The team whose flag is on this control point.</summary>
     public TeamId? Controller { get; init; }
 
+    /// <summary>Smoke (a commander ability) fills the hex until the round ends: see <see cref="Rules.Smoke"/>.</summary>
+    public bool Smoke { get; init; }
+
     /// <summary>Barbed wire, tank traps and sandbags share 2 "flat" health and are removed together.</summary>
     public bool HasBattlefieldDefenses => BarbedWire || TankTrap || Sandbags != HexDirectionSet.None;
 

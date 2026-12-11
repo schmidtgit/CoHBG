@@ -102,6 +102,8 @@ public enum UnitStatus : byte
     DoubleSlowed = 1 << 5,
     /// <summary>Dropped to the ground this round (Defensive Stance, Hit the Dirt): heavy cover, no CP, no moves or retreats.</summary>
     Prone = 1 << 6,
+    /// <summary>Smoked its hex with a smoke that also repairs it at the end of the round (Vehicle Crew Repairs).</summary>
+    SmokeRepair = 1 << 7,
 }
 
 /// <summary>

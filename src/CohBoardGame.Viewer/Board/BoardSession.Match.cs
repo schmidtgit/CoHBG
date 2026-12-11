@@ -269,6 +269,7 @@ public sealed partial class BoardSession
             {
                 case MatchStep.Maneuver: flow.CloseTurn(team); break;
                 case MatchStep.FinalRetreats: flow.CloseRetreats(team); break;
+                case MatchStep.Smoke: flow.CloseSmoke(team); break;
                 case MatchStep.Purchases: flow.ClosePurchases(team); break;
                 default: return;
             }
@@ -309,11 +310,30 @@ public sealed partial class BoardSession
     }
 
     /// <summary>
+    /// In a person's smoke step (at the beginning of the Damage Phase), their units that may smoke their hex now and that
+    /// the team can pay for (empty otherwise): the board marks them.
+    /// </summary>
+    public IReadOnlySet<UnitId> SmokeReady
+    {
+        get
+        {
+            if (!History.AtEnd || Position is not { Step: MatchStep.Smoke, Team: { } team } || !IsHuman(team))
+                return new HashSet<UnitId>();
+            var stock = EconomyOf(team).Stockpile;
+            return CommanderRules.SmokeChoices(Game, team)
+                .Where(c => FreeTools || (c.Cost.Resources.Munitions <= stock.Munitions && c.Cost.Resources.Fuel <= stock.Fuel
+                    && c.Cost.Resources.Manpower <= stock.Manpower))
+                .Select(c => c.Unit.Id).ToHashSet();
+        }
+    }
+
+    /// <summary>
     /// In the person's final retreats, whether a tap on this unit starts its retreat at once (as Retreat… would): their
-    /// Infantry that has not retreated this round. Pulling units back is all the step is for.
+    /// Infantry that may retreat (<see cref="Retreat.CanRetreat"/>: not assaulting, not retreating already, not dropped to
+    /// the ground). Pulling units back is all the step is for.
     /// </summary>
     public bool RetreatsOnTap(Unit unit) => History.AtEnd && IsHumanStep(MatchStep.FinalRetreats) && CanCommand(unit)
-        && unit.Team == Position?.Team && unit.Type == UnitType.Infantry && !unit.Has(UnitStatus.Retreating);
+        && unit.Team == Position?.Team && Retreat.CanRetreat(unit);
 
     /// <summary>The selected Infantry retreats (free): the person taps where, among the hexes towards a Retreat Point.</summary>
     public void StartRetreat()
@@ -322,6 +342,9 @@ public sealed partial class BoardSession
             return;
         Try(() =>
         {
+            if (!Retreat.CanRetreat(unit))
+                throw new InvalidOperationException(unit.Has(UnitStatus.Assaulting) ? $"The {unit.Profile.Name} is assaulting: it cannot retreat."
+                    : $"The {unit.Profile.Name} cannot retreat now.");
             var hexes = Retreat.Destinations(State, unit);
             if (hexes.Count == 0)
                 throw new InvalidOperationException($"There is no room for the {unit.Profile.Name} to retreat.");

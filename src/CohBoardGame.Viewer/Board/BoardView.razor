@@ -117,6 +117,10 @@
                     {
                         <button class="primary" @onclick="S.EndHumanStep">Done retreating</button>
                     }
+                    @if (S.Acting is not null && step.Step == MatchStep.Smoke)
+                    {
+                        <button class="primary" title="Deploy no more smoke this round: on to the Damage Phase's targets" @onclick="S.EndHumanStep">Done with smoke</button>
+                    }
                     @if (S.Acting is not null && step.Step == MatchStep.Purchases)
                     {
                         <button class="primary" @onclick="S.EndHumanStep">Done buying</button>
@@ -176,6 +180,14 @@
             @foreach (var hex in S.SpawnTargets)
             {
                 <polygon class="spawn-target" points="@L.Polygon(hex, 4)" />
+            }
+            @foreach (var hex in S.State.SmokedHexes)
+            {
+                var (sx, sy) = L.Center(hex);
+                <g class="smoke"><title>Smoke until the round ends: no sight into or through it; a unit in it attacks, and is attacked by, adjacent units only</title>
+                    <polygon class="smoke-hex" points="@L.Polygon(hex, 1.5)" />
+                    <image href="icons/smoke.webp" x="@F(sx - 11)" y="@F(sy - 36)" width="22" height="22" />
+                </g>
             }
             @foreach (var strike in S.State.Strikes)
             {
@@ -371,7 +383,7 @@
             @* Units *@
             @{ var pinned = S.Flow is null ? (IReadOnlySet<UnitId>)new HashSet<UnitId>() : S.Pinned; }
             @{ var fallingBack = S.RetreatingFromAssault?.Id; }
-            @{ var upgradable = UpgradesLeft(); }
+            @{ var upgradable = UpgradesLeft(); var smokers = S.SmokeReady; }
             @{ var repairing = S.RepairStep ? S.PlannedRepairs() : new Dictionary<UnitId, int>(); }
             @foreach (var unit in S.State.Units.Where(u => u.Hex is not null).OrderBy(u => u.Id == fallingBack))
             {
@@ -465,6 +477,12 @@
                     @if (unit.Has(CommanderBonus.EliteArmor))
                     {
                         <g class="elite"><title>Elite Vehicle: +1 Defense, no Speed Dice</title><text class="elite-mark" x="@F(x + 23)" y="@F(y + 8)">★</text></g>
+                    }
+                    @if (smokers.Contains(unit.Id))
+                    {
+                        <g class="smoke-left"><title>Can smoke its hex: tap the unit, then Smoke</title>
+                            <image href="icons/smoke.webp" x="@F(x + 15)" y="@F(y - 2)" width="15" height="15" />
+                        </g>
                     }
                     @if (upgradable.TryGetValue(unit.Id, out var payable))
                     {
@@ -735,7 +753,7 @@
                         else if (building is not null && building == nextBuilding && (FreeTools || S.IsHuman(S.AddTeam)))
                         {
                             <button class="build" title="@(building.Emplacement is null ? $"Build the {building.Name}: unlocks Tier {tier.Key}" : $"Build the {building.Name} (converts a supply truck: the selected one, or your only one): unlocks Tier {tier.Key}")"
-                                    disabled="@(!CanBuyNow)" @onclick="() => S.BuildNextTier(S.AddTeam)">Build (@Purchasing.BuildingPrice(S.Game, S.AddTeam, building))</button>
+                                    disabled="@(!CanBuyNow || S.Overspends(new BuildTier(S.AddTeam, building.Tier)) is not null)" @onclick="() => S.BuildNextTier(S.AddTeam)">Build (@Purchasing.BuildingPrice(S.Game, S.AddTeam, building))</button>
                         }
                         else
                         {
@@ -812,7 +830,7 @@
             }
             @if (S.Flow is not null)
             {
-                <label class="check" title="Tools to place, move and adjust anything by hand (they bypass the match)"><input type="checkbox" @bind="sandbox" /> Sandbox tools</label>
+                <label class="check" title="Tools to place, move and adjust anything by hand (they bypass the match)"><input type="checkbox" @bind="S.SandboxTools" @bind:after="S.Refresh" /> Sandbox tools</label>
             }
             <label class="check" title="This round on the board: arrows for the moves, a crossed-out counter where a unit was destroyed, a struck-through assault where one failed; this turn's bold, earlier turns faint"><input type="checkbox" @bind="showTrails" /> Round history</label>
             <label class="check"><input type="checkbox" @bind="showImage" /> Printed map</label>
@@ -1051,7 +1069,7 @@
                     }
                 </p>
 
-                @if (S.Flow is not null && S.CanCommand(u) && u.Team == S.Position?.Team && u.Type == UnitType.Infantry && S.History.AtEnd
+                @if (S.Flow is not null && S.CanCommand(u) && u.Team == S.Position?.Team && Retreat.CanRetreat(u) && S.History.AtEnd
                      && (S.IsHumanStep(MatchStep.Maneuver) && S.Position?.Begun == true || S.IsHumanStep(MatchStep.FinalRetreats)))
                 {
                     <div class="buttons">
@@ -1177,15 +1195,21 @@
                             <button disabled="@(why is not null)" title="@(why ?? "It and each own infantry unit next to it get a Speed Die this round (move one hex for free)")" @onclick="S.PantherAdvance">Advance (@CommanderRules.AdvanceCost Munitions)</button>
                         </div>
                     }
-                    @foreach (var (abilityTier, _, ability) in uc.Active<Ability>().Where(a => a.Effect.Kind is AbilityKind.SpeedBoost or AbilityKind.Prone && a.Effect.Units?.Matches(u) != false))
+                    @foreach (var (abilityTier, _, ability) in uc.Active<Ability>().Where(a => a.Effect.Kind is AbilityKind.SpeedBoost or AbilityKind.Prone or AbilityKind.Smoke && a.Effect.Units?.Matches(u) != false))
                     {
                         var at = abilityTier;
                         var name = uc.Commander.Tier(at).Name;
                         var use = new UseCommanderAbility(u.Team, at, u.Id);
                         var why = Why(use, CommanderRules.WhyCannotUse(S.Game, u.Team, at, u.Id));
+                        var (what, verb) = ability.Kind switch
+                        {
+                            AbilityKind.Prone => ("heavy cover this round, no more CP", "Drop to the ground"),
+                            AbilityKind.Smoke => ("smoke its hex until the round ends, at the beginning of the Damage Phase", "Smoke"),
+                            _ => ("move again for free (before its first CP)", "Move again"),
+                        };
                         <div class="buttons commander-ability">
-                            <span class="label">@name · @(ability.Kind == AbilityKind.Prone ? "heavy cover this round, no more CP" : "move again for free (before its first CP)")</span>
-                            <button disabled="@(why is not null)" title="@(why ?? uc.Commander.Tier(at).Text)" @onclick="() => S.UseAbility(u.Team, at, u.Id)">@(ability.Kind == AbilityKind.Prone ? "Drop to the ground" : "Move again") (@ability.Cost)</button>
+                            <span class="label">@name · @what</span>
+                            <button disabled="@(why is not null)" title="@(why ?? uc.Commander.Tier(at).Text)" @onclick="() => S.UseAbility(u.Team, at, u.Id)">@verb (@ability.Cost)</button>
                         </div>
                     }
                 }
@@ -1216,8 +1240,9 @@
                                     var j = option;
                                     var has = u.HasPurchased(i) && bought.Option == j;
                                     var given = upgrade.Given.Contains(j);
-                                    <button class="@(has || given ? "on" : "")" disabled="@(notBuyable is not null || given || !S.CanCommand(u) || !CanBuyNow)"
-                                            title="@(given ? "Given by the commander" : u.HasPurchased(i) ? null : notBuyable)" @onclick="() => S.Purchase(i, j)">@(has || given ? "✓ " : "")@if (UpgradeIcon(upgrade.Options[j]) is { } icon){<img class="upgrade-icon" src="@icon" alt="" />}@upgrade.Options[j].Name@(given ? " (commander)" : "")</button>
+                                    var overspends = notBuyable is null && !given && CanBuyNow ? S.Overspends(new BuyUpgrade(u.Id, i, j)) : null;
+                                    <button class="@(has || given ? "on" : "")" disabled="@(notBuyable is not null || given || !S.CanCommand(u) || !CanBuyNow || overspends is not null)"
+                                            title="@(given ? "Given by the commander" : u.HasPurchased(i) ? null : notBuyable ?? overspends)" @onclick="() => S.Purchase(i, j)">@(has || given ? "✓ " : "")@if (UpgradeIcon(upgrade.Options[j]) is { } icon){<img class="upgrade-icon" src="@icon" alt="" />}@upgrade.Options[j].Name@(given ? " (commander)" : "")</button>
                                 }
                             </div>
                         }
@@ -1260,11 +1285,19 @@
             <div class="card">
                 <h2>Hex</h2>
                 <p class="hex-info">@Describe(inspectedTile)</p>
-                @if (Buildings.IsIntact(S.State, inspected) && (!S.VersusAi || sandbox) && S.Unloading is null)
+                @if (Buildings.IsIntact(S.State, inspected) && (!S.VersusAi || S.SandboxTools) && S.Unloading is null)
                 {
                     <div class="buttons">
                         <button title="Building damage is not tracked: mark this hex destroyed by hand. The unit inside retreats one hex, out of the building."
                                 @onclick="() => S.DestroyBuilding(inspected)">Destroy building</button>
+                    </div>
+                }
+                @if (FreeTools && S.Unloading is null)
+                {
+                    var smoked = S.State.IsSmoked(inspected);
+                    <div class="buttons">
+                        <button title="@(smoked ? "Clear the smoke on this hex by hand" : "Place smoke on this hex by hand: it blocks sight and fire until the round ends")"
+                                @onclick="() => S.SetSmoke(inspected, !smoked)">@(smoked ? "Clear smoke" : "Smoke this hex")</button>
                     </div>
                 }
             </div>
@@ -1619,11 +1652,8 @@
     private bool disposed;
     private string? computerProblem;
 
-    /// <summary>Sandbox tools in a match: place, move and adjust anything by hand.</summary>
-    private bool sandbox;
-
     /// <summary>The full set of tools: always on a free board; in a match, when Sandbox tools are ticked.</summary>
-    private bool FreeTools => S.Flow is null || sandbox;
+    private bool FreeTools => S.FreeTools;
 
     private bool DamageStep => S.IsHumanStep(MatchStep.Damage) && S.History.AtEnd;
 
@@ -1700,9 +1730,10 @@
         var limit = InPlayLimit(profile);
         var inPlay = Purchasing.InPlay(S.Game, S.AddTeam, profile);
         var full = S.BuyMode && !Purchasing.WithinLimits(S.Game, S.AddTeam, profile);
-        var tip = $"{profile.Name} (tier {profile.Tier}, {price})" + (locked ? ": locked" : full ? $": only {limit} may be in play at a time" : lacking ? ": not enough resources" : "");
+        var tip = $"{profile.Name} (tier {profile.Tier}, {price})" + (locked ? ": locked" : full ? $": only {limit} may be in play at a time"
+            : lacking ? FreeTools ? ": not enough resources (Sandbox tools let the stockpile go negative)" : ": not enough resources" : "");
         <button class="unit-choice @(S.PlaceProfile == profile ? "on" : "") @(locked ? "locked" : "") @(full ? "full" : "") @(lacking ? "short" : "")"
-                title="@tip"
+                disabled="@(lacking && !FreeTools)" title="@tip"
                 @onclick="() => { S.PlaceProfile = profile; S.Refresh(); }">
             <span class="choice-name">@(locked ? "🔒 " : "")@profile.Name@if (limit is { } most){<span class="in-play @(full ? "full" : "")" title="In play now, of the most allowed at a time">@inPlay/@most</span>}</span>
             <span class="choice-cost">
@@ -1975,13 +2006,17 @@
     /// <summary>Against the computer, upgrades and buildings are bought on the person's purchase pick.</summary>
     private bool CanBuyNow => S.Flow is null || S.IsHumanStep(MatchStep.Purchases);
 
+    /// <summary>What the team's smoke costs (each of its smoke abilities, if they differ).</summary>
+    private string SmokeCost(TeamId team) =>
+        string.Join(" or ", CommanderRules.SmokeChoices(S.Game, team).Select(c => c.Cost.ToString()).Distinct().DefaultIfEmpty("its price"));
+
     /// <summary>The round's phases, the current one on (Setup only while starting units are placed).</summary>
     private static IEnumerable<(bool On, string Label)> PhaseChips(MatchPosition p)
     {
         if (p.Step is MatchStep.Start or MatchStep.Setup)
             yield return (true, "Setup");
         yield return (p.Step is MatchStep.Operation or MatchStep.Maneuver or MatchStep.FinalRetreats, "Maneuver");
-        yield return (p.Step is MatchStep.Damage or MatchStep.FailedAssault, "Damage");
+        yield return (p.Step is MatchStep.Smoke or MatchStep.Damage or MatchStep.FailedAssault, "Damage");
         yield return (p.Step is MatchStep.Supply or MatchStep.Purchases or MatchStep.Repairs or MatchStep.EndOfRound, "Supply");
     }
 
@@ -1997,6 +2032,7 @@
             MatchStep.Operation => (team, p.Begun ? "picks the Operation" : "draws an Operations card", null, yours),
             MatchStep.Maneuver => (team, $"turn {p.Turn} of {S.TurnsText(p.Turn)}", p.Begun ? S.CpLeftThisTurn : null, yours),
             MatchStep.FinalRetreats => (team, "final retreats", null, yours),
+            MatchStep.Smoke => (team, "smoke", null, yours),
             MatchStep.FailedAssault => (team, S.RetreatingFromAssault is { } falling
                 ? $"{falling.Profile.Name}'s assault on {LogText.Hex(falling.Hex!.Value)} failed: falls back"
                 : "failed assault: retreat", null, yours),
@@ -2064,7 +2100,7 @@
                 if (!await S.ThinkAsync(PauseThinking) || disposed || !S.AiCanAdvance)
                     break; // the board changed while it thought (an undo, a hand adjustment): stop here
                 var logged = S.AdvanceAi();
-                if (logged.Count == 0 || decision && !logged.All(l => l.Action is EndTurn or EndRetreats or EndPurchases))
+                if (logged.Count == 0 || decision && !logged.All(l => l.Action is EndTurn or EndRetreats or EndSmoke or EndPurchases))
                     break;
                 StateHasChanged();
                 await Task.Yield();
@@ -2152,6 +2188,8 @@
             MatchStep.Maneuver => $"{who}: turn {p.Turn} of {S.TurnsText(p.Turn)}…",
             MatchStep.FinalRetreats when mine => "Final retreats: tap Infantry to pull it back, then where it goes (towards a Retreat Point), or Done retreating.",
             MatchStep.FinalRetreats => $"{who}: final retreats…",
+            MatchStep.Smoke when mine => $"Smoke, at the beginning of the Damage Phase: tap a unit marked with a smoke cloud, then Smoke ({SmokeCost(p.Team!.Value)}) to fill its hex until the round ends, or Done with smoke.",
+            MatchStep.Smoke => $"{who}: smoke…",
             MatchStep.Damage when S.Human is not null => S.MachineGunStep ? "Damage Phase, step 1: pick your machine guns' targets, then Next."
                 : S.TargetsRevealed ? "Damage Phase, step 2: the computer's targets are on the board. Next rolls the dice."
                 : "Damage Phase, step 2: pick your units' targets, then Next shows the computer's.",
@@ -2184,6 +2222,7 @@
             MatchStep.Maneuver when p.Begun => $"{team}, turn {p.Turn} of {S.TurnsText(p.Turn)}: {S.CpLeftThisTurn} of {ManeuverPlanner.CpPerTurn} CP left. Tap a unit, then where it goes (green), what it assaults (orange) or the transport it gets into (blue). End turn when done; then {other} moves.",
             MatchStep.Maneuver => $"{team}'s turn {p.Turn} is starting…",
             MatchStep.FinalRetreats => $"Final retreats, {team}: tap Infantry to pull it back, then where it goes (towards a Retreat Point), or Done retreating.",
+            MatchStep.Smoke => $"Smoke, {team}, at the beginning of the Damage Phase: tap a unit marked with a smoke cloud, then Smoke ({SmokeCost(p.Team!.Value)}) to fill its hex until the round ends, or Done with smoke.",
             MatchStep.Damage => S.MachineGunStep
                 ? "Damage Phase, step 1: assign the set-up machine guns' targets (both teams), then Next fires them."
                 : "Damage Phase, step 2: assign every other unit's target (both teams), then Next rolls the dice.",
@@ -2490,6 +2529,7 @@
         if (state.BarbedWire) parts.Add("Barbed wire");
         if (state.TankTrap) parts.Add("Tank trap (built)");
         if (state.Sandbags != HexDirectionSet.None) parts.Add($"Sandbags: {state.Sandbags}");
+        if (state.Smoke) parts.Add("Smoke (until the round ends)");
         foreach (var unit in S.UnitsAt(tile.Coord))
             parts.Add($"{S.Describe(unit)}{(unit.CarriedBy is null ? "" : " (passenger)")} hp {unit.Health}, {CommandPoints.Available(unit)} actions left");
         foreach (var loss in S.Losses.Where(l => l.Hex == tile.Coord))

@@ -516,7 +516,7 @@ public static class Targeting
     /// Wire and tank traps worth 2 damage: on a flag we do not hold that stop our flag takers; any that stop one of our
     /// assaults (it fails while they stand); and any whose removal brings our units closer to the flags we want than it
     /// brings the enemy's to theirs (<see cref="RouteGain"/>), such as a tank trap sealing the road our vehicles need.
-    /// Defenses on our own flags are left standing.
+    /// Defenses on a flag we hold are always left standing, even one that stops our own assault there.
     /// </summary>
     private static Dictionary<HexCoord, double> DefensesWorthClearing(GameState state, TeamId team, AiWeights w)
     {
@@ -525,18 +525,18 @@ public static class Targeting
         Routes? routes = null;
         foreach (var (hex, defenses) in state.ChangedHexes)
         {
-            if (!defenses.BarbedWire && !defenses.TankTrap)
+            if ((!defenses.BarbedWire && !defenses.TankTrap) || state.FlagAt(hex) == team)
                 continue;
             var value = 0.0;
             if (state.AssaulterAt(hex) is { } assaulter && assaulter.Team == team && Model.Rules.Defenses.Restricts(defenses, assaulter.Type))
                 value += UnitValues.Of(assaulter);
-            if (state.Map[hex].ControlPoint is { } flag && state.FlagAt(hex) != team)
+            if (state.Map[hex].ControlPoint is { } flag)
             {
                 var stopsUs = state.Units.Any(u => u.Team == team && u.Type.CanMove() && Model.Rules.Defenses.Restricts(defenses, u.Type));
                 if (stopsUs)
                     value += w.DefenseRemoval * Evaluator.IncomeValue(flag.Income, w);
             }
-            if (w.RouteClearing > 0 && state.FlagAt(hex) != team)
+            if (w.RouteClearing > 0)
             {
                 routes ??= Routes.For(state, w);
                 var cleared = Routes.For(state, w, cleared: hex);

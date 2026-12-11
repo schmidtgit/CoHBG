@@ -59,7 +59,7 @@ Source: `data/commanders/wehrmacht/Mechanized_Doctrine.jpg`
 |---|---|---|---|---|---|---|
 | 1 | Mechanized Doctrine | 1 | 1 | Mechanized Infantry: Grenadiers, and Panzer Grenadiers can upgrade to gain a +1 Speed die. (2 Munitions) | – | `ExtraUpgrade` (Grenadiers, Panzer Grenadiers: Munitions 2, Speed Die) |
 | 2 | MG42 Armored Cars | 4 | 2 | All Sd.Kfz. 222s gain their Munitions AI Damage upgrade and may still purchase their Munitions Defense die upgrade. One spawns for free. | SdKfz 222 | `FreeUpgrade` (SdKfz 222: Munitions slot, AI option; Defense still buyable); `FreeUnit` |
-| 3 | Smoke Canisters | 2 | 1 | Vehicles may pay 2 Munitions to Smoke their hex at the beginning of the Damage Phase. | – | `TableOnly` (smoke) |
+| 3 | Smoke Canisters | 2 | 1 | Vehicles may pay 2 Munitions to Smoke their hex at the beginning of the Damage Phase. | – | `Ability` (Smoke, SMK-2) |
 | 4 | Mechanized 222 Surge | 5 | 2 | One Sd.Kfz. 222 and One Panzer Grenadier spawn for free. | SdKfz 222, Panzer Grenadiers | `FreeUnit` ×2 |
 
 ## Panzerkorps Doctrine — Table-only (tier 2)
@@ -69,7 +69,7 @@ Source: `data/commanders/wehrmacht/Panzer_Korp_Doctrine.jpg`
 | Tier | Printed name | XP | Building | Card text | Free unit | Effects |
 |---|---|---|---|---|---|---|
 | 1 | Panzerkorps Doctrine | 3 | 1 | German Industry: The Panzer Korp Building costs 2 less fuel. (Tier 3) One Kubelwagen spawns for free. | Kubelwagen | `PriceChange` (Tier 3 building −2 Fuel); `FreeUnit` |
-| 2 | Smoke Canisters | 2 | 1 | Vehicles may pay 2 Munitions to Smoke their hex at the beginning of the Damage Phase. | – | `TableOnly` (smoke) |
+| 2 | Smoke Canisters | 2 | 1 | Vehicles may pay 2 Munitions to Smoke their hex at the beginning of the Damage Phase. | – | `Ability` (Smoke, SMK-2) |
 | 3 | Armor Blitzkrieg | 1 | 1 | At the start of your Maneuver Phase spend your very first 1 CP and 3 Munitions for all Vehicles to make an immediate free Move as if they were spending a Speed die. | – | `Ability` GroupMove (Vehicles) |
 | 4 | Elite Sturmpanzer | 5 | 3 | Sturmpanzers no longer have slow. One spawns for free. | Sturmpanzer Brummbar | `StatChange` (Brummbar −1 Slow); `FreeUnit` |
 

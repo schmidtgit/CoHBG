@@ -20,7 +20,9 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 
 - **P-1 Semi-sandbox.** Normal actions follow the rules. Players can still set up situations the rules can't
   produce: free placement, repositioning, hand-adjusted stats, negative stockpiles. Never block a sandbox edit
-  because it breaks a rule. `[Owner · done · Viewer BoardSession]`
+  because it breaks a rule. Owner: in a match, spending more than the team has (a purchase or paid ability that takes
+  a stockpile or XP below zero) needs Sandbox tools ticked; otherwise the viewer greys it out. The free board always
+  allows it. `[Owner · done · Viewer BoardSession, BoardSession.Overspends]`
 - **P-2 If in doubt, let the user resolve.** When the model cannot know the outcome (dice not rolled, an ambiguous
   rule, "towards a Retreat Point"), leave the state pending and give the player an explicit choice. Do not guess
   and silently change the board. `[Owner · done]`
@@ -153,7 +155,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 ## 3. Game flow
 
 - **FLOW-1** Each round has three phases: Maneuver, Damage, Supply. A full game logs them as `BeginTurn` and
-  `EndTurn` (per turn), `EndRetreats` (per team, after the final retreat step), `ResolveDamage`, the Supply Phase
+  `EndTurn` (per turn), `EndRetreats` (per team, after the final retreat step), `EndSmoke` (per team with smoke to
+  deploy, SMK-2), `ResolveDamage`, the Supply Phase
   step by step (`CaptureFlag` per flag that changes, `CollectIncome` per team, `CheckVictory`; older logs have one
   `CollectSupply`), purchases and `EndPurchases`, `FinishRound`; where a match stands is read off these, so it can be
   stepped back and played on. Two people at the table, games against the computer and AI vs AI all run this
@@ -285,7 +288,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   with the Retreat Point ability (on the board and not retreating itself). Which one a retreat heads for is the
   player's choice (P-2); the AI heads for the Spawn Area or the nearest one. `[R 4.2, Owner · done · Retreat.Points]`
 - **RET-2** Infantry may retreat at any time in its team's turn, whatever CP it has spent, and in a final retreat
-  step at the end of the Maneuver Phase, once a round. It moves up to 6 hexes towards a chosen Retreat Point for free.
+  step at the end of the Maneuver Phase, once a round. Not while it assaults, nor once dropped to the ground. It moves up to 6 hexes towards a chosen Retreat Point for free.
   The retreat ends when it reaches its team's Spawn Area or another Retreat Point: it never moves on past the first
   one it could stop on (it may pass through taken ones, and reach a hex beyond only by a way around). It may pass
   through, but not end on, defenses that would stop it. Set-up teams pack up for free.
@@ -313,8 +316,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   are separate stats. `[R 5.1 · done · Visibility]`
 - **DMG-4** Camouflaged units can only be targeted if an enemy is adjacent, or if a Spots-Camo unit (up to 4 hexes)
   or a Recon Plane sees them. `[R 5.1 · done (no planes) · Combat.IsSpotted]`
-- **DMG-5** Smoke (commanders) blocks sight through and out of the smoked hex, except to adjacent hexes.
-  `[R 5.1 · todo]`
+- **DMG-5** Smoke (commanders) blocks sight through and out of the smoked hex, except to adjacent hexes (SMK-1).
+  `[R 5.1 · done · Smoke]`
 - **DMG-6** All damage is simultaneous: a destroyed unit still deals its damage that phase. `[R 5.0.3 · done · DamagePhase.Resolve]`
 - **DMG-7** A unit may not target a unit that is immune to all the damage it would place (for a heavy vehicle that
   splits, the type it aims): a unit with only AI dice, or a heavy vehicle aiming only its Flame, cannot shoot a heavy
@@ -330,8 +333,32 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   a multi-hex building counts as inside it. Entering through a corner and leaving through the far side is blocked.
   `[Owner · done · HexGeometry.Trace]`
 - **LOS-3** When firing out of a building, the first line of the unit's own building is ignored. `[R 5.6.1 · done]`
-- **LOS-4** Indirect attacks ignore buildings and smoke but still need spotting. A unit threatens hexes behind
+- **LOS-4** Indirect attacks ignore buildings and smoke on the way but still need spotting (not a unit inside smoke:
+  SMK-1). A unit threatens hexes behind
   buildings if any of its dice is indirect. `[R 5.3 · done · Attacks.InRangeFrom]`
+
+### Smoke
+
+- **SMK-1** For the rest of the round a smoked hex obscures sight and fire. A unit in it cannot spot, attacks only
+  adjacent units (and its own hex, in an Assault) and is attacked only by adjacent units, which need no spotting for
+  it. An adjacent unit does not spot the smoked hex for its allies, and recon (EYE die) does not show it. Owner: smoke
+  on the way blocks a sight or attack line as a building does (LOS-2): when it passes through a smoked hex, or runs
+  along the edge between two smoked hexes; touching one at a corner or along its outer edge does not. Indirect fire
+  goes over smoke on the way. Overwatch needs the same line of sight.
+  `[R 5.1, Owner · done · Smoke, Visibility.SeenBy, Combat.DiceAgainst, Combat.DiceAt, Attacks.InRangeFrom, Overwatch]`
+- **SMK-2** Commander smoke ("may pay N Munitions to Smoke their hex at the beginning of the Damage Phase") is a paid
+  ability of a unit (`AbilityKind.Smoke`, `AbilityTiming.DamageStart`): its own hex, once a round per unit. In a match
+  it has a step of its own after the final retreats, before any target is picked: each team that has smoke it can
+  deploy and pay for, in turn order, closed by `EndSmoke`. The computer smokes a unit when both sides' planned fire
+  says it saves more than the smoke costs (`AiWeights.SmokeValue`). `[Card · done · CommanderRules.SmokeChoices,
+  Ai.MatchFlow (MatchStep.Smoke), Ai.SmokePlanner]`
+- **SMK-3** Owner: smoke clears when the round ends (with the end of the round's commander effects), so it covers the
+  Damage Phase it was deployed in and not the next Maneuver Phase. `[Owner · done · CommanderRules.NewRound, GameState.ClearSmoke]`
+- **SMK-4** Vehicle Crew Repairs (Royal Engineer Regiment): a vehicle that smoked its hex repairs 1 at the end of the
+  round. `[Card · done · AbilityKind.Smoke Repair, UnitStatus.SmokeRepair, CommanderRules.SmokeRepairs]`
+- **SMK-5** Sandbox: smoke can be placed on or cleared from any hex by hand (the hex panel); it clears with the
+  round like any smoke. The Italian Field Engineers' smoke after a machine-gun pin is Table-only: place it by hand.
+  `[Owner · done · SetSmoke]`
 
 ### Damage types and the die
 
@@ -436,7 +463,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **SUP-2** Income for each player = 1 Manpower + 1 Fuel + 1 Munitions, plus the team's flags. VP income comes only from
   Victory flags. Producing Infantry add to it (CMD-7). `[R 2.2, 7.1 · done · Game.Income]`
 - **SUP-3** Step 2: each player adds their income to their stockpile. Stockpiles have no cap. The tool allows negative
-  stockpiles (P-1). `[R 7.2, Owner · done · Game.EndRound]`
+  stockpiles (P-1: in a match only with Sandbox tools). `[R 7.2, Owner · done · Game.EndRound]`
 - **SUP-4** Step 3: check the game end (FLOW-5). `[R 7.3 · done · Game.CollectSupply]`
 - **SUP-5** Step 4: purchases. Teams alternate one purchase at a time in turn order; a team that passes buys nothing
   more this round. Teammates buy simultaneously.
@@ -495,7 +522,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **CMD-3** Commander abilities affect only the player's own units, except repair, reinforce, retreat and sight.
   Damage abilities need no vision, give no XP, and do not trigger non-building cover or Frontal Armor. The card wins
   over the rules. Each tier is a list of typed effects (CMD-14 to CMD-25) and is either **Modelled** (the rules engine
-  enforces all of it) or **Table-only** (some part is not in the engine: smoke, ramming, a unit's special rule, a
+  enforces all of it) or **Table-only** (some part is not in the engine: ramming, a unit's special rule, a
   building turned into an emplacement, ...). A Table-only tier is still unlocked, and the tool applies what it can (its
   units, free units, stat changes); the viewer marks it and lists what is left, which the player applies with Adjust
   (sandbox) (P-1). The computer values a Table-only tier at nothing.
@@ -643,9 +670,9 @@ OKW (`Content/Commanders/OkwCommanders.cs`, [okw.md](commanders/okw.md)):
 US Forces (`Content/Commanders/UsCommanders.cs`, [us.md](commanders/us.md)):
 
 - **CMD-32** Airborne Company: paratroopers and paradropped weapon teams (CMD-20), Raid Point speed boost, P-47 strike. `[Card · done · UsCommanders.Airborne]`
-- **CMD-33** Armor Company: Assault Engineers, Armor Tactician, the Sherman Easy Eight; Table-only tier 2 (smoke).
-  `[Card · partial · UsCommanders.Armor]`
-- **CMD-34** Mechanized Company: cheaper .50 cal Jeeps, veteran Greyhounds and Wolverines; Table-only tier 3 (smoke). `[Card · partial · UsCommanders.Mechanized]`
+- **CMD-33** Armor Company: Assault Engineers, Armor Tactician, the Sherman Easy Eight, Defensive Smoke (SMK-2).
+  `[Card · done · UsCommanders.Armor]`
+- **CMD-34** Mechanized Company: cheaper .50 cal Jeeps, veteran Greyhounds and Wolverines, Defensive Smoke (SMK-2). `[Card · done · UsCommanders.Mechanized]`
 - **CMD-35** Mobile Support Company: infantry discount, infantry group move, elite AT guns, the Priest. `[Card · done · UsCommanders.MobileSupport]`
 - **CMD-36** Ranger Company: 4 CP Riflemen and a cheaper Munitions upgrade, Defensive Stance (prone), Priest, West
   Point Reserves (recurring Major). `[Card · done · UsCommanders.Ranger]`
@@ -654,18 +681,18 @@ US Forces (`Content/Commanders/UsCommanders.cs`, [us.md](commanders/us.md)):
 
 British (`Content/Commanders/BritishCommanders.cs`, [british.md](commanders/british.md)):
 
-- **CMD-38** Advanced Emplacements: Forward Emplacement, 17 Pounder; Table-only tiers 1 (defense die once targeted) and 3 (smoke). `[Card · partial · BritishCommanders.AdvancedEmplacements]`
+- **CMD-38** Advanced Emplacements: Forward Emplacement, 17 Pounder; Smoke Emplacement (SMK-2); Table-only tier 1 (defense die once targeted). `[Card · partial · BritishCommanders.AdvancedEmplacements]`
 - **CMD-39** Commando Regiment: Camouflage upgrade, Forward Emplacement, Staghound; Table-only tier 4 (glider). `[Card · partial · BritishCommanders.Commando]`
 - **CMD-40** Infantry Support Regiment: Reinforcing carriers, cheaper WASP flamethrowers, Bolster (Defense with +1
   Health), veteran Cromwells. `[Card · done · BritishCommanders.InfantrySupport]`
 - **CMD-41** Lend Lease Assault Tactics: Thompson SMGs, Staghound, Infiltration Commandos (CMD-20), veteran Staghounds. `[Card · done · BritishCommanders.LendLease]`
-- **CMD-42** Royal Engineer Regiment: Royal Engineers, Churchill AVRE, Emergency War Speed; Table-only tier 2 (smoke and repair). `[Card · partial · BritishCommanders.RoyalEngineer]`
+- **CMD-42** Royal Engineer Regiment: Royal Engineers, Churchill AVRE, Emergency War Speed, Vehicle Crew Repairs (smoke, then repair 1: SMK-4). `[Card · done · BritishCommanders.RoyalEngineer]`
 - **CMD-43** Special Weapons Doctrine: .55 cal AP Sniper, Hold the Line, Forward Emplacement, Churchill Crocodile.
   `[Card · done · BritishCommanders.SpecialWeapons]`
 
 Soviet (`Content/Commanders/SovietCommanders.cs`, [soviet.md](commanders/soviet.md)):
 
-- **CMD-44** Armored Assault Tactics: Recon Mode, tougher T-70s; Table-only tier 3 (smoke). `[Card · partial · SovietCommanders.ArmoredAssault]`
+- **CMD-44** Armored Assault Tactics: Recon Mode, tougher T-70s, Smoke Ambush (SMK-2). `[Card · done · SovietCommanders.ArmoredAssault]`
 - **CMD-45** Assault Tactics: Scout Car production, Scout Cars for 3 Munitions, T-34 Wave; Table-only tier 4 (ramming). `[Card · partial · SovietCommanders.AssaultTactics]`
 - **CMD-46** Conscript Support Tactics: bigger Conscripts, Hit the Dirt (prone), the T-34-85; Table-only tier 3 (Rapid Conscription). `[Card · partial · SovietCommanders.ConscriptSupport]`
 - **CMD-47** Elite Artillery Tactics: recon, cheaper mortar shells, T-34 Wave, free Mortar and T-34. `[Card · done · SovietCommanders.EliteArtillery]`
@@ -678,8 +705,8 @@ Wehrmacht (`Content/Commanders/WehrmachtCommanders.cs`, [wehrmacht.md](commander
   Panzer Grenadiers. `[Card · done · WehrmachtCommanders.EliteTroops]`
 - **CMD-51** Festung Armor Doctrine: MG Bunker, Osttruppen pairs, Pak 43 Emplacement, Tiger. `[Card · done · WehrmachtCommanders.Festung]`
 - **CMD-52** Jaeger Infantry Doctrine: Camouflage upgrade, Panzerwerfer barrage, veteran Ostwinds; Table-only tier 3 (Hull Down). `[Card · partial · WehrmachtCommanders.Jaeger]`
-- **CMD-53** Mechanized Doctrine: Speed upgrade, MG42 armored cars, free 222 and Panzer Grenadiers; Table-only tier 3 (smoke). `[Card · partial · WehrmachtCommanders.Mechanized]`
-- **CMD-54** Panzerkorps Doctrine: cheaper Panzer Korps building, vehicle group move, Elite Sturmpanzer; Table-only tier 2 (smoke). `[Card · partial · WehrmachtCommanders.Panzerkorps]`
+- **CMD-53** Mechanized Doctrine: Speed upgrade, MG42 armored cars, free 222 and Panzer Grenadiers, Smoke Canisters (SMK-2). `[Card · done · WehrmachtCommanders.Mechanized]`
+- **CMD-54** Panzerkorps Doctrine: cheaper Panzer Korps building, vehicle group move, Elite Sturmpanzer, Smoke Canisters (SMK-2). `[Card · done · WehrmachtCommanders.Panzerkorps]`
 - **CMD-55** Spearhead Doctrine: Recon in Force, Incendiary Mortars, Fragmentation Bomb, Tiger. `[Card · done · WehrmachtCommanders.Spearhead]`
 
 DAK (`Content/Commanders/DakCommanders.cs`, [dak.md](commanders/dak.md)):
@@ -692,7 +719,7 @@ DAK (`Content/Commanders/DakCommanders.cs`, [dak.md](commanders/dak.md)):
 - **CMD-61** Italian Combined Armor: vehicle discount, camouflaged Semoventi; Table-only tiers 2 (the Kradschützen's drop) and 3 (the Semovente's choice). `[Card · partial · DakCommanders.ItalianCombinedArmor]`
 - **CMD-62** Italian Combined Arms: Breda and Bolster, 105 Howitzer; Table-only tiers 1 (Kradschützen) and 2 (the Bersaglieri's free move). `[Card · partial · DakCommanders.ItalianCombinedArms]`
 - **CMD-63** Italian Field Engineers: Hold the Line, tougher Guastatori, Command Tiger again whenever none is in play;
-  Table-only tiers 1 (the Guastatori's rule) and 3 (smoke after a pin). `[Card · partial · DakCommanders.ItalianFieldEngineers]`
+  Table-only tiers 1 (the Guastatori's rule) and 3 (smoke after a pin: place it by hand, SMK-5). `[Card · partial · DakCommanders.ItalianFieldEngineers]`
 
 ---
 

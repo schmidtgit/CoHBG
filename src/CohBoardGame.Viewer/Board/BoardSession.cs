@@ -240,7 +240,49 @@ public sealed partial class BoardSession
     private string? WhyNot(MatchFlow flow, GameAction action) =>
         action is RestartGame ? null
         : Humans.Count == 0 ? MatchFlow.IsSandbox(action) ? null : "The computer plays both sides; Sandbox tools change the board by hand."
-        : flow.WhyNot(action, Human ?? MatchFlow.TeamOf(action, Game) ?? flow.Position.Team ?? Team1);
+        : flow.WhyNot(action, Human ?? MatchFlow.TeamOf(action, Game) ?? flow.Position.Team ?? Team1) ?? Overspends(action);
+
+    /// <summary>Sandbox tools ticked in a match: place, move and adjust anything by hand, and spend more than the team has.</summary>
+    public bool SandboxTools { get; set; }
+
+    /// <summary>The full set of tools: always on a free board; in a match, when <see cref="SandboxTools"/> are ticked.</summary>
+    public bool FreeTools => Flow is null || SandboxTools;
+
+    /// <summary>
+    /// Why a purchase or paid ability would take a stockpile or XP below zero (null: it would not, or the tools allow it).
+    /// Stockpiles may go negative (P-1), but only with the full set of tools (<see cref="FreeTools"/>): in a match without
+    /// them, a team spends only what it has. Tries the action on a copy of the game.
+    /// </summary>
+    public string? Overspends(GameAction action)
+    {
+        if (FreeTools || action is not (Model.Log.BuyUnit or BuyUpgrade or BuildTier or Model.Log.UnlockCommanderTier
+                or UseCommanderAbility or Model.Log.CommanderHeal or Model.Log.PantherAdvance))
+            return null;
+        var trial = Game.Clone();
+        try
+        {
+            action.Apply(trial);
+        }
+        catch (InvalidOperationException)
+        {
+            return null; // the action itself says why not when it is done
+        }
+        foreach (var team in new[] { Setup.Team1.Team, Setup.Team2.Team })
+        {
+            var (before, after) = (Game.EconomyOf(team), trial.EconomyOf(team));
+            var missing = new List<string>();
+            foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
+            {
+                if (after.Stockpile[type] < 0 && after.Stockpile[type] < before.Stockpile[type])
+                    missing.Add($"{Math.Min(-after.Stockpile[type], before.Stockpile[type] - after.Stockpile[type])} {type}");
+            }
+            if (after.Experience < 0 && after.Experience < before.Experience)
+                missing.Add($"{Math.Min(-after.Experience, before.Experience - after.Experience)} XP");
+            if (missing.Count > 0)
+                return $"Not enough: {string.Join(", ", missing)} short. Tick Sandbox tools to spend more than you have.";
+        }
+        return null;
+    }
 
     public string SaveFileName() =>
         $"coh-{Setup.Map.Id}-{Setup.Team1.Faction.Name}-vs-{Setup.Team2.Faction.Name}-round{Game.Round}-{DateTime.Now:yyyyMMdd-HHmm}.json"
@@ -349,6 +391,9 @@ public sealed partial class BoardSession
     }
 
     // ------------------------------------------------------------------ buildings
+
+    /// <summary>Sandbox: smoke placed on, or cleared from, a hex by hand.</summary>
+    public void SetSmoke(HexCoord hex, bool smoke) => Do(new Model.Log.SetSmoke(hex, smoke), select: false);
 
     /// <summary>
     /// Sandbox: the building on <paramref name="hex"/> is destroyed (building damage is not modelled yet). The unit standing

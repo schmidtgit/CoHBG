@@ -24,8 +24,8 @@ public static class Attacks
 
     /// <summary>
     /// Hexes the unit could attack from <paramref name="from"/> with at least one die: between its minimum and maximum
-    /// range, not past a building unless it has an indirect attack, and inside its Firing Arc when
-    /// <paramref name="facing"/> is given and it uses one.
+    /// range, not past a building or smoke unless it has an indirect attack, not into or out of smoke unless adjacent,
+    /// and inside its Firing Arc when <paramref name="facing"/> is given and it uses one.
     /// </summary>
     public static IEnumerable<HexCoord> InRangeFrom(GameState state, Unit unit, HexCoord from, HexDirection? facing = null)
     {
@@ -38,7 +38,9 @@ public static class Attacks
                 continue;
             if (arc is { } f && !FiringArc.Contains(from, f, hex))
                 continue;
-            if (indirect || !LineOfSight.IsBlockedByBuildings(state, from, hex))
+            if (Smoke.EndsInSmoke(state, from, hex))
+                continue;
+            if (indirect || (!LineOfSight.IsBlockedByBuildings(state, from, hex) && !Smoke.InTheWay(state, from, hex)))
                 yield return hex;
         }
     }

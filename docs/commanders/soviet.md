@@ -10,7 +10,7 @@ Source: `data/commanders/soviet/Armored_Assault_Tactics.jpg`
 |---|---|---|---|---|---|---|
 | 1 | Armored Assault Tactics | 1 | 1 | Recon Mode: When spending a first CP cube on a Vehicle, you can pay 2 Munitions to Move it again for free as if it is spending a Speed die. | – | `Ability` SpeedBoost (Vehicles; 2 Munitions) |
 | 2 | T-70 Infantry Tank | 4 | 2 | All T-70s tanks gain a Defense die upgrade. One spawns for free. | T-70 | `StatChange` (T-70 +1 Defense); `FreeUnit` |
-| 3 | Smoke Ambush | 2 | 1 | Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase. | – | `TableOnly` (smoke) |
+| 3 | Smoke Ambush | 2 | 1 | Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase. | – | `Ability` (Smoke, SMK-2) |
 | 4 | T-80 Two Man Turret | 4 | 2 | All T-70s tanks gain a +1 Health upgrade and an AI Damage upgrade. One spawns for free. | T-70 | `StatChange` (T-70 +1 Health, +1 AI); `FreeUnit` |
 
 ## Assault Tactics — Table-only (tier 4)

@@ -259,6 +259,9 @@ internal static class HumanPlay
                             case MatchStep.FinalRetreats:
                                 _flow.CloseRetreats(_me);
                                 break;
+                            case MatchStep.Smoke:
+                                _flow.CloseSmoke(_me);
+                                break;
                             case MatchStep.Purchases:
                                 _flow.ClosePurchases(_me);
                                 break;

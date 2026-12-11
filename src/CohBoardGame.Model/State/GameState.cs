@@ -36,6 +36,7 @@ public sealed class GameState
     private readonly List<(TeamId Team, HexCoord Hex)> _recon = [];
     private int _nextUnitId;
     private int _destroyedStructures;
+    private int _smoked;
 
     public GameState(GameMap map) : this(map, [], [], [], [], 1)
     {
@@ -61,7 +62,7 @@ public sealed class GameState
 
     public GameState Clone()
     {
-        var copy = new GameState(Map, new(_units), new(_hexes), new(_holders), new(_assaulters), _nextUnitId) { _destroyedStructures = _destroyedStructures };
+        var copy = new GameState(Map, new(_units), new(_hexes), new(_holders), new(_assaulters), _nextUnitId) { _destroyedStructures = _destroyedStructures, _smoked = _smoked };
         foreach (var (team, commander) in _commanders)
             copy._commanders[team] = commander;
         foreach (var (team, hand) in _hands)
@@ -268,6 +269,7 @@ public sealed class GameState
         if (!Map.Contains(hex))
             throw new ArgumentException($"Hex {hex} is not on the map.", nameof(hex));
         _destroyedStructures += (state.StructureDestroyed ? 1 : 0) - (HexAt(hex).StructureDestroyed ? 1 : 0);
+        _smoked += (state.Smoke ? 1 : 0) - (HexAt(hex).Smoke ? 1 : 0);
         if (state == default)
             _hexes.Remove(hex);
         else
@@ -278,6 +280,22 @@ public sealed class GameState
 
     /// <summary>Hexes whose state differs from the default.</summary>
     public IReadOnlyDictionary<HexCoord, HexState> ChangedHexes => _hexes;
+
+    /// <summary>Whether any hex is smoked (most of the time none is, and sight lines need no smoke check).</summary>
+    public bool HasSmoke => _smoked > 0;
+
+    /// <summary>Whether smoke fills the hex this round.</summary>
+    public bool IsSmoked(HexCoord hex) => _smoked > 0 && HexAt(hex).Smoke;
+
+    /// <summary>The smoked hexes.</summary>
+    public IEnumerable<HexCoord> SmokedHexes => _smoked == 0 ? [] : _hexes.Where(h => h.Value.Smoke).Select(h => h.Key);
+
+    /// <summary>The round is over: the smoke clears.</summary>
+    public void ClearSmoke()
+    {
+        foreach (var hex in SmokedHexes.ToList())
+            UpdateHex(hex, h => h with { Smoke = false });
+    }
 
     // ------------------------------------------------- effective terrain (map + changes)
 

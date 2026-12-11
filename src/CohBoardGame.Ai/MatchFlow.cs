@@ -23,6 +23,12 @@ public enum MatchStep
     /// <summary>The final retreat step after the last turn, team by team in turn order.</summary>
     FinalRetreats,
 
+    /// <summary>
+    /// The beginning of the Damage Phase: a team whose commander lets its units smoke their hex (and that can pay for it)
+    /// deploys smoke, team by team in turn order (SMK-2). <see cref="EndSmoke"/> closes it.
+    /// </summary>
+    Smoke,
+
     /// <summary>Both teams commit their targets, machine guns first; then the dice are rolled.</summary>
     Damage,
 
@@ -64,8 +70,8 @@ public readonly record struct MatchPosition(MatchStep Step, TeamId? Team = null,
 /// its top (2–4 turns) or bottom (3–5 turns) option; the other team learns only which.</item>
 /// <item>Maneuver: that many turns per team (4 in the First Game Rules), alternating, 3 CP each, then a final retreat
 /// step in turn order. <see cref="EndTurn"/> and <see cref="EndRetreats"/> markers in the log close each.</item>
-/// <item>Damage: machine guns first (pins), then everything else; the dice are rolled only after every team has
-/// committed, and stored in the log.</item>
+/// <item>Damage: first a smoke step for each team that can deploy smoke (<see cref="EndSmoke"/> closes it); then machine
+/// guns (pins), then everything else; the dice are rolled only after every team has committed, and stored in the log.</item>
 /// <item>Supply: each flag that changes hands, each team's income, the check for the end of the game (one log line each),
 /// then purchases one at a time in turn order until both teams pass, then the end of the round with every team's
 /// repairs (people choose theirs first when they have a choice: <see cref="MatchStep.Repairs"/>).</item>
@@ -177,6 +183,7 @@ public sealed class MatchFlow
                 BeginTurn? last = null;
                 var ended = false;
                 var retreated = new HashSet<TeamId>();
+                var smoked = new HashSet<TeamId>();
                 foreach (var action in round)
                 {
                     switch (action)
@@ -189,6 +196,9 @@ public sealed class MatchFlow
                             break;
                         case EndRetreats finished:
                             retreated.Add(finished.Team);
+                            break;
+                        case EndSmoke cleared:
+                            smoked.Add(cleared.Team);
                             break;
                     }
                 }
@@ -203,6 +213,11 @@ public sealed class MatchFlow
                 {
                     if (!retreated.Contains(team))
                         return new(MatchStep.FinalRetreats, team);
+                }
+                foreach (var team in order)
+                {
+                    if (!smoked.Contains(team) && CanSmoke(game, team))
+                        return new(MatchStep.Smoke, team);
                 }
                 return new(MatchStep.Damage);
             }
@@ -272,6 +287,14 @@ public sealed class MatchFlow
         return round;
     }
 
+    /// <summary>Whether the team has smoke it could deploy now and pay for (then it gets a smoke step).</summary>
+    public static bool CanSmoke(Game game, TeamId team)
+    {
+        var stock = game.EconomyOf(team).Stockpile;
+        return CommanderRules.SmokeChoices(game, team).Any(c => c.Cost.Resources.Manpower <= stock.Manpower
+            && c.Cost.Resources.Fuel <= stock.Fuel && c.Cost.Resources.Munitions <= stock.Munitions);
+    }
+
     /// <summary>This round's turn order: the team going first, then the other.</summary>
     public IReadOnlyList<TeamId> TurnOrder => [Game.FirstThisRound, Game.Other(Game.FirstThisRound)];
 
@@ -298,7 +321,7 @@ public sealed class MatchFlow
             {
                 MatchStep.Start or MatchStep.Supply or MatchStep.EndOfRound => true,
                 MatchStep.Maneuver or MatchStep.Operation => !p.Begun || IsAi(p.Team!.Value),
-                MatchStep.Setup or MatchStep.FinalRetreats or MatchStep.FailedAssault or MatchStep.Purchases => IsAi(p.Team!.Value),
+                MatchStep.Setup or MatchStep.FinalRetreats or MatchStep.Smoke or MatchStep.FailedAssault or MatchStep.Purchases => IsAi(p.Team!.Value),
                 MatchStep.Damage => History.Setup.Teams.All(t => IsAi(t.Team)),
                 _ => false,
             };
@@ -407,6 +430,24 @@ public sealed class MatchFlow
                 foreach (var retreat in _ais[team].FinalRetreats(View, team))
                     Try(team, retreat);
                 Log(new EndRetreats(team));
+                return true;
+            }
+
+            case MatchStep.Smoke when IsAi(p.Team!.Value):
+            {
+                var team = p.Team.Value;
+                IReadOnlyList<GameAction> smoke = [];
+                try
+                {
+                    smoke = _ais[team].Smoke(View, team);
+                }
+                catch (InvalidOperationException e)
+                {
+                    _problems.Add($"Round {Game.Round}: {Name(team)} could not decide on smoke ({e.Message}).");
+                }
+                foreach (var use in smoke)
+                    Try(team, use);
+                Log(new EndSmoke(team));
                 return true;
             }
 
@@ -611,8 +652,8 @@ public sealed class MatchFlow
                 if (!mine)
                     return $"It is {whose}'s pick.";
                 return Buyer(Game, action) == team ? null : "Buy for your own team.";
-            case BeginTurn or EndTurn or EndRetreats or EndPurchases or ResolveDamage or CollectSupply or CaptureFlag or CollectIncome or CheckVictory
-                or FinishRound or StartMatch or EndRound or RestartGame or DrawOperation:
+            case BeginTurn or EndTurn or EndRetreats or EndSmoke or EndPurchases or ResolveDamage or CollectSupply or CaptureFlag or CollectIncome
+                or CheckVictory or FinishRound or StartMatch or EndRound or RestartGame or DrawOperation:
                 return "The match runs these steps itself.";
             default:
                 return null; // sandbox adjustments
@@ -636,6 +677,12 @@ public sealed class MatchFlow
                 return $"{Game.State.CommanderOf(team)!.Commander.Tier(use.Tier).Name} is used at the end of the Supply Phase (now: {StepName(p)}).";
             return mine ? null : $"It is {whose}'s pick.";
         }
+        if (ability.When == AbilityTiming.DamageStart)
+        {
+            if (p.Step != MatchStep.Smoke)
+                return $"{Game.State.CommanderOf(team)!.Commander.Tier(use.Tier).Name} is used at the beginning of the Damage Phase, before targets are picked (now: {StepName(p)}).";
+            return mine ? CommanderRules.WhyCannotUse(Game, team, use.Tier, use.Unit, use.Hexes, use.Option) : $"It is {whose}'s turn to deploy smoke.";
+        }
         if (p.Step != MatchStep.Maneuver || !p.Begun)
             return $"Commander abilities are used in the team's Maneuver turns (now: {StepName(p)}).";
         if (!mine)
@@ -656,6 +703,7 @@ public sealed class MatchFlow
         MatchStep.Operation => "the Operations card",
         MatchStep.Maneuver => $"{Name(p.Team!.Value)}'s turn {p.Turn}",
         MatchStep.FinalRetreats => "the final retreats",
+        MatchStep.Smoke => $"{Name(p.Team!.Value)}'s smoke, at the beginning of the Damage Phase",
         MatchStep.Damage or MatchStep.FailedAssault => "the Damage Phase",
         MatchStep.Supply => "the Supply Phase",
         MatchStep.Purchases => $"{Name(p.Team!.Value)}'s purchase",
@@ -695,6 +743,7 @@ public sealed class MatchFlow
         PickOperation a => a.Team,
         EndTurn a => a.Team,
         EndRetreats a => a.Team,
+        EndSmoke a => a.Team,
         EndPurchases a => a.Team,
         ChooseCommander a => a.Team,
         UnlockCommanderTier a => a.Team,
@@ -713,7 +762,7 @@ public sealed class MatchFlow
     /// </summary>
     public static bool IsSandbox(GameAction action) => action is not (MoveUnit or SetUpUnit or PackUpUnit or RotateUnit
         or BuildDefenses or ToggleCaptureMode or RetreatUnit or ResolveAssault or BuyUnit or BuyUpgrade or BuildTier
-        or BeginTurn or EndTurn or EndRetreats or EndPurchases or ResolveDamage or CollectSupply or CaptureFlag or CollectIncome
+        or BeginTurn or EndTurn or EndRetreats or EndSmoke or EndPurchases or ResolveDamage or CollectSupply or CaptureFlag or CollectIncome
         or CheckVictory or FinishRound or StartMatch or EndRound or RestartGame or DrawOperation or PickOperation
         or ChooseCommander or UnlockCommanderTier or SpawnCommanderUnit or ToggleProduction or MakeEliteVehicle
         or CommanderHeal or PantherAdvance or TradeExperience or SetCommanderHand or DrawCommanderHand or UseCommanderAbility);
@@ -790,6 +839,15 @@ public sealed class MatchFlow
         if (p.Step != MatchStep.FinalRetreats || p.Team != team)
             throw new InvalidOperationException("It is not your final retreat step.");
         Log(new EndRetreats(team));
+    }
+
+    /// <summary>The person playing <paramref name="team"/> is done deploying smoke.</summary>
+    public void CloseSmoke(TeamId team)
+    {
+        var p = Position;
+        if (p.Step != MatchStep.Smoke || p.Team != team)
+            throw new InvalidOperationException("It is not your smoke step.");
+        Log(new EndSmoke(team));
     }
 
     /// <summary>The person playing <paramref name="team"/> is done buying this round.</summary>

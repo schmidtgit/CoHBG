@@ -55,7 +55,9 @@ public class CommanderEffectTests
                 deck.SelectMany(c => c.Units).Concat(faction.Units).Distinct().Count()); // names identify units
         }
         Assert.True(Commanders.InfantryDoctrine.IsModelled && Commanders.EliteVehicleDoctrine.IsModelled);
-        Assert.Equal(SupportLevel.TableOnly, UsCommanders.Armor.Tier(2).Support); // smoke
+        Assert.Equal(SupportLevel.Modelled, UsCommanders.Armor.Tier(2).Support); // smoke (SMK-2)
+        Assert.True(UsCommanders.Armor.IsModelled);
+        Assert.Equal(SupportLevel.TableOnly, BritishCommanders.AdvancedEmplacements.Tier(1).Support); // a defense die once targeted
         Assert.Equal(SupportLevel.TableOnly, DakCommanders.DesertSkorpion.Tier(1).Support); // the Guastatori's rule
     }
 

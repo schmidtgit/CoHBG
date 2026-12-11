@@ -51,20 +51,27 @@ Pick the map, each team's faction and who plays them:
   defense dice that blocked. The Supply Phase runs by itself, one log line per step (flags captured, each team's
   income, the VP check), then the teams buy one pick at a time: **Buy unit** lists the units by tier under their
   Tier Building (with its **Build** button), and a yellow die with a question mark marks each unit with an upgrade
-  left to buy. *Sandbox tools* brings back the hand tools.
+  left to buy. A team spends only what it has: units, upgrades, buildings and paid abilities it cannot pay for are
+  greyed out. *Sandbox tools* brings back the hand tools, and with them a stockpile may go negative.
+- **Smoke**: a team whose commander lets its units smoke their hex (Defensive Smoke and the like) gets a smoke step at
+  the beginning of the Damage Phase, before any target is picked: the units that may smoke carry a small smoke cloud;
+  tap one, then **Smoke**, and **Done with smoke** when finished. A smoked hex is greyed over until the round ends: no
+  sight into it or through it (as with a building, a line that only touches it is not blocked), and a unit in it attacks, and is attacked by,
+  adjacent units only; indirect fire goes over smoke but not into it. The computer smokes a unit when it saves more
+  than it costs. With the full tools, the hex card has **Smoke this hex** / **Clear smoke**.
 - **Free board (sandbox)**: no turns or phases. Copy the table onto the board while you play; normal actions follow
   the rules, but you can also set up situations the rules model can't produce yet (e.g. faction commander abilities), and
   **End round** collects income by hand.
 - **Me against the computer**: you play one team, the AI the other (any of the six factions). The match
   runs the rulebook's round (`MatchFlow`): turn order, your free starting Infantry, four Maneuver turns each with
   3 CP per turn (the card shows what is left; **End turn**), final retreats (tap your Infantry, then where it goes; **Done
-  retreating**), the Damage Phase, supply, purchases one at a time (**Done buying**) and the end of the round, where
+  retreating**; assaulting Infantry cannot retreat), the smoke step, the Damage Phase, supply, purchases one at a time (**Done buying**) and the end of the round, where
   your Wrenches repair (when they could go more than one way, a **Repairs** card lists each Wrench with the damaged
   vehicles and emplacements next to it, filled in with the AI's pick and marked 🔧+1 on the board; **Next** ends the
   round). In the
   Damage Phase you tap your unit (one with nothing it can hit is greyed out in the list), then its target (while it is aimed, a hex it can't shoot at shows a blocked pointer
-  and a tap there does nothing), or **Suggest targets** for the units still without one: the AI's targeting with the
-  standard weights, searching harder than in play (groups of shots that make a sure kill, each damage type moved to
+  and a tap there does nothing), or **Suggest targets** for the units still without one (it never shoots the defenses on a flag you hold): the AI's
+  targeting with the standard weights, searching harder than in play (groups of shots that make a sure kill, each damage type moved to
   where it works best), on top of what you already assigned and the machine guns' fire. The card lists your guns with the expected damage and kill chance,
   and **Kill odds** (on by default) puts a small dot in the tray of dice placed on each unit: green, it survives whatever is
   rolled; yellow, orange, red as its chance to be destroyed grows; a red cross, destroyed whatever is rolled (hover
@@ -171,7 +178,8 @@ the white die in `DamageDie`.
   `FinishRound` action's repairs say or each to the most damaged) and restores CP.
 - `Purchasing`: three free Tier 1 Infantry in the first round, then units cost their price; spawn in the Spawn Area
   (infantry also into an own empty transport there, or next to a veteran Major, Slowed for their first round);
-  Tier Buildings in order unlock units; upgrades cost XP or Munitions. Stockpiles may go negative.
+  Tier Buildings in order unlock units; upgrades cost XP or Munitions. Stockpiles may go negative (in a match the
+  viewer allows it only with Sandbox tools).
 - `Movement.ResolveAssault`: a won Assault (target gone) takes the hex, and `Game.EndRound` does this automatically;
   a failed one retreats to a hex the player picks from `Retreat.Destinations` (up to six legal steps, may pass through
   defenses, never across water or red lines). `EndRound` also removes Pins and Retreats.
@@ -338,9 +346,10 @@ hex, every turn, dice) is too big to search, so it is cut down:
 
 Many of these come from the community strategy guide (`coh-guide`). `MatchFlow` runs a game by the rulebook's
 structure (turn-order roll, setup, the Operations card the first team draws and picks 2–5 turns from (or 4 turns,
-First Game Rules, with `--first-game`), 3 CP a turn per team, final retreats, Damage Phase with MGs first, Supply
+First Game Rules, with `--first-game`), 3 CP a turn per team, final retreats, smoke, Damage Phase with MGs first, Supply
 with capture, income, 21 VP game end, alternating purchases, end of round) step by step, for any mix of AI and human
-teams; where the match stands is read off the log (`EndTurn`/`EndRetreats` markers close turns and retreat steps), so
+teams; where the match stands is read off the log (`EndTurn`/`EndRetreats`/`EndSmoke` markers close turns, retreat
+and smoke steps), so
 stepping back and playing on works. `Match` runs it for two AIs and logs every action, dice rolls included, so the
 viewer can replay it.
 
@@ -430,7 +439,7 @@ dotnet run --project src/CohBoardGame.Arena -c Release -- human do --file my.jso
 ```
 
 To watch a game, open the viewer, choose **Load a game file** on the setup screen, and step through the log. Not
-modelled yet: building damage, smoke and the other Table-only commander tiers (see RULES.md CMD-3).
+modelled yet: building damage and the Table-only commander tiers (see RULES.md CMD-3).
 
 The arena deals both sides a commander hand from each game's seed (so in training the candidate and the champion get
 the same hands); `--commander NAME` makes every side whose deck has it play that commander. The play summary and

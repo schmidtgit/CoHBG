@@ -45,8 +45,12 @@ internal static class CommanderCards
     public static Ability PurchaseDiscount(UnitFilter units, ResourceAmounts price, ResourceAmounts discount) =>
         new(AbilityKind.PurchaseDiscount, AbilityTiming.Supply, new AbilityCost(Resources: price)) { Units = units, Discount = discount };
 
-    /// <summary>Smoke abilities: the rules engine has no smoke yet.</summary>
-    public static TableOnly Smoke(string text) => new($"Smoke ({text}): the rules engine has no smoke; place it by hand.");
+    /// <summary>
+    /// "X may pay N Munitions to Smoke their hex at the beginning of the Damage Phase" (once a round per unit), and with
+    /// <paramref name="repair"/> "then Repair 1 during the Supply Phase".
+    /// </summary>
+    public static Ability Smoke(UnitFilter units, int munitions, int repair = 0) =>
+        new(AbilityKind.Smoke, AbilityTiming.DamageStart, new AbilityCost(Resources: Cost(munitions: munitions))) { Units = units, Repair = repair };
 
     public static UpgradeEffect Camo => new() { Name = "Camouflage", AddTraits = UnitTraits.Camouflage };
 }

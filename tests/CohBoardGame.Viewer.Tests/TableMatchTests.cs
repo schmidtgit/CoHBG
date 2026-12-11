@@ -4,7 +4,9 @@ using CohBoardGame.Model;
 using CohBoardGame.Model.Content;
 using CohBoardGame.Model.Hexes;
 using CohBoardGame.Model.Log;
+using CohBoardGame.Model.Rules;
 using CohBoardGame.Model.State;
+using CohBoardGame.Model.Units;
 using CohBoardGame.Viewer.Board;
 using CohBoardGame.Viewer.Pages;
 using Microsoft.AspNetCore.Components.Forms;
@@ -182,6 +184,52 @@ public class TableMatchTests : BunitContext
     }
 
     [Fact]
+    public void In_a_match_a_team_spends_only_what_it_has_unless_sandbox_tools_are_ticked()
+    {
+        var (history, us, ger) = NewMatch();
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(0, 1)));
+        history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(12, 1)));
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        history.Do(new EndRetreats(us));
+        history.Do(new EndRetreats(ger));
+
+        var session = new BoardSession(history, table: true);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        var buyer = session.Position!.Value.Team!.Value;
+        var e = session.EconomyOf(buyer);
+        session.AdjustStockpile(buyer, Model.Map.ResourceType.Munitions, -e.Stockpile.Munitions);
+        session.AdjustExperience(buyer, -e.Experience);
+        session.AdjustStockpile(buyer, Model.Map.ResourceType.Manpower, -e.Stockpile.Manpower);
+        var unit = session.State.Units.Single(u => u.Team == buyer);
+
+        // Upgrades the team cannot pay for are greyed out, and so are units in the buy panel.
+        Hex(cut, unit.Hex!.Value).Click();
+        Assert.All(cut.FindAll(".upgrades button"), b => Assert.True(b.HasAttribute("disabled")));
+        Assert.Contains("Not enough", cut.Find(".upgrades button").GetAttribute("title"));
+        var logged = history.Log.Count;
+        session.Purchase(0, 0);
+        Assert.Equal(logged, history.Log.Count);
+        Button(cut, "Buy unit");
+        Assert.All(cut.FindAll("button.unit-choice.short"), b => Assert.True(b.HasAttribute("disabled")));
+        Assert.NotEmpty(cut.FindAll("button.unit-choice.short"));
+
+        // Sandbox tools let the stockpile go negative.
+        cut.FindAll("label.check").First(l => l.TextContent.Contains("Sandbox tools")).QuerySelector("input")!.Change(true);
+        Assert.All(cut.FindAll("button.unit-choice.short"), b => Assert.False(b.HasAttribute("disabled")));
+        Hex(cut, unit.Hex!.Value).Click();
+        Assert.Equal(unit.Id, session.Selected?.Id);
+        session.Purchase(0, 0);
+        Assert.Equal(logged + 1, history.Log.Count);
+    }
+
+    [Fact]
     public void In_the_final_retreats_tapping_infantry_starts_its_retreat()
     {
         var (history, us, ger) = NewMatch();
@@ -215,6 +263,83 @@ public class TableMatchTests : BunitContext
         Hex(cut, to).Click();
         Assert.Null(session.Unloading);
         Assert.Equal(unit.Id, session.Selected?.Id);
+    }
+
+    [Fact]
+    public void In_the_final_retreats_assaulting_infantry_cannot_retreat()
+    {
+        var (history, us, ger) = NewMatch();
+        var from = MapLibrary.At(5, 3);
+        var target = from.Neighbor(HexDirections.All.First(d => Movement.CanStep(history.Game.State, UnitType.Infantry, from, d)));
+        history.Do(new PlaceUnit(us, "Riflemen", from));
+        history.Do(new PlaceUnit(ger, "Grenadiers", target));
+        var rifles = history.Game.State.Units.Single(u => u.Team == us);
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                if (turn == 1 && team == us)
+                    history.Do(new MoveUnit(rifles.Id, target));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        Assert.True(history.Game.State[rifles.Id].Has(UnitStatus.Assaulting));
+        if (new BoardSession(history, table: true).Position?.Team == ger)
+            history.Do(new EndRetreats(ger));
+
+        var session = new BoardSession(history, table: true);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        Assert.Equal((Ai.MatchStep.FinalRetreats, us), (session.Position?.Step, session.Position?.Team));
+
+        // A tap selects it, with no hexes to retreat to and no Retreat… button.
+        for (var tap = 0; tap < 3 && session.Selected?.Id != rifles.Id; tap++)
+            Hex(cut, target).Click();
+        Assert.Equal(rifles.Id, session.Selected?.Id);
+        Assert.Null(session.Unloading);
+        Assert.DoesNotContain(cut.FindAll("button"), b => b.TextContent.Trim() == "Retreat…");
+    }
+
+    [Fact]
+    public void At_the_beginning_of_the_damage_phase_a_team_smokes_its_vehicles_then_is_done()
+    {
+        var (history, us, ger) = NewMatch();
+        history.Do(new PlaceUnit(us, "Willys Jeep", MapLibrary.At(3, 5)));
+        history.Do(new PlaceUnit(us, "Willys Jeep", MapLibrary.At(3, 7)));
+        history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(12, 5)));
+        history.Do(new ChooseCommander(us, UsCommanders.Armor.Name));
+        history.Do(new AdjustExperience(us, UsCommanders.Armor.Tier(1).Cost + UsCommanders.Armor.Tier(2).Cost));
+        history.Do(new UnlockCommanderTier(us, 1));
+        history.Do(new UnlockCommanderTier(us, 2));
+        history.Do(new AdjustStockpile(us, Model.Map.ResourceType.Munitions, 10));
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        history.Do(new EndRetreats(us));
+        history.Do(new EndRetreats(ger));
+
+        var session = new BoardSession(history, table: true);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        Assert.Equal((Ai.MatchStep.Smoke, us), (session.Position?.Step, session.Position?.Team));
+        Assert.Equal(2, cut.FindAll(".smoke-left").Count); // both jeeps may smoke
+
+        Hex(cut, MapLibrary.At(3, 5)).Click();
+        cut.FindAll("button").First(b => b.TextContent.Trim().StartsWith("Smoke (")).Click();
+        Assert.True(session.State.IsSmoked(MapLibrary.At(3, 5)));
+        Assert.Single(cut.FindAll("g.smoke"));
+        Assert.Single(cut.FindAll(".smoke-left"));
+
+        // Done: on to the Damage Phase (with nothing in reach it rolls by itself); the smoke stays until the round ends.
+        Button(cut, "Done with smoke");
+        Assert.Contains(history.Log, l => l.Action is EndSmoke end && end.Team == us);
+        Assert.NotEqual(Ai.MatchStep.Smoke, session.Position?.Step);
+        Assert.True(session.State.IsSmoked(MapLibrary.At(3, 5)));
+        Assert.False(session.State.IsSmoked(MapLibrary.At(3, 7)));
     }
 
     [Fact]

@@ -61,7 +61,7 @@ public static class SovietCommanders
             new StatChange(Only(Soviet.T70), Defense), new FreeUnit(Soviet.T70)) with { RequiresBuilding = 2 },
         Tier(3, "Smoke Ambush", 2,
             "Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase.",
-            Smoke("Vehicles, 2 Munitions")),
+            Smoke(UnitFilter.Vehicles, 2)),
         Tier(4, "T-80 Two Man Turret", 4,
             "All T-70s tanks gain a +1 Health upgrade and an AI Damage upgrade. One spawns for free.",
             new StatChange(Only(Soviet.T70), Health.Plus(Add(AI))), new FreeUnit(Soviet.T70)) with { RequiresBuilding = 2 },

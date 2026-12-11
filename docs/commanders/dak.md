@@ -122,7 +122,7 @@ Source: `data/commanders/dak/Italian_FIeld_Engineers.jpg`
 |---|---|---|---|---|---|---|
 | 1 | Italian Field Engineers | 1 | 1 | Guastatori: (unit, as above) | – | `UnitAccess` Guastatori |
 | 2 | Hold the Line | 3 | 1 | Infantry gain +2 Defense dice when within 1 hex of an ally Controlled Point, including when Assaulted or Assaulting. (Does not apply in buildings, or stack with other cover.) One Guastatori spawns for free. | Guastatori | `SituationalDefense` (Infantry within 1 hex of an own point, +2); `FreeUnit` |
-| 3 | Smoke and Cover | 1 | 1 | All Guastatori gain a Defense die, and during the Damage Phase after they are the target of a Machine Gun Pin they can choose to Smoke their hex instead of attacking. (Breaks pin if smoke blocks MG line of sight) | – | `StatChange` (Guastatori +1 Defense); `TableOnly` (smoke) |
+| 3 | Smoke and Cover | 1 | 1 | All Guastatori gain a Defense die, and during the Damage Phase after they are the target of a Machine Gun Pin they can choose to Smoke their hex instead of attacking. (Breaks pin if smoke blocks MG line of sight) | – | `StatChange` (Guastatori +1 Defense); `TableOnly` (smoke after a pin: by hand, SMK-5) |
 | 4 | Counter Offensive | 5 | 3 | Command Tigers gain their +2 Sight Spots Camo upgrade for free. Whenever you do not have a Command Tiger in play, one Spawns for free during the purchase step. | Command Tiger (again whenever none is in play) | `FreeUpgrade` (Command Tiger Munitions slot); `FreeUnit` (recurring) |
 
 ## Owner's answers

@@ -631,6 +631,16 @@ public sealed record AiWeights
     /// <summary>Paid ability <c>Prone</c>: weight of the heavy cover for units in danger.</summary>
     public double ProneValue { get; init; } = 1;
 
+    /// <summary>
+    /// Paid ability <c>Smoke</c>: weight of how much better the Damage Phase goes with a unit's hex smoked (the enemy's fire
+    /// it stops, less our own); 0: never smoke. Also weighs the tier when unlocking it.
+    /// </summary>
+    public double SmokeValue { get; init; } = 1;
+
+    /// <summary>Paid ability <c>Smoke</c>, when unlocking its tier: the share of a unit's danger a round that smoke is expected to stop.</summary>
+    [Share]
+    public double SmokeShare { get; init; } = 0.3;
+
     /// <summary>Paid ability <c>Exchange</c>: weight of a trade's gain by the team's resource needs.</summary>
     public double ExchangeValue { get; init; } = 1;
 

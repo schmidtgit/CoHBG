@@ -59,6 +59,7 @@ public sealed record UnitFilter(string Text)
     public static readonly UnitFilter Infantry = Of(UnitKind.Infantry, "Infantry");
     public static readonly UnitFilter Vehicles = Of(UnitKind.Vehicle, "Vehicles");
     public static readonly UnitFilter WeaponTeams = Of(UnitKind.WeaponTeam, "weapon teams");
+    public static readonly UnitFilter Emplacements = Of(UnitKind.Emplacement, "Emplacements");
 
     /// <summary>A kind of unit, as printed (a <see cref="Trait"/> is not checked: it depends on the unit).</summary>
     public bool Matches(UnitProfile profile) => AnyOf.IsEmpty ? Fits(profile, null) : AnyOf.Any(f => f.Matches(profile));
@@ -287,6 +288,9 @@ public enum AbilityKind : byte
 
     /// <summary>Units of the kind cost <see cref="Ability.Discount"/> less for the rest of this Supply Phase.</summary>
     PurchaseDiscount,
+
+    /// <summary>A unit of the kind fills its hex with smoke until the round ends (<see cref="Rules.Smoke"/>).</summary>
+    Smoke,
 }
 
 /// <summary>When an ability may be used.</summary>
@@ -303,6 +307,9 @@ public enum AbilityTiming : byte
 
     /// <summary>In the Supply Phase, as a purchase.</summary>
     Supply,
+
+    /// <summary>"At the beginning of the Damage Phase", before damage is assigned: once a round per unit.</summary>
+    DamageStart,
 }
 
 /// <summary>What using an ability costs: team CP (from its Maneuver turn), resources, and Health of the unit.</summary>
@@ -343,6 +350,9 @@ public sealed record Ability(AbilityKind Kind, AbilityTiming When, AbilityCost C
 
     /// <summary>PurchaseDiscount: how much less each unit of the kind costs.</summary>
     public ResourceAmounts Discount { get; init; }
+
+    /// <summary>Smoke: Health the unit repairs at the end of the round (Supply Phase) after it smoked its hex.</summary>
+    public int Repair { get; init; }
 }
 
 /// <summary>One exchange of resources: pay <see cref="Give"/>, gain <see cref="Get"/>.</summary>

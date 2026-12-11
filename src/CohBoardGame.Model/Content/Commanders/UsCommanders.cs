@@ -66,7 +66,7 @@ public static class UsCommanders
             new UnitAccess(AssaultEngineers), new FreeUnit(AssaultEngineers)),
         Tier(2, "Defensive Smoke", 2,
             "Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase.",
-            Smoke("Vehicles, 2 Munitions")),
+            Smoke(UnitFilter.Vehicles, 2)),
         Tier(3, "Armor Tactician", 1,
             "Infantry gain +2 Defense dice when adjacent to Heavy Vehicles, including during Assaults if the assaulted hex is " +
             "adjacent. (Does not apply in buildings, or stack with other cover.)",
@@ -83,7 +83,7 @@ public static class UsCommanders
             new FreeUpgrade(Only(UsForces.Greyhound)) { Upgrades = [new(0, 0)] }, new FreeUnit(UsForces.Greyhound)) with { RequiresBuilding = 2 },
         Tier(3, "Defensive Smoke", 2,
             "Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase.",
-            Smoke("Vehicles, 2 Munitions")),
+            Smoke(UnitFilter.Vehicles, 2)),
         Tier(4, "Veteran Wolverines", 4, "All Wolverines gain their XP and Munitions upgrades. One spawns for free.",
             new FreeUpgrade(Only(UsForces.Wolverine)) { All = true }, new FreeUnit(UsForces.Wolverine)) with { RequiresBuilding = 3 },
     ]) { Faction = UsForces.Faction, Source = Images + "Mechanized_Company.jpg" };

@@ -20,7 +20,7 @@ Source: `data/commanders/us/Armor_Company.jpg`
 | Tier | Printed name | XP | Building | Card text | Free unit | Effects |
 |---|---|---|---|---|---|---|
 | 1 | Armor Company | 3 | 1 | Riflemen may spawn as Assault Engineers with no base AI damage. Track with Green Veteran die side. One spawns for free. | Assault Engineers | `UnitAccess`, `FreeUnit` |
-| 2 | Defensive Smoke | 2 | 1 | Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase. | – | `TableOnly` (smoke is not in the rules engine) |
+| 2 | Defensive Smoke | 2 | 1 | Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase. | – | `Ability` (Smoke, SMK-2) |
 | 3 | Armor Tactician | 1 | 1 | Infantry gain +2 Defense dice when adjacent to Heavy Vehicles, including during Assaults if the assaulted hex is adjacent. (Does not apply in buildings, or stack with other cover.) | – | `SituationalDefense` (Infantry next to an own Heavy Vehicle, +2, not in buildings, not stacking with cover) |
 | 4 | Sherman Easy Eight | 4 | 3 | Uses the Sherman Chassis. One spawns for free. | Sherman Easy Eight | `UnitAccess`, `FreeUnit` |
 
@@ -38,7 +38,7 @@ Source: `data/commanders/us/Mechanized_Company.jpg`
 |---|---|---|---|---|---|---|
 | 1 | Mechanized Company | 1 | 1 | .50 cal Jeeps: The Jeep Munitions AI damage costs 1 less Munitions. | – | `UpgradeChange` (Willys Jeep Munitions slot −1) |
 | 2 | Veteran Greyhounds | 4 | 2 | All Greyhounds gain their Defense upgrade. One spawns for free. | M8 Greyhound | `FreeUpgrade` (Greyhound XP Defense); `FreeUnit` |
-| 3 | Defensive Smoke | 2 | 1 | Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase. | – | `TableOnly` (smoke) |
+| 3 | Defensive Smoke | 2 | 1 | Vehicles may pay 2 Munitions to deploy Smoke onto their hex at the beginning of the Damage Phase. | – | `Ability` (Smoke, SMK-2) |
 | 4 | Veteran Wolverines | 4 | 3 | All Wolverines gain their XP and Munitions upgrades. One spawns for free. | M10 Wolverine | `FreeUpgrade` (Wolverine: all); `FreeUnit` |
 
 ## Mobile Support Company — Modelled

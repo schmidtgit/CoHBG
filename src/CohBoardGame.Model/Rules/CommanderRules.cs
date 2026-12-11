@@ -728,7 +728,7 @@ public static class CommanderRules
         if (!commander.Has(tier))
             return $"Unlock tier {tier} of {commander.Commander.Name} first.";
         Unit? unit = null;
-        if (ability.Kind is AbilityKind.Heal or AbilityKind.SpeedBoost or AbilityKind.Prone)
+        if (ability.Kind is AbilityKind.Heal or AbilityKind.SpeedBoost or AbilityKind.Prone or AbilityKind.Smoke)
         {
             if (unitId is not { } id || !state.TryGetUnit(id, out unit))
                 return "Pick the unit.";
@@ -775,9 +775,35 @@ public static class CommanderRules
                 return option < 0 || option >= ability.Trades.Length ? $"Pick a trade (1 to {ability.Trades.Length})." : null;
             case AbilityKind.PurchaseDiscount:
                 return OnceARound(commander, tier);
+            case AbilityKind.Smoke:
+                if (unit!.Hex is not { } smoked)
+                    return $"The {unit.Profile.Name} must be on the board.";
+                return state.IsSmoked(smoked) ? $"The {unit.Profile.Name}'s hex is already smoked this round." : null;
             default:
                 return null;
         }
+    }
+
+    /// <summary>
+    /// The smoke the team could deploy now (AbilityTiming.DamageStart): each tier with a smoke ability and each of its
+    /// units that may smoke its hex, with the Munitions it costs. Whether it is the time for it is the match's to check.
+    /// </summary>
+    public static IReadOnlyList<(int Tier, Unit Unit, AbilityCost Cost)> SmokeChoices(Game game, TeamId team)
+    {
+        var choices = new List<(int, Unit, AbilityCost)>();
+        if (game.State.CommanderOf(team) is not { } commander)
+            return choices;
+        foreach (var tier in commander.Commander.Tiers)
+        {
+            if (!commander.Has(tier.Number) || tier.Ability is not { Kind: AbilityKind.Smoke } ability)
+                continue;
+            foreach (var unit in game.State.Units.Where(u => u.Team == team && ability.Units?.Matches(u) != false).OrderBy(u => u.Id.Value))
+            {
+                if (WhyCannotUse(game, team, tier.Number, unit.Id) is null)
+                    choices.Add((tier.Number, unit, ability.Cost));
+            }
+        }
+        return choices;
     }
 
     private static string? OnceARound(CommanderState commander, int tier) =>
@@ -850,6 +876,16 @@ public static class CommanderRules
             case AbilityKind.PurchaseDiscount:
                 done = $"{ability.Units?.Text ?? "units"} cost {ResourcesText(ability.Discount)} less this Supply Phase";
                 break;
+            case AbilityKind.Smoke:
+            {
+                var unit = state[unitId!.Value];
+                state.UpdateHex(unit.Hex!.Value, h => h with { Smoke = true });
+                if (ability.Repair > 0)
+                    state.Put(unit.With(UnitStatus.SmokeRepair, true));
+                done = $"the {unit.Profile.Name} smokes {Show(unit.Hex.Value)} until the round ends" +
+                    (ability.Repair > 0 ? $", and repairs {ability.Repair} at the end of the round" : "");
+                break;
+            }
             default:
                 throw new InvalidOperationException($"{ability.Kind} is not an ability the tool can use.");
         }
@@ -923,8 +959,8 @@ public static class CommanderRules
     }
 
     /// <summary>
-    /// The end of the round for commanders: abilities and spawn options are back, recon and strikes are gone, units lose
-    /// their round bonus and get up from the ground.
+    /// The end of the round for commanders: abilities and spawn options are back, recon, strikes and smoke are gone, units
+    /// lose their round bonus and get up from the ground.
     /// </summary>
     public static void NewRound(GameState state, IEnumerable<TeamId> teams)
     {
@@ -935,8 +971,30 @@ public static class CommanderRules
         }
         state.ClearRecon();
         state.ClearStrikes();
+        state.ClearSmoke();
         foreach (var unit in state.Units.Where(u => u.RoundBonus is not null || u.Has(UnitStatus.Prone)).ToList())
             state.Put(WithoutRoundBonus(unit).With(UnitStatus.Prone, false));
+    }
+
+    /// <summary>
+    /// The end of the round: each unit that smoked its hex with a smoke that repairs (Vehicle Crew Repairs) repairs that
+    /// much Health, up to its maximum. Returns the repairs.
+    /// </summary>
+    public static IReadOnlyList<Healing> SmokeRepairs(GameState state)
+    {
+        var healed = new List<Healing>();
+        foreach (var unit in state.Units.Where(u => u.Has(UnitStatus.SmokeRepair)).ToList())
+        {
+            var repair = state.CommanderOf(unit.Team) is { } commander
+                ? commander.Commander.Tiers.Where(t => commander.Has(t.Number)).Select(t => t.Ability)
+                    .Where(a => a is { Kind: AbilityKind.Smoke } && a.Units?.Matches(unit) != false).Select(a => a!.Repair).DefaultIfEmpty(0).Max()
+                : 0;
+            var amount = Math.Min(repair, unit.Stats.MaxHealth - unit.Health);
+            state.Put(unit.With(UnitStatus.SmokeRepair, false) with { Health = unit.Health + Math.Max(0, amount) });
+            if (amount > 0)
+                healed.Add(new Healing(unit.Id, amount));
+        }
+        return healed;
     }
 
     // ------------------------------------------------------------------ a full commander: XP for resources

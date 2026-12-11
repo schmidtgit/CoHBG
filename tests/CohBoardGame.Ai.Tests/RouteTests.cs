@@ -81,4 +81,23 @@ public class RouteTests
 
         Assert.DoesNotContain(targets, a => a.Attacker == car.Id && a.Hex == own);
     }
+
+    [Fact]
+    public void Defenses_on_a_flag_the_team_holds_are_not_shot_even_when_they_stop_its_own_assault()
+    {
+        // A suggestion once shot away the person's own tank trap on their own flag, to win an assault there.
+        var game = NewGame();
+        var state = game.State;
+        var own = MapLibrary.At(7, 7);
+        state.UpdateHex(own, h => h with { Controller = Sov, TankTrap = true });
+        state.AddUnit(Wehrmacht.Grenadiers, new PlayerId(1), Ger, own);
+        var car = state.AddUnit(Soviet.ScoutCar, new PlayerId(2), Sov, MapLibrary.At(8, 7));
+        state.Put(car.With(UnitStatus.Assaulting, true) with { Hex = own });
+        state.AddUnit(Soviet.Conscripts, new PlayerId(2), Sov, MapLibrary.At(8, 6));
+
+        var seen = Visibility.SeenByTeam(state, Sov);
+        var plan = Targeting.Plan(state, Sov, AiWeights.Default, seen, attackDefenses: true, thorough: true);
+
+        Assert.DoesNotContain(plan.Assignments, a => a.Hex == own);
+    }
 }

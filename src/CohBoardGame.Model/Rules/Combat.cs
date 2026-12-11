@@ -56,7 +56,7 @@ public static class Combat
             return false;
         if (!target.Stats.Has(UnitTraits.Camouflage) || state.ReconSees(by, hex))
             return true;
-        return state.Units.Any(u => u.Team == by && !u.Has(UnitStatus.Retreating)
+        return state.Units.Any(u => u.Team == by && !u.Has(UnitStatus.Retreating) && !state.IsSmoked(state.LocationOf(u))
             && (state.LocationOf(u).DistanceTo(hex) <= 1
                 || (u.Stats.Has(UnitTraits.SpotsCamo) && Visibility.SeenBy(state, u).Contains(hex))));
     }
@@ -84,22 +84,31 @@ public static class Combat
         return dice.Count > 0 && !dice.Any(d => IsRelevant(target, d));
     }
 
+    /// <summary>
+    /// The attacker's dice that reach a spotted target. With smoke at either end (<see cref="Smoke"/>) only an adjacent
+    /// attacker reaches it (or one on the same hex, in an Assault), and that needs no spotting.
+    /// </summary>
     private static IReadOnlyList<AttackDie> Reaching(GameState state, Unit attacker, Unit target,
         IReadOnlySet<HexCoord> seenByAttackerTeam, DamageType? only) =>
-        !CanAttack(attacker) || target.Team == attacker.Team || target.Hex is not { } to
-            || !IsSpotted(state, target, attacker.Team, seenByAttackerTeam)
-            ? []
-            : DiceAt(state, attacker, to, only);
+        !CanAttack(attacker) || target.Team == attacker.Team || target.Hex is not { } to ? []
+        : InSmoke(state, state.LocationOf(attacker), to) ? state.LocationOf(attacker).DistanceTo(to) <= 1 ? DiceAt(state, attacker, to, only) : []
+        : !IsSpotted(state, target, attacker.Team, seenByAttackerTeam) ? []
+        : DiceAt(state, attacker, to, only);
+
+    /// <summary>Whether either hex is smoked.</summary>
+    private static bool InSmoke(GameState state, HexCoord from, HexCoord to) => state.HasSmoke && (state.IsSmoked(from) || state.IsSmoked(to));
 
     /// <summary>
-    /// The attacker's dice that reach <paramref name="to"/> from where it stands (range, buildings, arcs), whatever is
-    /// there. Spotting is checked by the callers.
+    /// The attacker's dice that reach <paramref name="to"/> from where it stands (range, buildings, smoke, arcs), whatever
+    /// is there. Spotting is checked by the callers.
     /// </summary>
     public static IReadOnlyList<AttackDie> DiceAt(GameState state, Unit attacker, HexCoord to, DamageType? only = null)
     {
         if (!CanAttack(attacker))
             return [];
         var from = state.LocationOf(attacker);
+        if (Smoke.EndsInSmoke(state, from, to))
+            return [];
         var distance = from.DistanceTo(to);
         var stats = attacker.Stats;
         var inRange = distance <= stats.Range && (distance >= stats.MinRange || (distance == 0 && stats.MinRange <= 1));
@@ -111,7 +120,7 @@ public static class Combat
                 continue;
             if (die.CloseRange ? distance > 1 : !inRange)
                 continue;
-            if (!die.Indirect && distance > 1 && (blocked ??= LineOfSight.IsBlockedByBuildings(state, from, to)))
+            if (!die.Indirect && distance > 1 && (blocked ??= LineOfSight.IsBlockedByBuildings(state, from, to) || Smoke.InTheWay(state, from, to)))
                 continue;
             if (ArcLimited(attacker, die) && (attacker.Facing is not { } facing || !FiringArc.Contains(from, facing, to)))
                 continue;

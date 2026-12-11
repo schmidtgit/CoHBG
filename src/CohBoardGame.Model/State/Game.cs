@@ -267,9 +267,10 @@ public sealed class Game
                 refreshed = refreshed.With(UnitStatus.DoubleSlowed, false);
             State.Put(refreshed);
         }
+        var smoke = CommanderRules.SmokeRepairs(State);
         var healed = Supply.ReinforceAndRepair(State, repairs, retreated);
         Round++;
-        return healed;
+        return [.. smoke, .. healed];
     }
 
     public Game Clone() => new(Setup, State.Clone(), Round, new Dictionary<TeamId, Economy>(_economies), this);

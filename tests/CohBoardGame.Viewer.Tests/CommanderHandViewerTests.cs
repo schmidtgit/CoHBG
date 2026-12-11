@@ -81,19 +81,18 @@ public class CommanderHandViewerTests : BunitContext
     [Fact]
     public void A_table_only_tier_says_so_and_points_to_adjust()
     {
-        var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
+        var setup = GameSetup.Create(Maps.All[0], Factions.British, Factions.Wehrmacht);
         var history = new GameHistory(setup);
-        history.Do(new ChooseCommander(setup.Team1.Team, UsCommanders.Armor.Name));
+        history.Do(new ChooseCommander(setup.Team1.Team, BritishCommanders.AdvancedEmplacements.Name));
         var cut = Render<BoardView>(p => p.Add(v => v.S, new BoardSession(history)));
 
         var tiers = CommanderOf(cut, 1).QuerySelectorAll(".tiers li");
         Assert.Equal(4, tiers.Length);
-        Assert.Empty(tiers[0].QuerySelectorAll(".tier-table-only"));
-        var smoke = Assert.Single(tiers[1].QuerySelectorAll(".tier-table-only"));
-        Assert.Contains("Adjust (sandbox)", smoke.TextContent);
-        Assert.Contains("smoke", smoke.TextContent);
-        Assert.Contains("Vehicles may pay 2 Munitions to deploy Smoke", tiers[1].TextContent);
-        Assert.Empty(tiers[2].QuerySelectorAll(".tier-table-only"));
+        var choice = Assert.Single(tiers[0].QuerySelectorAll(".tier-table-only"));
+        Assert.Contains("Adjust (sandbox)", choice.TextContent);
+        Assert.Contains("spend 1 Munitions to gain +1 Defense die", tiers[0].TextContent);
+        Assert.Empty(tiers[1].QuerySelectorAll(".tier-table-only"));
+        Assert.Empty(tiers[2].QuerySelectorAll(".tier-table-only")); // its smoke is in the rules engine (SMK-2)
     }
 
     [Fact]

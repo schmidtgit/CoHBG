@@ -139,7 +139,7 @@ public sealed partial class BoardSession
         {
             if (log[i].Action is BeginTurn)
                 turn = i;
-            var when = log[i].Action is ResolveDamage or ResolveAssault or RetreatUnit or EndRetreats
+            var when = log[i].Action is ResolveDamage or ResolveAssault or RetreatUnit or EndRetreats or EndSmoke
                 ? "in the Damage Phase"
                 : log[turn].Action is BeginTurn { } inTurn ? $"in {TeamName(inTurn.Team)}'s turn {inTurn.Turn}" : "this round";
             var (before, after) = (History.GameAt(i).State, History.GameAt(i + 1).State);

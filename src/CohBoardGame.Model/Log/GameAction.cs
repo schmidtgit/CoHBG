@@ -78,6 +78,8 @@ public readonly record struct ActionOutcome(string Text, UnitId? Unit = null);
 [JsonDerivedType(typeof(CaptureFlag), "captureFlag")]
 [JsonDerivedType(typeof(CollectIncome), "collectIncome")]
 [JsonDerivedType(typeof(CheckVictory), "checkVictory")]
+[JsonDerivedType(typeof(SetSmoke), "setSmoke")]
+[JsonDerivedType(typeof(EndSmoke), "endSmoke")]
 public abstract record GameAction
 {
     /// <summary>Changes the game, or throws <see cref="InvalidOperationException"/> without changing it meaningfully.</summary>
@@ -382,6 +384,25 @@ public sealed record EndTurn(TeamId Team, int Turn) : GameAction
 public sealed record EndRetreats(TeamId Team) : GameAction
 {
     public override ActionOutcome Apply(Game game) => new($"{LogText.Team(game, Team)} is done retreating.");
+}
+
+/// <summary>
+/// A marker in the log: a team is done deploying smoke at the beginning of the Damage Phase (SMK-2). Changes nothing.
+/// </summary>
+public sealed record EndSmoke(TeamId Team) : GameAction
+{
+    public override ActionOutcome Apply(Game game) => new($"{LogText.Team(game, Team)} is done with smoke.");
+}
+
+/// <summary>Sandbox: smoke placed on, or cleared from, a hex by hand (it still clears when the round ends).</summary>
+public sealed record SetSmoke(HexCoord Hex, bool Smoke) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        CheckOnMap(game, Hex);
+        game.State.UpdateHex(Hex, h => h with { Smoke = Smoke });
+        return new(Smoke ? $"Smoke placed on {LogText.Hex(Hex)} until the round ends." : $"The smoke on {LogText.Hex(Hex)} was cleared.");
+    }
 }
 
 /// <summary>

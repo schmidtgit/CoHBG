@@ -145,10 +145,13 @@ public class CommanderHandAiTests
         {
             var json = File.ReadAllText(file);
             var weights = AiWeights.FromJson(json);
-            Assert.Contains("EliteDoctrine", json); // removed knobs are ignored
-            Assert.Equal(AiWeights.Default.StrikeValue, weights.StrikeValue); // new ones take their defaults
-            Assert.Equal(AiWeights.Default.CommanderUnitAccess, weights.CommanderUnitAccess);
+            // Removed knobs are ignored (training rewrites the files, so only older ones still have one); new ones take
+            // their defaults.
+            if (!json.Contains("\"SmokeValue\""))
+                Assert.Equal(AiWeights.Default.SmokeValue, weights.SmokeValue);
             Assert.DoesNotContain("EliteDoctrine", weights.ToJson());
+            var older = json.Contains("\"EliteDoctrine\"") ? json : "{\n  \"EliteDoctrine\": 3," + json[(json.IndexOf('{') + 1)..];
+            Assert.Equal(weights.ToJson(), AiWeights.FromJson(older).ToJson());
         }
     }
 }

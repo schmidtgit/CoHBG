@@ -119,7 +119,7 @@ public static class WehrmachtCommanders
             new FreeUpgrade(Only(Wehrmacht.SdKfz222)) { Upgrades = [new(1, 0)], OthersBuyable = true },
             new FreeUnit(Wehrmacht.SdKfz222)) with { RequiresBuilding = 2 },
         Tier(3, "Smoke Canisters", 2, "Vehicles may pay 2 Munitions to Smoke their hex at the beginning of the Damage Phase.",
-            Smoke("Vehicles, 2 Munitions")),
+            Smoke(UnitFilter.Vehicles, 2)),
         Tier(4, "Mechanized 222 Surge", 5, "One Sd.Kfz. 222 and One Panzer Grenadier spawn for free.",
             new FreeUnit(Wehrmacht.SdKfz222), new FreeUnit(Wehrmacht.PanzerGrenadiers)) with { RequiresBuilding = 2 },
     ]) { Faction = Wehrmacht.Faction, Source = Images + "Mechanized_Doctrine.jpg" };
@@ -130,7 +130,7 @@ public static class WehrmachtCommanders
             "German Industry: The Panzer Korp Building costs 2 less fuel. (Tier 3) One Kubelwagen spawns for free.",
             new PriceChange(Cost(fuel: -2)) { BuildingTier = 3 }, new FreeUnit(Wehrmacht.Kubelwagen)),
         Tier(2, "Smoke Canisters", 2, "Vehicles may pay 2 Munitions to Smoke their hex at the beginning of the Damage Phase.",
-            Smoke("Vehicles, 2 Munitions")),
+            Smoke(UnitFilter.Vehicles, 2)),
         Tier(3, "Armor Blitzkrieg", 1,
             "At the start of your Maneuver Phase spend your very first 1 CP and 3 Munitions for all Vehicles to make an " +
             "immediate free Move as if they were spending a Speed die.",

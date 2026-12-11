@@ -94,7 +94,7 @@ public static class BritishCommanders
         Tier(3, "Smoke Emplacement", 4,
             "Each Emplacement can pay 1 Munitions to Smoke their hex at the beginning of the Damage Phase. One Mortar " +
             "Emplacement spawns next to any Infantry Section for free.",
-            Smoke("Emplacements, 1 Munitions"), new FreeUnit(British.MortarEmplacement)) with { RequiresBuilding = 2 },
+            Smoke(UnitFilter.Emplacements, 1), new FreeUnit(British.MortarEmplacement)) with { RequiresBuilding = 2 },
         Tier(4, "17 Pounder Emplacement", 3,
             "Constructed by Infantry Sections. One spawns next to any Infantry Section for free.",
             new UnitAccess(SeventeenPounder), new FreeUnit(SeventeenPounder)),
@@ -159,7 +159,7 @@ public static class BritishCommanders
         Tier(2, "Vehicle Crew Repairs", 2,
             "Vehicles may pay 3 Munitions to Smoke their current hex at the beginning of the Damage Phase, then Repair 1 during " +
             "the Supply Phase.",
-            Smoke("Vehicles, 3 Munitions, then Repair 1 in the Supply Phase")),
+            Smoke(UnitFilter.Vehicles, 3, repair: 1)),
         Tier(3, "Churchill AVRE", 1, "Uses the Churchill Chassis.", new UnitAccess(ChurchillAvre)) with { RequiresBuilding = 3 },
         Tier(4, "Emergency War Speed", 5,
             "When spending your first CP cube on a Vehicle, it may spend 1 Health to immediately Move again for free as if it " +

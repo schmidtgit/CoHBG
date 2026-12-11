@@ -11,7 +11,7 @@ Source: `data/commanders/british/Advanced_Emplacement_regiment.jpg`
 |---|---|---|---|---|---|---|
 | 1 | Advanced Emplacements | 1 | 1 | When targeted during the Damage Phase, each Emplacement may spend 1 Munitions to gain +1 Defense die this round. | – | `TableOnly` (a choice once targets are known: the Damage Phase has no such window in the tool) |
 | 2 | Forward Emplacement | 2 | 1 | Constructed by Infantry Sections. Infantry can spawn adjacent but have Slow the first round. Spots Camo. | – | `UnitAccess` Forward Emplacement |
-| 3 | Smoke Emplacement | 4 | 2 | Each Emplacement can pay 1 Munitions to Smoke their hex at the beginning of the Damage Phase. One Mortar Emplacement spawns next to any Infantry Section for free. | Mortar Emplacement | `TableOnly` (smoke); `FreeUnit` |
+| 3 | Smoke Emplacement | 4 | 2 | Each Emplacement can pay 1 Munitions to Smoke their hex at the beginning of the Damage Phase. One Mortar Emplacement spawns next to any Infantry Section for free. | Mortar Emplacement | `Ability` (Smoke, SMK-2); `FreeUnit` |
 | 4 | 17 Pounder Emplacement | 3 | 1 | Constructed by Infantry Sections. One spawns next to any Infantry Section for free. | 17 Pounder Emplacement | `UnitAccess`, `FreeUnit` |
 
 Units:
@@ -66,7 +66,7 @@ Source: `data/commanders/british/Royal_Engineer_Regiment.jpg`
 | Tier | Printed name | XP | Building | Card text | Free unit | Effects |
 |---|---|---|---|---|---|---|
 | 1 | Royal Engineer Regiment | 3 | 1 | Infantry Sections can spawn as Royal Engineers, with no base AI damage. Track with Green Veteran die side. One spawns for free. | Royal Engineers | `UnitAccess`, `FreeUnit` |
-| 2 | Vehicle Crew Repairs | 2 | 1 | Vehicles may pay 3 Munitions to Smoke their current hex at the beginning of the Damage Phase, then Repair 1 during the Supply Phase. | – | `TableOnly` (smoke) |
+| 2 | Vehicle Crew Repairs | 2 | 1 | Vehicles may pay 3 Munitions to Smoke their current hex at the beginning of the Damage Phase, then Repair 1 during the Supply Phase. | – | `Ability` (Smoke with Repair 1, SMK-4) |
 | 3 | Churchill AVRE | 1 | 3 | Uses the Churchill Chassis. | – | `UnitAccess` Churchill AVRE |
 | 4 | Emergency War Speed | 5 | 3 | When spending your first CP cube on a Vehicle, it may spend 1 Health to immediately Move again for free as if it is spending a Speed die. One Churchill AVRE spawns for free. | Churchill AVRE | `Ability` SpeedBoost (Vehicles; 1 Health); `FreeUnit` |
 

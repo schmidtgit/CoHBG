@@ -272,6 +272,9 @@ public sealed partial class PurchasePlanner
             AbilityKind.SpeedBoost => w.SpeedBoostValue * units.Select(u => UpgradeGain(board, u, SpeedDie) - cost).Where(g => g > 0)
                 .OrderByDescending(g => g).Take((int)Math.Round(w.SpeedBoostUses)).Sum(),
             AbilityKind.Prone => w.ProneValue * units.Sum(u => w.ProneShare * UpgradeGain(board, u, new UpgradeEffect { Name = "prone", AddDefenseDice = 2 })),
+            // Smoke shields a unit from everything but adjacent fire for a Damage Phase: like extra Defense, when it pays.
+            AbilityKind.Smoke => w.SmokeValue * units.Sum(u => Math.Max(0,
+                w.SmokeShare * UpgradeGain(board, u, new UpgradeEffect { Name = "smoke", AddDefenseDice = 2 }) - cost)),
             AbilityKind.Exchange => w.ExchangeValue * Math.Max(0, ability.Trades.Max(t => board.Needs.ValueOf(t.Get, w) - board.Needs.ValueOf(t.Give, w))),
             AbilityKind.PurchaseDiscount => w.PurchaseDiscountValue * Math.Max(0, w.DiscountBuys * ResourceWorth(board, ability.Discount) - cost),
             _ => Math.Max(0, OpeningGain(board, ability).Gain - cost),

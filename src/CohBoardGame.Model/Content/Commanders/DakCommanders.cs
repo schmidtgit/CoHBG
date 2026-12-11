@@ -225,7 +225,7 @@ public static class DakCommanders
         Tier(3, "Smoke and Cover", 1,
             "All Guastatori gain a Defense die, and during the Damage Phase after they are the target of a Machine Gun Pin they " +
             "can choose to Smoke their hex instead of attacking. (Breaks pin if smoke blocks MG line of sight)",
-            new StatChange(Only(Guastatori), Defense), Smoke("a pinned Guastatori instead of attacking")),
+            new StatChange(Only(Guastatori), Defense), new TableOnly("Smoke once pinned, instead of attacking: the Damage Phase has no window for it; place the smoke by hand (Sandbox tools), and lift the pin if the machine gun is not adjacent.")),
         Tier(4, "Counter Offensive", 5,
             "Command Tigers gain their +2 Sight Spots Camo upgrade for free. Whenever you do not have a Command Tiger in play, " +
             "one Spawns for free during the purchase step.",

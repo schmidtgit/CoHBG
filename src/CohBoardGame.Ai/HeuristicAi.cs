@@ -31,6 +31,9 @@ public interface IGameAi
     /// <summary>The final retreat step at the end of the Maneuver Phase: Infantry to pull back (nobody moves after this).</summary>
     IReadOnlyList<GameAction> FinalRetreats(Game game, TeamId team);
 
+    /// <summary>The beginning of the Damage Phase: the commander smoke to deploy (UseCommanderAbility actions), if any.</summary>
+    IReadOnlyList<GameAction> Smoke(Game game, TeamId team) => [];
+
     /// <summary>Damage step 1: targets for set-up machine guns.</summary>
     IReadOnlyList<Assignment> MachineGunTargets(Game game, TeamId team);
 
@@ -105,6 +108,8 @@ public sealed class HeuristicAi : IGameAi
         _context ??= new EvalContext(game, team, TurnContext.Known(game, team, 1), _weights);
 
     public IReadOnlyList<GameAction> FinalRetreats(Game game, TeamId team) => _maneuver.FinalRetreats(game, team);
+
+    public IReadOnlyList<GameAction> Smoke(Game game, TeamId team) => SmokePlanner.Plan(game, team, _weights.ForGame(game));
 
     public IReadOnlyList<Assignment> MachineGunTargets(Game game, TeamId team) =>
         Targeting.Plan(game.State, team, _weights.ForGame(game), Visibility.SeenByTeam(game.State, team),
