@@ -26,8 +26,6 @@ if the build still says the workload is missing, `dotnet workload repair`). Publ
 to skip it. Builds, tests and `dotnet run` are unaffected.
 
 To host under a sub-path (e.g. GitHub Pages `/repo/`), change `<base href="/">` in `wwwroot/index.html`.
-`wwwroot/maps/across-the-don.png`, `moro-river.webp` and `trois-ponts.webp` are pictures of the printed boards, used only
-for the "Printed map" overlay; leave them out of a public site if you prefer.
 
 ## Viewer
 
@@ -110,9 +108,17 @@ Pick the map, each team's faction and who plays them:
 - **Move arrows** show the round's moves in each team's colour, from a dot where the unit started to an arrowhead
   where it stopped (a unit's moves one after another in a turn are one arrow): this turn's bold, earlier turns'
   thin, dotted and faint, so the whole round reads at a glance without crowding the map. In the same style, a
-  crossed-out counter (the unit's shape, in its team colour) at the top of a hex marks a unit destroyed there, and a
-  struck-through assault icon on the edge it fell back across marks a failed assault; the hex's tooltip names them.
-  *Round history* switches all of it off.
+  struck-through assault icon on the edge it fell back across marks a failed assault; the hex's tooltip names it.
+  *Round history* switches these off.
+- **Destroyed units** stay on the board until the round ends: their counter, faded, under a red cross, where they
+  fell (smaller, above the counter of a unit that stands on the hex now).
+- **Sight** shades what each team sees (Off, either team, or Both); it starts Off.
+- **End of the game**: when a team wins, a screen shows the winner and the score, the board as it ended (flags in their
+  owners' colours, the units where they stand) and the match in numbers for both teams: VP and flags captured;
+  Manpower, Fuel, Munitions and XP earned and spent; attack dice placed, damage dealt, taken and blocked, units
+  destroyed and lost, assaults; units fielded and commander abilities used. *Back to the board* closes it and
+  **Statistics** in the header opens it again. The numbers are worked out from the log (`MatchStatistics`), so a
+  loaded game file gets them too; changes made with the sandbox tools are left out.
 - **Buy unit** lists the faction's units with their price, board stats as icons (health, attack dice, range, sight,
   defense, Speed Dice, slow, traits) and what the team has; locked tiers, prices the team cannot pay and units at
   their in-play limit (shown as "in play / limit", e.g. the US Major's 1/1) are marked.
@@ -134,7 +140,6 @@ Pick the map, each team's faction and who plays them:
 - Barbed wire, tank traps, sandbags, flag owners, remove; line of sight per team; New round restores CP.
 - **Adjust (sandbox)** on the selected unit: health, extra actions this round, sight, range, attack dice, pinned,
   retreating; marked "adjusted" until reset to its board stats.
-- "Printed map" overlays the photo of the board to check the transcription.
 - **Log**: every change (rule-following or sandbox) is a numbered line with its round. *◀ Back* / *Forward ▶* (or
   tapping a line) show the board at that point, which is also undo: a new action continues from there and drops the
   later ones (against the computer too: the match picks up from wherever the log is). *Save file* downloads the whole
@@ -489,7 +494,7 @@ and `Dak`, registered in `Factions`, each with 3 Tier Buildings (Tier 2 costs 1 
 `MapLibrary.AcrossTheDon()` was read from a photo of the board. `MapLibrary.At(column, row)` addresses it the way it
 looks: rows from the top (0–10), columns from the left of each row; even rows have 12 hexes and start half a hex in,
 odd rows have 13. Half hexes cut by the board edge are not part of the map. The two barns, (3,4)+(4,5) and (8,5)+(8,6), are each one 2-hex building. The footbridges at (5,4) and (6,6) carry
-permanent tank traps. The rest is a best-effort reading of the photo; use the viewer's "Show printed map" to check it.
+permanent tank traps. The rest is a best-effort reading of the photo.
 
 ## Moro River transcription
 
@@ -502,8 +507,8 @@ map rotation; `--map moro-river` plays only it.
 
 ## Trois Ponts transcription
 
-`MapLibrary.TroisPonts()` was read from `wwwroot/maps/trois-ponts.webp` (overlay calibration `BoardLayout.TroisPonts`,
-fitted to the printed grid lines). Its rows are the other way round from the Moro River panels: even rows have 13 hexes
+`MapLibrary.TroisPonts()` was read from a picture of the board (its layout, `BoardLayout.TroisPonts`, fitted to the
+printed grid lines). Its rows are the other way round from the Moro River panels: even rows have 13 hexes
 from the left edge, odd rows 12 starting half a hex in. It keeps the shared `At(column, row)` positions (saved games
 use them), so even rows are columns 0–12 and odd rows columns 1–12 (138 hexes). Team 1 spawns in (0,0)–(9,0) under the
 "TEAM 1 SPAWN" banner, Team 2 in (3,10)–(12,10). Its 12 flags are point-symmetric and total 6 Manpower, 4 Fuel, 4

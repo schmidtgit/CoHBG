@@ -1,0 +1,127 @@
+@using CohBoardGame.Model
+@using CohBoardGame.Model.Log
+@using CohBoardGame.Model.Map
+
+@* The end of the game: who won and by how much, the board as it ended, and the match in numbers for both teams
+   (worked out from the log, see MatchStatistics). *@
+@{
+    var stats = Stats;
+    var winner = stats.Winner;
+    var teams = S.Setup.Teams.Select(t => t.Team).ToList();
+}
+<div class="win-backdrop" @onclick="OnClose">
+    <section class="win-screen @(winner is { } w ? $"team-{w.Value}" : "")" role="dialog" aria-modal="true" aria-labelledby="win-title" @onclick:stopPropagation="true">
+        <header class="win-head">
+            @if (winner is { } won && BoardView.FactionIcon(S.Setup[won].Faction) is { } crest)
+            {
+                <img class="crest" src="@crest" alt="" />
+            }
+            <div>
+                <p class="win-kicker">@(winner is null ? "Game over" : S.Human is { } me ? winner == me ? "Victory" : "Defeat" : "Victory")</p>
+                <h2 id="win-title">@(winner is { } victor ? $"{S.TeamName(victor)} wins" : "The match is over")</h2>
+                <p class="win-score">
+                    <b class="team-text-@teams[0].Value">@stats[teams[0]].VictoryPoints</b> – <b class="team-text-@teams[1].Value">@stats[teams[1]].VictoryPoints</b> VP
+                    · @stats.Rounds @(stats.Rounds == 1 ? "round" : "rounds") · @S.State.Map.Name
+                </p>
+            </div>
+        </header>
+
+        <div class="win-body">
+            <figure class="win-map">
+                <MapPreview Map="S.Setup.Map" State="S.State" />
+                <figcaption>The board at the end</figcaption>
+            </figure>
+
+            <table class="win-stats">
+                <thead>
+                    <tr>
+                        <th scope="col"><span class="visually-hidden">Statistic</span></th>
+                        @foreach (var team in teams)
+                        {
+                            <th scope="col" class="team-text-@team.Value">@S.TeamName(team)@if (Who(team) is { } who) { <small>@who</small> }</th>
+                        }
+                    </tr>
+                </thead>
+                @foreach (var (heading, rows) in Sections(stats))
+                {
+                    <tbody>
+                        <tr class="section"><th scope="rowgroup" colspan="3">@heading</th></tr>
+                        @foreach (var (label, value, title) in rows)
+                        {
+                            <tr title="@title">
+                                <th scope="row">@label</th>
+                                @foreach (var team in teams)
+                                {
+                                    <td>@value(stats[team])</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+        </div>
+
+        <footer class="buttons win-actions">
+            <button class="primary" @onclick="OnClose">Back to the board</button>
+            <button @onclick="OnSave">Save file</button>
+            <button @onclick="OnNewGame">New game</button>
+        </footer>
+    </section>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public BoardSession S { get; set; } = null!;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnSave { get; set; }
+    [Parameter] public EventCallback OnNewGame { get; set; }
+
+    private MatchStatistics? _stats;
+    private int _statsFor = -1;
+
+    /// <summary>The statistics of the game as logged, worked out once per change to the log.</summary>
+    private MatchStatistics Stats
+    {
+        get
+        {
+            if (_stats is null || _statsFor != S.History.Version)
+            {
+                _stats = MatchStatistics.Of(S.History);
+                _statsFor = S.History.Version;
+            }
+            return _stats;
+        }
+    }
+
+    private string? Who(TeamId team) => S.Human == team ? "you" : S.AiTeams.Contains(team) ? "computer" : null;
+
+    private static IEnumerable<(string Heading, IReadOnlyList<(string Label, Func<TeamStatistics, int> Value, string Title)> Rows)> Sections(MatchStatistics stats) =>
+    [
+        ("Victory", [
+            ("Victory points", t => t.VictoryPoints, "VP at the end of the game"),
+            ("Flags captured", t => t.FlagsCaptured, "Flags taken in the Supply Phases, from neutral or from the enemy"),
+        ]),
+        ("Resources", [
+            ("Manpower earned", t => t.Earned.Manpower, "Manpower gained: income, production and refunds"),
+            ("Manpower spent", t => t.Spent.Manpower, "Manpower paid for units, upgrades, buildings and abilities"),
+            ("Fuel earned", t => t.Earned.Fuel, "Fuel gained: income, production and refunds"),
+            ("Fuel spent", t => t.Spent.Fuel, "Fuel paid for units, upgrades, buildings and abilities"),
+            ("Munitions earned", t => t.Earned.Munitions, "Munitions gained: income, production and refunds"),
+            ("Munitions spent", t => t.Spent.Munitions, "Munitions paid for units, upgrades, buildings and abilities"),
+            ("XP earned", t => t.ExperienceEarned, "Experience gained in the Damage Phases and from losses"),
+            ("XP spent", t => t.ExperienceSpent, "Experience spent on upgrades, commander tiers and trades"),
+        ]),
+        ("Combat", [
+            ("Attack dice placed", t => t.DicePlaced, "Attack dice placed on enemy units in the Damage Phases"),
+            ("Damage dealt", t => t.DamageDealt, "Health taken off enemy units: Damage Phases, Overwatch and strikes"),
+            ("Damage taken", t => t.DamageTaken, "Health its own units lost"),
+            ("Damage blocked", t => t.DamageBlocked, "Damage its units' defense dice blocked"),
+            ("Enemy units destroyed", t => t.UnitsDestroyed, "Enemy units it destroyed"),
+            ("Units lost", t => t.UnitsLost, "Its own units destroyed"),
+            ("Assaults", t => t.Assaults, "Assaults it launched"),
+        ]),
+        ("Army", [
+            ("Units fielded", t => t.UnitsFielded, "Units bought, starting Infantry and commander units"),
+            ("Commander abilities", t => t.AbilitiesUsed, "Commander abilities used"),
+        ]),
+    ];
+}

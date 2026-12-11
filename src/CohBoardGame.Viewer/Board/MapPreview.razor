@@ -1,10 +1,13 @@
 @using CohBoardGame.Model.Content
 @using CohBoardGame.Model.Hexes
 @using CohBoardGame.Model.Map
+@using CohBoardGame.Model.State
+@using CohBoardGame.Model.Units
 @using static CohBoardGame.Viewer.Board.BoardLayout
 
-@* A map drawn from its data the way the board draws it (terrain, buildings, cover, red lines, flags, spawns), without
-   the printed image and without anything to click: the setup screen's picture of the map. *@
+@* A map drawn from its data the way the board draws it (terrain, buildings, cover, red lines, flags, spawns), with
+   nothing to click: the setup screen's picture of the map. Given a game's State (the end-of-game screen), its flags in
+   their owners' colours, destroyed buildings and the units where they stand. *@
 <svg class="board map-preview" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMid meet" role="img" aria-label="@Map.Name">
     @foreach (var tile in M.Tiles)
     {
@@ -28,7 +31,8 @@
         }
         if (tile.Structure != StructureKind.None)
         {
-            <polygon class="structure building" points="@L.Polygon(tile.Coord, 2.5)" />
+            var destroyed = State?.StructureAt(tile.Coord) == StructureKind.DestroyedBuilding;
+            <polygon class="structure @(destroyed ? "destroyed" : "building")" points="@L.Polygon(tile.Coord, 2.5)" />
         }
     }
     @foreach (var tile in M.Tiles)
@@ -46,17 +50,36 @@
         {
             var icons = Icons(cp.Income).ToList();
             var left = x - (icons.Count - 1) * 8;
-            <rect class="flag neutral" x="@F(left - 11)" y="@F(y - 29)" width="@F(icons.Count * 16 + 6)" height="22" rx="11" />
+            var owner = State?.FlagAt(tile.Coord);
+            <rect class="flag @(owner is { } o ? $"team-{o.Value}" : "neutral")" x="@F(left - 11)" y="@F(y - 29)" width="@F(icons.Count * 16 + 6)" height="22" rx="11" />
             for (var i = 0; i < icons.Count; i++)
             {
                 <circle class="res res-@icons[i].ToString().ToLowerInvariant()" cx="@F(left + i * 16)" cy="@F(y - 18)" r="7" />
             }
         }
     }
+    @if (State is { } state)
+    {
+        foreach (var unit in state.Units.Where(u => u.Hex is not null))
+        {
+            var (x, y) = L.Center(unit.Hex!.Value);
+            if (unit.Has(UnitStatus.Assaulting))
+                (x, y) = (x - 12, y + 12);
+            else
+                y += 6;
+            <g class="unit team-@unit.Team.Value @BoardView.UnitShape(unit)">
+                @BoardView.CounterBody(unit.Type, x, y)
+                <text class="code" x="@F(x)" y="@F(y + 3.5)">@unit.Profile.ShortName</text>
+            </g>
+        }
+    }
 </svg>
 
 @code {
     [Parameter, EditorRequired] public MapEntry Map { get; set; } = null!;
+
+    /// <summary>A game on this map, to draw as it stands (null: the map alone).</summary>
+    [Parameter] public GameState? State { get; set; }
 
     private MapEntry? _drawn;
     private GameMap M = null!;

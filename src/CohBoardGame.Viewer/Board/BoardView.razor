@@ -130,6 +130,10 @@
                         <button class="undo" title="Take back: @last.Text" @onclick="S.Undo">↶ Undo</button>
                     }
                 }
+                @if (S.Game.IsOver && S.History.AtEnd && !ShowWinScreen)
+                {
+                    <button class="primary" title="Who won, the board at the end and the match in numbers" @onclick="() => winScreenClosedAt = null">Statistics</button>
+                }
             </div>
         </div>
         @HudTeam(S.Team2, turn?.Team)
@@ -137,7 +141,7 @@
 
     <div class="map-area">
     <div class="board-wrap">
-    <svg class="board @(showImage ? "with-image" : "")" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMin meet" style="--zoom: @F(zoom)">
+    <svg class="board" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMin meet" style="--zoom: @F(zoom)">
         <defs>
             @foreach (var team in S.Setup.Teams)
             {
@@ -150,11 +154,6 @@
                 <line x1="0" y1="0" x2="0" y2="6" />
             </pattern>
         </defs>
-        @if (showImage && L.Background is { } background)
-        {
-            <image href="@background" x="0" y="0" width="@F(L.Width)" height="@F(L.Height)" opacity="@F(imageOpacity)" />
-        }
-
         @* Hex base: terrain fill, and the only clickable layer. While a gun is aimed, a hex it can't shoot at shows a
            "blocked" pointer. *@
         @{ var blocked = S.BlockedHexes(); }
@@ -341,32 +340,7 @@
                     </g>
                 }
 
-                @* What the round cost, in the same style: a crossed-out counter at the top of the hex where a unit was
-                   destroyed, and a struck-through assault on the edge a failed assault fell back across. *@
-                foreach (var hexLosses in S.Losses.GroupBy(l => l.Hex))
-                {
-                    var (cx, cy) = L.Center(hexLosses.Key);
-                    var lost = hexLosses.OrderBy(l => l.ThisTurn).ToList();
-                    for (var k = 0; k < lost.Count; k++)
-                    {
-                        var (wx, wy) = (cx + (k - (lost.Count - 1) / 2.0) * 18, cy - L.CornerRadius * 0.6);
-                        <g class="loss team-@lost[k].Unit.Team.Value @UnitShape(lost[k].Unit) @(lost[k].ThisTurn ? "now" : "earlier")">
-                            @if (lost[k].Unit.Type == UnitType.Infantry)
-                            {
-                                <circle class="wreck" cx="@F(wx)" cy="@F(wy)" r="7.5" />
-                            }
-                            else if (lost[k].Unit.Type == UnitType.Emplacement)
-                            {
-                                <polygon class="wreck" points="@Hexagon(wx, wy, 8.5)" />
-                            }
-                            else
-                            {
-                                <rect class="wreck" x="@F(wx - 8.5)" y="@F(wy - 6.5)" width="17" height="13" rx="@(lost[k].Unit.Type == UnitType.HeavyVehicle ? 0 : 4)" />
-                            }
-                            <path class="cross" d="M @F(wx - 4.5) @F(wy - 4.5) L @F(wx + 4.5) @F(wy + 4.5) M @F(wx + 4.5) @F(wy - 4.5) L @F(wx - 4.5) @F(wy + 4.5)" />
-                        </g>
-                    }
-                }
+                @* What the round cost: a struck-through assault on the edge a failed assault fell back across. *@
                 foreach (var failed in S.FailedAssaults.OrderBy(f => f.ThisTurn))
                 {
                     var (ax, ay) = L.Center(failed.Target);
@@ -376,6 +350,26 @@
                         <circle class="ring" cx="@F(fx)" cy="@F(fy)" r="10" />
                         <image href="icons/damage-assault.webp" x="@F(fx - 7)" y="@F(fy - 7)" width="14" height="14" />
                         <line class="slash" x1="@F(fx - 7)" y1="@F(fy - 7)" x2="@F(fx + 7)" y2="@F(fy + 7)" />
+                    </g>
+                }
+            }
+
+            @* Units destroyed this round stay where they fell until the round ends: the counter, faded, under a red cross.
+               Where a unit stands on the hex now, smaller and above it. *@
+            @foreach (var hexLosses in S.Losses.GroupBy(l => l.Hex))
+            {
+                var (cx, cy) = L.Center(hexLosses.Key);
+                var occupied = S.State.UnitsOn(hexLosses.Key).Any();
+                var lost = hexLosses.OrderBy(l => l.ThisTurn).ToList();
+                var scale = occupied ? 0.55 : lost.Count > 1 ? 0.75 : 1;
+                for (var k = 0; k < lost.Count; k++)
+                {
+                    var dead = lost[k].Unit;
+                    var (wx, wy) = (cx + (k - (lost.Count - 1) / 2.0) * 40 * scale, occupied ? cy - L.CornerRadius * 0.55 : cy + 6);
+                    <g class="unit dead team-@dead.Team.Value @UnitShape(dead) @(lost[k].ThisTurn ? "now" : "earlier")" transform="translate(@F(wx) @F(wy)) scale(@F(scale))">
+                        @CounterBody(dead.Type, 0, 0)
+                        <text class="code" x="0" y="3.5">@dead.Profile.ShortName</text>
+                        <path class="dead-cross" d="M -15 -15 L 15 15 M 15 -15 L -15 15" />
                     </g>
                 }
             }
@@ -412,22 +406,7 @@
                     }
                     @* The counter's shape is its type: Infantry a circle, a light vehicle a rounded rectangle, a heavy
                        vehicle a sharp-cornered one, an emplacement a hexagon. *@
-                    @if (unit.Type == UnitType.Infantry)
-                    {
-                        <circle class="body" cx="@F(x)" cy="@F(y)" r="15" />
-                    }
-                    else if (unit.Type == UnitType.Emplacement)
-                    {
-                        <polygon class="body" points="@Hexagon(x, y, 17)" />
-                    }
-                    else if (unit.Type == UnitType.HeavyVehicle)
-                    {
-                        <rect class="body" x="@F(x - 18)" y="@F(y - 13)" width="36" height="26" />
-                    }
-                    else
-                    {
-                        <rect class="body" x="@F(x - 16)" y="@F(y - 11)" width="32" height="22" rx="8" />
-                    }
+                    @CounterBody(unit.Type, x, y)
                     <text class="code" x="@F(x)" y="@F(y + 3.5)">@unit.Profile.ShortName</text>
                     @* Health inside a heart coloured by unit type: green Infantry, yellow light vehicle, red heavy vehicle, purple emplacement. *@
                     <g class="hp"><title>Health @unit.Health of @unit.Stats.MaxHealth · @TypeName(unit.Type)</title>
@@ -845,12 +824,7 @@
             {
                 <label class="check" title="Tools to place, move and adjust anything by hand (they bypass the match)"><input type="checkbox" @bind="S.SandboxTools" @bind:after="S.Refresh" /> Sandbox tools</label>
             }
-            <label class="check" title="This round on the board: arrows for the moves, a crossed-out counter where a unit was destroyed, a struck-through assault where one failed; this turn's bold, earlier turns faint"><input type="checkbox" @bind="showTrails" /> Round history</label>
-            <label class="check"><input type="checkbox" @bind="showImage" /> Printed map</label>
-            @if (showImage)
-            {
-                <input class="opacity" type="range" min="0.1" max="1" step="0.05" title="Opacity" @bind="imageOpacity" @bind:event="oninput" />
-            }
+            <label class="check" title="This round on the board: arrows for the moves, a struck-through assault where one failed, the damage each unit took; this turn's bold, earlier turns faint"><input type="checkbox" @bind="showTrails" /> Round history</label>
         </div>
     </header>
 
@@ -1526,6 +1500,11 @@
         </div>
     </section>
     </div>
+
+    @if (ShowWinScreen)
+    {
+        <WinScreen S="S" OnClose="() => winScreenClosedAt = S.History.Version" OnSave="SaveFile" OnNewGame="OnNewGame" />
+    }
 </div>
 
 @code {
@@ -1535,9 +1514,13 @@
     [Parameter] public EventCallback OnNewGame { get; set; }
 
     private bool confirmNewGame;
+
+    /// <summary>The log's version when the end-of-game screen was closed (null: not closed); a change to the log shows it again.</summary>
+    private int? winScreenClosedAt;
+
+    private bool ShowWinScreen => S.Game.IsOver && S.History.AtEnd && winScreenClosedAt != S.History.Version;
     private bool confirmRestart;
     private BoardLayout L => S.Layout;
-    private bool showImage;
     private bool showTrails = true;
 
     /// <summary>Kill odds on the units while damage is assigned (<see cref="BoardSession.Kills"/>).</summary>
@@ -1558,7 +1541,6 @@
 
     private static string KillText(Unit unit, double kill) =>
         $"{KillPercent(kill)} chance the dice placed on it destroy the {unit.Profile.Name}";
-    private double imageOpacity = 0.6;
     private double zoom = 1;
 
     /// <summary>Where the game is kept in the browser, so a reload (or closing the tab) does not lose it.</summary>
@@ -1667,17 +1649,20 @@
                 <img class="crest" src="@crest" alt="" />
             }
             <div class="hud-team-body">
+                @* The faction and the Tier Building it has built; below, its commander with a pip per tier (filled: unlocked). *@
+                @{
+                    var next = Purchasing.NextBuilding(S.Game, id);
+                    var tierTitle = team.Faction.Building(e.Tier).Name + (next is null ? "" : $" · next: {next.Name} ({Purchasing.BuildingPrice(S.Game, id, next)}), built from Buy unit");
+                }
                 <div class="hud-name">
                     <b>@team.Faction.Name</b>
-                    <small>@(S.Human == id ? "you" : S.AiTeams.Contains(id) ? "computer" : $"team {id.Value}")</small>
-                </div>
-                @* The Tier Building it has built, and its commander with a pip per tier (filled: unlocked). *@
-                <div class="hud-info">
-                    @{
-                        var next = Purchasing.NextBuilding(S.Game, id);
-                        var tierTitle = team.Faction.Building(e.Tier).Name + (next is null ? "" : $" · next: {next.Name} ({Purchasing.BuildingPrice(S.Game, id, next)}), built from Buy unit");
-                    }
                     <span class="hud-tier" title="@tierTitle">Tier @e.Tier</span>
+                    @if ((S.Human == id ? "you" : S.AiTeams.Contains(id) ? "computer" : null) is { } who)
+                    {
+                        <small>@who</small>
+                    }
+                </div>
+                <div class="hud-info">
                     @if (commander is { } c)
                     {
                         var unlocked = c.Commander.Tiers.Where(t => c.Has(t.Number)).ToList();
@@ -2305,7 +2290,19 @@
         (Tool.Remove, "Remove"),
     ];
 
-    private static string UnitShape(Unit unit) => unit.Type switch
+    /// <summary>
+    /// A counter's body, its shape the unit's type: Infantry a circle, a light vehicle a rounded rectangle, a heavy
+    /// vehicle a sharp-cornered one, an emplacement a hexagon.
+    /// </summary>
+    public static RenderFragment CounterBody(UnitType type, double x, double y) => type switch
+    {
+        UnitType.Infantry => @<circle class="body" cx="@F(x)" cy="@F(y)" r="15" />,
+        UnitType.Emplacement => @<polygon class="body" points="@Hexagon(x, y, 17)" />,
+        UnitType.HeavyVehicle => @<rect class="body" x="@F(x - 18)" y="@F(y - 13)" width="36" height="26" />,
+        _ => @<rect class="body" x="@F(x - 16)" y="@F(y - 11)" width="32" height="22" rx="8" />,
+    };
+
+    public static string UnitShape(Unit unit) => unit.Type switch
     {
         UnitType.Infantry => unit.Profile.IsWeaponTeam ? "infantry weapon-team" : "infantry",
         UnitType.LightVehicle => "light-vehicle",
@@ -2347,7 +2344,7 @@
     }
 
     /// <summary>A pointy-top hexagon (as the board's hexes) of corner radius <paramref name="r"/>: an emplacement's counter.</summary>
-    private static string Hexagon(double x, double y, double r) =>
+    public static string Hexagon(double x, double y, double r) =>
         string.Join(" ", Enumerable.Range(0, 6).Select(i =>
         {
             var a = -Math.PI / 2 + i * Math.PI / 3;

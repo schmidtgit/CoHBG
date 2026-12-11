@@ -82,7 +82,7 @@ public static class MapLibrary
     /// <see cref="At"/> as every map, so even rows are columns 0–12 and odd rows columns 1–12. Half hexes cut by the
     /// board edge are not part of the map. Team 1 spawns along the top edge and Team 2 along the bottom, under the
     /// printed "TEAM 1 SPAWN" and "TEAM 2 SPAWN" banners. Flags and Spawn Areas are point-symmetric; the terrain is
-    /// not. Best-effort reading of the printed map: check it with the viewer's "Printed map" overlay.
+    /// not. Best-effort reading of the printed map.
     /// </summary>
     public static GameMap TroisPonts()
     {

@@ -135,7 +135,6 @@ html, body {
 .controls .buttons + .buttons { margin-top: .4rem; }
 .controls .label { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); align-self: center; margin-right: .2rem; }
 .controls .check { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; margin-left: .3rem; }
-.controls .opacity { width: 7rem; }
 
 .info { font-size: .9rem; }
 .info .card { margin-bottom: .75rem; }
@@ -197,12 +196,9 @@ html, body {
 .hex.spawn-1 { fill: #b9c8e6; }
 .hex.spawn-2 { fill: #e6c0b9; }
 @media (hover: hover) { .hex:hover { stroke: #000; stroke-width: 2; } }
-.with-image .hex { fill-opacity: 0; }
-.with-image .hex.water { fill-opacity: .25; }
 
 .structure { stroke-width: 3; fill: rgba(70, 70, 70, .55); stroke: #3b3b3b; }
 .structure.destroyed { fill: rgba(120, 80, 130, .45); stroke: #7d4d8a; }
-.with-image .structure { fill-opacity: .1; }
 
 .seen { stroke: none; }
 .seen-1 { fill: rgba(47, 111, 214, .28); }
@@ -238,13 +234,14 @@ html, body {
 .trail-head.team-1 path { fill: var(--team-1); }
 .trail-head.team-2 path { fill: var(--team-2); }
 /* Losses and failed assaults this round, in the arrows' style: this turn's bold, earlier turns faint. */
-.loss, .failed-assault { pointer-events: none; }
-.loss.earlier, .failed-assault.earlier { opacity: .45; }
-.loss .wreck { fill-opacity: .55; stroke: #111; stroke-width: 1.2; stroke-dasharray: 2.5 1.5; }
-.loss.team-1 .wreck { fill: var(--team-1); }
-.loss.team-2 .wreck { fill: var(--team-2); }
-.loss .cross { stroke: #c8102e; stroke-width: 2.6; stroke-linecap: round; }
-.loss.now .cross { filter: drop-shadow(0 0 1px #fff); }
+.failed-assault { pointer-events: none; }
+.failed-assault.earlier { opacity: .45; }
+/* A unit destroyed this round: its counter where it fell, faded, under a red cross. */
+.unit.dead { pointer-events: none; }
+.unit.dead .body { fill-opacity: .45; stroke-dasharray: 3 2; }
+.unit.dead .code { fill-opacity: .8; }
+.unit.dead .dead-cross { stroke: #d0102b; stroke-width: 5; stroke-linecap: round; fill: none; filter: drop-shadow(0 0 1.2px #fff); }
+.unit.dead.earlier { opacity: .75; }
 .failed-assault .ring { fill: rgba(255, 255, 255, .85); stroke: #c8102e; stroke-width: 2; }
 .failed-assault .slash { stroke: #c8102e; stroke-width: 2; stroke-linecap: round; }
 .failed-assault.team-1 .ring { fill: color-mix(in srgb, var(--team-1) 22%, #fff); }
@@ -606,7 +603,7 @@ html, body {
 .hud-name small { color: #c9bfa8; margin: 0 .3rem; }
 .hud-info { display: flex; flex-wrap: nowrap; align-items: center; gap: .5rem; min-width: 0; font-size: .82rem; color: #e6dcc4; line-height: 1.3; }
 .hud-team.team-2 .hud-info { justify-content: flex-end; }
-.hud-tier { flex: none; padding: 0 .4rem; border-radius: 3px; border: 1px solid #7a6c55; font-weight: 700; letter-spacing: .03em; }
+.hud-tier { margin-left: .4rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; color: #f2d58a; white-space: nowrap; }
 .hud-commander { display: inline-flex; align-items: center; gap: .3rem; min-width: 0; }
 .hud-commander-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hud-commander.none { color: #9a8f78; font-style: italic; }
@@ -653,14 +650,21 @@ html, body {
 @media (max-width: 820px) {
     .hud { margin: 0 -.5rem; padding: .35rem .5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .25rem .5rem; }
     .hud-center { grid-column: 1 / -1; order: 3; }
-    .hud-team { padding: .15rem .4rem; gap: .4rem; }
+    /* Each team keeps to its half: the commander's name shortens, the stockpile wraps onto a second line. */
+    .hud-team.team-1, .hud-team.team-2 { justify-self: stretch; min-width: 0; overflow: hidden; padding: .15rem .4rem; gap: .35rem; }
     .hud-team.team-2 { order: 2; }
-    .hud .crest { width: 2rem; height: 2rem; }
+    .hud-team-body { flex: 1; }
+    .hud .crest { width: 1.7rem; height: 1.7rem; }
     .hud-name b { font-size: .9rem; }
     .hud-name small { display: none; }
-    .hud-info { font-size: .72rem; gap: .3rem; }
-    .hud .resources { font-size: .8rem; gap: 0 .5rem; }
+    .hud-info { font-size: .7rem; gap: .3rem; }
+    .hud .resources { font-size: .78rem; gap: 0 .45rem; }
+    .hud .stock small { font-size: .65rem; }
     .hud .whose { font-size: 1rem; }
+}
+@media (max-width: 480px) {
+    /* Too narrow for the commander's name: its tier pips stay (the Commanders panel names it). */
+    .hud-commander-name { display: none; }
 }
 
 /* Unit stats as icons (buy panel, selected unit): health in the type's heart, a die icon per attack die, range, sight... */
@@ -727,3 +731,56 @@ html, body {
 .kill-dot:hover .kill-tip { visibility: visible; }
 .kill-tip rect { fill: rgba(33, 33, 33, .9); }
 .kill-tip text { fill: #fff; font-size: 8.5px; font-weight: 800; text-anchor: middle; }
+
+/* ---------------------------------------------------------------- end of the game */
+
+/* Over the board: who won, the board at the end and the match in numbers, in the winner's colour. */
+.win-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    display: grid; place-items: center; padding: 1rem;
+    background: rgba(20, 17, 12, .62);
+}
+.win-screen {
+    --team-color: #8a6d3b;
+    width: min(62rem, 100%); max-height: calc(100dvh - 2rem); overflow: auto;
+    background: var(--paper); color: var(--ink);
+    border-radius: 10px; border-top: 6px solid var(--team-color);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+}
+.win-screen.team-1 { --team-color: var(--team-1); }
+.win-screen.team-2 { --team-color: var(--team-2); }
+.win-head {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 1.4rem;
+    background: linear-gradient(#433a2d, #231e17); color: #f1ead9;
+}
+.win-head .crest { width: 4.2rem; height: 4.2rem; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .7)); flex: none; }
+.win-kicker { margin: 0; font-family: var(--display); text-transform: uppercase; letter-spacing: .32em; font-size: .85rem; color: #f2d58a; }
+.win-head h2 { margin: .1rem 0; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1; letter-spacing: .02em; }
+.win-score { margin: .2rem 0 0; font-size: .95rem; color: #e6dcc4; }
+.win-score b { font-size: 1.15rem; }
+.win-head .team-text-1 { color: #9dbcff; }
+.win-head .team-text-2 { color: #ff9e8f; }
+.win-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr); gap: 1.2rem; align-items: start; padding: 1.1rem 1.4rem; }
+.win-map { margin: 0; }
+.win-map .map-preview { display: block; width: 100%; height: auto; }
+.win-map .map-preview .hex { cursor: default; stroke-width: .6; }
+.win-map figcaption { margin-top: .3rem; font-size: .8rem; color: var(--muted); text-align: center; }
+.win-stats { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.win-stats thead th { font-family: var(--display); font-weight: 500; font-size: 1.05rem; text-transform: uppercase; text-align: right; padding: 0 .4rem .3rem; border-bottom: 2px solid #cfc6b2; }
+.win-stats thead th small { display: block; font-family: system-ui, sans-serif; font-size: .7rem; text-transform: none; color: var(--muted); font-weight: 400; }
+.win-stats .team-text-1 { color: var(--team-1); }
+.win-stats .team-text-2 { color: var(--team-2); }
+.win-stats tr.section th { padding: .7rem .4rem .2rem; text-align: left; font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; color: var(--muted); }
+.win-stats tbody tr:not(.section) th { text-align: left; font-weight: 400; padding: .2rem .4rem; }
+.win-stats td { text-align: right; font-weight: 700; padding: .2rem .4rem; }
+.win-stats tbody tr:not(.section):nth-child(even) { background: rgba(0, 0, 0, .035); }
+.win-stats .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.win-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; padding: .8rem 1.4rem 1.1rem; border-top: 1px solid #ddd6c6; }
+.win-actions .primary { background: var(--action); border-color: var(--action); color: #fff; font-weight: 600; }
+@media (max-width: 720px) {
+    .win-backdrop { padding: .5rem; }
+    .win-body { grid-template-columns: 1fr; padding: .8rem; }
+    .win-head { padding: .8rem; }
+    .win-head .crest { width: 3rem; height: 3rem; }
+    .win-actions { padding: .7rem .8rem .9rem; }
+}

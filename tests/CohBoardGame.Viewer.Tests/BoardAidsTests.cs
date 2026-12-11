@@ -207,12 +207,14 @@ public class BoardAidsTests : BunitContext
         var session = new BoardSession(history);
         var cut = Render<BoardView>(p => p.Add(v => v.S, session));
 
-        // The Grenadiers destroyed in an earlier turn: a faint crossed-out counter on their hex.
+        // The Grenadiers destroyed in an earlier turn: their counter stays on their hex, faded, under a red cross.
         var loss = Assert.Single(session.Losses);
         Assert.Equal((doomed, MapLibrary.At(3, 5), false), (loss.Unit.Id, loss.Hex, loss.ThisTurn));
-        var mark = cut.Find("g.loss");
+        var mark = cut.Find("g.unit.dead");
         Assert.Contains("team-2", mark.ClassName);
         Assert.Contains("earlier", mark.ClassName);
+        Assert.Equal(Wehrmacht.Grenadiers.ShortName, mark.QuerySelector("text.code")!.TextContent);
+        Assert.NotNull(mark.QuerySelector("path.dead-cross"));
         Assert.Contains("Grenadiers (Wehrmacht) destroyed here in the Damage Phase", Hex(cut, MapLibrary.At(3, 5)).QuerySelector("title")!.TextContent);
 
         // The Riflemen's assault failed this turn: a bold struck-through assault, named on the hex they assaulted.
@@ -221,13 +223,14 @@ public class BoardAidsTests : BunitContext
         Assert.Contains("now", cut.Find("g.failed-assault.team-1").ClassName);
         Assert.Contains("assault on (3,3) failed in the Damage Phase: fell back to (2,3)", Hex(cut, target).QuerySelector("title")!.TextContent);
 
-        // Removing a unit by hand is not a loss; the Round history switch hides the marks.
+        // Removing a unit by hand is not a loss. The Round history switch hides the moves and the failed assault; the
+        // destroyed unit stays until the round ends.
         history.Do(new RemoveUnit(shooter));
         session.Refresh();
         cut.Render();
         Assert.Single(session.Losses);
         cut.FindAll("label.check").First(l => l.TextContent.Contains("Round history")).QuerySelector("input")!.Change(false);
-        Assert.Empty(cut.FindAll("g.loss"));
+        Assert.Single(cut.FindAll("g.unit.dead"));
         Assert.Empty(cut.FindAll("g.failed-assault"));
     }
 

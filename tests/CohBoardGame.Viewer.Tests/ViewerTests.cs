@@ -108,7 +108,7 @@ public class ViewerTests : BunitContext
     }
 
     [Fact]
-    public void Moro_river_spawns_top_and_bottom_with_its_printed_map()
+    public void Moro_river_spawns_top_and_bottom()
     {
         var cut = Render<Home>();
         cut.FindAll("button.choice").First(b => b.TextContent == "Moro River").Click();
@@ -120,12 +120,11 @@ public class ViewerTests : BunitContext
         Assert.Contains("Moro River", cut.Find("h1").TextContent);
         Assert.Contains("US (top) vs Wehrmacht (bottom)", cut.Find(".matchup").TextContent);
         Assert.Equal(137, cut.FindAll("polygon.hex").Count);
-        cut.FindAll("label.check").First(l => l.TextContent.Contains("Printed map")).QuerySelector("input")!.Change(true);
-        Assert.Equal("maps/moro-river.webp", cut.Find("svg.board image").GetAttribute("href"));
+        Assert.DoesNotContain(cut.FindAll("label.check"), l => l.TextContent.Contains("Printed map"));
     }
 
     [Fact]
-    public void Trois_ponts_spawns_top_and_bottom_with_its_printed_map()
+    public void Trois_ponts_spawns_top_and_bottom()
     {
         var cut = Render<Home>();
         cut.FindAll("button.choice").First(b => b.TextContent == "Trois Ponts").Click();
@@ -138,8 +137,6 @@ public class ViewerTests : BunitContext
         Assert.Contains("US (top) vs Wehrmacht (bottom)", cut.Find(".matchup").TextContent);
         Assert.Equal(138, cut.FindAll("polygon.hex").Count);
         Assert.Equal(12, cut.FindAll("rect.flag").Count);
-        cut.FindAll("label.check").First(l => l.TextContent.Contains("Printed map")).QuerySelector("input")!.Change(true);
-        Assert.Equal("maps/trois-ponts.webp", cut.Find("svg.board image").GetAttribute("href"));
     }
 
     [Fact]
@@ -153,6 +150,9 @@ public class ViewerTests : BunitContext
         Assert.Single(cut.FindAll(".unit.team-1"));
         Assert.True(cut.FindAll("polygon.move").Count > 10);
         Assert.NotEmpty(cut.FindAll("polygon.threat"));
+        // Sight starts off; Both shades what each team sees.
+        Assert.Empty(cut.FindAll("polygon.seen"));
+        Button(cut, "Both");
         Assert.NotEmpty(cut.FindAll("polygon.seen"));
         Assert.Contains("Riflemen (US)", cut.Find(".info").TextContent);
     }
@@ -439,12 +439,15 @@ public class ViewerTests : BunitContext
         Assert.Contains("VP 21–0 of 21", cut.Find(".matchup").TextContent.Replace("\n", "").Replace("  ", ""));
         Assert.Contains("Game over: US wins", cut.Find(".game-over").TextContent);
         Assert.Contains(LogEntries(cut), e => e.TextContent.Contains("Damage phase: Wehrmacht Grenadiers at (3,3) −1 from Riflemen"));
-        Assert.Single(cut.FindAll("g.unit"));
+        // On the board the Riflemen alone; the end-of-game screen is up.
+        Assert.Single(cut.FindAll(".board-wrap g.unit:not(.dead)"));
+        Assert.Contains("US wins", cut.Find(".win-screen h2").TextContent);
 
         Button(cut, "◀ Back");
         Button(cut, "◀ Back");
-        Assert.Equal(2, cut.FindAll("g.unit").Count);
+        Assert.Equal(2, cut.FindAll(".board-wrap g.unit").Count);
         Assert.Empty(cut.FindAll(".game-over"));
+        Assert.Empty(cut.FindAll(".win-screen"));
     }
 
     [Fact]

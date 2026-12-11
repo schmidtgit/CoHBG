@@ -5,7 +5,7 @@ using CohBoardGame.Model.Hexes;
 namespace CohBoardGame.Viewer.Board;
 
 /// <summary>
-/// Where hexes are drawn, in SVG units. Calibrated so the grid lines up with the map's background image:
+/// Where hexes are drawn, in SVG units, in the proportions of the printed board (once calibrated against photos of it):
 /// hex (0,0) is centred at (<see cref="OriginX"/>, <see cref="OriginY"/>), hexes are
 /// <see cref="HexWidth"/> wide (flat side to flat side) and rows are <see cref="RowHeight"/> apart.
 /// </summary>
@@ -15,17 +15,16 @@ public sealed record BoardLayout(
     double HexWidth,
     double RowHeight,
     double Width,
-    double Height,
-    string? Background)
+    double Height)
 {
-    /// <summary>"Across the Don", fitted to the photo of the printed board (912 × 684 px).</summary>
-    public static readonly BoardLayout AcrossTheDon = new(70.13, 54.55, 70.11, 57.57, 912, 684, "maps/across-the-don.png");
+    /// <summary>"Across the Don", as a photo of the printed board (912 × 684 px).</summary>
+    public static readonly BoardLayout AcrossTheDon = new(70.13, 54.55, 70.11, 57.57, 912, 684);
 
-    /// <summary>"Moro River": the same panels, in an image that matches Across the Don's pixel for pixel (912 × 682 px).</summary>
-    public static readonly BoardLayout MoroRiver = AcrossTheDon with { Height = 682, Background = "maps/moro-river.webp" };
+    /// <summary>"Moro River": the same panels as Across the Don (912 × 682 px).</summary>
+    public static readonly BoardLayout MoroRiver = AcrossTheDon with { Height = 682 };
 
-    /// <summary>"Trois Ponts", fitted to the printed grid lines of its image (686 × 513 px).</summary>
-    public static readonly BoardLayout TroisPonts = new(25.8, 42.6, 52.48, 42.9, 686, 513, "maps/trois-ponts.webp");
+    /// <summary>"Trois Ponts", as the printed grid lines of a picture of it (686 × 513 px).</summary>
+    public static readonly BoardLayout TroisPonts = new(25.8, 42.6, 52.48, 42.9, 686, 513);
 
     private static readonly Dictionary<string, BoardLayout> ByMap = new()
     {

@@ -95,7 +95,7 @@ public sealed partial class BoardSession
     public IReadOnlySet<HexCoord> SpawnTargets { get; private set; } = new HashSet<HexCoord>();
     public BoardLayout Layout { get; }
     public Tool Tool { get; set; } = Tool.Select;
-    public SightOverlay Sight { get; set; } = SightOverlay.Both;
+    public SightOverlay Sight { get; set; } = SightOverlay.None;
 
     public TeamId Team1 => Setup.Team1.Team;
     public TeamId Team2 => Setup.Team2.Team;
