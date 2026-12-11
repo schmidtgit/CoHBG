@@ -1380,9 +1380,13 @@
                     @if (c is null)
                     {
                         var hand = S.HandOf(id);
-                        @* A game saved before commanders were picked at the start: pick one of the hand, or a universal one. *@
-                        @if (mayAct && !FreeTools)
+                        @if (hand is not null)
                         {
+                            <p class="hand-line">Hand@(hand.Drawn ? " (dealt by the tool)" : ""): @string.Join(", ", hand.Cards.Select(h => h.Name))</p>
+                        }
+                        @if (mayAct)
+                        {
+                            @* The hand dealt when the game started (a game saved without one: the universal commanders). *@
                             @foreach (var commander in hand?.Cards ?? Commanders.Universal)
                             {
                                 var pick = commander;
@@ -1393,11 +1397,18 @@
                                 </details>
                                 <div class="buttons"><button disabled="@(why is not null)" title="@why" @onclick="() => S.ChooseCommander(id, pick)">Choose @pick.Name</button></div>
                             }
-                            <p class="hint">Pick one at any time; there is no switching later.</p>
+                            <p class="hint">Pick one of your cards at any time; there is no switching later@(FreeTools ? " (the sandbox's dropdown sets any card of the deck)" : "").</p>
                         }
                         else if (hand is not null)
                         {
-                            <p class="hand-line">Hand: @string.Join(", ", hand.Cards.Select(h => h.Name))</p>
+                            @* Hands are open: the other side's cards can be read in full. *@
+                            @foreach (var card in hand.Cards)
+                            {
+                                <details class="commander-option">
+                                    <summary>@card.Name@(card.IsModelled ? "" : " · partly table-only"): <small>@card.Summary</small></summary>
+                                    @Tiers(card, null)
+                                </details>
+                            }
                         }
                     }
                     else
@@ -1478,7 +1489,7 @@
                     }
                 </div>
             }
-            <p class="hint">Each team's commander is picked at random from its faction's deck when the game starts; @(S.Flow is null ? "the dropdown sets any other" : "with Sandbox tools, a dropdown sets any other"). Tiers unlock left to right for XP (a purchase in the Supply Phase); free units are placed in the Supply Phase; "at the start of your Maneuver Phase" abilities take the team's very first CP; unit abilities are on the selected unit. Table-only tiers are shown but not enforced: apply them with Adjust (sandbox).</p>
+            <p class="hint">Each player is dealt @CommanderRules.HandSize commanders (their faction's and the universal ones) when the game starts and picks one; @(S.Flow is null ? "the dropdown sets any card of the deck" : "with Sandbox tools, a dropdown sets any card of the deck"). Tiers unlock left to right for XP (a purchase in the Supply Phase); free units are placed in the Supply Phase; "at the start of your Maneuver Phase" abilities take the team's very first CP; unit abilities are on the selected unit. Table-only tiers are shown but not enforced: apply them with Adjust (sandbox).</p>
         </div>
 
         <div class="card log">

@@ -53,10 +53,10 @@ public sealed partial class BoardSession
     /// <param name="operationsDeck">Each round's turns come from the Operations Deck (else 4).</param>
     /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
     /// <param name="coreCommanders">The factions' core commanders are dealt as well as the universal ones.</param>
-    /// <param name="pickCommanders">Each team starts with a commander picked at random (<see cref="PickCommanders"/>).</param>
+    /// <param name="dealHands">Each team the people play starts with its commander hand dealt (<see cref="DealHands"/>).</param>
     public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true,
-        bool pickCommanders = false)
-        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table, coreCommanders: coreCommanders, pickCommanders: pickCommanders)
+        bool dealHands = false)
+        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table, coreCommanders: coreCommanders, dealHands: dealHands)
     {
     }
 
@@ -65,9 +65,9 @@ public sealed partial class BoardSession
     /// <param name="operationsDeck">For a new match (a saved one already says).</param>
     /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
     /// <param name="coreCommanders">For a new match: the factions' core commanders are dealt (a saved one already says).</param>
-    /// <param name="pickCommanders">For a new game (an empty log): each team starts with a commander picked at random.</param>
+    /// <param name="dealHands">For a new game (an empty log): each team the people play starts with its commander hand dealt.</param>
     public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true,
-        bool pickCommanders = false)
+        bool dealHands = false)
     {
         History = history;
         Setup = history.Setup;
@@ -75,9 +75,9 @@ public sealed partial class BoardSession
         _addTeam = Setup.Team1.Team;
         PlaceProfile = Setup.Team1.Faction.Units[0];
         Message = message;
-        // Before the match starts, so the picks come ahead of its first step (and Undo never takes them back).
-        if (pickCommanders && history.Log.Count == 0)
-            PickCommanders(aiTeams ?? [], coreCommanders);
+        // Before the match starts, so the hands come ahead of its first step (and Undo never takes them back).
+        if (dealHands && history.Log.Count == 0)
+            DealHands(aiTeams ?? [], coreCommanders);
         StartFlow(aiTeams, operationsDeck, table, coreCommanders);
         Refresh();
     }
@@ -318,7 +318,7 @@ public sealed partial class BoardSession
             var outcome = History.Do(action);
             Message = outcome.Text;
             if (action is RestartGame)
-                PickCommanders(AiTeams, Game.CoreCommanders); // the wiped board has none: the match starts again with new ones
+                DealHands(AiTeams, Game.CoreCommanders); // the wiped board has no hands: the match starts again with new ones
             if (select && outcome.Unit is { } id && State.TryGetUnit(id, out var unit))
                 Selected = unit;
             RunMatchSteps();

@@ -341,10 +341,10 @@ public class ViewerTests : BunitContext
         Place(cut, "US", "Riflemen", 0, 5);
         Button(cut, "Barbed wire");
         Hex(cut, 6, 8).Click();
-        Assert.Equal(6, LogEntries(cut).Count); // newest first, then the two commanders picked at the start, then "Game start"
+        Assert.Equal(6, LogEntries(cut).Count); // newest first, then the two commander hands dealt at the start, then "Game start"
         Assert.Contains("Barbed wire placed on (6,8)", LogEntries(cut)[0].TextContent);
         Assert.Contains("US placed Riflemen at (2,3)", LogEntries(cut)[2].TextContent);
-        Assert.Contains("US chose", LogEntries(cut)[4].TextContent);
+        Assert.Contains("US was dealt", LogEntries(cut)[4].TextContent);
 
         Button(cut, "◀ Back");
         Button(cut, "◀ Back");
@@ -379,7 +379,7 @@ public class ViewerTests : BunitContext
         reloaded.WaitForElement("button.continue").Click();
 
         Assert.Single(reloaded.FindAll("g.unit"));
-        Assert.Contains("Continued the last game. 3 actions replayed.", reloaded.Find(".info").TextContent); // the commanders, the unit
+        Assert.Contains("Continued the last game. 3 actions replayed.", reloaded.Find(".info").TextContent); // the hands, the unit
         Assert.Equal(4, LogEntries(reloaded).Count);
     }
 

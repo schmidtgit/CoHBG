@@ -212,7 +212,7 @@ else
             ais.Add(setup.Team1.Team);
         if (IsComputer(2))
             ais.Add(setup.Team2.Team);
-        session = new BoardSession(setup, ais, operationsDeck, table: !sandbox, coreCommanders: coreCommanders, pickCommanders: true);
+        session = new BoardSession(setup, ais, operationsDeck, table: !sandbox, coreCommanders: coreCommanders, dealHands: true);
     }
 
     private static string Opponent(GameRecord record) => record.AiTeams switch

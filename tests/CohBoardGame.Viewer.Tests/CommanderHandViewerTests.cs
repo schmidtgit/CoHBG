@@ -3,13 +3,14 @@ using Bunit;
 using CohBoardGame.Model;
 using CohBoardGame.Model.Content;
 using CohBoardGame.Model.Log;
+using CohBoardGame.Model.Rules;
 using CohBoardGame.Model.State;
 using CohBoardGame.Viewer.Board;
 using CohBoardGame.Viewer.Pages;
 
 namespace CohBoardGame.Viewer.Tests;
 
-/// <summary>Commanders in the viewer: picked when a game starts, set by hand in the sandbox, and Table-only tiers (CMD-1, CMD-3).</summary>
+/// <summary>Commanders in the viewer: the hands dealt when a game starts, picking, setting one by hand in the sandbox, and Table-only tiers (CMD-1, CMD-3).</summary>
 public class CommanderHandViewerTests : BunitContext
 {
     public CommanderHandViewerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
@@ -29,28 +30,46 @@ public class CommanderHandViewerTests : BunitContext
 
     private static IElement CommanderOf(IRenderedComponent<Home> cut, int team) => cut.FindAll(".commanders .team-commander")[team - 1];
 
+    private static IElement Button(IRenderedComponent<Home> cut, IElement scope, string text) =>
+        scope.QuerySelectorAll("button").First(b => b.TextContent.Trim() == text);
+
     [Fact]
-    public void A_new_game_picks_each_team_s_commander_and_the_sandbox_sets_any_card_of_the_faction()
+    public void A_new_game_deals_each_player_a_hand_to_pick_from_and_the_sandbox_sets_any_card_of_the_faction()
     {
         var cut = Render<Home>();
         var session = Start(cut, sandbox: true);
         var (us, ger) = (session.Team1, session.Team2);
 
-        // Picked at random from each faction's deck, before anything else, and shown in the header.
-        var mine = session.CommanderOf(us)!.Commander;
-        Assert.Contains(mine, Commanders.DeckFor(Factions.Us));
-        Assert.Contains(session.CommanderOf(ger)!.Commander, Commanders.DeckFor(Factions.Wehrmacht));
-        Assert.All(session.Log.Take(2), l => Assert.IsType<ChooseCommander>(l.Action));
-        Assert.Null(session.HandOf(us));
-        Assert.Contains(mine.Name, cut.FindAll(".hud-team")[0].TextContent);
+        // Each hand is dealt before anything else; nobody has a commander until they pick one.
+        Assert.All(session.Log.Take(2), l => Assert.IsType<DrawCommanderHand>(l.Action));
+        var hand = session.HandOf(us)!;
+        Assert.True(hand.Drawn);
+        Assert.Equal(CommanderRules.HandSize, hand.Cards.Length);
+        Assert.All(hand.Cards, c => Assert.Contains(c, Commanders.DeckFor(Factions.Us)));
+        Assert.All(session.HandOf(ger)!.Cards, c => Assert.Contains(c, Commanders.DeckFor(Factions.Wehrmacht)));
+        Assert.Null(session.CommanderOf(us));
+        Assert.Null(session.CommanderOf(ger));
+        Assert.Equal(2, cut.FindAll(".hud-commander.none").Count);
         Assert.Empty(cut.FindAll(".hand-entry"));
+        Assert.DoesNotContain(cut.FindAll("button"), b => b.TextContent.Trim() == "Draw for me");
 
-        // The sandbox's dropdown: every card of the faction's deck, the current one selected.
-        var pick = CommanderOf(cut, 1).QuerySelector("select.commander-pick")!;
-        Assert.Equal(Commanders.DeckFor(Factions.Us).Select(c => c.Name), pick.QuerySelectorAll("option").Select(o => o.GetAttribute("value")));
-        Assert.Equal(mine.Name, pick.QuerySelector("option[selected]")!.GetAttribute("value"));
+        // The player picks one of the three.
+        var choices = CommanderOf(cut, 1).QuerySelectorAll("button").Select(b => b.TextContent.Trim()).Where(t => t.StartsWith("Choose"));
+        Assert.Equal(hand.Cards.Select(c => $"Choose {c.Name}"), choices);
+        var mine = hand.Cards[1];
+        Button(cut, CommanderOf(cut, 1), $"Choose {mine.Name}").Click();
+        Assert.True(session.CommanderOf(us)!.Is(mine));
+        Assert.Contains($"Picked from: {string.Join(", ", hand.Cards.Select(c => c.Name))}", CommanderOf(cut, 1).TextContent);
+        Assert.Contains(mine.Name, cut.FindAll(".hud-team")[0].TextContent);
 
-        // Switching starts the new commander with no tier unlocked.
+        // The sandbox's dropdown: every card of the faction's deck, hand or not.
+        var pick = CommanderOf(cut, 2).QuerySelector("select.commander-pick")!;
+        Assert.Equal(["", .. Commanders.DeckFor(Factions.Wehrmacht).Select(c => c.Name)], pick.QuerySelectorAll("option").Select(o => o.GetAttribute("value")));
+        var outside = Commanders.DeckFor(Factions.Wehrmacht).First(c => !session.HandOf(ger)!.Contains(c));
+        pick.Change(outside.Name);
+        Assert.True(session.CommanderOf(ger)!.Is(outside));
+
+        // It also switches a picked commander, which starts again with no tier unlocked.
         session.AdjustExperience(us, 5);
         session.UnlockCommanderTier(us);
         Assert.Equal(1, session.CommanderOf(us)!.Unlocked);
@@ -59,32 +78,39 @@ public class CommanderHandViewerTests : BunitContext
         Assert.True(session.CommanderOf(us)!.Is(other));
         Assert.Equal(0, session.CommanderOf(us)!.Unlocked);
         Assert.Contains($"US switched from {mine.Name} to {other.Name} (sandbox)", cut.Find(".info").TextContent);
-        Assert.Contains(other.Name, cut.FindAll(".hud-team")[0].TextContent);
 
-        // Restarting wipes the board and picks again.
+        // Restarting wipes the board and deals new hands.
         cut.FindAll("button").First(b => b.TextContent.Trim() == "Restart game").Click();
         cut.FindAll("button").First(b => b.TextContent.Trim() == "Yes").Click();
-        Assert.NotNull(session.CommanderOf(us));
-        Assert.NotNull(session.CommanderOf(ger));
-        Assert.Equal(0, session.CommanderOf(us)!.Unlocked);
+        Assert.Null(session.CommanderOf(us));
+        Assert.Equal(CommanderRules.HandSize, session.HandOf(us)!.Cards.Length);
+        Assert.Equal(CommanderRules.HandSize, session.HandOf(ger)!.Cards.Length);
     }
 
     [Fact]
-    public void Against_the_computer_both_start_with_a_commander_the_computer_s_fully_modelled()
+    public void Against_the_computer_both_hands_are_dealt_the_computer_s_fully_modelled_and_open()
     {
         var cut = Render<Home>();
         var session = Start(cut, sandbox: false);
         var (me, ai) = (session.Team1, session.Team2);
 
-        Assert.Equal([me, ai], session.Log.Take(2).Select(l => ((ChooseCommander)l.Action).Team));
-        Assert.True(session.CommanderOf(ai)!.Commander.IsModelled);
-        Assert.Null(session.HandOf(ai)); // the computer is dealt no hand: it has its commander
-        Assert.Empty(CommanderOf(cut, 1).QuerySelectorAll("select.commander-pick")); // only with Sandbox tools
-        Assert.DoesNotContain(cut.FindAll(".commanders button"), b => b.TextContent.StartsWith("Choose"));
+        Assert.Equal(me, Assert.IsType<DrawCommanderHand>(session.Log[0].Action).Team);
+        Assert.Null(session.CommanderOf(me));
+        cut.WaitForAssertion(() => Assert.NotNull(session.HandOf(ai)), TimeSpan.FromSeconds(10)); // the computer's, dealt by the match
+        var theirs = session.HandOf(ai)!;
+        Assert.All(theirs.Cards, c => Assert.True(c.IsModelled));
+
+        // My cards to choose from; the computer's to read, not to choose.
+        Assert.Equal(session.HandOf(me)!.Cards.Select(c => $"Choose {c.Name}"),
+            CommanderOf(cut, 1).QuerySelectorAll("button").Select(b => b.TextContent.Trim()).Where(t => t.StartsWith("Choose")));
+        Assert.Equal(theirs.Cards.Select(c => c.Name),
+            CommanderOf(cut, 2).QuerySelectorAll("details.commander-option summary").Select(x => x.TextContent.Split(':')[0].Split(" · ")[0]));
+        Assert.DoesNotContain(CommanderOf(cut, 2).QuerySelectorAll("button"), b => b.TextContent.StartsWith("Choose"));
+        Assert.Empty(cut.FindAll("select.commander-pick")); // only with Sandbox tools
 
         // Sandbox tools set either team's commander, the computer's too.
         cut.FindAll("label.check").First(l => l.TextContent.Contains("Sandbox tools")).QuerySelector("input")!.Change(true);
-        var other = Commanders.DeckFor(Factions.Wehrmacht).First(c => !session.CommanderOf(ai)!.Is(c));
+        var other = Commanders.DeckFor(Factions.Wehrmacht).First(c => session.CommanderOf(ai)?.Is(c) != true);
         CommanderOf(cut, 2).QuerySelector("select.commander-pick")!.Change(other.Name);
         Assert.True(session.CommanderOf(ai)!.Is(other));
     }

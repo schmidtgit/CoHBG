@@ -53,8 +53,10 @@ public class TableMatchTests : BunitContext
         Assert.Contains("Setup", cut.Find(".turn-banner .phase.on").TextContent);
         Assert.Contains("places starting infantry", Banner(cut));
         Assert.DoesNotContain(cut.FindAll("button"), b => b.TextContent.Trim() == "End round");
-        // Each team starts with a commander picked for it, shown in the header with its Tier; the picks are not a move to undo.
-        Assert.Equal(2, cut.FindAll(".hud-team .hud-commander-name").Count);
+        // Each player starts with a hand dealt to pick a commander from; the header shows its Tier and, until a pick, no
+        // commander. Dealing is not a move to undo.
+        Assert.Equal(2, cut.FindAll(".commanders .hand-line").Count);
+        Assert.Equal(2, cut.FindAll(".hud-team .hud-commander.none").Count);
         Assert.All(cut.FindAll(".hud-team .hud-tier"), t => Assert.Equal("Tier 1", t.TextContent));
         Assert.DoesNotContain(cut.FindAll("button"), b => b.TextContent.Contains("Undo"));
         Assert.Empty(cut.FindAll(".card.stockpiles")); // stockpiles are adjusted by hand only with Sandbox tools

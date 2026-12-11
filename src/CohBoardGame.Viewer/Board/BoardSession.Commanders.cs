@@ -11,8 +11,8 @@ using CohBoardGame.Model.Units;
 namespace CohBoardGame.Viewer.Board;
 
 /// <summary>
-/// Commanders (docs/RULES.md CMD-1 to CMD-5): each team's commander, picked at random when the game starts (the sandbox
-/// sets any other), unlocking its tiers, placing the free units, and the abilities. In a match each is allowed only in its
+/// Commanders (docs/RULES.md CMD-1 to CMD-5): the hand dealt when the game starts, picking one of its cards (the sandbox
+/// sets any card of the deck), unlocking its tiers, placing the free units, and the abilities. In a match each is allowed only in its
 /// step (<see cref="MatchFlow.WhyNot"/>): picking and trading XP at any time; unlocking, Elite Vehicles, paid healing and
 /// Supply Phase abilities on the team's purchase pick; free units in the Supply Phase; "start of the Maneuver Phase"
 /// abilities before the team's first CP; unit abilities in the team's Maneuver turn.
@@ -44,26 +44,26 @@ public sealed partial class BoardSession
     public void ChooseCommander(TeamId team, Commander commander, bool sandbox = false) =>
         Do(new ChooseCommander(team, commander.Name, sandbox), select: false);
 
-    /// <summary>The commander cards the team drew (null: none; a new game picks its commanders without a hand).</summary>
+    /// <summary>The commander cards the team was dealt (null: none, e.g. a game saved before hands were dealt).</summary>
     public CommanderHand? HandOf(TeamId team) => State.HandOf(team);
 
     /// <summary>The commanders the sandbox may set for the team: every card of its faction's deck (CMD-1).</summary>
     public IReadOnlyList<Commander> DeckOf(TeamId team) => Commanders.DeckFor(Setup[team].Faction);
 
     /// <summary>
-    /// Gives each team without a commander one at random (owner: the viewer picks them rather than dealing a hand to pick
-    /// from; the sandbox switches it): any card of the team's deck (only the universal ones without
-    /// <paramref name="core"/> commanders), for a computer team a fully Modelled one (CMD-3). Logged as each team's pick,
-    /// so a replay is exact. Not a person's move: the match's own checks are skipped.
+    /// Deals each team the people play its hand of <see cref="CommanderRules.HandSize"/> cards (CMD-1; owner: dealt
+    /// automatically, the player then picks one of them): from its faction's deck, only the universal cards without
+    /// <paramref name="core"/> commanders. Computer teams are dealt their own (fully Modelled) hand by the match. Logged
+    /// as a dealt hand, so a replay is exact. Not a person's move: the match's own checks are skipped.
     /// </summary>
-    private void PickCommanders(IEnumerable<TeamId> computer, bool core)
+    private void DealHands(IEnumerable<TeamId> computer, bool core)
     {
         var ais = computer.ToHashSet();
-        foreach (var team in Setup.Teams.Where(t => State.CommanderOf(t.Team) is null))
+        foreach (var team in Setup.Teams.Where(t => !ais.Contains(t.Team) && State.HandOf(t.Team) is null && State.CommanderOf(t.Team) is null))
         {
-            var deck = Commanders.For(team.Faction, core).Where(c => !ais.Contains(team.Team) || c.IsModelled).ToList();
-            if (deck.Count > 0)
-                History.Do(new ChooseCommander(team.Team, deck[Random.Shared.Next(deck.Count)].Name));
+            var cards = CommanderRules.Deal(team.Faction, Random.Shared, modelledOnly: false, core);
+            if (cards.Count > 0)
+                History.Do(new DrawCommanderHand(team.Team, [.. cards.Select(c => c.Name)]));
         }
     }
 

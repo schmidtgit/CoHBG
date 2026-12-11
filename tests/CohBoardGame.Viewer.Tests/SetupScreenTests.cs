@@ -62,7 +62,7 @@ public class SetupScreenTests : BunitContext
         Assert.False(start.CoreCommanders);
         Assert.True(start.OperationsDeck);
         Assert.False(session.Game.CoreCommanders);
-        Assert.All(session.Setup.Teams, t => Assert.Contains(session.CommanderOf(t.Team)!.Commander, Commanders.Universal));
+        Assert.All(session.Setup.Teams, t => Assert.Equal(Commanders.Universal, session.HandOf(t.Team)!.Cards.OrderBy(c => Commanders.Universal.ToList().IndexOf(c))));
     }
 
     [Fact]

@@ -527,11 +527,11 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   in a match it needs Sandbox tools, for either team). A hand is entered once (undo to enter another). Computer players are dealt only fully Modelled
   commanders (CMD-3); if their deck has fewer than 3, the hand is short. Tournament play (draw 4, ban 1 of the
   opponent's) is not modelled: the owner asked for the 3-card draw first.
-  Owner (2026-12-11): the viewer deals no hand. A new game (and a restarted one) picks each team's commander at
-  random from its deck, before the match's first step (a computer team's from its fully Modelled cards, so it is dealt
-  no hand); the sandbox (the free board, or Sandbox tools in a match) sets any card of the faction's deck from a
-  dropdown. A game saved before then, with no commander yet, still picks one of its hand (or a universal one).
-  `[R 8.2, Owner · done (tournament ban: todo) · CommanderRules.SetHand, CommanderRules.Deal, CommanderRules.Choose, SetCommanderHand, DrawCommanderHand, ChooseCommander; Ai.MatchFlow deals the computer's hand; Viewer BoardSession.PickCommanders, "Commanders" card]`
+  Owner (2026-12-11): the viewer deals each person's hand by itself when a game starts (and when it restarts), before
+  the match's first step; the player then picks one of its cards (no hand entry, no "Draw for me"). The sandbox (the
+  free board, or Sandbox tools in a match) sets any card of the faction's deck from a dropdown, for either team. A game
+  saved without a hand still picks from the universal commanders.
+  `[R 8.2, Owner · done (tournament ban: todo) · CommanderRules.SetHand, CommanderRules.Deal, CommanderRules.Choose, SetCommanderHand, DrawCommanderHand, ChooseCommander; Ai.MatchFlow deals the computer's hand; Viewer BoardSession.DealHands, "Commanders" card]`
   Setup option "Core Commanders" (on by default, logged in `StartMatch.CoreCommanders`): off, each deck holds only the
   universal commanders, so hands are dealt and picks made from those two (a hand drawn from them has 2 cards). The
   sandbox may still take any card of the faction's deck.
@@ -563,8 +563,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   weight per effect type, never per commander; places the free units; uses Supply Phase abilities as purchases, unit
   abilities as Maneuver steps the evaluator scores, and "start of the Maneuver Phase" abilities (strikes, recon, group
   moves, round buffs) at the start of its first turn when their gain beats their cost; and trades XP after tier 4. The
-  viewer's header shows each team's commander with a pip per tier (filled: unlocked); its Commanders card sets the
-  commander in the sandbox (CMD-1), unlocks, lists every tier's text (Table-only tiers marked), places free units, uses
+  viewer's header shows each team's commander with a pip per tier (filled: unlocked); its Commanders card picks from
+  the dealt hand (or sets any card in the sandbox, CMD-1), unlocks, lists every tier's text (Table-only tiers marked), places free units, uses
   team abilities (aiming strikes and recon on the board) and trades XP; the selected unit shows its unit abilities,
   allowed in the team's step of a match and at any time on a free board.
   `[Owner · done · Content/Commanders, State/CommanderState, CommanderRules, Ai.MatchFlow.WhyNot, Ai.PurchasePlanner.Commanders, Ai.ManeuverPlanner.CommanderSteps, Ai.Evaluator "production", Viewer BoardSession.Commanders, BoardView "Commanders"]`
