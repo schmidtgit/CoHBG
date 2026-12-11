@@ -7,12 +7,39 @@
   "actions": [
     {
       "round": 1,
+      "text": "US was dealt Chris's Infantry Doctrine, Armor Company, Mobile Support Company.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Chris's Infantry Doctrine",
+          "Armor Company",
+          "Mobile Support Company"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht was dealt Mechanized Doctrine, Spearhead Doctrine, Elite Troops Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Mechanized Doctrine",
+          "Spearhead Doctrine",
+          "Elite Troops Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
       "text": "Match to 21 VP with the Operations Deck: US goes first in round 1.",
       "action": {
         "type": "startMatch",
         "firstTeam": 1,
         "victoryPoints": 21,
-        "operationsDeck": true
+        "operationsDeck": true,
+        "coreCommanders": true
       }
     },
     {
@@ -37,12 +64,12 @@
     },
     {
       "round": 1,
-      "text": "Wehrmacht placed Grenadiers at (3,10) (starting infantry, 0 free left).",
+      "text": "Wehrmacht placed Grenadiers at (5,10) (starting infantry, 0 free left).",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Grenadiers",
-        "hex": "3,10"
+        "hex": "5,10"
       }
     },
     {
@@ -82,7 +109,7 @@
         "type": "drawOperation",
         "team": 1,
         "card": {
-          "top": 3,
+          "top": 2,
           "bottom": 4
         }
       }
@@ -134,11 +161,11 @@
     },
     {
       "round": 1,
-      "text": "Wehrmacht Grenadiers moved (7,10) → (8,7) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (2,10) → (1,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "8,7"
+        "unit": 2,
+        "to": "1,7"
       }
     },
     {
@@ -188,11 +215,11 @@
     },
     {
       "round": 1,
-      "text": "Wehrmacht Grenadiers moved (2,10) → (1,7) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (7,10) → (8,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "1,7"
+        "unit": 1,
+        "to": "8,7"
       }
     },
     {
@@ -242,7 +269,7 @@
     },
     {
       "round": 1,
-      "text": "Wehrmacht Grenadiers moved (3,10) → (4,7) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (5,10) → (4,7) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
@@ -287,7 +314,7 @@
     },
     {
       "round": 1,
-      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -393,6 +420,16 @@
     },
     {
       "round": 1,
+      "text": "Wehrmacht chose Mechanized Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Mechanized Doctrine",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
       "text": "Wehrmacht built the Panzergrenadier Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
       "action": {
         "type": "buildTier",
@@ -430,12 +467,11 @@
     },
     {
       "round": 1,
-      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "text": "Wehrmacht unlocked Mechanized Doctrine tier 1 (Mechanized Doctrine) for 1 XP.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 1,
-        "option": 0
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
       }
     },
     {
@@ -450,11 +486,11 @@
     },
     {
       "round": 1,
-      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "text": "Wehrmacht Grenadiers: Speed Die for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 1,
-        "slot": 1,
+        "unit": 3,
+        "slot": 2,
         "option": 0
       }
     },
@@ -468,22 +504,42 @@
     },
     {
       "round": 1,
+      "text": "Wehrmacht Grenadiers: Speed Die for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
       "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 3,
+        "unit": 1,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 1,
-      "text": "Wehrmacht bought Panzer IV at (4,10) for 2 Manpower, 4 Fuel.",
+      "text": "Wehrmacht Grenadiers: Speed Die for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Wehrmacht bought Panzer IV at (7,10) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Panzer IV",
-        "hex": "4,10",
+        "hex": "7,10",
         "facing": "NorthEast"
       }
     },
@@ -509,7 +565,8 @@
       "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -553,6 +610,28 @@
     },
     {
       "round": 2,
+      "text": "Wehrmacht Grenadiers moved (4,7) → (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers built barbed wire at (1,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
       "text": "Wehrmacht ends turn 1.",
       "action": {
         "type": "endTurn",
@@ -571,20 +650,11 @@
     },
     {
       "round": 2,
-      "text": "US Riflemen moved (4,3) → (1,2) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "1,2"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US M8 Greyhound moved (6,0) → (7,1) (1 CP).",
+      "text": "US M8 Greyhound moved (6,0) → (4,2) (4 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "7,1"
+        "to": "4,2"
       }
     },
     {
@@ -607,11 +677,11 @@
     },
     {
       "round": 2,
-      "text": "Wehrmacht Grenadiers moved (1,7) → (0,4) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (1,7) → (2,4) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "0,4"
+        "to": "2,4"
       }
     },
     {
@@ -634,11 +704,11 @@
     },
     {
       "round": 2,
-      "text": "US Riflemen moved (11,3) → (11,6) (3 CP).",
+      "text": "US Riflemen assaults (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "11,6"
+        "unit": 5,
+        "to": "5,5"
       }
     },
     {
@@ -661,11 +731,11 @@
     },
     {
       "round": 2,
-      "text": "Wehrmacht Grenadiers moved (4,7) → (2,4) (3 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (6,10) → (5,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "2,4"
+        "unit": 10,
+        "to": "5,7"
       }
     },
     {
@@ -688,11 +758,11 @@
     },
     {
       "round": 2,
-      "text": "US Major moved (5,0) → (3,2) (3 CP).",
+      "text": "US Riflemen moved (11,3) → (11,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 8,
-        "to": "3,2"
+        "unit": 4,
+        "to": "11,6"
       }
     },
     {
@@ -715,11 +785,11 @@
     },
     {
       "round": 2,
-      "text": "Wehrmacht Panzer IV moved (4,10) → (6,7) (3 CP).",
+      "text": "Wehrmacht Panzer IV moved (7,10) → (9,8) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "6,7"
+        "to": "9,8"
       }
     },
     {
@@ -742,20 +812,24 @@
     },
     {
       "round": 2,
-      "text": "US Riflemen moved (6,3) → (5,5) (2 CP).",
+      "text": "US Riflemen moved (6,3) → (7,5) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 6,
-        "to": "5,5"
+        "to": "7,5"
       }
     },
     {
       "round": 2,
-      "text": "US M8 Greyhound moved (7,1) → (6,2) (1 CP).",
+      "text": "US Riflemen built barbed wire at (7,5).",
       "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "6,2"
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
@@ -785,17 +859,21 @@
     },
     {
       "round": 2,
-      "text": "Damage phase: Wehrmacht Grenadiers at (10,8) −1 from Riflemen; Wehrmacht Grenadiers at (0,4) −2 from Major, Riflemen (incl. HE Splash), HE rolled 1; Wehrmacht Grenadiers at (2,4) −1 from Major (incl. HE Splash), HE rolled 1; US Riflemen at (11,6) −1 from Grenadiers, HE rolled 0; US Riflemen at (1,2) −2 from Grenadiers, HE rolled 1; US Major at (3,2) −3 from Grenadiers, HE rolled 2, DESTROYED. XP US +5, Wehrmacht +4. VP Wehrmacht +1.",
+      "text": "Damage phase: Wehrmacht Grenadiers at (10,8) −1 from Riflemen; Wehrmacht Grenadiers at (5,5) −2 from M8 Greyhound; US Riflemen at (11,6) −2 from Grenadiers, Panzer IV, HE rolled 0, 2 of 2 defense blocked; US Riflemen at (5,5) −1 from Panzer Grenadiers, 1 of 1 defense blocked; US Riflemen at (7,5) −1 from Grenadiers. XP US +3, Wehrmacht +4. Defenses destroyed at (7,5).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 8,
-            "hex": "1,4"
+            "attacker": 5,
+            "hex": "7,5"
           },
           {
-            "attacker": 5,
-            "target": 2
+            "attacker": 6,
+            "hex": "7,5"
+          },
+          {
+            "attacker": 7,
+            "target": 3
           },
           {
             "attacker": 4,
@@ -803,42 +881,53 @@
           },
           {
             "attacker": 3,
-            "target": 8
+            "target": 6
           },
           {
             "attacker": 1,
             "target": 4
           },
           {
-            "attacker": 2,
+            "attacker": 10,
             "target": 5
+          },
+          {
+            "attacker": 9,
+            "target": 4,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 9,
+            "target": 4,
+            "only": "ArmorPiercing"
           }
         ],
-        "dice": "FASIH"
+        "dice": "FPIH"
       }
     },
     {
       "round": 2,
-      "text": "Supply: US Riflemen (U5) captures (1,2).",
+      "text": "US Riflemen's assault failed: retreated to (5,4).",
       "action": {
-        "type": "captureFlag",
-        "hex": "1,2"
+        "type": "resolveAssault",
+        "unit": 5,
+        "retreatTo": "5,4"
       }
     },
     {
       "round": 2,
-      "text": "Supply: Wehrmacht Grenadiers (U2) captures (0,4).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "0,4"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: US Riflemen (U6) captures (5,5).",
+      "text": "Supply: Wehrmacht Grenadiers (U3) captures (5,5).",
       "action": {
         "type": "captureFlag",
         "hex": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U6) captures (7,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,5"
       }
     },
     {
@@ -859,7 +948,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: Wehrmacht collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 3). Stockpile 4 Manpower, 4 Fuel, 3 Munitions.",
+      "text": "Supply: Wehrmacht collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 2). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -867,7 +956,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: US collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 3). Stockpile 6 Manpower, 3 Fuel, 11 Munitions.",
+      "text": "Supply: US collects 3 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 2). Stockpile 5 Manpower, 3 Fuel, 11 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -875,18 +964,9 @@
     },
     {
       "round": 2,
-      "text": "Supply: VP US 3 – Wehrmacht 3; the game ends at 21. On to purchases.",
+      "text": "Supply: VP US 2 – Wehrmacht 2; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 2,
-        "commander": "Chris's Infantry Doctrine"
       }
     },
     {
@@ -894,7 +974,7 @@
       "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 1,
+        "unit": 2,
         "slot": 0,
         "option": 0
       }
@@ -905,7 +985,8 @@
       "action": {
         "type": "chooseCommander",
         "team": 1,
-        "commander": "Chris's Infantry Doctrine"
+        "commander": "Chris's Infantry Doctrine",
+        "sandbox": false
       }
     },
     {
@@ -920,84 +1001,82 @@
     },
     {
       "round": 2,
-      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 3,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "US bought M10 Wolverine at (7,0) for 2 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "M10 Wolverine",
-        "hex": "7,0",
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht Panzer Grenadiers: +1 Defense for 1 XP.",
+      "text": "Wehrmacht Panzer Grenadiers: Speed Die for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 10,
-        "slot": 0,
+        "slot": 3,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "US M8 Greyhound: +1 HE for 4 Munitions.",
+      "text": "US bought M8 Greyhound at (4,0) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M8 Greyhound",
+        "hex": "4,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Panzer IV: +1 fixed AI for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 7,
+        "unit": 9,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
+      "text": "US Riflemen: +1 AP for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 10,
+        "unit": 6,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "US bought Major at (8,0) for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Major",
-        "hex": "8,0"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht bought Panzer IV at (4,10) for 2 Manpower, 4 Fuel.",
+      "text": "Wehrmacht bought Kubelwagen at (0,10) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Panzer IV",
-        "hex": "4,10",
-        "facing": "NorthEast"
+        "unit": "Kubelwagen",
+        "hex": "0,10"
       }
     },
     {
       "round": 2,
-      "text": "US Major: +2 Sight, spots Camo for 4 Munitions.",
+      "text": "US M8 Greyhound: +1 Defense for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 12,
-        "slot": 1,
+        "unit": 11,
+        "slot": 0,
         "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht bought Kubelwagen at (1,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Kubelwagen",
+        "hex": "1,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US bought .50 Cal MG Team at (6,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": ".50 Cal MG Team",
+        "hex": "6,0"
       }
     },
     {
@@ -1006,6 +1085,16 @@
       "action": {
         "type": "endPurchases",
         "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -1020,7 +1109,8 @@
       "round": 2,
       "text": "Round 2 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1030,18 +1120,18 @@
         "type": "drawOperation",
         "team": 1,
         "card": {
-          "top": 4,
-          "bottom": 3
+          "top": 3,
+          "bottom": 5
         }
       }
     },
     {
       "round": 3,
-      "text": "US picks the short Operation (2–4 turns).",
+      "text": "US picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
         "team": 1,
-        "side": "Top"
+        "side": "Bottom"
       }
     },
     {
@@ -1055,42 +1145,38 @@
     },
     {
       "round": 3,
-      "text": "US Riflemen moved (1,2) → (0,3) (2 CP).",
+      "text": "US .50 Cal MG Team moved (6,0) → (7,2) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "0,3"
+        "unit": 14,
+        "to": "7,2"
       }
     },
     {
       "round": 3,
-      "text": "US Riflemen built barbed wire at (11,6).",
+      "text": "US .50 Cal MG Team set up facing SouthWest.",
       "action": {
-        "type": "buildDefenses",
+        "type": "setUp",
+        "unit": 14,
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen retreats (11,6) → (9,0).",
+      "action": {
+        "type": "retreat",
         "unit": 4,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "to": "9,0"
       }
     },
     {
       "round": 3,
-      "text": "US M8 Greyhound moved (6,2) → (6,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "6,3"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US M10 Wolverine moved (7,0) → (6,0) (1 CP).",
+      "text": "US M8 Greyhound moved (4,0) → (4,1) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "6,0"
+        "to": "4,1"
       }
     },
     {
@@ -1113,24 +1199,60 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Grenadiers moved (0,4) → (1,2) (2 CP).",
+      "text": "Wehrmacht Grenadiers moved (10,8) → (11,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "1,2"
+        "unit": 1,
+        "to": "11,6"
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht Grenadiers built barbed wire at (10,8).",
+      "text": "Wehrmacht Grenadiers moved (2,4) → (4,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer Grenadiers moved (5,7) → (4,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "4,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers built barbed wire at (5,5).",
       "action": {
         "type": "buildDefenses",
-        "unit": 1,
+        "unit": 3,
         "pieces": [
           {
             "kind": "BarbedWire"
           }
         ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Kubelwagen moved (1,10) → (2,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "2,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Kubelwagen moved (0,10) → (1,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "1,9"
       }
     },
     {
@@ -1153,24 +1275,29 @@
     },
     {
       "round": 3,
-      "text": "US M8 Greyhound moved (6,3) → (4,2) (2 CP).",
+      "text": "US Riflemen assaults (5,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "4,2"
+        "unit": 5,
+        "to": "5,5"
       }
     },
     {
       "round": 3,
-      "text": "US Riflemen built barbed wire at (5,5).",
+      "text": "US M8 Greyhound moved (4,1) → (5,3) (2 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M8 Greyhound assaults (4,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "4,3"
       }
     },
     {
@@ -1193,21 +1320,21 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Grenadiers moved (2,4) → (4,3) (2 CP).",
+      "text": "Wehrmacht Panzer IV moved (9,8) → (8,7), facing NorthWest (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "4,3"
+        "unit": 9,
+        "to": "8,7",
+        "facing": "NorthWest"
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht Panzer IV moved (4,10) → (5,9), facing NorthWest (1 CP).",
+      "text": "Wehrmacht Grenadiers moved (5,5) → (5,6) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "5,9",
-        "facing": "NorthWest"
+        "unit": 3,
+        "to": "5,6"
       }
     },
     {
@@ -1230,20 +1357,11 @@
     },
     {
       "round": 3,
-      "text": "US Riflemen moved (0,3) → (0,4) (1 CP).",
+      "text": "US Riflemen moved (7,5) → (9,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "0,4"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US Major moved (8,0) → (7,2) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "7,2"
+        "unit": 6,
+        "to": "9,7"
       }
     },
     {
@@ -1266,11 +1384,11 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Panzer IV assaults (5,5) (3 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (4,6) → (2,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "5,5"
+        "unit": 10,
+        "to": "2,4"
       }
     },
     {
@@ -1293,21 +1411,11 @@
     },
     {
       "round": 3,
-      "text": "US M10 Wolverine moved (6,0) → (6,2), facing SouthEast (2 CP).",
+      "text": "US Major moved (5,0) → (3,2) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "6,2",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US Major moved (7,2) → (7,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "7,3"
+        "unit": 8,
+        "to": "3,2"
       }
     },
     {
@@ -1330,31 +1438,26 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Panzer IV moved (5,9) → (5,7), facing NorthWest (2 CP).",
+      "text": "Wehrmacht Kubelwagen moved (2,8) → (3,6) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 13,
-        "to": "5,7",
-        "facing": "NorthWest"
+        "to": "3,6"
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht Grenadiers built sandbags facing West at (1,2).",
+      "text": "Wehrmacht Panzer IV moved (8,7) → (8,8), facing NorthEast (1 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 2,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "West"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "8,8",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "Wehrmacht ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -1363,11 +1466,65 @@
     },
     {
       "round": 3,
-      "text": "US Riflemen retreats (11,6) → (8,0).",
+      "text": "— Round 3, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M8 Greyhound moved (5,3) → (4,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "4,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers got into the Kubelwagen at (3,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen retreats (9,7) → (6,1).",
       "action": {
         "type": "retreat",
-        "unit": 4,
-        "to": "8,0"
+        "unit": 6,
+        "to": "6,1"
       }
     },
     {
@@ -1388,77 +1545,57 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: Wehrmacht Grenadiers at (1,2) −3 from M8 Greyhound, HE rolled 1, DESTROYED; Wehrmacht Grenadiers at (4,3) −2 from Major (incl. HE Splash), HE rolled 2; US Riflemen at (0,4) −1 from Grenadiers, HE rolled 0; US Riflemen at (5,5) −7 from Major, Grenadiers, Panzer IV, Panzer IV (incl. HE Splash), HE rolled 3, 1 of 2 defense blocked, DESTROYED; US M8 Greyhound at (4,2) −1 from Panzer IV, 1 of 1 defense blocked; Wehrmacht Panzer IV at (5,5) −2 from Major, M10 Wolverine (incl. HE Splash), HE rolled 2, 2 of 2 defense blocked. Neutralized (1,2), (4,3), (0,4). XP US +5, Wehrmacht +5. VP US +1, Wehrmacht +1. Defenses destroyed at (1,2), (5,5), (11,6). Wehrmacht Panzer IV took (5,5).",
+      "text": "Damage phase: Wehrmacht Grenadiers at (4,3) −4 from M8 Greyhound, M8 Greyhound, DESTROYED; US Riflemen at (5,5) −2 from Major, Grenadiers, Kubelwagen (incl. HE Splash), HE rolled 0; US M8 Greyhound at (4,3) −0 from Panzer Grenadiers, 2 of 2 defense blocked; US Major at (3,2) −1 from Grenadiers; Wehrmacht Kubelwagen at (3,6) −0 from Major, Riflemen (incl. HE Splash), HE rolled 0, 1 of 1 defense blocked. Neutralized (11,6). XP US +3, Wehrmacht +5. VP US +1. Defenses destroyed at (5,5). US Riflemen took (5,5). US M8 Greyhound took (4,3).",
       "action": {
         "type": "damagePhase",
         "attacks": [
+          {
+            "attacker": 8,
+            "hex": "4,5"
+          },
+          {
+            "attacker": 5,
+            "target": 13
+          },
           {
             "attacker": 7,
             "target": 2
           },
           {
-            "attacker": 12,
-            "hex": "4,4"
+            "attacker": 11,
+            "target": 2
           },
           {
-            "attacker": 11,
-            "target": 9
+            "attacker": 10,
+            "target": 7
           },
           {
             "attacker": 2,
-            "target": 5
+            "target": 8
           },
           {
             "attacker": 3,
-            "target": 6
-          },
-          {
-            "attacker": 1,
-            "hex": "11,6"
-          },
-          {
-            "attacker": 9,
-            "target": 7,
-            "only": "ArmorPiercing"
-          },
-          {
-            "attacker": 9,
-            "target": 6,
-            "only": "AntiInfantry"
+            "target": 5
           },
           {
             "attacker": 13,
-            "target": 6,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 13,
-            "target": 6,
-            "only": "ArmorPiercing"
+            "target": 5
           }
         ],
-        "dice": "IAISPISIHA"
+        "dice": "SSAHP"
       }
     },
     {
       "round": 3,
-      "text": "Supply: Wehrmacht Grenadiers (U3) captures (4,3).",
+      "text": "Supply: US .50 Cal MG Team (U14) captures (7,2).",
       "action": {
         "type": "captureFlag",
-        "hex": "4,3"
+        "hex": "7,2"
       }
     },
     {
       "round": 3,
-      "text": "Supply: US Riflemen (U5) captures (0,4).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "0,4"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: Wehrmacht Panzer IV (U9) neutralizes US's flag at (5,5).",
+      "text": "Supply: US Riflemen (U5) captures (5,5) from Wehrmacht.",
       "action": {
         "type": "captureFlag",
         "hex": "5,5"
@@ -1466,7 +1603,15 @@
     },
     {
       "round": 3,
-      "text": "Supply: US collects 2 Manpower, 3 Fuel and 2 Munitions and scores 2 VP (now 6). Stockpile 3 Manpower, 3 Fuel, 5 Munitions.",
+      "text": "Supply: Wehrmacht Grenadiers (U1) captures (11,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: US collects 3 Manpower, 3 Fuel and 5 Munitions and scores 2 VP (now 5). Stockpile 3 Manpower, 3 Fuel, 10 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1474,7 +1619,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: Wehrmacht collects 5 Manpower, 4 Fuel and 3 Munitions and scores 1 VP (now 5). Stockpile 7 Manpower, 4 Fuel, 3 Munitions.",
+      "text": "Supply: Wehrmacht collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 4). Stockpile 4 Manpower, 5 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -1482,28 +1627,96 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP US 6 – Wehrmacht 5; the game ends at 21. On to purchases.",
+      "text": "Supply: VP US 5 – Wehrmacht 4; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 3,
-      "text": "US bought M10 Wolverine at (9,0) for 2 Manpower, 3 Fuel.",
+      "text": "US unlocked Chris's Infantry Doctrine tier 1 (Chris's Infantry Doctrine) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "US unlocked Chris's Infantry Doctrine tier 2 (Quartermasters) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht unlocked Mechanized Doctrine tier 2 (MG42 Armored Cars) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "US bought M10 Wolverine at (4,0) for 2 Manpower, 3 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "M10 Wolverine",
-        "hex": "9,0",
+        "hex": "4,0",
         "facing": "SouthWest"
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht Panzer IV: +1 Defense for 2 XP.",
+      "text": "Wehrmacht placed a free SdKfz 222 at (4,10) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 2,
+        "unit": "SdKfz 222",
+        "hex": "4,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Kubelwagen: Speed Die for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 13,
+        "unit": 12,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
         "slot": 0,
         "option": 0
       }
@@ -1518,50 +1731,23 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "text": "Wehrmacht bought Panzer IV at (7,10) for 2 Manpower, 4 Fuel.",
       "action": {
-        "type": "unlockCommanderTier",
+        "type": "buyUnit",
         "team": 2,
-        "tier": 1
+        "unit": "Panzer IV",
+        "hex": "7,10",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 2,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "Wehrmacht bought Kubelwagen at (1,10) for 2 Manpower, 1 Fuel.",
+      "text": "Wehrmacht bought Kubelwagen at (6,10) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Kubelwagen",
-        "hex": "1,10"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Wehrmacht bought Panzer Grenadiers at (1,10) in the Kubelwagen for 5 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Panzer Grenadiers",
-        "hex": "1,10"
+        "hex": "6,10"
       }
     },
     {
@@ -1576,7 +1762,8 @@
       "round": 3,
       "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: US Riflemen +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1586,7 +1773,7 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 4,
+          "top": 3,
           "bottom": 5
         }
       }
@@ -1611,20 +1798,47 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers moved (10,8) → (11,6) (2 CP).",
+      "text": "Wehrmacht Grenadiers moved (11,6) → (11,3) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 1,
-        "to": "11,6"
+        "to": "11,3"
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht Kubelwagen moved (1,10) → (2,8) (2 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (2,4) → (0,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "2,8"
+        "unit": 10,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Kubelwagen moved (3,6) → (3,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht SdKfz 222 moved (4,10) → (5,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "5,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Kubelwagen moved (1,9) → (0,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "0,9"
       }
     },
     {
@@ -1647,38 +1861,11 @@
     },
     {
       "round": 4,
-      "text": "US Major assaults (4,3) (3 CP).",
+      "text": "US M10 Wolverine moved (4,0) → (2,3) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "4,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US M10 Wolverine moved (9,0) → (9,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "9,1"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US M8 Greyhound moved (4,2) → (5,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "5,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US M10 Wolverine turned right to face SouthWest.",
-      "action": {
-        "type": "rotate",
-        "unit": 11,
-        "ticks": -1
+        "unit": 15,
+        "to": "2,3"
       }
     },
     {
@@ -1701,21 +1888,33 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers moved (4,3) → (2,4) (2 CP).",
+      "text": "Wehrmacht Kubelwagen moved (3,5) → (4,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "2,4"
+        "unit": 13,
+        "to": "4,7"
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht Panzer IV moved (5,7) → (4,6), facing NorthEast (1 CP).",
+      "text": "Wehrmacht Panzer IV moved (8,8) → (8,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "4,6",
-        "facing": "NorthEast"
+        "unit": 9,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers built barbed wire at (4,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
@@ -1738,20 +1937,46 @@
     },
     {
       "round": 4,
-      "text": "US M8 Greyhound moved (5,3) → (7,4) (3 CP).",
+      "text": "US .50 Cal MG Team packed up.",
       "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "7,4"
+        "type": "packUp",
+        "unit": 14
       }
     },
     {
       "round": 4,
-      "text": "US Riflemen retreats (0,4) → (4,0).",
+      "text": "US .50 Cal MG Team moved (7,2) → (6,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "6,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US .50 Cal MG Team set up facing SouthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 14,
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen retreats (5,5) → (4,0).",
       "action": {
         "type": "retreat",
         "unit": 5,
         "to": "4,0"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M8 Greyhound moved (4,2) → (5,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "5,3"
       }
     },
     {
@@ -1774,11 +1999,20 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Panzer Grenadiers moved (6,10) → (7,8) (3 CP).",
+      "text": "Wehrmacht Grenadiers got out at (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "7,8"
+        "unit": 3,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer IV moved (7,10) → (8,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "8,9"
       }
     },
     {
@@ -1801,11 +2035,11 @@
     },
     {
       "round": 4,
-      "text": "US Riflemen moved (8,0) → (7,3) (3 CP).",
+      "text": "US Riflemen moved (6,1) → (5,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "7,3"
+        "unit": 6,
+        "to": "5,4"
       }
     },
     {
@@ -1828,12 +2062,20 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Panzer IV moved (5,5) → (3,5), facing NorthEast (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (5,5) → (4,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "3,5",
-        "facing": "NorthEast"
+        "unit": 3,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer IV moved (8,9) → (7,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "7,7"
       }
     },
     {
@@ -1856,12 +2098,20 @@
     },
     {
       "round": 4,
-      "text": "US M10 Wolverine moved (9,1) → (10,4), facing SouthWest (3 CP).",
+      "text": "US Riflemen moved (5,4) → (5,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "10,4",
-        "facing": "SouthWest"
+        "unit": 6,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Riflemen moved (9,0) → (10,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "10,2"
       }
     },
     {
@@ -1884,20 +2134,11 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers moved (2,4) → (3,4) (1 CP).",
+      "text": "Wehrmacht SdKfz 222 assaults (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "3,4"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht Kubelwagen moved (2,8) → (3,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "3,6"
+        "unit": 16,
+        "to": "5,5"
       }
     },
     {
@@ -1920,21 +2161,29 @@
     },
     {
       "round": 4,
-      "text": "US M10 Wolverine moved (6,2) → (4,2), facing NorthEast (3 CP).",
+      "text": "US M8 Greyhound moved (5,3) → (8,3) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "4,2",
-        "facing": "NorthEast"
+        "to": "8,3"
       }
     },
     {
       "round": 4,
-      "text": "US ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "text": "US ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
         "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Grenadiers retreats (11,3) → (8,8).",
+      "action": {
+        "type": "retreat",
+        "unit": 1,
+        "to": "8,8"
       }
     },
     {
@@ -1955,45 +2204,65 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: Wehrmacht Grenadiers at (3,4) −1 from Major, M10 Wolverine (incl. HE Splash), HE rolled 3, 4 of 5 defense blocked, DESTROYED; US Major at (4,3) −1 from Grenadiers, HE rolled 0. Neutralized (11,6). XP US +2, Wehrmacht +3. VP US +1. US Major took (4,3).",
+      "text": "Damage phase: Wehrmacht Grenadiers at (4,5) −2 from Major, M8 Greyhound, M10 Wolverine (incl. HE Splash), HE rolled 1, 3 of 5 defense blocked, DESTROYED; US Riflemen at (5,5) −4 from Major, SdKfz 222, Grenadiers (incl. HE Splash), HE rolled 1, 1 of 1 defense blocked, DESTROYED; Wehrmacht Kubelwagen at (4,7) −1 from Riflemen, 1 of 1 defense blocked; US M10 Wolverine at (2,3) −0 from Panzer Grenadiers, 1 of 2 defense blocked; Wehrmacht SdKfz 222 at (5,5) −0 from .50 Cal MG Team, Major (incl. HE Splash), HE rolled 1, 2 of 2 defense blocked. XP US +5, Wehrmacht +4. VP US +1, Wehrmacht +1. Defenses destroyed at (4,7). Wehrmacht SdKfz 222 took (5,5).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 12,
-            "hex": "2,4"
+            "attacker": 14,
+            "target": 16
           },
           {
-            "attacker": 11,
+            "attacker": 6,
+            "target": 13
+          },
+          {
+            "attacker": 8,
             "target": 3
           },
           {
+            "attacker": 7,
+            "target": 3
+          },
+          {
+            "attacker": 15,
+            "target": 3
+          },
+          {
+            "attacker": 16,
+            "target": 6
+          },
+          {
             "attacker": 3,
-            "target": 12
+            "target": 6
+          },
+          {
+            "attacker": 10,
+            "target": 15
           }
         ],
-        "dice": "PHHHSIAF"
+        "dice": "FAHISHFIIAAPA"
       }
     },
     {
       "round": 4,
-      "text": "Supply: US Major (U12) captures (4,3) from Wehrmacht.",
+      "text": "Supply: Wehrmacht Panzer Grenadiers (U10) captures (0,4).",
       "action": {
         "type": "captureFlag",
-        "hex": "4,3"
+        "hex": "0,4"
       }
     },
     {
       "round": 4,
-      "text": "Supply: Wehrmacht Grenadiers (U1) captures (11,6).",
+      "text": "Supply: Wehrmacht SdKfz 222 (U16) neutralizes US's flag at (5,5).",
       "action": {
         "type": "captureFlag",
-        "hex": "11,6"
+        "hex": "5,5"
       }
     },
     {
       "round": 4,
-      "text": "Supply: Wehrmacht collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 7). Stockpile 4 Manpower, 7 Fuel, 3 Munitions.",
+      "text": "Supply: Wehrmacht collects 4 Manpower, 5 Fuel and 3 Munitions and scores 3 VP (now 8). Stockpile 4 Manpower, 5 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2001,7 +2270,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: US collects 3 Manpower, 3 Fuel and 2 Munitions and scores 1 VP (now 8). Stockpile 4 Manpower, 3 Fuel, 7 Munitions.",
+      "text": "Supply: US collects 3 Manpower, 3 Fuel and 4 Munitions and scores 1 VP (now 7). Stockpile 4 Manpower, 3 Fuel, 11 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2009,29 +2278,48 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP US 8 – Wehrmacht 7; the game ends at 21. On to purchases.",
+      "text": "Supply: VP US 7 – Wehrmacht 8; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht bought Kubelwagen at (4,10) for 2 Manpower, 1 Fuel.",
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Kubelwagen",
-        "hex": "4,10"
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 4,
-      "text": "US bought Willys Jeep at (7,0) for 2 Manpower, 1 Fuel.",
+      "text": "US Riflemen: +1 AP for 2 XP.",
       "action": {
-        "type": "buyUnit",
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Panzer Grenadiers: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US unlocked Chris's Infantry Doctrine tier 3 (Hardened Soldiers) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
         "team": 1,
-        "unit": "Willys Jeep",
-        "hex": "7,0"
+        "tier": 3
       }
     },
     {
@@ -2039,29 +2327,61 @@
       "text": "Wehrmacht Kubelwagen: Speed Die for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 17,
+        "unit": 18,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "US bought Willys Jeep at (6,0) for 2 Manpower, 1 Fuel.",
+      "text": "US placed a free Riflemen at (7,0) (commander tier 3).",
       "action": {
-        "type": "buyUnit",
+        "type": "spawnCommanderUnit",
         "team": 1,
-        "unit": "Willys Jeep",
-        "hex": "6,0"
+        "tier": 3,
+        "unit": "Riflemen",
+        "hex": "7,0"
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht bought Kubelwagen at (2,10) for 2 Manpower, 1 Fuel.",
+      "text": "US M8 Greyhound: +1 HE for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht Kubelwagen: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US bought M10 Wolverine at (6,0) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M10 Wolverine",
+        "hex": "6,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht bought SdKfz 222 at (5,10) for 2 Manpower, 3 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Kubelwagen",
-        "hex": "2,10"
+        "unit": "SdKfz 222",
+        "hex": "5,10"
       }
     },
     {
@@ -2082,9 +2402,10 @@
     },
     {
       "round": 4,
-      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: US Riflemen +1, US M8 Greyhound +1, Wehrmacht Panzer IV +1.",
+      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: US Riflemen +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -2119,48 +2440,39 @@
     },
     {
       "round": 5,
-      "text": "US Major moved (4,3) → (1,2) (3 CP).",
+      "text": "US M10 Wolverine moved (2,3) → (1,7), facing NorthEast (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "1,2"
+        "unit": 15,
+        "to": "1,7",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 5,
-      "text": "US M10 Wolverine moved (10,4) → (10,5) (1 CP).",
+      "text": "US M8 Greyhound moved (4,3) → (4,2) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "10,5"
+        "unit": 7,
+        "to": "4,2"
       }
     },
     {
       "round": 5,
-      "text": "US Willys Jeep moved (7,0) → (8,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 18,
-        "to": "8,1"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M10 Wolverine moved (4,2) → (4,3), facing NorthWest (1 CP).",
+      "text": "US M8 Greyhound moved (8,3) → (7,4) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "4,3",
-        "facing": "NorthWest"
+        "to": "7,4"
       }
     },
     {
       "round": 5,
-      "text": "US Willys Jeep moved (6,0) → (7,0) (1 CP).",
+      "text": "US M10 Wolverine moved (6,0) → (5,0) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "7,0"
+        "unit": 20,
+        "to": "5,0"
       }
     },
     {
@@ -2183,11 +2495,38 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Kubelwagen moved (3,6) → (0,4) (4 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (0,4) → (1,2) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "0,4"
+        "unit": 10,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers moved (8,8) → (6,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "6,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Kubelwagen moved (0,9) → (1,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "1,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Kubelwagen moved (4,7) → (5,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "5,7"
       }
     },
     {
@@ -2210,21 +2549,11 @@
     },
     {
       "round": 5,
-      "text": "US M10 Wolverine moved (4,3) → (2,2), facing East (2 CP).",
+      "text": "US Major moved (3,2) → (1,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "2,2",
-        "facing": "East"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Riflemen moved (7,3) → (6,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "6,4"
+        "unit": 8,
+        "to": "1,3"
       }
     },
     {
@@ -2247,11 +2576,33 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Grenadiers moved (11,6) → (11,3) (3 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (5,5) → (6,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "11,3"
+        "unit": 16,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer IV moved (8,7) → (7,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "7,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer Grenadiers built barbed wire at (1,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 10,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
@@ -2274,11 +2625,20 @@
     },
     {
       "round": 5,
-      "text": "US M8 Greyhound assaults (11,3) (4 CP).",
+      "text": "US M8 Greyhound moved (7,4) → (9,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "11,3"
+        "unit": 11,
+        "to": "9,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Major moved (1,3) → (0,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "0,4"
       }
     },
     {
@@ -2301,29 +2661,20 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Panzer IV moved (3,5) → (2,4) (1 CP).",
+      "text": "Wehrmacht Grenadiers moved (6,6) → (7,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "2,4"
+        "unit": 1,
+        "to": "7,5"
       }
     },
     {
       "round": 5,
-      "text": "Wehrmacht Panzer Grenadiers assaults (1,2) (2 CP).",
+      "text": "Wehrmacht Kubelwagen moved (1,10) → (3,10) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "1,2"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht Kubelwagen moved (4,10) → (4,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "4,8"
+        "unit": 12,
+        "to": "3,10"
       }
     },
     {
@@ -2346,12 +2697,11 @@
     },
     {
       "round": 5,
-      "text": "US M10 Wolverine moved (10,5) → (10,8), facing West (3 CP).",
+      "text": "US Riflemen moved (4,0) → (2,2) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "10,8",
-        "facing": "West"
+        "unit": 5,
+        "to": "2,2"
       }
     },
     {
@@ -2374,11 +2724,11 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Panzer Grenadiers assaults (10,8) (3 CP).",
+      "text": "Wehrmacht Kubelwagen moved (6,10) → (5,5) (5 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "10,8"
+        "unit": 18,
+        "to": "5,5"
       }
     },
     {
@@ -2400,15 +2750,6 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Grenadiers retreats (11,3) → (8,8).",
-      "action": {
-        "type": "retreat",
-        "unit": 1,
-        "to": "8,8"
-      }
-    },
-    {
-      "round": 5,
       "text": "Wehrmacht is done retreating.",
       "action": {
         "type": "endRetreats",
@@ -2417,55 +2758,61 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: Wehrmacht Panzer IV at (2,4) −1 from Major (incl. HE Splash), HE rolled 2, 1 of 2 defense blocked; Wehrmacht Panzer Grenadiers at (10,8) −0 from M10 Wolverine, 2 of 3 defense blocked; US M10 Wolverine at (2,2) −2 from Panzer IV; US Major at (1,2) −3 from Panzer Grenadiers, Panzer IV, 0 of 1 defense blocked, DESTROYED; US M10 Wolverine at (10,8) −3 from Panzer Grenadiers, DESTROYED; Wehrmacht Kubelwagen at (0,4) −2 from M10 Wolverine, DESTROYED. Neutralized (0,4). XP US +6, Wehrmacht +5. VP US +1, Wehrmacht +2. US M8 Greyhound took (11,3). Wehrmacht Panzer Grenadiers took (10,8). Wehrmacht Panzer Grenadiers took (1,2).",
+      "text": "Damage phase: Wehrmacht Panzer Grenadiers at (1,2) −6 from M8 Greyhound, Major, Riflemen (incl. HE Splash), HE rolled 3, 1 of 2 defense blocked, DESTROYED; Wehrmacht Kubelwagen at (5,5) −0 from .50 Cal MG Team, 1 of 1 defense blocked. Neutralized (0,4), (7,5), (1,7). XP US +3, Wehrmacht +2. VP US +1. Defenses destroyed at (1,2).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 11,
-            "target": 15
-          },
-          {
-            "attacker": 12,
-            "target": 9
-          },
-          {
             "attacker": 14,
+            "target": 18
+          },
+          {
+            "attacker": 7,
+            "target": 10
+          },
+          {
+            "attacker": 8,
+            "hex": "1,1"
+          },
+          {
+            "attacker": 5,
             "target": 10
           },
           {
             "attacker": 10,
-            "target": 14
-          },
-          {
-            "attacker": 16,
-            "target": 12
-          },
-          {
-            "attacker": 9,
-            "target": 12,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 9,
-            "target": 11,
-            "only": "ArmorPiercing"
+            "hex": "1,2"
           }
         ],
-        "dice": "AASPHSHS"
+        "dice": "PHIFH"
       }
     },
     {
       "round": 5,
-      "text": "Supply: Wehrmacht Panzer Grenadiers (U16) captures (1,2).",
+      "text": "Supply: US Major (U8) captures (0,4).",
       "action": {
         "type": "captureFlag",
-        "hex": "1,2"
+        "hex": "0,4"
       }
     },
     {
       "round": 5,
-      "text": "Supply: US collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 3 Manpower, 3 Fuel, 9 Munitions.",
+      "text": "Supply: Wehrmacht Kubelwagen (U18) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Wehrmacht Grenadiers (U1) captures (7,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: US collects 3 Manpower, 4 Fuel and 3 Munitions and scores 1 VP (now 9). Stockpile 5 Manpower, 4 Fuel, 10 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2473,7 +2820,7 @@
     },
     {
       "round": 5,
-      "text": "Supply: Wehrmacht collects 5 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 12). Stockpile 5 Manpower, 9 Fuel, 4 Munitions.",
+      "text": "Supply: Wehrmacht collects 3 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 12). Stockpile 5 Manpower, 6 Fuel, 6 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2488,130 +2835,98 @@
     },
     {
       "round": 5,
-      "text": "US unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "text": "US unlocked Chris's Infantry Doctrine tier 4 (Medic Training) for 4 XP. Its free unit is ready to place.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 1,
-        "tier": 1
+        "tier": 4
       }
     },
     {
       "round": 5,
-      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 3
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Willys Jeep: Reinforce for 1 XP.",
+      "text": "Wehrmacht Panzer IV: +1 Defense for 2 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 19,
+        "unit": 9,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 5,
-      "text": "Wehrmacht placed a free Panzer Grenadiers at (2,10) in the Kubelwagen (commander tier 3).",
+      "text": "US placed a free Riflemen with +1 AP, +1 AP at (6,0) (commander tier 4).",
       "action": {
         "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 3,
-        "unit": "Panzer Grenadiers",
-        "hex": "2,10"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "US bought M10 Wolverine at (9,0) for 2 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buyUnit",
         "team": 1,
-        "unit": "M10 Wolverine",
-        "hex": "9,0",
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht placed a free Panzer Grenadiers with +1 Defense, +1 AP, +1 AP at (4,10) (commander tier 4).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 2,
         "tier": 4,
-        "unit": "Panzer Grenadiers",
-        "hex": "4,10"
+        "unit": "Riflemen",
+        "hex": "6,0",
+        "options": [
+          0,
+          0
+        ]
       }
     },
     {
       "round": 5,
-      "text": "Wehrmacht Kubelwagen: Speed Die for 2 Munitions.",
+      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht SdKfz 222: +1 Defense for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 20,
+        "unit": 21,
         "slot": 1,
-        "option": 0
+        "option": 1
       }
     },
     {
       "round": 5,
-      "text": "US Riflemen: +1 AP for 3 Munitions.",
+      "text": "US Riflemen healed +1 for 2 Munitions (now 3/4).",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 1,
-        "option": 0
+        "type": "commanderHeal",
+        "unit": 5
       }
     },
     {
       "round": 5,
-      "text": "Wehrmacht Panzer IV: +1 fixed AI for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 13,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Willys Jeep: +1 AI for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 19,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht bought Panzer Grenadiers at (6,10) for 5 Manpower.",
+      "text": "Wehrmacht bought Panzer Grenadiers at (3,10) in the Kubelwagen for 5 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Panzer Grenadiers",
-        "hex": "6,10"
+        "hex": "3,10"
       }
     },
     {
       "round": 5,
-      "text": "US is done buying.",
+      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
       "action": {
-        "type": "endPurchases",
-        "team": 1
+        "type": "commanderHeal",
+        "unit": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Major healed +1 for 2 Munitions (now 3/3).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 8
       }
     },
     {
@@ -2624,9 +2939,38 @@
     },
     {
       "round": 5,
-      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: US Riflemen +1.",
+      "text": "US bought Willys Jeep at (8,0) for 2 Manpower, 1 Fuel.",
       "action": {
-        "type": "finishRound"
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Willys Jeep",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US bought Willys Jeep at (11,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Willys Jeep",
+        "hex": "11,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "Round 5 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -2637,17 +2981,17 @@
         "team": 2,
         "card": {
           "top": 4,
-          "bottom": 5
+          "bottom": 3
         }
       }
     },
     {
       "round": 6,
-      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "text": "Wehrmacht picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
         "team": 2,
-        "side": "Bottom"
+        "side": "Top"
       }
     },
     {
@@ -2661,20 +3005,43 @@
     },
     {
       "round": 6,
-      "text": "Wehrmacht Panzer Grenadiers moved (10,8) → (11,5) (3 CP).",
+      "text": "Wehrmacht Panzer IV moved (7,8) → (9,7), facing NorthWest (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "11,5"
+        "unit": 9,
+        "to": "9,7",
+        "facing": "NorthWest"
       }
     },
     {
       "round": 6,
-      "text": "Wehrmacht Kubelwagen moved (4,8) → (3,10) (2 CP).",
+      "text": "Wehrmacht Grenadiers built barbed wire at (7,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Kubelwagen moved (5,5) → (4,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "3,10"
+        "unit": 18,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Kubelwagen moved (3,10) → (3,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "3,8"
       }
     },
     {
@@ -2697,57 +3064,56 @@
     },
     {
       "round": 6,
-      "text": "US Riflemen got into the Willys Jeep at (7,0) (3 CP).",
+      "text": "US M10 Wolverine moved (1,7) → (2,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "7,0"
+        "unit": 15,
+        "to": "2,7"
       }
     },
     {
       "round": 6,
-      "text": "US M8 Greyhound moved (11,3) → (10,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "10,2"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M10 Wolverine moved (2,2) → (3,3) (1 CP).",
+      "text": "US M8 Greyhound moved (9,5) → (10,8) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "3,3"
+        "to": "10,8"
       }
     },
     {
       "round": 6,
-      "text": "US Willys Jeep moved (7,0) → (7,1) (1 CP).",
+      "text": "US Riflemen moved (2,2) → (1,2) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "7,1"
+        "unit": 5,
+        "to": "1,2"
       }
     },
     {
       "round": 6,
-      "text": "US M10 Wolverine moved (9,0) → (9,1), facing SouthEast (1 CP).",
+      "text": "US Willys Jeep moved (8,0) → (9,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "9,1",
-        "facing": "SouthEast"
+        "unit": 24,
+        "to": "9,1"
       }
     },
     {
       "round": 6,
-      "text": "US Willys Jeep moved (8,1) → (8,0) (1 CP).",
+      "text": "US Willys Jeep moved (11,0) → (10,0) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "8,0"
+        "unit": 25,
+        "to": "10,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine turned left to face SouthWest.",
+      "action": {
+        "type": "rotate",
+        "unit": 20,
+        "ticks": 1
       }
     },
     {
@@ -2770,21 +3136,11 @@
     },
     {
       "round": 6,
-      "text": "Wehrmacht Panzer Grenadiers moved (1,2) → (0,4) (2 CP).",
+      "text": "Wehrmacht SdKfz 222 assaults (10,8) (5 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 16,
-        "to": "0,4"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht Panzer IV moved (2,4) → (3,5), facing NorthEast (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "3,5",
-        "facing": "NorthEast"
+        "to": "10,8"
       }
     },
     {
@@ -2807,20 +3163,11 @@
     },
     {
       "round": 6,
-      "text": "US M10 Wolverine moved (3,3) → (2,1) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "2,1"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US Riflemen moved (6,4) → (7,5) (1 CP).",
+      "text": "US Riflemen moved (10,2) → (10,5) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 4,
-        "to": "7,5"
+        "to": "10,5"
       }
     },
     {
@@ -2843,29 +3190,12 @@
     },
     {
       "round": 6,
-      "text": "Wehrmacht Grenadiers moved (8,8) → (10,8) (2 CP).",
+      "text": "Wehrmacht Panzer IV moved (7,7) → (9,8), facing NorthWest (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "10,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht Grenadiers took a No Fire die: +1 Manpower production.",
-      "action": {
-        "type": "toggleProduction",
-        "unit": 1,
-        "resource": "Manpower"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht Kubelwagen moved (2,10) → (2,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "2,8"
+        "unit": 17,
+        "to": "9,8",
+        "facing": "NorthWest"
       }
     },
     {
@@ -2888,24 +3218,20 @@
     },
     {
       "round": 6,
-      "text": "US Willys Jeep moved (7,1) → (6,3) (2 CP).",
+      "text": "US Riflemen moved (10,5) → (10,6) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "6,3"
+        "unit": 4,
+        "to": "10,6"
       }
     },
     {
       "round": 6,
-      "text": "US Riflemen built barbed wire at (7,5).",
+      "text": "US Major moved (0,4) → (2,5) (2 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 4,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "2,5"
       }
     },
     {
@@ -2928,21 +3254,20 @@
     },
     {
       "round": 6,
-      "text": "Wehrmacht Panzer IV moved (4,6) → (5,5), facing East (1 CP).",
+      "text": "Wehrmacht Kubelwagen moved (3,8) → (4,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "5,5",
-        "facing": "East"
+        "unit": 12,
+        "to": "4,6"
       }
     },
     {
       "round": 6,
-      "text": "Wehrmacht Panzer Grenadiers moved (4,10) → (5,8) (2 CP).",
+      "text": "Wehrmacht Kubelwagen moved (4,7) → (4,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
-        "to": "5,8"
+        "unit": 18,
+        "to": "4,8"
       }
     },
     {
@@ -2965,110 +3290,30 @@
     },
     {
       "round": 6,
-      "text": "US Willys Jeep moved (6,3) → (7,3) (1 CP).",
+      "text": "US M10 Wolverine moved (2,7) → (3,6), facing East (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "7,3"
+        "unit": 15,
+        "to": "3,6",
+        "facing": "East"
       }
     },
     {
       "round": 6,
-      "text": "US Riflemen moved (7,5) → (5,4) (2 CP).",
+      "text": "US M8 Greyhound moved (10,8) → (10,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "5,4"
+        "unit": 11,
+        "to": "10,7"
       }
     },
     {
       "round": 6,
-      "text": "US ends turn 4.",
+      "text": "US ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
         "turn": 4
-      }
-    },
-    {
-      "round": 6,
-      "text": "— Round 6, Wehrmacht turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht Panzer IV moved (5,5) → (4,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "4,6"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht Panzer IV moved (3,5) → (2,3) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "2,3"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "— Round 6, US turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M10 Wolverine moved (2,1) → (2,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "2,2"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M10 Wolverine moved (9,1) → (8,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 22,
-        "to": "8,2"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M8 Greyhound moved (10,2) → (10,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "10,1"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
       }
     },
     {
@@ -3081,15 +3326,6 @@
     },
     {
       "round": 6,
-      "text": "US Riflemen retreats (5,4) → (4,0).",
-      "action": {
-        "type": "retreat",
-        "unit": 4,
-        "to": "4,0"
-      }
-    },
-    {
-      "round": 6,
       "text": "US is done retreating.",
       "action": {
         "type": "endRetreats",
@@ -3098,38 +3334,59 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: Wehrmacht Panzer IV at (2,3) −2 from M10 Wolverine, DESTROYED; US M10 Wolverine at (2,2) −2 from Panzer IV, DESTROYED. XP US +3, Wehrmacht +3. VP US +1, Wehrmacht +1. Defenses destroyed at (7,5).",
+      "text": "Damage phase: US Riflemen at (10,6) −2 from SdKfz 222, 1 of 1 defense blocked; US M8 Greyhound at (10,7) −3 from Panzer IV, Panzer IV, 1 of 1 defense blocked, DESTROYED; Wehrmacht Kubelwagen at (4,6) −2 from M10 Wolverine, Major (incl. HE Splash), HE rolled 1, 1 of 1 defense blocked, DESTROYED; Wehrmacht Kubelwagen at (5,7) −1 from Major (incl. HE Splash), HE rolled 1, 0 of 1 defense blocked, DESTROYED; US M10 Wolverine at (3,6) −0 from Major, Panzer Grenadiers (incl. HE Splash), HE rolled 1, 3 of 3 defense blocked; Wehrmacht SdKfz 222 at (10,8) −5 from Riflemen, M8 Greyhound, HE rolled 2, 2 of 4 defense blocked, DESTROYED; Wehrmacht Kubelwagen at (4,8) −0 from Major (incl. HE Splash), HE rolled 1, 1 of 1 defense blocked. XP US +6, Wehrmacht +8. VP US +4, Wehrmacht +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 11,
-            "target": 9
+            "attacker": 15,
+            "target": 12
           },
           {
-            "attacker": 19,
-            "hex": "7,5"
+            "attacker": 8,
+            "hex": "4,7"
+          },
+          {
+            "attacker": 4,
+            "target": 16
+          },
+          {
+            "attacker": 11,
+            "target": 16
+          },
+          {
+            "attacker": 16,
+            "target": 4
           },
           {
             "attacker": 9,
             "target": 11,
             "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 17,
+            "target": 11,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 23,
+            "target": 15
           }
         ],
-        "dice": ""
+        "dice": "IFAAASAPIHSFIIH"
       }
     },
     {
       "round": 6,
-      "text": "Supply: Wehrmacht Panzer Grenadiers (U16) captures (0,4).",
+      "text": "Supply: US Riflemen (U5) captures (1,2).",
       "action": {
         "type": "captureFlag",
-        "hex": "0,4"
+        "hex": "1,2"
       }
     },
     {
       "round": 6,
-      "text": "Supply: Wehrmacht collects 6 Manpower, 5 Fuel and 3 Munitions and scores 4 VP (now 17). Stockpile 6 Manpower, 14 Fuel, 3 Munitions.",
+      "text": "Supply: Wehrmacht collects 3 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 17). Stockpile 3 Manpower, 10 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3137,7 +3394,7 @@
     },
     {
       "round": 6,
-      "text": "Supply: US collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 4 Manpower, 2 Fuel, 6 Munitions.",
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 15). Stockpile 5 Manpower, 6 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -3145,41 +3402,14 @@
     },
     {
       "round": 6,
-      "text": "Supply: VP US 10 – Wehrmacht 17; the game ends at 21. On to purchases.",
+      "text": "Supply: VP US 15 – Wehrmacht 17; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 6,
-      "text": "Wehrmacht Grenadiers healed +1 for 2 Munitions (now 4/4).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "US Riflemen: +1 AP for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht traded 2 XP for 1 Munitions.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 2,
-        "resource": "Munitions"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht Kubelwagen: Reinforce for 1 XP.",
+      "text": "Wehrmacht Panzer IV: +1 Defense for 2 XP.",
       "action": {
         "type": "buyUpgrade",
         "unit": 17,
@@ -3189,32 +3419,73 @@
     },
     {
       "round": 6,
-      "text": "US Riflemen: +1 AP for 2 XP.",
+      "text": "US Riflemen healed +1 for 2 Munitions (now 3/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht SdKfz 222: Speed Die for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 5,
+        "unit": 21,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 6,
-      "text": "Wehrmacht bought Panzer IV at (1,10) for 2 Manpower, 4 Fuel.",
+      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Panzer IV",
-        "hex": "1,10",
-        "facing": "NorthEast"
+        "type": "commanderHeal",
+        "unit": 4
       }
     },
     {
       "round": 6,
-      "text": "US M10 Wolverine: +1 AP for 3 XP.",
+      "text": "Wehrmacht unlocked Mechanized Doctrine tier 3 (Smoke Canisters) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "US traded 2 XP for 1 Munitions.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 1,
+        "resource": "Munitions"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US traded 2 XP for 1 Munitions.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 1,
+        "resource": "Munitions"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US traded 2 XP for 1 Fuel.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 1,
+        "resource": "Fuel"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine: Speed Die for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 22,
-        "slot": 0,
+        "unit": 20,
+        "slot": 1,
         "option": 0
       }
     },
@@ -3223,131 +3494,52 @@
       "text": "Wehrmacht Panzer IV: +1 fixed AI for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 25,
+        "unit": 17,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 6,
-      "text": "US Riflemen: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 5,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht bought Kubelwagen at (5,10) for 2 Manpower, 1 Fuel.",
+      "text": "US bought Willys Jeep at (11,0) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
-        "team": 2,
-        "unit": "Kubelwagen",
-        "hex": "5,10"
+        "team": 1,
+        "unit": "Willys Jeep",
+        "hex": "11,0"
       }
     },
     {
       "round": 6,
-      "text": "US Willys Jeep: Reinforce for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht bought Sturmpanzer Brummbar at (4,10) for 1 Manpower, 5 Fuel.",
+      "text": "Wehrmacht bought Sturmpanzer Brummbar at (1,10) for 1 Manpower, 5 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Sturmpanzer Brummbar",
-        "hex": "4,10",
+        "hex": "1,10",
         "facing": "NorthEast"
       }
     },
     {
       "round": 6,
-      "text": "US Willys Jeep: +1 AI for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 2
-      }
-    },
-    {
-      "round": 6,
-      "text": "US unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 2
-      }
-    },
-    {
-      "round": 6,
-      "text": "US unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 3
-      }
-    },
-    {
-      "round": 6,
-      "text": "US placed a free Major at (8,0) in the Willys Jeep (commander tier 3).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 3,
-        "unit": "Major",
-        "hex": "8,0"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 4
-      }
-    },
-    {
-      "round": 6,
-      "text": "US placed a free Riflemen with +1 AP, +1 AP at (5,0) (commander tier 4).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 4,
-        "unit": "Riflemen",
-        "hex": "5,0",
-        "options": [
-          0,
-          0
-        ]
-      }
-    },
-    {
-      "round": 6,
-      "text": "US bought Riflemen at (10,0) for 4 Manpower.",
+      "text": "US bought M4A3 Sherman at (4,0) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "Riflemen",
-        "hex": "10,0"
+        "unit": "M4A3 Sherman",
+        "hex": "4,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht bought Sturmpanzer Brummbar at (2,10) for 1 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sturmpanzer Brummbar",
+        "hex": "2,10",
+        "facing": "NorthEast"
       }
     },
     {
@@ -3360,9 +3552,18 @@
     },
     {
       "round": 6,
-      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: US Riflemen +1.",
+      "text": "Wehrmacht is done buying.",
       "action": {
-        "type": "finishRound"
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -3373,7 +3574,7 @@
         "team": 1,
         "card": {
           "top": 3,
-          "bottom": 5
+          "bottom": 4
         }
       }
     },
@@ -3397,30 +3598,48 @@
     },
     {
       "round": 7,
-      "text": "US Willys Jeep moved (7,3) → (7,5) (2 CP).",
+      "text": "US Riflemen moved (10,6) → (10,8) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "7,5"
+        "unit": 4,
+        "to": "10,8"
       }
     },
     {
       "round": 7,
-      "text": "US Willys Jeep moved (8,0) → (7,3) (3 CP).",
+      "text": "US M10 Wolverine moved (3,6) → (5,5), facing SouthWest (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "7,3"
+        "unit": 15,
+        "to": "5,5",
+        "facing": "SouthWest"
       }
     },
     {
       "round": 7,
-      "text": "US M10 Wolverine moved (8,2) → (8,3), facing SouthEast (1 CP).",
+      "text": "US M10 Wolverine moved (5,0) → (5,2) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "8,3",
-        "facing": "SouthEast"
+        "unit": 20,
+        "to": "5,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (9,1) → (9,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "9,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M8 Greyhound moved (4,2) → (4,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "4,1"
       }
     },
     {
@@ -3443,30 +3662,39 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Panzer IV moved (4,6) → (7,7), facing NorthWest (3 CP).",
+      "text": "Wehrmacht Kubelwagen assaults (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "7,7",
-        "facing": "NorthWest"
+        "unit": 18,
+        "to": "5,5"
       }
     },
     {
       "round": 7,
-      "text": "Wehrmacht Kubelwagen moved (2,8) → (1,7) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "1,7"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht Kubelwagen moved (3,10) → (2,9) (2 CP).",
+      "text": "Wehrmacht Panzer IV moved (9,8) → (11,7), facing SouthWest (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 17,
-        "to": "2,9"
+        "to": "11,7",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht SdKfz 222 moved (5,10) → (5,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "5,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Grenadiers moved (7,5) → (6,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "6,4"
       }
     },
     {
@@ -3489,29 +3717,39 @@
     },
     {
       "round": 7,
-      "text": "US Willys Jeep moved (7,5) → (8,4) (2 CP).",
+      "text": "US Riflemen built a tank trap at (1,2).",
       "action": {
-        "type": "moveUnit",
-        "unit": 19,
-        "to": "8,4"
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
       }
     },
     {
       "round": 7,
-      "text": "US Willys Jeep moved (7,3) → (6,3) (1 CP).",
+      "text": "US M10 Wolverine moved (5,5) → (4,6), facing SouthEast (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "6,3"
+        "unit": 15,
+        "to": "4,6",
+        "facing": "SouthEast"
       }
     },
     {
       "round": 7,
-      "text": "US M8 Greyhound moved (10,1) → (11,1) (1 CP).",
+      "text": "US Riflemen built sandbags facing East at (10,8).",
       "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "11,1"
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
       }
     },
     {
@@ -3534,11 +3772,11 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Panzer Grenadiers moved (5,8) → (7,5) (3 CP).",
+      "text": "Wehrmacht Panzer IV moved (9,7) → (11,8) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
-        "to": "7,5"
+        "unit": 9,
+        "to": "11,8"
       }
     },
     {
@@ -3561,20 +3799,34 @@
     },
     {
       "round": 7,
-      "text": "US Riflemen assaults (7,5) (2 CP).",
+      "text": "US Riflemen built sandbags facing East at (10,8).",
       "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "7,5"
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
       }
     },
     {
       "round": 7,
-      "text": "US M10 Wolverine turned right to face SouthWest.",
+      "text": "US Riflemen got into the Willys Jeep at (9,0) (2 CP).",
       "action": {
-        "type": "rotate",
-        "unit": 22,
-        "ticks": -1
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "9,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (11,0) → (11,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 26,
+        "to": "11,1"
       }
     },
     {
@@ -3597,20 +3849,11 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Panzer Grenadiers moved (7,5) → (6,4) (1 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (5,8) → (7,8) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
-        "to": "6,4"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht Sturmpanzer Brummbar moved (4,10) → (5,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 27,
-        "to": "5,8"
+        "unit": 21,
+        "to": "7,8"
       }
     },
     {
@@ -3633,10 +3876,20 @@
     },
     {
       "round": 7,
-      "text": "US M8 Greyhound moved (11,1) → (8,2) (3 CP).",
+      "text": "US M10 Wolverine moved (4,6) → (5,7), facing SouthWest (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
+        "unit": 15,
+        "to": "5,7",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (9,0) → (8,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
         "to": "8,2"
       }
     },
@@ -3660,29 +3913,25 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Panzer Grenadiers moved (11,5) → (9,4) (2 CP).",
+      "text": "Wehrmacht Panzer IV assaults (10,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "9,4"
+        "unit": 17,
+        "to": "10,8"
       }
     },
     {
       "round": 7,
-      "text": "Wehrmacht Panzer Grenadiers built barbed wire at (0,4).",
+      "text": "Wehrmacht Sturmpanzer Brummbar moved (1,10) → (2,8) (2 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 16,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 27,
+        "to": "2,8"
       }
     },
     {
       "round": 7,
-      "text": "Wehrmacht ends turn 4.",
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -3691,76 +3940,11 @@
     },
     {
       "round": 7,
-      "text": "— Round 7, US turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 7,
-      "text": "US Major got out at (5,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 28,
-        "to": "5,5"
-      }
-    },
-    {
-      "round": 7,
-      "text": "US M10 Wolverine moved (8,3) → (7,4), facing SouthEast (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 22,
-        "to": "7,4",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 7,
-      "text": "US ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7, Wehrmacht turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht Panzer IV moved (1,10) → (3,7), facing East (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 25,
-        "to": "3,7",
-        "facing": "East"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 7,
-      "text": "US Major retreats (5,5) → (6,0).",
+      "text": "US .50 Cal MG Team retreats (6,2) → (5,0).",
       "action": {
         "type": "retreat",
-        "unit": 28,
-        "to": "6,0"
+        "unit": 14,
+        "to": "5,0"
       }
     },
     {
@@ -3781,59 +3965,68 @@
     },
     {
       "round": 7,
-      "text": "Damage phase: US Riflemen at (7,5) −5 from Panzer IV, Sturmpanzer Brummbar, HE rolled 1, 0 of 2 defense blocked, DESTROYED; Wehrmacht Panzer Grenadiers at (9,4) −3 from M8 Greyhound, Willys Jeep, M10 Wolverine, HE rolled 1, 5 of 7 defense blocked; Wehrmacht Panzer IV at (7,7) −0 from Riflemen, 2 of 3 defense blocked; US Willys Jeep at (6,3) −4 from Panzer Grenadiers, 0 of 1 defense blocked, DESTROYED; US M10 Wolverine at (7,4) −3 from Panzer Grenadiers, DESTROYED; Wehrmacht Panzer Grenadiers at (6,4) −0 from Willys Jeep, 2 of 3 defense blocked. XP US +7, Wehrmacht +4. VP Wehrmacht +3.",
+      "text": "Wehrmacht Smoke Canisters (2 Munitions): the Kubelwagen smokes (5,5) until the round ends.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 7,
-            "target": 10
-          },
-          {
-            "attacker": 19,
-            "target": 10
-          },
-          {
-            "attacker": 22,
-            "target": 10
-          },
-          {
-            "attacker": 5,
-            "target": 13
-          },
-          {
-            "attacker": 18,
-            "target": 23
-          },
-          {
-            "attacker": 10,
-            "target": 22
-          },
-          {
-            "attacker": 23,
-            "target": 18
-          },
-          {
-            "attacker": 13,
-            "target": 5,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 27,
-            "target": 5
-          },
-          {
-            "attacker": 13,
-            "target": 5,
-            "only": "ArmorPiercing"
-          }
-        ],
-        "dice": "SAFSIPIPPSFHHFISPFA"
+        "type": "commanderAbility",
+        "team": 2,
+        "tier": 3,
+        "unit": 18,
+        "option": 0
       }
     },
     {
       "round": 7,
-      "text": "Supply: US collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 3 Manpower, 4 Fuel, 3 Munitions.",
+      "text": "Wehrmacht is done with smoke.",
+      "action": {
+        "type": "endSmoke",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: US Riflemen at (10,8) −6 from Panzer IV, SdKfz 222, Panzer IV, 5 of 8 defense blocked, DESTROYED; Wehrmacht Panzer IV at (10,8) −1 from Riflemen, 1 of 1 defense blocked; US M10 Wolverine at (5,2) −1 from Grenadiers, HE rolled 1, 0 of 1 defense blocked. XP US +3, Wehrmacht +3. VP Wehrmacht +1. Defenses destroyed at (10,8). Wehrmacht Panzer IV took (10,8). Wehrmacht Kubelwagen took (5,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 4,
+            "target": 17
+          },
+          {
+            "attacker": 17,
+            "target": 4,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 21,
+            "target": 4
+          },
+          {
+            "attacker": 9,
+            "target": 4,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 9,
+            "target": 4,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 1,
+            "target": 20
+          },
+          {
+            "attacker": 17,
+            "target": 4,
+            "only": "ArmorPiercing"
+          }
+        ],
+        "dice": "SISAISHHIAS"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 17). Stockpile 5 Manpower, 6 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -3841,7 +4034,7 @@
     },
     {
       "round": 7,
-      "text": "Supply: Wehrmacht collects 6 Manpower, 5 Fuel and 3 Munitions and scores 4 VP (now 24). Stockpile 7 Manpower, 9 Fuel, 3 Munitions.",
+      "text": "Supply: Wehrmacht collects 3 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 22). Stockpile 4 Manpower, 4 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3849,7 +4042,7 @@
     },
     {
       "round": 7,
-      "text": "Supply: VP US 10 – Wehrmacht 27 (+3 VP to Wehrmacht for the most Victory flags). GAME OVER: Wehrmacht wins.",
+      "text": "Supply: VP US 17 – Wehrmacht 25 (+3 VP to Wehrmacht for the most Victory flags). GAME OVER: Wehrmacht wins.",
       "action": {
         "type": "checkVictory"
       }

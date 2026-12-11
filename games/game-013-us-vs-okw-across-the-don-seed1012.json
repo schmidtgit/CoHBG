@@ -7,12 +7,69 @@
   "actions": [
     {
       "round": 1,
-      "text": "Match to 21 VP with the Operations Deck: OKW goes first in round 1.",
+      "text": "US was dealt Chris's Infantry Doctrine, Armor Company, Airborne Company.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Chris's Infantry Doctrine",
+          "Armor Company",
+          "Airborne Company"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW was dealt Firestorm Doctrine, Grand Offense Doctrine, Chris's Infantry Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Firestorm Doctrine",
+          "Grand Offense Doctrine",
+          "Chris's Infantry Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: US goes first in round 1.",
       "action": {
         "type": "startMatch",
-        "firstTeam": 2,
+        "firstTeam": 1,
         "victoryPoints": 21,
-        "operationsDeck": true
+        "operationsDeck": true,
+        "coreCommanders": true
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Sturmpioneers at (12,3) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sturmpioneers",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Volksgrenadiers at (12,1) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Volksgrenadiers",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Volksgrenadiers at (12,9) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Volksgrenadiers",
+        "hex": "12,9"
       }
     },
     {
@@ -47,80 +104,23 @@
     },
     {
       "round": 1,
-      "text": "OKW placed Volksgrenadiers at (12,3) (starting infantry, 2 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Volksgrenadiers",
-        "hex": "12,3"
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW placed Sturmpioneers at (12,1) (starting infantry, 1 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Sturmpioneers",
-        "hex": "12,1"
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW placed Volksgrenadiers at (12,9) (starting infantry, 0 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Volksgrenadiers",
-        "hex": "12,9"
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1: OKW draws an Operations card —",
+      "text": "— Round 1: US draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
           "top": 2,
-          "bottom": 3
+          "bottom": 4
         }
       }
     },
     {
       "round": 1,
-      "text": "OKW picks the long Operation (3–5 turns).",
+      "text": "US picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
+        "team": 1,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW Sturmpioneers moved (12,1) → (9,1) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "9,1"
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
       }
     },
     {
@@ -137,7 +137,7 @@
       "text": "US Riflemen moved (0,9) → (3,9) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 4,
         "to": "3,9"
       }
     },
@@ -152,29 +152,29 @@
     },
     {
       "round": 1,
-      "text": "— Round 1, OKW turn 2 —",
+      "text": "— Round 1, OKW turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 1,
-      "text": "OKW Volksgrenadiers moved (12,3) → (9,3) (3 CP).",
+      "text": "OKW Sturmpioneers moved (12,3) → (9,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
+        "unit": 1,
         "to": "9,3"
       }
     },
     {
       "round": 1,
-      "text": "OKW ends turn 2.",
+      "text": "OKW ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -191,7 +191,7 @@
       "text": "US Riflemen moved (0,7) → (3,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "3,7"
       }
     },
@@ -206,29 +206,29 @@
     },
     {
       "round": 1,
-      "text": "— Round 1, OKW turn 3 —",
+      "text": "— Round 1, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 1,
-      "text": "OKW Volksgrenadiers moved (12,9) → (9,9) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (12,1) → (9,1) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "9,9"
+        "unit": 2,
+        "to": "9,1"
       }
     },
     {
       "round": 1,
-      "text": "OKW ends turn 3.",
+      "text": "OKW ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -245,13 +245,13 @@
       "text": "US Riflemen moved (0,1) → (3,1) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "3,1"
       }
     },
     {
       "round": 1,
-      "text": "US ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
+      "text": "US ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -260,10 +260,65 @@
     },
     {
       "round": 1,
-      "text": "OKW is done retreating.",
+      "text": "— Round 1, OKW turn 3 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Volksgrenadiers moved (12,9) → (9,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
       }
     },
     {
@@ -272,6 +327,14 @@
       "action": {
         "type": "endRetreats",
         "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
       }
     },
     {
@@ -285,7 +348,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: US Riflemen (U2) captures (3,1).",
+      "text": "Supply: US Riflemen (U5) captures (3,1).",
       "action": {
         "type": "captureFlag",
         "hex": "3,1"
@@ -293,7 +356,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW Sturmpioneers (U5) captures (9,1).",
+      "text": "Supply: OKW Volksgrenadiers (U2) captures (9,1).",
       "action": {
         "type": "captureFlag",
         "hex": "9,1"
@@ -301,7 +364,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (9,3).",
+      "text": "Supply: OKW Sturmpioneers (U1) captures (9,3).",
       "action": {
         "type": "captureFlag",
         "hex": "9,3"
@@ -309,7 +372,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: US Riflemen (U3) captures (3,7).",
+      "text": "Supply: US Riflemen (U6) captures (3,7).",
       "action": {
         "type": "captureFlag",
         "hex": "3,7"
@@ -317,7 +380,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: US Riflemen (U1) captures (3,9).",
+      "text": "Supply: US Riflemen (U4) captures (3,9).",
       "action": {
         "type": "captureFlag",
         "hex": "3,9"
@@ -325,18 +388,10 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (9,9).",
+      "text": "Supply: OKW Volksgrenadiers (U3) captures (9,9).",
       "action": {
         "type": "captureFlag",
         "hex": "9,9"
-      }
-    },
-    {
-      "round": 1,
-      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 9 Manpower, 9 Fuel, 9 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
       }
     },
     {
@@ -349,9 +404,36 @@
     },
     {
       "round": 1,
+      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 9 Manpower, 9 Fuel, 9 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
       "text": "Supply: VP US 0 – OKW 0; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US built the Company Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Chris's Infantry Doctrine",
+        "sandbox": false
       }
     },
     {
@@ -366,11 +448,11 @@
     },
     {
       "round": 1,
-      "text": "US built the Company Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "text": "US built the Battalion Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
       "action": {
         "type": "buildTier",
         "team": 1,
-        "tier": 2
+        "tier": 3
       }
     },
     {
@@ -381,25 +463,6 @@
         "team": 2,
         "tier": 2,
         "truck": 7
-      }
-    },
-    {
-      "round": 1,
-      "text": "US built the Battalion Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buildTier",
-        "team": 1,
-        "tier": 3
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW bought SWS Supply Truck at (12,3) for 2 Manpower, 1 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "SWS Supply Truck",
-        "hex": "12,3"
       }
     },
     {
@@ -418,7 +481,7 @@
       "text": "OKW Volksgrenadiers: +1 AP for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 6,
+        "unit": 3,
         "slot": 2,
         "option": 0
       }
@@ -435,32 +498,32 @@
     },
     {
       "round": 1,
-      "text": "OKW bought SWS Supply Truck at (12,7) for 2 Manpower, 1 Fuel.",
+      "text": "OKW bought SWS Supply Truck at (12,3) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "SWS Supply Truck",
-        "hex": "12,7"
+        "hex": "12,3"
       }
     },
     {
       "round": 1,
-      "text": "US bought Major at (0,1) in the Willys Jeep for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Major",
-        "hex": "0,1"
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW Volksgrenadiers: +1 AI for 4 Munitions.",
+      "text": "US Willys Jeep: +1 AI for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 4,
+        "unit": 10,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Volksgrenadiers: +1 AP for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
         "slot": 2,
-        "option": 1
+        "option": 0
       }
     },
     {
@@ -468,7 +531,7 @@
       "text": "US Riflemen: +1 AI for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 3,
+        "unit": 6,
         "slot": 1,
         "option": 1
       }
@@ -485,10 +548,30 @@
     },
     {
       "round": 1,
-      "text": "US Willys Jeep: +1 AI for 2 Munitions.",
+      "text": "US bought Major at (0,1) in the Willys Jeep for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Major",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW bought SWS Supply Truck at (12,7) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "12,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US Riflemen: +1 AP for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 11,
+        "unit": 4,
         "slot": 1,
         "option": 0
       }
@@ -513,74 +596,29 @@
       "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 2,
-      "text": "— Round 2: US draws an Operations card —",
+      "text": "— Round 2: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 3,
-          "bottom": 4
+          "top": 4,
+          "bottom": 5
         }
       }
     },
     {
       "round": 2,
-      "text": "US picks the long Operation (3–5 turns).",
+      "text": "OKW picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
-        "side": "Bottom"
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, US turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "US Riflemen moved (3,9) → (5,10) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "5,10"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US Willys Jeep moved (0,1) → (1,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "1,1"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US M10 Wolverine moved (0,7) → (1,7), facing SouthEast (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "1,7",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
+        "team": 2,
+        "side": "Top"
       }
     },
     {
@@ -594,10 +632,10 @@
     },
     {
       "round": 2,
-      "text": "OKW Volksgrenadiers moved (9,3) → (8,5) (2 CP).",
+      "text": "OKW Sturmpioneers moved (9,3) → (8,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
+        "unit": 1,
         "to": "8,5"
       }
     },
@@ -606,17 +644,17 @@
       "text": "OKW Stuka Halftrack moved (11,9) → (10,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
+        "unit": 12,
         "to": "10,7"
       }
     },
     {
       "round": 2,
-      "text": "OKW SWS Supply Truck moved (12,3) → (11,3) (1 CP).",
+      "text": "OKW SWS Supply Truck moved (12,3) → (11,2) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "11,3"
+        "unit": 11,
+        "to": "11,2"
       }
     },
     {
@@ -630,29 +668,38 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, US turn 2 —",
+      "text": "— Round 2, US turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 2,
-      "text": "US Willys Jeep moved (1,1) → (4,1) (3 CP).",
+      "text": "US Willys Jeep moved (0,1) → (4,1) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
+        "unit": 10,
         "to": "4,1"
       }
     },
     {
       "round": 2,
-      "text": "US ends turn 2.",
+      "text": "US M10 Wolverine moved (0,7) → (1,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "1,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -669,7 +716,7 @@
       "text": "OKW Volksgrenadiers moved (9,9) → (7,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
+        "unit": 3,
         "to": "7,7"
       }
     },
@@ -684,38 +731,29 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, US turn 3 —",
+      "text": "— Round 2, US turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 2,
-      "text": "US Riflemen moved (3,7) → (4,5) (2 CP).",
+      "text": "US Riflemen moved (3,9) → (5,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "4,5"
+        "unit": 4,
+        "to": "5,10"
       }
     },
     {
       "round": 2,
-      "text": "US M10 Wolverine moved (1,7) → (1,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "1,6"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US ends turn 3.",
+      "text": "US ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -729,10 +767,10 @@
     },
     {
       "round": 2,
-      "text": "OKW Sturmpioneers moved (9,1) → (6,0) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (9,1) → (6,0) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
+        "unit": 2,
         "to": "6,0"
       }
     },
@@ -747,11 +785,11 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, US turn 4 —",
+      "text": "— Round 2, US turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -759,17 +797,17 @@
       "text": "US Riflemen moved (3,1) → (5,1) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "5,1"
       }
     },
     {
       "round": 2,
-      "text": "US ends turn 4.",
+      "text": "US ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -783,16 +821,7 @@
     },
     {
       "round": 2,
-      "text": "OKW SWS Supply Truck moved (12,7) → (8,8) (4 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "8,8"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "OKW ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -801,10 +830,38 @@
     },
     {
       "round": 2,
-      "text": "US is done retreating.",
+      "text": "— Round 2, US turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen moved (3,7) → (4,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M10 Wolverine moved (1,7) → (1,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "1,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
@@ -817,29 +874,45 @@
     },
     {
       "round": 2,
-      "text": "Damage phase: US Riflemen at (5,1) −1 from Sturmpioneers; OKW Sturmpioneers at (6,0) −3 from Major, Riflemen (incl. HE Splash), HE rolled 2, DESTROYED. XP US +2, OKW +3. VP US +1.",
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: OKW Volksgrenadiers at (6,0) −2 from Major, Riflemen (incl. HE Splash), HE rolled 2, 1 of 1 defense blocked; US Riflemen at (5,1) −1 from Volksgrenadiers, 1 of 1 defense blocked. XP US +2, OKW +2.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
             "attacker": 13,
-            "target": 5
-          },
-          {
-            "attacker": 2,
-            "target": 5
+            "target": 2
           },
           {
             "attacker": 5,
             "target": 2
+          },
+          {
+            "attacker": 2,
+            "target": 5
           }
         ],
-        "dice": "PP"
+        "dice": "PPAA"
       }
     },
     {
       "round": 2,
-      "text": "Supply: US Riflemen (U3) captures (4,5).",
+      "text": "Supply: OKW Volksgrenadiers (U2) captures (6,0).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U6) captures (4,5).",
       "action": {
         "type": "captureFlag",
         "hex": "4,5"
@@ -847,7 +920,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (8,5).",
+      "text": "Supply: OKW Sturmpioneers (U1) captures (8,5).",
       "action": {
         "type": "captureFlag",
         "hex": "8,5"
@@ -855,7 +928,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (7,7).",
+      "text": "Supply: OKW Volksgrenadiers (U3) captures (7,7).",
       "action": {
         "type": "captureFlag",
         "hex": "7,7"
@@ -863,7 +936,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: US Riflemen (U1) captures (5,10).",
+      "text": "Supply: US Riflemen (U4) captures (5,10).",
       "action": {
         "type": "captureFlag",
         "hex": "5,10"
@@ -871,15 +944,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: US collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 3). Stockpile 4 Manpower, 4 Fuel, 7 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: OKW collects 3 Manpower, 4 Fuel and 4 Munitions and scores 2 VP (now 2). Stockpile 4 Manpower, 4 Fuel, 5 Munitions.",
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 3). Stockpile 5 Manpower, 4 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -887,76 +952,17 @@
     },
     {
       "round": 2,
-      "text": "Supply: VP US 3 – OKW 2; the game ends at 21. On to purchases.",
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 2). Stockpile 4 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP US 2 – OKW 3; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 1,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 2,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "US unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "US bought M10 Wolverine at (0,5) for 2 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "M10 Wolverine",
-        "hex": "0,5",
-        "facing": "East"
       }
     },
     {
@@ -966,17 +972,26 @@
         "type": "buildTier",
         "team": 2,
         "tier": 3,
-        "truck": 12
+        "truck": 11
       }
     },
     {
       "round": 2,
-      "text": "US bought Willys Jeep at (0,7) for 2 Manpower, 1 Fuel.",
+      "text": "US chose Airborne Company.",
       "action": {
-        "type": "buyUnit",
+        "type": "chooseCommander",
         "team": 1,
-        "unit": "Willys Jeep",
-        "hex": "0,7"
+        "commander": "Airborne Company",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 2,
+      "text": "US unlocked Airborne Company tier 1 (Airborne Company) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
       }
     },
     {
@@ -984,7 +999,68 @@
       "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 4,
+        "unit": 3,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "US bought M10 Wolverine at (0,7) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M10 Wolverine",
+        "hex": "0,7",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "US bought Willys Jeep at (0,5) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Willys Jeep",
+        "hex": "0,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW bought Obersoldaten at (12,7) in the SWS Supply Truck for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Obersoldaten",
+        "hex": "12,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M10 Wolverine: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Obersoldaten: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
         "slot": 1,
         "option": 0
       }
@@ -995,46 +1071,6 @@
       "action": {
         "type": "endPurchases",
         "team": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW bought Raketenwerfer at (12,1) for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Raketenwerfer",
-        "hex": "12,1"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Raketenwerfer: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 9,
-        "slot": 1,
-        "option": 0
       }
     },
     {
@@ -1049,73 +1085,29 @@
       "round": 2,
       "text": "Round 2 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 3,
-      "text": "— Round 3: OKW draws an Operations card —",
+      "text": "— Round 3: US draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
           "top": 2,
-          "bottom": 4
+          "bottom": 5
         }
       }
     },
     {
       "round": 3,
-      "text": "OKW picks the long Operation (3–5 turns).",
+      "text": "US picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
+        "team": 1,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 3,
-      "text": "— Round 3, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Raketenwerfer got into the SWS Supply Truck at (11,3) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 18,
-        "to": "11,3"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Schwerer Panzer HQ set up facing West.",
-      "action": {
-        "type": "setUp",
-        "unit": 16,
-        "facing": "West"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW SWS Supply Truck moved (11,3) → (10,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "10,2"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
       }
     },
     {
@@ -1129,10 +1121,10 @@
     },
     {
       "round": 3,
-      "text": "US Willys Jeep moved (4,1) → (6,0) (3 CP).",
+      "text": "US Willys Jeep assaults (6,0) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
+        "unit": 10,
         "to": "6,0"
       }
     },
@@ -1141,7 +1133,7 @@
       "text": "US Riflemen built barbed wire at (5,10).",
       "action": {
         "type": "buildDefenses",
-        "unit": 1,
+        "unit": 4,
         "pieces": [
           {
             "kind": "BarbedWire"
@@ -1151,29 +1143,29 @@
     },
     {
       "round": 3,
-      "text": "US M10 Wolverine moved (0,5) → (0,6) (1 CP).",
+      "text": "US M10 Wolverine moved (0,7) → (2,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "0,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US M10 Wolverine moved (1,6) → (2,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
+        "unit": 16,
         "to": "2,7"
       }
     },
     {
       "round": 3,
-      "text": "US Willys Jeep moved (0,7) → (0,8) (1 CP).",
+      "text": "US Willys Jeep moved (0,5) → (0,6) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 17,
-        "to": "0,8"
+        "to": "0,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M10 Wolverine turned right to face East.",
+      "action": {
+        "type": "rotate",
+        "unit": 9,
+        "ticks": -1
       }
     },
     {
@@ -1187,29 +1179,38 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, OKW turn 2 —",
+      "text": "— Round 3, OKW turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 3,
-      "text": "OKW Volksgrenadiers moved (7,7) → (4,7) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (6,0) → (7,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "4,7"
+        "unit": 2,
+        "to": "7,3"
       }
     },
     {
       "round": 3,
-      "text": "OKW ends turn 2.",
+      "text": "OKW SWS Supply Truck moved (12,7) → (11,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "11,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -1223,11 +1224,11 @@
     },
     {
       "round": 3,
-      "text": "US Riflemen moved (5,10) → (7,7) (3 CP).",
+      "text": "US Riflemen moved (4,5) → (5,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "7,7"
+        "unit": 6,
+        "to": "5,3"
       }
     },
     {
@@ -1241,46 +1242,29 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, OKW turn 3 —",
+      "text": "— Round 3, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 3,
-      "text": "OKW Schwerer Panzer HQ packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 16
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Schwerer Panzer HQ set up facing NorthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 16,
-        "facing": "NorthWest"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW SWS Supply Truck moved (10,2) → (9,2) (1 CP).",
+      "text": "OKW Sturmpioneers moved (8,5) → (5,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "9,2"
+        "unit": 1,
+        "to": "5,4"
       }
     },
     {
       "round": 3,
-      "text": "OKW ends turn 3.",
+      "text": "OKW ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -1294,11 +1278,11 @@
     },
     {
       "round": 3,
-      "text": "US Major got out at (9,1) (3 CP).",
+      "text": "US Riflemen assaults (7,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "9,1"
+        "unit": 5,
+        "to": "7,3"
       }
     },
     {
@@ -1312,29 +1296,38 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, OKW turn 4 —",
+      "text": "— Round 3, OKW turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 3,
-      "text": "OKW SWS Supply Truck moved (9,2) → (8,4) (2 CP).",
+      "text": "OKW Volksgrenadiers moved (7,7) → (5,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "8,4"
+        "unit": 3,
+        "to": "5,6"
       }
     },
     {
       "round": 3,
-      "text": "OKW ends turn 4.",
+      "text": "OKW Schwerer Panzer HQ set up facing West.",
+      "action": {
+        "type": "setUp",
+        "unit": 15,
+        "facing": "West"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -1348,16 +1341,17 @@
     },
     {
       "round": 3,
-      "text": "US Riflemen moved (4,5) → (6,4) (3 CP).",
+      "text": "US M10 Wolverine moved (1,6) → (4,7), facing NorthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "6,4"
+        "unit": 9,
+        "to": "4,7",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 3,
-      "text": "US ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "US ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -1366,10 +1360,124 @@
     },
     {
       "round": 3,
-      "text": "OKW is done retreating.",
+      "text": "— Round 3, OKW turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW SWS Supply Truck moved (11,7) → (9,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "9,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen built a tank trap at (5,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen moved (5,10) → (6,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M10 Wolverine moved (2,7) → (3,7), facing NorthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "3,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Volksgrenadiers moved (5,6) → (6,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "6,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW SWS Supply Truck moved (9,8) → (8,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Riflemen retreats (5,3) → (0,1).",
+      "action": {
+        "type": "retreat",
+        "unit": 6,
+        "to": "0,1"
       }
     },
     {
@@ -1382,49 +1490,45 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: US Riflemen at (7,7) −0 from Stuka Halftrack, HE rolled 2, 2 of 2 defense blocked; US Riflemen at (6,4) −2 from Volksgrenadiers, Schwerer Panzer HQ, 1 of 2 defense blocked; OKW Volksgrenadiers at (8,5) −0 from Major (incl. HE Splash), HE rolled 1, 1 of 4 defense blocked; OKW Volksgrenadiers at (4,7) −0 from M10 Wolverine, 2 of 3 defense blocked; OKW SWS Supply Truck at (8,4) −1 from Major, Riflemen (incl. HE Splash), HE rolled 1, 2 of 3 defense blocked; US M10 Wolverine at (2,7) −1 from Volksgrenadiers; OKW Schwerer Panzer HQ at (8,8) −0 from Riflemen, 1 of 1 defense blocked. Neutralized (9,1), (7,7). XP US +5, OKW +4.",
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Damage phase: OKW Sturmpioneers at (5,4) −5 from Major, Riflemen, M10 Wolverine (incl. HE Splash), HE rolled 3, 1 of 2 defense blocked, DESTROYED; OKW Volksgrenadiers at (7,3) −2 from Major (incl. HE Splash), HE rolled 3, 1 of 1 defense blocked, DESTROYED; US Riflemen at (7,3) −5 from Major, Volksgrenadiers, Sturmpioneers (incl. HE Splash), HE rolled 3, 1 of 1 defense blocked, DESTROYED. XP US +4, OKW +4. VP US +2, OKW +1. US Willys Jeep took (6,0).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
             "attacker": 13,
-            "target": 9
+            "hex": "6,3"
           },
           {
-            "attacker": 3,
-            "target": 9
-          },
-          {
-            "attacker": 1,
-            "target": 16
-          },
-          {
-            "attacker": 10,
-            "target": 6
-          },
-          {
-            "attacker": 4,
-            "target": 3
-          },
-          {
-            "attacker": 6,
-            "target": 10
-          },
-          {
-            "attacker": 14,
+            "attacker": 5,
             "target": 1
           },
           {
-            "attacker": 16,
-            "target": 3
+            "attacker": 9,
+            "target": 1
+          },
+          {
+            "attacker": 2,
+            "target": 5
+          },
+          {
+            "attacker": 1,
+            "target": 5
           }
         ],
-        "dice": "FPPPHAASPIAPIIPISPH"
+        "dice": "HIISAP"
       }
     },
     {
       "round": 3,
-      "text": "Supply: US Willys Jeep (U11) captures (6,0).",
+      "text": "Supply: US Willys Jeep (U10) captures (6,0) from OKW.",
       "action": {
         "type": "captureFlag",
         "hex": "6,0"
@@ -1432,31 +1536,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: US Major (U13) captures (9,1).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "9,1"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: US Riflemen (U1) captures (7,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "7,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: OKW collects 1 Manpower, 4 Fuel and 3 Munitions and scores 1 VP (now 3). Stockpile 1 Manpower, 5 Fuel, 3 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: US collects 7 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 7). Stockpile 7 Manpower, 4 Fuel, 11 Munitions.",
+      "text": "Supply: US collects 5 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 7). Stockpile 5 Manpower, 4 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1464,28 +1544,57 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP US 7 – OKW 3; the game ends at 21. On to purchases.",
+      "text": "Supply: OKW collects 3 Manpower, 4 Fuel and 4 Munitions and scores 2 VP (now 6). Stockpile 3 Manpower, 5 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP US 7 – OKW 6; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 3,
-      "text": "OKW Raketenwerfer: Speed Die for 1 XP.",
+      "text": "US unlocked Airborne Company tier 2 (Raid Point) for 4 XP. Its free unit is ready to place.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 0,
-        "option": 0
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
       }
     },
     {
       "round": 3,
-      "text": "US unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "OKW unlocked Chris's Infantry Doctrine tier 1 (Chris's Infantry Doctrine) for 2 XP.",
       "action": {
         "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "US placed a free Riflemen at (0,5) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
         "team": 1,
-        "tier": 3
+        "tier": 2,
+        "unit": "Riflemen",
+        "hex": "0,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US bought M4A3 Sherman at (0,7) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M4A3 Sherman",
+        "hex": "0,7",
+        "facing": "East"
       }
     },
     {
@@ -1493,60 +1602,29 @@
       "text": "OKW SWS Supply Truck: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 9,
+        "unit": 14,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 3,
-      "text": "US placed a free Riflemen at (0,7) (commander tier 3).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 3,
-        "unit": "Riflemen",
-        "hex": "0,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US bought M4A3 Sherman at (0,9) for 2 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "M4A3 Sherman",
-        "hex": "0,9",
-        "facing": "East"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Raketenwerfer: +1 AP for 3 Munitions.",
+      "text": "US M4A3 Sherman: Speed Die for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 2,
+        "unit": 20,
+        "slot": 0,
         "option": 0
       }
     },
     {
       "round": 3,
-      "text": "US bought Riflemen at (0,5) for 4 Manpower.",
+      "text": "OKW Obersoldaten: +1 AI for 1 XP.",
       "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Riflemen",
-        "hex": "0,5"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 1
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -1559,12 +1637,32 @@
     },
     {
       "round": 3,
-      "text": "OKW bought Stuka Halftrack at (12,1) for 1 Manpower, 4 Fuel.",
+      "text": "OKW unlocked Chris's Infantry Doctrine tier 2 (Quartermasters) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW bought Panther at (10,2) for 3 Manpower, 5 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Stuka Halftrack",
-        "hex": "12,1"
+        "unit": "Panther",
+        "hex": "10,2",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Panther: +1 Sight for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -1579,28 +1677,74 @@
       "round": 3,
       "text": "Round 3 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 4,
-      "text": "— Round 4: US draws an Operations card —",
+      "text": "— Round 4: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 3,
-          "bottom": 5
+          "top": 4,
+          "bottom": 3
         }
       }
     },
     {
       "round": 4,
-      "text": "US picks the long Operation (3–5 turns).",
+      "text": "OKW picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Bottom"
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Panther moved (10,2) → (8,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "8,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW SWS Supply Truck moved (8,8) → (7,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "7,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Stuka Halftrack moved (10,7) → (8,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
       }
     },
     {
@@ -1617,49 +1761,46 @@
       "text": "US Willys Jeep moved (6,0) → (5,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
+        "unit": 10,
         "to": "5,3"
       }
     },
     {
       "round": 4,
-      "text": "US Riflemen built barbed wire at (7,7).",
+      "text": "US M10 Wolverine moved (3,7) → (6,7), facing NorthEast (3 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 1,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "6,7",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 4,
-      "text": "US M10 Wolverine moved (0,6) → (1,7), facing East (1 CP).",
+      "text": "US M10 Wolverine moved (4,7) → (4,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
+        "unit": 9,
+        "to": "4,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M4A3 Sherman moved (0,7) → (1,7), facing NorthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
         "to": "1,7",
-        "facing": "East"
+        "facing": "NorthEast"
       }
     },
     {
       "round": 4,
-      "text": "US M10 Wolverine moved (2,7) → (3,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "3,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US Willys Jeep moved (0,8) → (1,8) (1 CP).",
+      "text": "US Willys Jeep moved (0,6) → (1,6) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 17,
-        "to": "1,8"
+        "to": "1,6"
       }
     },
     {
@@ -1673,96 +1814,6 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Volksgrenadiers moved (4,7) → (4,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "4,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Raketenwerfer got out at (8,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 18,
-        "to": "8,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Raketenwerfer set up facing West.",
-      "action": {
-        "type": "setUp",
-        "unit": 18,
-        "facing": "West"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW SWS Supply Truck moved (8,4) → (9,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "9,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, US turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 4,
-      "text": "US Willys Jeep moved (5,3) → (5,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "5,2"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US Riflemen got into the Willys Jeep at (5,2) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "5,2"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 4,
       "text": "— Round 4, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
@@ -1772,20 +1823,11 @@
     },
     {
       "round": 4,
-      "text": "OKW Volksgrenadiers moved (8,5) → (7,2) (3 CP).",
+      "text": "OKW Obersoldaten got out at (5,5) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "7,2"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Stuka Halftrack moved (12,1) → (11,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 22,
-        "to": "11,2"
+        "unit": 18,
+        "to": "5,5"
       }
     },
     {
@@ -1799,29 +1841,38 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, US turn 3 —",
+      "text": "— Round 4, US turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 4,
-      "text": "US Riflemen moved (7,7) → (8,5) (3 CP).",
+      "text": "US Willys Jeep moved (5,3) → (4,2) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "8,5"
+        "unit": 10,
+        "to": "4,2"
       }
     },
     {
       "round": 4,
-      "text": "US ends turn 3.",
+      "text": "US Riflemen moved (6,9) → (7,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -1835,11 +1886,11 @@
     },
     {
       "round": 4,
-      "text": "OKW Stuka Halftrack moved (10,7) → (7,7) (4 CP).",
+      "text": "OKW Volksgrenadiers moved (6,6) → (6,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "7,7"
+        "unit": 3,
+        "to": "6,3"
       }
     },
     {
@@ -1853,120 +1904,39 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, US turn 4 —",
+      "text": "— Round 4, US turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 4,
-      "text": "US M10 Wolverine moved (3,7) → (6,7), facing SouthEast (3 CP).",
+      "text": "US Major got out at (5,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "6,7",
-        "facing": "SouthEast"
+        "unit": 13,
+        "to": "5,3"
       }
     },
     {
       "round": 4,
-      "text": "US ends turn 4.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 4
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, OKW turn 4 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Stuka Halftrack moved (11,2) → (10,3) (2 CP).",
+      "text": "US M4A3 Sherman moved (1,7) → (3,7), facing NorthEast (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "10,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW ends turn 4.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, US turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "US M10 Wolverine moved (1,7) → (4,7), facing NorthEast (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "4,7",
+        "unit": 20,
+        "to": "3,7",
         "facing": "NorthEast"
       }
     },
     {
       "round": 4,
-      "text": "US ends turn 5.",
+      "text": "US ends turn 3. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, OKW turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW SWS Supply Truck moved (9,5) → (9,8) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "9,8"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "US is done retreating.",
-      "action": {
-        "type": "endRetreats",
-        "team": 1
+        "turn": 3
       }
     },
     {
@@ -1979,81 +1949,73 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: OKW Volksgrenadiers at (7,2) −1 from Riflemen, Willys Jeep, 3 of 3 defense blocked; US Willys Jeep at (5,2) −3 from Raketenwerfer, DESTROYED; US Major at (9,1) −5 from Stuka Halftrack, Volksgrenadiers, HE rolled 3, DESTROYED; OKW Stuka Halftrack at (7,7) −4 from M10 Wolverine, M10 Wolverine, DESTROYED; US M10 Wolverine at (4,7) −0 from Stuka Halftrack, HE rolled 0; OKW Raketenwerfer at (8,3) −3 from Major (incl. HE Splash), HE rolled 3, DESTROYED; OKW Stuka Halftrack at (10,3) −3 from Major (incl. HE Splash), HE rolled 3, 0 of 2 defense blocked, DESTROYED. Neutralized (4,5), (8,5), (7,7). XP US +8, OKW +7. VP US +3, OKW +3. Defenses destroyed at (7,7).",
+      "text": "US is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 13,
-            "hex": "9,3"
-          },
-          {
-            "attacker": 10,
-            "target": 14
-          },
-          {
-            "attacker": 15,
-            "target": 14
-          },
-          {
-            "attacker": 3,
-            "target": 4
-          },
-          {
-            "attacker": 11,
-            "target": 4
-          },
-          {
-            "attacker": 18,
-            "target": 11
-          },
-          {
-            "attacker": 22,
-            "target": 13
-          },
-          {
-            "attacker": 4,
-            "target": 13
-          },
-          {
-            "attacker": 14,
-            "target": 15
-          },
-          {
-            "attacker": 16,
-            "hex": "7,7"
-          }
-        ],
-        "dice": "HIIPAHISFFS"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (4,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "4,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: US Riflemen (U1) captures (8,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: US collects 7 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 13). Stockpile 8 Manpower, 4 Fuel, 14 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 1
       }
     },
     {
       "round": 4,
-      "text": "Supply: OKW collects 1 Manpower, 4 Fuel and 3 Munitions and scores 1 VP (now 7). Stockpile 1 Manpower, 5 Fuel, 3 Munitions.",
+      "text": "Damage phase: OKW Volksgrenadiers at (6,3) −3 from Willys Jeep, Major (incl. HE Splash), HE rolled 1, 0 of 1 defense blocked; US Willys Jeep at (4,2) −4 from Obersoldaten, Volksgrenadiers, 1 of 3 defense blocked, DESTROYED; OKW Stuka Halftrack at (8,8) −3 from M10 Wolverine, Riflemen, 1 of 1 defense blocked, DESTROYED; OKW SWS Supply Truck at (7,8) −2 from M10 Wolverine; US M10 Wolverine at (6,7) −1 from Stuka Halftrack, HE rolled 2, 1 of 1 defense blocked. Neutralized (7,7). XP US +5, OKW +4. VP US +1, OKW +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 16,
+            "target": 12
+          },
+          {
+            "attacker": 4,
+            "target": 12
+          },
+          {
+            "attacker": 9,
+            "target": 14
+          },
+          {
+            "attacker": 10,
+            "target": 3
+          },
+          {
+            "attacker": 13,
+            "hex": "7,3"
+          },
+          {
+            "attacker": 18,
+            "target": 10
+          },
+          {
+            "attacker": 3,
+            "target": 10
+          },
+          {
+            "attacker": 12,
+            "target": 16
+          }
+        ],
+        "dice": "FPSSFAIFHI"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: US Major (U13) captures (5,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: US Riflemen (U4) captures (7,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: OKW collects 3 Manpower, 4 Fuel and 3 Munitions and scores 1 VP (now 8). Stockpile 3 Manpower, 4 Fuel, 6 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2061,96 +2023,55 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP US 13 – OKW 7; the game ends at 21. On to purchases.",
+      "text": "Supply: US collects 5 Manpower, 4 Fuel and 5 Munitions and scores 5 VP (now 13). Stockpile 8 Manpower, 4 Fuel, 9 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP US 13 – OKW 8; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "US unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 4
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 2
-      }
-    },
-    {
-      "round": 4,
-      "text": "US placed a free Major with Spawn point (spawns get Slow), +2 Sight, spots Camo at (0,3) (commander tier 4).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 4,
-        "unit": "Major",
-        "hex": "0,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US M4A3 Sherman: Speed Die for 1 XP.",
+      "text": "OKW Panther: +1 Defense for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 20,
+        "unit": 21,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "US unlocked Airborne Company tier 3 (Paradrop Equipment) for 2 XP.",
       "action": {
         "type": "unlockCommanderTier",
-        "team": 2,
+        "team": 1,
         "tier": 3
       }
     },
     {
       "round": 4,
-      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 2
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW placed a free Obersoldaten at (8,9) (commander tier 3).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 3,
-        "unit": "Obersoldaten",
-        "hex": "8,9"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Obersoldaten: Speed Die for 3 Munitions.",
+      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 24,
+        "unit": 14,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "US M10 Wolverine: +1 AP for 3 XP.",
+      "text": "US unlocked Airborne Company tier 4 (P-47 Anti-Tank Rocket Strike) for 3 XP. Its free unit is ready to place.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 15,
-        "slot": 0,
-        "option": 0
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 4
       }
     },
     {
@@ -2165,13 +2086,23 @@
     },
     {
       "round": 4,
-      "text": "US bought M4A3 Sherman at (0,1) for 2 Manpower, 4 Fuel.",
+      "text": "US placed a free Riflemen at (0,7) (commander tier 4).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 4,
+        "unit": "Riflemen",
+        "hex": "0,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US bought Willys Jeep at (0,3) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "M4A3 Sherman",
-        "hex": "0,1",
-        "facing": "East"
+        "unit": "Willys Jeep",
+        "hex": "0,3"
       }
     },
     {
@@ -2184,32 +2115,42 @@
     },
     {
       "round": 4,
-      "text": "US M4A3 Sherman: Speed Die for 1 XP.",
+      "text": "US bought Willys Jeep at (0,9) for 2 Manpower, 1 Fuel.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 26,
-        "slot": 0,
-        "option": 0
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Willys Jeep",
+        "hex": "0,9"
       }
     },
     {
       "round": 4,
-      "text": "US Riflemen: +1 AP for 3 Munitions.",
+      "text": "US Major: +2 Sight, spots Camo for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 1,
+        "unit": 13,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "US bought Riflemen at (0,4) for 4 Manpower.",
+      "text": "US bought Riflemen at (0,3) in the Willys Jeep for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Riflemen",
-        "hex": "0,4"
+        "hex": "0,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M4A3 Sherman: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -2222,84 +2163,36 @@
     },
     {
       "round": 4,
-      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: US M10 Wolverine +1. Repairs: US Riflemen → M10 Wolverine.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": [
+          {
+            "mechanic": 4,
+            "target": 16
+          }
+        ]
       }
     },
     {
       "round": 5,
-      "text": "— Round 5: OKW draws an Operations card —",
+      "text": "— Round 5: US draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
-          "top": 4,
+          "top": 3,
           "bottom": 5
         }
       }
     },
     {
       "round": 5,
-      "text": "OKW picks the short Operation (2–4 turns).",
+      "text": "US picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
-        "side": "Top"
-      }
-    },
-    {
-      "round": 5,
-      "text": "— Round 5, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Volksgrenadiers moved (7,2) → (6,0) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "6,0"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Obersoldaten moved (8,9) → (7,7) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 24,
-        "to": "7,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW SWS Supply Truck moved (9,8) → (9,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "9,9"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Stuka Halftrack moved (12,1) → (11,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 25,
-        "to": "11,2"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
+        "team": 1,
+        "side": "Bottom"
       }
     },
     {
@@ -2313,49 +2206,73 @@
     },
     {
       "round": 5,
-      "text": "US M10 Wolverine moved (4,7) → (7,8), facing NorthWest (4 CP).",
+      "text": "US P-47 Anti-Tank Rocket Strike (2 CP + 2 Munitions): (7,8), (8,8), (9,8) take 2 ArmorPiercing each in the Damage Phase.",
       "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "7,8",
-        "facing": "NorthWest"
+        "type": "commanderAbility",
+        "team": 1,
+        "tier": 4,
+        "hexes": [
+          "7,8",
+          "8,8",
+          "9,8"
+        ],
+        "option": 0
       }
     },
     {
       "round": 5,
-      "text": "US M10 Wolverine assaults (7,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "7,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M4A3 Sherman moved (0,1) → (1,1), facing SouthEast (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 26,
-        "to": "1,1",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M4A3 Sherman moved (0,9) → (1,9) (1 CP).",
+      "text": "US M4A3 Sherman moved (3,7) → (5,7), facing NorthEast (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 20,
+        "to": "5,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (6,7) → (4,7), facing NorthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "4,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep moved (0,3) → (1,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "1,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep moved (1,6) → (2,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep moved (0,9) → (1,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
         "to": "1,9"
       }
     },
     {
       "round": 5,
-      "text": "US Willys Jeep moved (1,8) → (2,8) (1 CP).",
+      "text": "US M10 Wolverine turned right to face NorthEast.",
       "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "2,8"
+        "type": "rotate",
+        "unit": 9,
+        "ticks": -1
       }
     },
     {
@@ -2369,38 +2286,47 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 2 —",
+      "text": "— Round 5, OKW turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 5,
-      "text": "OKW SWS Supply Truck moved (9,9) → (9,10) (1 CP).",
+      "text": "OKW Obersoldaten assaults (5,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "9,10"
+        "unit": 18,
+        "to": "5,3"
       }
     },
     {
       "round": 5,
-      "text": "OKW Volksgrenadiers moved (4,5) → (3,7) (2 CP).",
+      "text": "OKW SWS Supply Truck moved (7,8) → (6,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "3,7"
+        "unit": 14,
+        "to": "6,10"
       }
     },
     {
       "round": 5,
-      "text": "OKW ends turn 2.",
+      "text": "OKW Stuka Halftrack moved (12,1) → (11,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "11,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -2414,20 +2340,11 @@
     },
     {
       "round": 5,
-      "text": "US Riflemen moved (5,1) → (5,3) (2 CP).",
+      "text": "US Major moved (5,3) → (5,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "5,3"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M4A3 Sherman moved (1,9) → (1,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "1,8"
+        "unit": 13,
+        "to": "5,6"
       }
     },
     {
@@ -2441,46 +2358,29 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 3 —",
+      "text": "— Round 5, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 5,
-      "text": "OKW Schwerer Panzer HQ packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 16
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Schwerer Panzer HQ set up facing West.",
-      "action": {
-        "type": "setUp",
-        "unit": 16,
-        "facing": "West"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Stuka Halftrack moved (11,2) → (11,3) (1 CP).",
+      "text": "OKW Volksgrenadiers moved (6,3) → (6,0) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 25,
-        "to": "11,3"
+        "unit": 3,
+        "to": "6,0"
       }
     },
     {
       "round": 5,
-      "text": "OKW ends turn 3.",
+      "text": "OKW ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -2494,11 +2394,24 @@
     },
     {
       "round": 5,
-      "text": "US Riflemen moved (8,5) → (9,8) (3 CP).",
+      "text": "US M4A3 Sherman moved (5,7) → (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "9,8"
+        "unit": 20,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen built a tank trap at (7,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
       }
     },
     {
@@ -2512,38 +2425,29 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 4 —",
+      "text": "— Round 5, OKW turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 5,
-      "text": "OKW SWS Supply Truck moved (9,10) → (11,9) (2 CP).",
+      "text": "OKW Panther moved (8,2) → (7,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "11,9"
+        "unit": 21,
+        "to": "7,5"
       }
     },
     {
       "round": 5,
-      "text": "OKW Stuka Halftrack moved (11,3) → (10,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 25,
-        "to": "10,4"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW ends turn 4.",
+      "text": "OKW ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -2557,16 +2461,25 @@
     },
     {
       "round": 5,
-      "text": "US Major moved (0,3) → (3,3) (3 CP).",
+      "text": "US Willys Jeep moved (2,5) → (3,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
+        "unit": 17,
         "to": "3,3"
       }
     },
     {
       "round": 5,
-      "text": "US ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "text": "US Riflemen moved (7,7) → (8,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -2575,10 +2488,94 @@
     },
     {
       "round": 5,
-      "text": "OKW is done retreating.",
+      "text": "— Round 5, OKW turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW SWS Supply Truck moved (6,10) → (7,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "7,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Stuka Halftrack moved (11,1) → (9,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (4,8) → (6,7), facing NorthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (4,7) → (4,6), facing NorthWest (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "4,6",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
       }
     },
     {
@@ -2591,68 +2588,69 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: US Riflemen at (9,8) −2 from Obersoldaten; OKW Volksgrenadiers at (3,7) −4 from M4A3 Sherman, Major, Willys Jeep (incl. HE Splash), HE rolled 1, 1 of 2 defense blocked; OKW SWS Supply Truck at (11,9) −1 from Riflemen, 1 of 1 defense blocked; US M10 Wolverine at (7,8) −1 from Schwerer Panzer HQ; OKW Schwerer Panzer HQ at (8,8) −1 from M10 Wolverine, M10 Wolverine, 4 of 5 defense blocked; US Willys Jeep at (2,8) −2 from Volksgrenadiers, 0 of 1 defense blocked, DESTROYED. Neutralized (6,0), (3,7). XP US +5, OKW +4. VP OKW +1.",
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: OKW SWS Supply Truck at (7,10) −2 from M10 Wolverine, DESTROYED; US Willys Jeep at (3,3) −1 from Obersoldaten, 2 of 2 defense blocked; OKW Obersoldaten at (5,3) −5 from M4A3 Sherman, Major, Willys Jeep, M10 Wolverine (incl. HE Splash), HE rolled 1, 1 of 2 defense blocked, DESTROYED; US M4A3 Sherman at (5,5) −3 from Panther; OKW Panther at (7,5) −2 from M4A3 Sherman, Riflemen, 1 of 1 defense blocked. Neutralized (6,0). XP US +4, OKW +5. VP US +2.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 1,
-            "target": 9
-          },
-          {
-            "attacker": 15,
-            "target": 16
-          },
-          {
-            "attacker": 10,
-            "target": 16
+            "attacker": 9,
+            "target": 14
           },
           {
             "attacker": 20,
-            "target": 6,
+            "target": 18,
             "only": "AntiInfantry"
           },
           {
-            "attacker": 23,
-            "hex": "3,6"
+            "attacker": 13,
+            "target": 18
           },
           {
             "attacker": 17,
-            "target": 6
+            "target": 18
           },
           {
             "attacker": 20,
-            "target": 6,
+            "target": 21,
             "only": "ArmorPiercing"
           },
           {
-            "attacker": 6,
-            "target": 17
-          },
-          {
-            "attacker": 24,
-            "target": 1
+            "attacker": 4,
+            "target": 21
           },
           {
             "attacker": 16,
-            "target": 15
+            "target": 18
+          },
+          {
+            "attacker": 18,
+            "target": 17
+          },
+          {
+            "attacker": 21,
+            "target": 20,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 21,
+            "only": "AntiInfantry",
+            "hex": "7,7"
           }
         ],
-        "dice": "SIASIIAFHHF"
+        "dice": "PFAPHSI"
       }
     },
     {
       "round": 5,
-      "text": "US M10 Wolverine's assault failed: retreated to (6,7).",
-      "action": {
-        "type": "resolveAssault",
-        "unit": 10,
-        "retreatTo": "6,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (6,0).",
+      "text": "Supply: OKW Volksgrenadiers (U3) captures (6,0).",
       "action": {
         "type": "captureFlag",
         "hex": "6,0"
@@ -2660,39 +2658,7 @@
     },
     {
       "round": 5,
-      "text": "Supply: US Riflemen (U2) captures (5,3).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "5,3"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (3,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "3,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW Obersoldaten (U24) captures (7,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "7,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW collects 2 Manpower, 6 Fuel and 4 Munitions and scores 3 VP (now 11). Stockpile 2 Manpower, 7 Fuel, 4 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: US collects 6 Manpower, 2 Fuel and 4 Munitions and scores 3 VP (now 16). Stockpile 8 Manpower, 2 Fuel, 13 Munitions.",
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 5 Munitions and scores 4 VP (now 19). Stockpile 4 Manpower, 6 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2700,14 +2666,71 @@
     },
     {
       "round": 5,
-      "text": "Supply: VP US 16 – OKW 11; the game ends at 21. On to purchases.",
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 10). Stockpile 6 Manpower, 4 Fuel, 7 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP US 19 – OKW 10; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 5,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
+      "text": "US Willys Jeep: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW unlocked Chris's Infantry Doctrine tier 3 (Hardened Soldiers) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "US traded 2 XP for 1 Manpower.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 1,
+        "resource": "Manpower"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 24,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW placed a free Obersoldaten at (12,7) (commander tier 3).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 3,
+        "unit": "Obersoldaten",
+        "hex": "12,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW unlocked Chris's Infantry Doctrine tier 4 (Medic Training) for 4 XP. Its free unit is ready to place.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 2,
@@ -2716,21 +2739,59 @@
     },
     {
       "round": 5,
-      "text": "US Riflemen healed +1 for 2 Munitions (now 3/4).",
+      "text": "US Willys Jeep: +1 AI for 2 Munitions.",
       "action": {
-        "type": "commanderHeal",
-        "unit": 1
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 1,
+        "option": 0
       }
     },
     {
       "round": 5,
-      "text": "OKW placed a free Obersoldaten with +1 AI, Speed Die at (9,7) (commander tier 4).",
+      "text": "OKW placed a free Obersoldaten with +1 AI, Speed Die at (12,5) (commander tier 4).",
       "action": {
         "type": "spawnCommanderUnit",
         "team": 2,
         "tier": 4,
         "unit": "Obersoldaten",
-        "hex": "9,7"
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Volksgrenadiers healed +1 for 2 Munitions (now 3/5).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Riflemen: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Volksgrenadiers healed +1 for 2 Munitions (now 4/5).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 3
+      }
+    },
+    {
+      "round": 5,
+      "text": "US bought M8 Greyhound at (0,3) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M8 Greyhound",
+        "hex": "0,3"
       }
     },
     {
@@ -2738,71 +2799,7 @@
       "text": "OKW Volksgrenadiers healed +1 for 2 Munitions (now 5/5).",
       "action": {
         "type": "commanderHeal",
-        "unit": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW traded 2 XP for 1 Manpower.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 2,
-        "resource": "Manpower"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Volksgrenadiers healed +1 for 2 Munitions (now 2/5).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 6
-      }
-    },
-    {
-      "round": 5,
-      "text": "US traded 2 XP for 1 Fuel.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 1,
-        "resource": "Fuel"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US traded 2 XP for 1 Fuel.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 1,
-        "resource": "Fuel"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Riflemen: +1 AI for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 1,
-        "option": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW bought Panther at (12,1) for 3 Manpower, 5 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Panther",
-        "hex": "12,1",
-        "facing": "West"
+        "unit": 3
       }
     },
     {
@@ -2817,60 +2814,12 @@
     },
     {
       "round": 5,
-      "text": "OKW is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 2
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M8 Greyhound: +1 Defense for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 30,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M4A3 Sherman: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 26,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "US bought Willys Jeep at (0,3) for 2 Manpower, 1 Fuel.",
+      "text": "OKW bought SWS Supply Truck at (12,3) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
-        "team": 1,
-        "unit": "Willys Jeep",
-        "hex": "0,3"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M4A3 Sherman: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 20,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "US bought Riflemen at (0,3) in the Willys Jeep for 4 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Riflemen",
-        "hex": "0,3"
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "12,3"
       }
     },
     {
@@ -2883,121 +2832,49 @@
     },
     {
       "round": 5,
+      "text": "OKW bought Sturmpioneers at (12,3) in the SWS Supply Truck for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sturmpioneers",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
       "text": "Round 5 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 6,
-      "text": "— Round 6: US draws an Operations card —",
+      "text": "— Round 6: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 2,
-          "bottom": 4
+          "top": 3,
+          "bottom": 5
         }
       }
     },
     {
       "round": 6,
-      "text": "US picks the long Operation (3–5 turns).",
+      "text": "OKW picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 6,
-      "text": "— Round 6, US turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "US Major moved (3,3) → (4,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 23,
-        "to": "4,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US Riflemen moved (9,8) → (10,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "10,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M8 Greyhound moved (0,9) → (1,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 30,
-        "to": "1,9"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M10 Wolverine moved (6,7) → (6,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "6,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M10 Wolverine moved (7,8) → (8,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "8,7"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US Willys Jeep moved (0,3) → (1,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 31,
-        "to": "1,3"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M4A3 Sherman moved (1,1) → (1,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 26,
-        "to": "1,2"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M4A3 Sherman moved (1,8) → (2,7), facing East (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "2,7",
-        "facing": "East"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
       }
     },
     {
@@ -3011,47 +2888,29 @@
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten moved (7,7) → (8,5) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (6,0) → (5,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 24,
-        "to": "8,5"
+        "unit": 3,
+        "to": "5,3"
       }
     },
     {
       "round": 6,
-      "text": "OKW Volksgrenadiers moved (3,7) → (4,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "4,7"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW Obersoldaten moved (9,7) → (8,6) (1 CP).",
+      "text": "OKW Obersoldaten moved (12,5) → (11,5) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 28,
-        "to": "8,6"
+        "to": "11,5"
       }
     },
     {
       "round": 6,
-      "text": "OKW Stuka Halftrack moved (10,4) → (10,5) (1 CP).",
+      "text": "OKW SWS Supply Truck moved (12,3) → (11,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 25,
-        "to": "10,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW SWS Supply Truck moved (11,9) → (10,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "10,9"
+        "unit": 31,
+        "to": "11,4"
       }
     },
     {
@@ -3065,30 +2924,103 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, US turn 2 —",
+      "text": "— Round 6, US turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 6,
-      "text": "US M10 Wolverine moved (6,8) → (8,9), facing East (3 CP).",
+      "text": "US Major moved (5,6) → (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "8,9",
-        "facing": "East"
+        "unit": 13,
+        "to": "8,5"
       }
     },
     {
       "round": 6,
-      "text": "US ends turn 2.",
+      "text": "US Willys Jeep moved (3,3) → (2,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine moved (4,6) → (5,8), facing NorthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "5,8",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M4A3 Sherman moved (5,5) → (4,6), facing NorthWest (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "4,6",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (1,3) → (0,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "0,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (1,9) → (1,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "1,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (0,9) → (0,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 30,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine moved (6,7) → (6,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (0,3) → (0,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 29,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -3102,20 +3034,11 @@
     },
     {
       "round": 6,
-      "text": "OKW Volksgrenadiers moved (4,7) → (5,6) (2 CP).",
+      "text": "OKW Obersoldaten assaults (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "5,6"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW Volksgrenadiers moved (6,0) → (5,0) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "5,0"
+        "unit": 28,
+        "to": "8,5"
       }
     },
     {
@@ -3129,29 +3052,48 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, US turn 3 —",
+      "text": "— Round 6, US turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 6,
-      "text": "US Riflemen moved (5,3) → (6,0) (3 CP).",
+      "text": "US M10 Wolverine moved (5,8) → (6,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "6,0"
+        "unit": 16,
+        "to": "6,7"
       }
     },
     {
       "round": 6,
-      "text": "US ends turn 3.",
+      "text": "US M4A3 Sherman moved (4,6) → (5,7), facing NorthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "5,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (2,4) → (2,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -3165,11 +3107,20 @@
     },
     {
       "round": 6,
-      "text": "OKW Volksgrenadiers moved (5,0) → (5,3) (3 CP).",
+      "text": "OKW Stuka Halftrack moved (9,2) → (7,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "5,3"
+        "unit": 22,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Panther turned left to face SouthEast.",
+      "action": {
+        "type": "rotate",
+        "unit": 21,
+        "ticks": 1
       }
     },
     {
@@ -3183,30 +3134,29 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, US turn 4 —",
+      "text": "— Round 6, US turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 6,
-      "text": "US M4A3 Sherman moved (1,2) → (4,2), facing SouthEast (3 CP).",
+      "text": "US Riflemen assaults (7,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 26,
-        "to": "4,2",
-        "facing": "SouthEast"
+        "unit": 4,
+        "to": "7,5"
       }
     },
     {
       "round": 6,
-      "text": "US ends turn 4.",
+      "text": "US ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -3220,16 +3170,25 @@
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten moved (8,6) → (6,4) (3 CP).",
+      "text": "OKW Stuka Halftrack moved (7,4) → (8,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 28,
-        "to": "6,4"
+        "unit": 22,
+        "to": "8,4"
       }
     },
     {
       "round": 6,
-      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "OKW Panther moved (7,5) → (8,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -3238,10 +3197,92 @@
     },
     {
       "round": 6,
-      "text": "US is done retreating.",
+      "text": "— Round 6, US turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (0,4) → (3,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 29,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Obersoldaten moved (12,7) → (11,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 27,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Riflemen got into the Willys Jeep at (2,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (2,5) → (2,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
       }
     },
     {
@@ -3254,67 +3295,59 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: OKW Volksgrenadiers at (5,3) −2 from M4A3 Sherman, 2 of 3 defense blocked; OKW Volksgrenadiers at (5,6) −0 from Major (incl. HE Splash), HE rolled 2, 2 of 3 defense blocked; OKW SWS Supply Truck at (10,9) −1 from Riflemen, 1 of 1 defense blocked, DESTROYED; US M10 Wolverine at (8,7) −1 from Stuka Halftrack, Volksgrenadiers, HE rolled 1, 1 of 1 defense blocked; OKW Schwerer Panzer HQ at (8,8) −2 from M10 Wolverine, M10 Wolverine, 3 of 5 defense blocked, DESTROYED; US Major at (4,5) −1 from Obersoldaten, Volksgrenadiers, 4 of 4 defense blocked; OKW Obersoldaten at (6,4) −0 from Major (incl. HE Splash), HE rolled 2, 2 of 2 defense blocked. Neutralized (6,0), (5,3), (4,5), (8,5). XP US +6, OKW +5. VP US +2.",
+      "text": "US Major retreats (8,5) → (3,7).",
+      "action": {
+        "type": "retreat",
+        "unit": 13,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: US Riflemen at (7,5) −4 from Obersoldaten, Panther, DESTROYED; OKW Stuka Halftrack at (8,4) −1 from Riflemen, 1 of 1 defense blocked; OKW Obersoldaten at (8,5) −0 from M10 Wolverine, M10 Wolverine, 4 of 4 defense blocked. Neutralized (5,3). XP US +4, OKW +2. VP OKW +1. Defenses destroyed at (7,7). OKW Obersoldaten took (8,5).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 1,
-            "target": 9
+            "attacker": 4,
+            "target": 22
           },
           {
-            "attacker": 15,
-            "target": 16
+            "attacker": 9,
+            "target": 28
           },
           {
-            "attacker": 10,
-            "target": 16
+            "attacker": 16,
+            "target": 28
           },
           {
-            "attacker": 23,
-            "hex": "6,5"
-          },
-          {
-            "attacker": 26,
-            "target": 4,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 26,
-            "target": 4,
-            "only": "ArmorPiercing"
-          },
-          {
-            "attacker": 25,
-            "target": 15
-          },
-          {
-            "attacker": 6,
-            "target": 15
+            "attacker": 22,
+            "hex": "7,7"
           },
           {
             "attacker": 28,
-            "target": 23
+            "target": 4
           },
           {
-            "attacker": 4,
-            "target": 23
+            "attacker": 21,
+            "target": 4,
+            "only": "AntiInfantry"
           }
         ],
-        "dice": "PIIFISAPASPIPISSHHAHAPI"
+        "dice": "HHIAP"
       }
     },
     {
       "round": 6,
-      "text": "Supply: US Riflemen (U2) captures (6,0).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "6,0"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (5,3).",
+      "text": "Supply: OKW Volksgrenadiers (U3) captures (5,3).",
       "action": {
         "type": "captureFlag",
         "hex": "5,3"
@@ -3322,31 +3355,7 @@
     },
     {
       "round": 6,
-      "text": "Supply: US Major (U23) captures (4,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "4,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: OKW Obersoldaten (U24) captures (8,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: US collects 7 Manpower, 2 Fuel and 3 Munitions and scores 3 VP (now 21). Stockpile 7 Manpower, 2 Fuel, 3 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: OKW collects 1 Manpower, 6 Fuel and 5 Munitions and scores 3 VP (now 14). Stockpile 1 Manpower, 8 Fuel, 5 Munitions.",
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 14). Stockpile 4 Manpower, 7 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3354,7 +3363,15 @@
     },
     {
       "round": 6,
-      "text": "Supply: VP US 21 – OKW 14. GAME OVER: US wins.",
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 22). Stockpile 5 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP US 22 – OKW 14. GAME OVER: US wins.",
       "action": {
         "type": "checkVictory"
       }

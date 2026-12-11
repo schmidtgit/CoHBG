@@ -7,32 +7,59 @@
   "actions": [
     {
       "round": 1,
+      "text": "DAK was dealt Armored Airpower Support, Chris's Infantry Doctrine, Elite Vehicle Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Armored Airpower Support",
+          "Chris's Infantry Doctrine",
+          "Elite Vehicle Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "British was dealt Chris's Infantry Doctrine, Special Weapons Doctrine, Royal Engineer Regiment.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Chris's Infantry Doctrine",
+          "Special Weapons Doctrine",
+          "Royal Engineer Regiment"
+        ]
+      }
+    },
+    {
+      "round": 1,
       "text": "Match to 21 VP with the Operations Deck: British goes first in round 1.",
       "action": {
         "type": "startMatch",
         "firstTeam": 2,
         "victoryPoints": 21,
-        "operationsDeck": true
+        "operationsDeck": true,
+        "coreCommanders": true
       }
     },
     {
       "round": 1,
-      "text": "DAK placed Assault Grenadiers at (0,5) (starting infantry, 2 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Assault Grenadiers",
-        "hex": "0,5"
-      }
-    },
-    {
-      "round": 1,
-      "text": "DAK placed Assault Grenadiers at (0,9) (starting infantry, 1 free left).",
+      "text": "DAK placed Assault Grenadiers at (0,9) (starting infantry, 2 free left).",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Assault Grenadiers",
         "hex": "0,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK placed Assault Grenadiers at (0,5) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Assault Grenadiers",
+        "hex": "0,5"
       }
     },
     {
@@ -107,11 +134,11 @@
     },
     {
       "round": 1,
-      "text": "British Infantry Section moved (12,1) → (9,1) (3 CP).",
+      "text": "British Infantry Section moved (12,3) → (9,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "9,1"
+        "unit": 5,
+        "to": "9,3"
       }
     },
     {
@@ -137,7 +164,7 @@
       "text": "DAK Assault Grenadiers moved (0,5) → (4,5) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 2,
         "to": "4,5"
       }
     },
@@ -155,7 +182,7 @@
       "text": "DAK Assault Grenadiers moved (0,9) → (1,9) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 1,
         "to": "1,9"
       }
     },
@@ -179,11 +206,11 @@
     },
     {
       "round": 1,
-      "text": "British Infantry Section moved (12,3) → (9,3) (3 CP).",
+      "text": "British Infantry Section moved (12,1) → (9,1) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "9,3"
+        "unit": 4,
+        "to": "9,1"
       }
     },
     {
@@ -209,7 +236,7 @@
       "text": "DAK Assault Grenadiers moved (1,9) → (3,9) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 1,
         "to": "3,9"
       }
     },
@@ -364,7 +391,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: DAK Assault Grenadiers (U1) captures (4,5).",
+      "text": "Supply: DAK Assault Grenadiers (U2) captures (4,5).",
       "action": {
         "type": "captureFlag",
         "hex": "4,5"
@@ -380,7 +407,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: DAK Assault Grenadiers (U2) captures (3,9).",
+      "text": "Supply: DAK Assault Grenadiers (U1) captures (3,9).",
       "action": {
         "type": "captureFlag",
         "hex": "3,9"
@@ -429,31 +456,22 @@
     },
     {
       "round": 1,
+      "text": "DAK chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Elite Vehicle Doctrine",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
       "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 1,
+        "unit": 2,
         "slot": 0,
         "option": 0
-      }
-    },
-    {
-      "round": 1,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 1,
-      "text": "DAK built the DAK Mechanized Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
-      "action": {
-        "type": "buildTier",
-        "team": 1,
-        "tier": 2
       }
     },
     {
@@ -468,12 +486,32 @@
     },
     {
       "round": 1,
-      "text": "DAK bought 8-Rad at (0,1) for 2 Manpower, 3 Fuel.",
+      "text": "DAK bought Assault Grenadiers at (0,1) for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "8-Rad",
+        "unit": "Assault Grenadiers",
         "hex": "0,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK bought Assault Grenadiers at (0,3) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Assault Grenadiers",
+        "hex": "0,3"
       }
     },
     {
@@ -488,12 +526,10 @@
     },
     {
       "round": 1,
-      "text": "DAK bought SdKfz 250 Half-track at (0,3) for 3 Manpower.",
+      "text": "DAK is done buying.",
       "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "SdKfz 250 Half-track",
-        "hex": "0,3"
+        "type": "endPurchases",
+        "team": 1
       }
     },
     {
@@ -508,16 +544,6 @@
     },
     {
       "round": 1,
-      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 7,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 1,
       "text": "British bought Infantry Section at (12,9) in the Universal Carrier for 4 Manpower.",
       "action": {
         "type": "buyUnit",
@@ -528,31 +554,12 @@
     },
     {
       "round": 1,
-      "text": "DAK bought Assault Grenadiers at (0,3) in the SdKfz 250 Half-track for 2 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Assault Grenadiers",
-        "hex": "0,3"
-      }
-    },
-    {
-      "round": 1,
-      "text": "British bought Universal Carrier at (12,7) for 2 Manpower, 1 Fuel.",
+      "text": "British bought Universal Carrier at (12,3) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Universal Carrier",
-        "hex": "12,7"
-      }
-    },
-    {
-      "round": 1,
-      "text": "DAK built the DAK Panzerarmee Kommand (Tier 3) for 1 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buildTier",
-        "team": 1,
-        "tier": 3
+        "hex": "12,3"
       }
     },
     {
@@ -565,17 +572,10 @@
     },
     {
       "round": 1,
-      "text": "DAK is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 1
-      }
-    },
-    {
-      "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -586,7 +586,7 @@
         "team": 1,
         "card": {
           "top": 3,
-          "bottom": 5
+          "bottom": 4
         }
       }
     },
@@ -610,20 +610,20 @@
     },
     {
       "round": 2,
-      "text": "DAK SdKfz 250 Half-track moved (0,3) → (3,2) (4 CP).",
+      "text": "DAK Assault Grenadiers moved (3,9) → (5,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 8,
-        "to": "3,2"
+        "unit": 1,
+        "to": "5,10"
       }
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers moved (3,9) → (4,9) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (4,5) → (5,4) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "4,9"
+        "to": "5,4"
       }
     },
     {
@@ -637,11 +637,20 @@
     },
     {
       "round": 2,
-      "text": "DAK 8-Rad moved (0,1) → (1,1) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (0,1) → (1,1) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
         "to": "1,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (0,3) → (1,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "1,3"
       }
     },
     {
@@ -664,11 +673,11 @@
     },
     {
       "round": 2,
-      "text": "British Infantry Section moved (9,1) → (6,0) (3 CP).",
+      "text": "British Infantry Section moved (9,9) → (7,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "6,0"
+        "unit": 6,
+        "to": "7,7"
       }
     },
     {
@@ -682,11 +691,11 @@
     },
     {
       "round": 2,
-      "text": "British Universal Carrier moved (12,7) → (11,7) (1 CP).",
+      "text": "British Universal Carrier moved (12,3) → (11,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "11,7"
+        "unit": 11,
+        "to": "11,3"
       }
     },
     {
@@ -709,20 +718,20 @@
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers moved (4,9) → (5,10) (2 CP).",
+      "text": "DAK Assault Grenadiers moved (5,4) → (5,3) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "5,10"
+        "to": "5,3"
       }
     },
     {
       "round": 2,
-      "text": "DAK 8-Rad moved (1,1) → (1,2) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (1,1) → (3,1) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "1,2"
+        "to": "3,1"
       }
     },
     {
@@ -745,11 +754,11 @@
     },
     {
       "round": 2,
-      "text": "British Infantry Section moved (9,9) → (7,7) (3 CP).",
+      "text": "British Infantry Section moved (9,1) → (6,0) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "7,7"
+        "unit": 4,
+        "to": "6,0"
       }
     },
     {
@@ -772,20 +781,11 @@
     },
     {
       "round": 2,
-      "text": "DAK 8-Rad moved (1,2) → (2,3) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (1,3) → (3,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "2,3"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK Assault Grenadiers moved (4,5) → (5,3) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "5,3"
+        "unit": 8,
+        "to": "3,4"
       }
     },
     {
@@ -817,11 +817,11 @@
     },
     {
       "round": 2,
-      "text": "British Universal Carrier moved (11,7) → (10,7) (1 CP).",
+      "text": "British Universal Carrier moved (11,3) → (10,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "10,7"
+        "unit": 11,
+        "to": "10,3"
       }
     },
     {
@@ -871,74 +871,20 @@
     },
     {
       "round": 2,
-      "text": "British Universal Carrier moved (11,9) → (9,7) (3 CP).",
+      "text": "British Universal Carrier moved (11,9) → (8,9) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "9,7"
+        "to": "8,9"
       }
     },
     {
       "round": 2,
-      "text": "British ends turn 4.",
+      "text": "British ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
         "turn": 4
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, DAK turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK 8-Rad moved (2,3) → (2,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "2,4"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, British turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 2,
-      "text": "British Universal Carrier moved (10,7) → (8,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "8,8"
-      }
-    },
-    {
-      "round": 2,
-      "text": "British ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
       }
     },
     {
@@ -976,7 +922,15 @@
     },
     {
       "round": 2,
-      "text": "Supply: DAK Assault Grenadiers (U1) captures (5,3).",
+      "text": "Supply: DAK Assault Grenadiers (U7) captures (3,1).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "3,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: DAK Assault Grenadiers (U2) captures (5,3).",
       "action": {
         "type": "captureFlag",
         "hex": "5,3"
@@ -1000,7 +954,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: DAK Assault Grenadiers (U2) captures (5,10).",
+      "text": "Supply: DAK Assault Grenadiers (U1) captures (5,10).",
       "action": {
         "type": "captureFlag",
         "hex": "5,10"
@@ -1008,7 +962,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: DAK collects 4 Manpower, 4 Fuel and 2 Munitions and scores 3 VP (now 4). Stockpile 4 Manpower, 6 Fuel, 6 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 4). Stockpile 5 Manpower, 14 Fuel, 11 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1034,6 +988,16 @@
       "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
       "action": {
         "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
         "unit": 11,
         "slot": 0,
         "option": 0
@@ -1041,12 +1005,58 @@
     },
     {
       "round": 2,
-      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "text": "DAK built the DAK Mechanized Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 0,
+        "unit": 11,
+        "slot": 1,
         "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK built the DAK Panzerarmee Kommand (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 2,
+      "text": "British bought Universal Carrier at (12,5) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Universal Carrier",
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
       }
     },
     {
@@ -1062,50 +1072,33 @@
     },
     {
       "round": 2,
-      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 12,
-        "slot": 1,
+        "unit": 3,
+        "slot": 2,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "DAK bought Flakvierling at (0,5) for 2 Manpower, 1 Fuel.",
+      "text": "DAK bought StuG III D Assault Gun at (0,5) for 1 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "Flakvierling",
-        "hex": "0,5"
+        "unit": "StuG III D Assault Gun",
+        "hex": "0,5",
+        "facing": "East"
       }
     },
     {
       "round": 2,
-      "text": "British bought Universal Carrier at (12,3) for 2 Manpower, 1 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Universal Carrier",
-        "hex": "12,3"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK Flakvierling: +1 AI for 2 Munitions.",
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 14,
-        "slot": 1,
+        "unit": 1,
+        "slot": 2,
         "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "British is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 2
       }
     },
     {
@@ -1120,7 +1113,8 @@
       "round": 2,
       "text": "Round 2 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1130,18 +1124,18 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 2,
+          "top": 4,
           "bottom": 3
         }
       }
     },
     {
       "round": 3,
-      "text": "British picks the long Operation (3–5 turns).",
+      "text": "British picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
         "team": 2,
-        "side": "Bottom"
+        "side": "Top"
       }
     },
     {
@@ -1181,33 +1175,20 @@
     },
     {
       "round": 3,
-      "text": "British Infantry Section built a tank trap at (6,0).",
+      "text": "British Universal Carrier moved (8,9) → (6,10) (2 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 4,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,10"
       }
     },
     {
       "round": 3,
-      "text": "British Universal Carrier moved (8,8) → (8,7) (1 CP).",
+      "text": "British Universal Carrier moved (10,3) → (9,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "8,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Universal Carrier moved (12,3) → (11,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "11,3"
+        "unit": 11,
+        "to": "9,3"
       }
     },
     {
@@ -1230,56 +1211,29 @@
     },
     {
       "round": 3,
-      "text": "DAK Flakvierling moved (0,5) → (1,8) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (5,10) → (9,9) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "1,8"
+        "unit": 1,
+        "to": "9,9"
       }
     },
     {
       "round": 3,
-      "text": "DAK Flakvierling set up facing East.",
-      "action": {
-        "type": "setUp",
-        "unit": 14,
-        "facing": "East"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK SdKfz 250 Half-track moved (3,2) → (4,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 8,
-        "to": "4,3"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK Assault Grenadiers moved (5,10) → (4,10) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (5,3) → (6,3) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "4,10"
+        "to": "6,3"
       }
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (4,5) → (3,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "3,4"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK 8-Rad moved (2,4) → (3,3) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (3,1) → (4,1) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "3,3"
+        "to": "4,1"
       }
     },
     {
@@ -1302,33 +1256,20 @@
     },
     {
       "round": 3,
-      "text": "British Infantry Section built a tank trap at (7,7).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Infantry Section moved (7,7) → (6,8) (1 CP).",
+      "text": "British Universal Carrier moved (6,10) → (5,10) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "6,8"
+        "unit": 9,
+        "to": "5,10"
       }
     },
     {
       "round": 3,
-      "text": "British Infantry Section moved (6,0) → (7,1) (1 CP).",
+      "text": "British Infantry Section moved (6,0) → (5,1) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 4,
-        "to": "7,1"
+        "to": "5,1"
       }
     },
     {
@@ -1351,11 +1292,11 @@
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (5,3) → (9,3) (4 CP).",
+      "text": "DAK Command Tiger moved (0,7) → (3,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "9,3"
+        "unit": 13,
+        "to": "3,7"
       }
     },
     {
@@ -1378,11 +1319,11 @@
     },
     {
       "round": 3,
-      "text": "British Universal Carrier assaults (9,3) (4 CP).",
+      "text": "British Infantry Section got out at (3,9) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "9,3"
+        "unit": 10,
+        "to": "3,9"
       }
     },
     {
@@ -1405,20 +1346,84 @@
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers got out at (7,5) (4 CP).",
+      "text": "DAK StuG III D Assault Gun moved (0,5) → (2,7), facing SouthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "7,5"
+        "unit": 14,
+        "to": "2,7",
+        "facing": "SouthEast"
       }
     },
     {
       "round": 3,
-      "text": "DAK ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
+      "text": "DAK ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
         "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section moved (7,7) → (5,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (9,3) → (8,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (6,3) → (5,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
@@ -1439,62 +1444,81 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: DAK Assault Grenadiers at (9,3) −3 from Universal Carrier, Infantry Section, Universal Carrier; British Universal Carrier at (9,3) −0 from Assault Grenadiers, 2 of 2 defense blocked; DAK Assault Grenadiers at (7,5) −4 from Universal Carrier, Infantry Section, 0 of 1 defense blocked, DESTROYED. XP DAK +3, British +3. VP British +1.",
+      "text": "Damage phase: DAK Assault Grenadiers at (5,6) −2 from Infantry Section, 0 of 2 defense blocked; British Infantry Section at (5,1) −0 from Assault Grenadiers, 1 of 2 defense blocked; British Infantry Section at (5,7) −2 from Command Tiger, Assault Grenadiers, 3 of 3 defense blocked; DAK Assault Grenadiers at (4,1) −1 from Infantry Section, 1 of 1 defense blocked; British Infantry Section at (3,9) −1 from StuG III D Assault Gun (incl. HE Splash), HE rolled 0. Neutralized (3,9), (9,9), (5,10). XP DAK +4, British +3.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 11,
+            "attacker": 2,
             "hex": "7,7"
           },
           {
-            "attacker": 1,
-            "target": 9
+            "attacker": 13,
+            "target": 6,
+            "only": "ArmorPiercing"
           },
           {
-            "attacker": 12,
-            "target": 11
+            "attacker": 3,
+            "target": 6
           },
           {
-            "attacker": 5,
-            "target": 11
+            "attacker": 13,
+            "target": 6,
+            "only": "AntiInfantry"
           },
           {
-            "attacker": 9,
-            "target": 1
+            "attacker": 14,
+            "target": 10,
+            "only": "AntiInfantry"
           },
           {
-            "attacker": 10,
-            "target": 1
+            "attacker": 14,
+            "target": 10,
+            "only": "HighExplosive"
           },
           {
-            "attacker": 15,
-            "target": 1
+            "attacker": 7,
+            "target": 4
+          },
+          {
+            "attacker": 4,
+            "target": 7
+          },
+          {
+            "attacker": 6,
+            "target": 2
           }
         ],
-        "dice": "HAS"
+        "dice": "SFFHAHAHP"
       }
     },
     {
       "round": 3,
-      "text": "British Universal Carrier's assault failed: retreated to (10,3).",
-      "action": {
-        "type": "resolveAssault",
-        "unit": 9,
-        "retreatTo": "10,3"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: DAK Assault Grenadiers (U1) captures (9,3) from British.",
+      "text": "Supply: British Infantry Section (U10) captures (3,9).",
       "action": {
         "type": "captureFlag",
-        "hex": "9,3"
+        "hex": "3,9"
       }
     },
     {
       "round": 3,
-      "text": "Supply: British collects 4 Manpower, 2 Fuel and 4 Munitions and scores 3 VP (now 7). Stockpile 7 Manpower, 12 Fuel, 5 Munitions.",
+      "text": "Supply: DAK Assault Grenadiers (U1) captures (9,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British Universal Carrier (U9) captures (5,10).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British collects 7 Manpower, 4 Fuel and 2 Munitions and scores 4 VP (now 7). Stockpile 10 Manpower, 14 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -1502,7 +1526,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: DAK collects 4 Manpower, 6 Fuel and 2 Munitions and scores 3 VP (now 7). Stockpile 4 Manpower, 6 Fuel, 6 Munitions.",
+      "text": "Supply: DAK collects 1 Manpower, 4 Fuel and 6 Munitions and scores 2 VP (now 6). Stockpile 1 Manpower, 4 Fuel, 8 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1510,41 +1534,34 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP DAK 7 – British 7; the game ends at 21. On to purchases.",
+      "text": "Supply: VP DAK 6 – British 7; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 3,
-      "text": "British chose Elite Vehicle Doctrine.",
+      "text": "British chose Royal Engineer Regiment.",
       "action": {
         "type": "chooseCommander",
         "team": 2,
-        "commander": "Elite Vehicle Doctrine"
+        "commander": "Royal Engineer Regiment",
+        "sandbox": false
       }
     },
     {
       "round": 3,
-      "text": "British unlocked Elite Vehicle Doctrine tier 1 (Speed for Defense) for 2 XP.",
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 1
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 3,
-      "text": "DAK chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 1,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "text": "DAK unlocked Elite Vehicle Doctrine tier 1 (Elite Vehicles Doctrine) for 2 XP.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 1,
@@ -1553,19 +1570,82 @@
     },
     {
       "round": 3,
-      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
-        "type": "eliteVehicle",
-        "unit": 12
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 3,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 2
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British bought Infantry Section at (12,5) in the Universal Carrier for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK StuG III D Assault Gun: +1 Health for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "British bought Infantry Section at (12,9) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Infantry Section",
+        "hex": "12,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -1580,68 +1660,10 @@
     },
     {
       "round": 3,
-      "text": "DAK bought 8-Rad at (0,5) for 2 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "8-Rad",
-        "hex": "0,5"
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
-      "action": {
-        "type": "eliteVehicle",
-        "unit": 15
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 16,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 12,
-        "slot": 2,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK bought 8-Rad at (0,3) for 2 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "8-Rad",
-        "hex": "0,3"
-      }
-    },
-    {
-      "round": 3,
-      "text": "British bought Infantry Section at (12,5) for 4 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Infantry Section",
-        "hex": "12,5"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 17,
+        "unit": 1,
         "slot": 1,
         "option": 0
       }
@@ -1656,6 +1678,17 @@
     },
     {
       "round": 3,
+      "text": "DAK bought StuG III D Assault Gun at (0,9) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "StuG III D Assault Gun",
+        "hex": "0,9",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 3,
       "text": "DAK is done buying.",
       "action": {
         "type": "endPurchases",
@@ -1666,7 +1699,8 @@
       "round": 3,
       "text": "Round 3 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1677,17 +1711,17 @@
         "team": 1,
         "card": {
           "top": 4,
-          "bottom": 3
+          "bottom": 5
         }
       }
     },
     {
       "round": 4,
-      "text": "DAK picks the short Operation (2–4 turns).",
+      "text": "DAK picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
         "team": 1,
-        "side": "Top"
+        "side": "Bottom"
       }
     },
     {
@@ -1701,56 +1735,29 @@
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers got into the SdKfz 250 Half-track at (4,3) (1 CP).",
+      "text": "DAK Assault Grenadiers assaults (3,9) (4 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
-        "to": "4,3"
+        "to": "3,9"
       }
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers moved (9,3) → (9,0) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "9,0"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK 8-Rad moved (0,3) → (2,3) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "2,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK SdKfz 250 Half-track moved (4,3) → (5,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 8,
-        "to": "5,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK 8-Rad moved (3,3) → (2,2) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (4,1) → (4,0) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "2,2"
+        "to": "4,0"
       }
     },
     {
       "round": 4,
-      "text": "DAK 8-Rad moved (0,5) → (0,6) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (9,9) → (8,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "0,6"
+        "unit": 1,
+        "to": "8,8"
       }
     },
     {
@@ -1773,29 +1780,38 @@
     },
     {
       "round": 4,
-      "text": "British Infantry Section moved (6,8) → (5,10) (2 CP).",
+      "text": "British Infantry Section moved (3,9) → (4,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (5,7) → (5,8) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 6,
-        "to": "5,10"
+        "to": "5,8"
       }
     },
     {
       "round": 4,
-      "text": "British Universal Carrier moved (10,3) → (9,3) (1 CP).",
+      "text": "British Universal Carrier moved (5,10) → (5,9) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "9,3"
+        "to": "5,9"
       }
     },
     {
       "round": 4,
-      "text": "British Universal Carrier moved (11,3) → (10,2) (1 CP).",
+      "text": "British Universal Carrier moved (8,3) → (7,2) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "10,2"
+        "unit": 11,
+        "to": "7,2"
       }
     },
     {
@@ -1818,29 +1834,20 @@
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers moved (4,10) → (3,7) (3 CP).",
+      "text": "DAK Command Tiger moved (3,7) → (4,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (5,6) → (6,9) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "3,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers took a No Fire die: +1 Fuel production.",
-      "action": {
-        "type": "toggleProduction",
-        "unit": 2,
-        "resource": "Fuel"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers retreats (9,0) → (3,0).",
-      "action": {
-        "type": "retreat",
-        "unit": 1,
-        "to": "3,0"
+        "to": "6,9"
       }
     },
     {
@@ -1863,25 +1870,29 @@
     },
     {
       "round": 4,
-      "text": "British Infantry Section moved (7,1) → (5,1) (2 CP).",
+      "text": "British Infantry Section moved (5,1) → (5,3) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 4,
-        "to": "5,1"
+        "to": "5,3"
       }
     },
     {
       "round": 4,
-      "text": "British Infantry Section built sandbags facing NorthWest at (5,10).",
+      "text": "British Universal Carrier assaults (6,9) (1 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "NorthWest"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier moved (12,5) → (11,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "11,4"
       }
     },
     {
@@ -1904,11 +1915,22 @@
     },
     {
       "round": 4,
-      "text": "DAK SdKfz 250 Half-track moved (5,3) → (7,1) (3 CP).",
+      "text": "DAK Command Tiger moved (4,7) → (5,7), facing NorthEast (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 8,
-        "to": "7,1"
+        "unit": 13,
+        "to": "5,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK StuG III D Assault Gun moved (2,7) → (4,7), facing SouthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "4,7",
+        "facing": "SouthEast"
       }
     },
     {
@@ -1931,11 +1953,25 @@
     },
     {
       "round": 4,
-      "text": "British Infantry Section moved (8,5) → (7,2) (3 CP).",
+      "text": "British Infantry Section moved (5,8) → (5,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "7,2"
+        "unit": 6,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section built sandbags facing NorthWest at (12,9).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 16,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
       }
     },
     {
@@ -1958,11 +1994,20 @@
     },
     {
       "round": 4,
-      "text": "DAK 8-Rad moved (0,6) → (2,4) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (6,9) → (5,10) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "2,4"
+        "unit": 2,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers assaults (5,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "5,6"
       }
     },
     {
@@ -1985,29 +2030,83 @@
     },
     {
       "round": 4,
-      "text": "British Universal Carrier moved (10,2) → (9,1) (2 CP).",
+      "text": "British Universal Carrier moved (7,2) → (7,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "9,1"
+        "unit": 11,
+        "to": "7,5"
       }
     },
     {
       "round": 4,
-      "text": "British Infantry Section got out at (8,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "8,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "British ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "British ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
         "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (8,8) → (8,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "8,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "— Round 4, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (8,5) → (6,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "6,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (4,10) → (3,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
       }
     },
     {
@@ -2028,49 +2127,88 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: DAK Assault Grenadiers at (3,0) −1 from Infantry Section, 1 of 1 defense blocked, DESTROYED; British Infantry Section at (5,1) −1 from 8-Rad, 1 of 2 defense blocked; DAK SdKfz 250 Half-track at (7,1) −2 from Infantry Section, Infantry Section, Universal Carrier, 2 of 3 defense blocked, DESTROYED. Neutralized (9,3), (5,10). XP DAK +5, British +3. VP British +3.",
+      "text": "Damage phase: DAK Assault Grenadiers at (5,10) −1 from Universal Carrier; DAK Assault Grenadiers at (3,9) −2 from StuG III D Assault Gun, Infantry Section (incl. HE Splash), HE rolled 1; British Infantry Section at (5,6) −2 from Assault Grenadiers, DESTROYED; DAK Assault Grenadiers at (5,6) −5 from Universal Carrier, Infantry Section, Infantry Section, 2 of 2 defense blocked, DESTROYED; British Universal Carrier at (6,9) −3 from Command Tiger, 0 of 1 defense blocked, DESTROYED; British Infantry Section at (3,10) −2 from Assault Grenadiers, StuG III D Assault Gun, Assault Grenadiers (incl. HE Splash), HE rolled 1, 1 of 1 defense blocked. Neutralized (5,3), (5,10). XP DAK +5, British +6. VP DAK +2, British +1. Defenses destroyed at (7,7). DAK Assault Grenadiers took (3,9).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 3,
-            "hex": "6,0"
+            "attacker": 13,
+            "target": 9,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 8,
+            "target": 6
           },
           {
             "attacker": 7,
-            "target": 4
+            "hex": "6,0"
           },
           {
-            "attacker": 4,
-            "target": 1
+            "attacker": 1,
+            "hex": "7,7"
+          },
+          {
+            "attacker": 13,
+            "only": "AntiInfantry",
+            "hex": "7,7"
+          },
+          {
+            "attacker": 3,
+            "target": 10
+          },
+          {
+            "attacker": 14,
+            "only": "HighExplosive",
+            "hex": "4,9"
+          },
+          {
+            "attacker": 2,
+            "target": 10
+          },
+          {
+            "attacker": 11,
+            "target": 8
           },
           {
             "attacker": 5,
             "target": 8
           },
           {
-            "attacker": 10,
+            "attacker": 6,
             "target": 8
           },
           {
-            "attacker": 15,
-            "target": 8
+            "attacker": 9,
+            "target": 2
+          },
+          {
+            "attacker": 10,
+            "target": 3
           }
         ],
-        "dice": "HAFHIS"
+        "dice": "APPFH"
       }
     },
     {
       "round": 4,
-      "text": "Supply: British Universal Carrier (U9) captures (9,3).",
+      "text": "Supply: British Infantry Section (U4) captures (5,3).",
       "action": {
         "type": "captureFlag",
-        "hex": "9,3"
+        "hex": "5,3"
       }
     },
     {
       "round": 4,
-      "text": "Supply: British Infantry Section (U6) captures (5,10).",
+      "text": "Supply: DAK Assault Grenadiers (U3) captures (3,9) from British.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "3,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: DAK Assault Grenadiers (U2) captures (5,10).",
       "action": {
         "type": "captureFlag",
         "hex": "5,10"
@@ -2078,7 +2216,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: DAK collects 3 Manpower, 5 Fuel and 2 Munitions and scores 2 VP (now 9). Stockpile 3 Manpower, 5 Fuel, 2 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 4 Fuel and 5 Munitions and scores 2 VP (now 10). Stockpile 4 Manpower, 4 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2086,7 +2224,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: British collects 5 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 14). Stockpile 8 Manpower, 16 Fuel, 6 Munitions.",
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 3 Munitions and scores 4 VP (now 12). Stockpile 6 Manpower, 18 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2094,57 +2232,59 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP DAK 9 – British 14; the game ends at 21. On to purchases.",
+      "text": "Supply: VP DAK 10 – British 12; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "text": "DAK unlocked Elite Vehicle Doctrine tier 2 (Crew Self Repair) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "British unlocked Royal Engineer Regiment tier 1 (Royal Engineer Regiment) for 3 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK placed a free 8-Rad at (0,1) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 2,
+        "unit": "8-Rad",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 8-Rad: Speed Die for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 2,
+        "unit": 18,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "text": "British placed a free Royal Engineers at (12,5) (commander tier 1).",
       "action": {
-        "type": "eliteVehicle",
-        "unit": 9
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Universal Carrier: +1 Defense for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 9,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Flakvierling: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 14,
-        "slot": 0,
-        "option": 0
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 1,
+        "unit": "Royal Engineers",
+        "hex": "12,5"
       }
     },
     {
@@ -2152,25 +2292,24 @@
       "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 6,
+        "unit": 15,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "DAK bought Panzer III at (0,1) for 3 Manpower, 2 Fuel.",
+      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
       "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Panzer III",
-        "hex": "0,1",
-        "facing": "East"
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 1,
+        "option": 0
       }
     },
     {
       "round": 4,
-      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 15,
@@ -2180,10 +2319,10 @@
     },
     {
       "round": 4,
-      "text": "DAK Panzer III: +1 AI for 2 Munitions.",
+      "text": "DAK StuG III D Assault Gun: +1 Range for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 19,
+        "unit": 17,
         "slot": 1,
         "option": 0
       }
@@ -2193,27 +2332,39 @@
       "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 10,
+        "unit": 16,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "DAK is done buying.",
+      "text": "DAK bought 8-Rad at (0,5) for 2 Manpower, 3 Fuel.",
       "action": {
-        "type": "endPurchases",
-        "team": 1
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "8-Rad",
+        "hex": "0,5"
       }
     },
     {
       "round": 4,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "text": "British Royal Engineers: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 1,
+        "unit": 19,
+        "slot": 0,
         "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK bought Flakvierling at (0,3) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Flakvierling",
+        "hex": "0,3"
       }
     },
     {
@@ -2227,6 +2378,14 @@
     },
     {
       "round": 4,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
       "text": "British built the Company Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
       "action": {
         "type": "buildTier",
@@ -2236,51 +2395,24 @@
     },
     {
       "round": 4,
-      "text": "British bought Churchill at (12,3) for 2 Manpower, 4 Fuel.",
+      "text": "British bought Churchill at (12,7) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Churchill",
-        "hex": "12,3",
+        "hex": "12,7",
         "facing": "West"
       }
     },
     {
       "round": 4,
-      "text": "British Churchill became an Elite Vehicle: no Speed Dice, +1 Defense die.",
-      "action": {
-        "type": "eliteVehicle",
-        "unit": 20
-      }
-    },
-    {
-      "round": 4,
-      "text": "British bought Churchill at (12,9) for 2 Manpower, 4 Fuel.",
+      "text": "British bought Churchill at (12,1) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Churchill",
-        "hex": "12,9",
+        "hex": "12,1",
         "facing": "West"
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Churchill became an Elite Vehicle: no Speed Dice, +1 Defense die.",
-      "action": {
-        "type": "eliteVehicle",
-        "unit": 21
-      }
-    },
-    {
-      "round": 4,
-      "text": "British bought Mortar Emplacement at (4,0) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Mortar Emplacement",
-        "hex": "4,0",
-        "builder": 4
       }
     },
     {
@@ -2295,7 +2427,8 @@
       "round": 4,
       "text": "Round 4 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -2305,18 +2438,18 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 4,
-          "bottom": 3
+          "top": 3,
+          "bottom": 4
         }
       }
     },
     {
       "round": 5,
-      "text": "British picks the short Operation (2–4 turns).",
+      "text": "British picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
         "team": 2,
-        "side": "Top"
+        "side": "Bottom"
       }
     },
     {
@@ -2330,11 +2463,20 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (8,3) → (5,3) (3 CP).",
+      "text": "British Infantry Section moved (6,4) → (4,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "5,3"
+        "unit": 5,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier moved (11,4) → (10,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "10,4"
       }
     },
     {
@@ -2357,21 +2499,47 @@
     },
     {
       "round": 5,
-      "text": "DAK Panzer III moved (0,1) → (3,3), facing East (4 CP).",
+      "text": "DAK Command Tiger moved (5,7) → (7,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "3,3",
-        "facing": "East"
+        "unit": 13,
+        "to": "7,7"
       }
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers moved (3,7) → (4,7) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (8,6) → (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (4,0) → (5,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "5,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (5,10) → (6,9) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "4,7"
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Flakvierling set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 21,
+        "facing": "East"
       }
     },
     {
@@ -2394,37 +2562,11 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section built a tank trap at (5,10).",
+      "text": "British Universal Carrier moved (7,5) → (6,1) (4 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Infantry Section built barbed wire at (5,10).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Mortar Emplacement set up facing SouthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 22,
-        "facing": "SouthWest"
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "6,1"
       }
     },
     {
@@ -2447,11 +2589,11 @@
     },
     {
       "round": 5,
-      "text": "DAK 8-Rad moved (2,4) → (5,5) (4 CP).",
+      "text": "DAK 8-Rad moved (0,1) → (4,0) (5 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "5,5"
+        "unit": 18,
+        "to": "4,0"
       }
     },
     {
@@ -2474,11 +2616,20 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (5,1) → (4,3) (3 CP).",
+      "text": "British Infantry Section assaults (5,2) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 4,
-        "to": "4,3"
+        "to": "5,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section moved (3,10) → (5,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,10"
       }
     },
     {
@@ -2501,37 +2652,20 @@
     },
     {
       "round": 5,
-      "text": "DAK Flakvierling packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 14
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Flakvierling moved (1,8) → (3,7) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "3,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Flakvierling set up facing NorthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 14,
-        "facing": "NorthEast"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK 8-Rad moved (2,2) → (3,2) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (5,2) → (5,3) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "3,2"
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers assaults (5,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,10"
       }
     },
     {
@@ -2554,20 +2688,21 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (7,2) → (6,4) (2 CP).",
+      "text": "British Infantry Section moved (5,10) → (4,10) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "6,4"
+        "unit": 10,
+        "to": "4,10"
       }
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (12,5) → (11,5) (1 CP).",
+      "text": "British Churchill moved (12,7) → (10,7), facing NorthWest (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "11,5"
+        "unit": 22,
+        "to": "10,7",
+        "facing": "NorthWest"
       }
     },
     {
@@ -2590,34 +2725,25 @@
     },
     {
       "round": 5,
-      "text": "DAK 8-Rad assaults (4,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "4,3"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Assault Grenadiers moved (4,7) → (5,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "5,6"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK 8-Rad moved (2,3) → (2,2) (1 CP).",
+      "text": "DAK StuG III D Assault Gun moved (0,9) → (2,9) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 17,
-        "to": "2,2"
+        "to": "2,9"
       }
     },
     {
       "round": 5,
-      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "DAK 8-Rad moved (0,5) → (1,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "1,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -2626,11 +2752,11 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section retreats (4,3) → (10,3).",
+      "text": "British Infantry Section retreats (4,10) → (10,9).",
       "action": {
         "type": "retreat",
-        "unit": 4,
-        "to": "10,3"
+        "unit": 10,
+        "to": "10,9"
       }
     },
     {
@@ -2651,51 +2777,41 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: British Infantry Section at (6,4) −4 from 8-Rad, 8-Rad, 0 of 1 defense blocked; British Infantry Section at (5,3) −2 from 8-Rad, Panzer III, 3 of 3 defense blocked; DAK 8-Rad at (5,5) −3 from Infantry Section, Infantry Section, 1 of 2 defense blocked; DAK Panzer III at (3,3) −0 from Mortar Emplacement, HE rolled 0. Neutralized (5,3). XP DAK +3, British +3. DAK 8-Rad took (4,3).",
+      "text": "Damage phase: British Infantry Section at (5,2) −1 from Assault Grenadiers; British Infantry Section at (4,5) −0 from 8-Rad, 1 of 3 defense blocked; DAK StuG III D Assault Gun at (4,7) −1 from Infantry Section; DAK 8-Rad at (4,0) −3 from Universal Carrier, Infantry Section, 2 of 2 defense blocked. Neutralized (5,3), (4,5), (8,5), (7,7). XP DAK +3, British +3. Defenses destroyed at (6,0). DAK Assault Grenadiers took (5,10). British Infantry Section took (5,2).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
+            "attacker": 18,
+            "hex": "6,0"
+          },
+          {
             "attacker": 7,
+            "target": 4
+          },
+          {
+            "attacker": 20,
             "target": 5
           },
           {
-            "attacker": 16,
-            "target": 5
+            "attacker": 11,
+            "target": 18
           },
           {
-            "attacker": 17,
-            "target": 10
-          },
-          {
-            "attacker": 19,
-            "target": 10,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 19,
-            "target": 10,
-            "only": "ArmorPiercing"
-          },
-          {
-            "attacker": 22,
-            "target": 19
+            "attacker": 4,
+            "target": 18
           },
           {
             "attacker": 5,
-            "target": 16
-          },
-          {
-            "attacker": 10,
-            "target": 16
+            "target": 14
           }
         ],
-        "dice": "FHAISISF"
+        "dice": "ISAHH"
       }
     },
     {
       "round": 5,
-      "text": "Supply: British Infantry Section (U10) captures (5,3).",
+      "text": "Supply: DAK Assault Grenadiers (U7) captures (5,3).",
       "action": {
         "type": "captureFlag",
         "hex": "5,3"
@@ -2703,7 +2819,23 @@
     },
     {
       "round": 5,
-      "text": "Supply: British collects 5 Manpower, 4 Fuel and 5 Munitions and scores 5 VP (now 19). Stockpile 5 Manpower, 4 Fuel, 5 Munitions.",
+      "text": "Supply: British Infantry Section (U5) captures (4,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: DAK Assault Grenadiers (U1) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 1 Munitions and scores 2 VP (now 14). Stockpile 4 Manpower, 9 Fuel, 1 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2711,7 +2843,7 @@
     },
     {
       "round": 5,
-      "text": "Supply: DAK collects 3 Manpower, 4 Fuel and 1 Munitions and scores 1 VP (now 10). Stockpile 3 Manpower, 7 Fuel, 1 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 4 Fuel and 6 Munitions and scores 3 VP (now 13). Stockpile 4 Manpower, 4 Fuel, 6 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2719,49 +2851,119 @@
     },
     {
       "round": 5,
-      "text": "Supply: VP DAK 10 – British 19; the game ends at 21. On to purchases.",
+      "text": "Supply: VP DAK 13 – British 14; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 5,
-      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
+      "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 22,
-        "slot": 1,
-        "option": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 3
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Universal Carrier: +1 Defense for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 15,
+        "unit": 10,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 5,
-      "text": "DAK placed a free Assault Grenadiers at (0,9) (commander tier 3).",
+      "text": "DAK StuG III D Assault Gun repaired +1 for 2 Munitions (now 3/3).",
       "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 3,
-        "unit": "Assault Grenadiers",
-        "hex": "0,9"
+        "type": "commanderHeal",
+        "unit": 14
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Churchill: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad repaired +1 for 2 Munitions (now 2/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 18
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Mortar Emplacement at (3,6) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Mortar Emplacement",
+        "hex": "3,6",
+        "builder": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad repaired +1 for 2 Munitions (now 3/4).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 18
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Mortar Emplacement at (6,3) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Mortar Emplacement",
+        "hex": "6,3",
+        "builder": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 20
+      }
+    },
+    {
+      "round": 5,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Flakvierling became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 21
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Flakvierling: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -2777,12 +2979,10 @@
     },
     {
       "round": 5,
-      "text": "British Churchill: Remove Slow for 2 XP.",
+      "text": "DAK Panzer III became an Elite Vehicle: no Speed Dice, +1 Defense die.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 20,
-        "slot": 0,
-        "option": 1
+        "type": "eliteVehicle",
+        "unit": 26
       }
     },
     {
@@ -2795,49 +2995,10 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "British bought Mortar Emplacement at (6,3) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Mortar Emplacement",
-        "hex": "6,3",
-        "builder": 5
-      }
-    },
-    {
-      "round": 5,
-      "text": "British bought Bofors Emplacement at (4,2) for 3 Manpower, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Bofors Emplacement",
-        "hex": "4,2",
-        "builder": 10
-      }
-    },
-    {
-      "round": 5,
-      "text": "British is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 2
-      }
-    },
-    {
-      "round": 5,
       "text": "Round 5 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -2847,18 +3008,18 @@
         "type": "drawOperation",
         "team": 1,
         "card": {
-          "top": 4,
-          "bottom": 3
+          "top": 2,
+          "bottom": 5
         }
       }
     },
     {
       "round": 6,
-      "text": "DAK picks the short Operation (2–4 turns).",
+      "text": "DAK picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
         "team": 1,
-        "side": "Top"
+        "side": "Bottom"
       }
     },
     {
@@ -2872,29 +3033,38 @@
     },
     {
       "round": 6,
-      "text": "DAK 8-Rad moved (5,5) → (2,4) (4 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 16,
-        "to": "2,4"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Assault Grenadiers moved (0,9) → (0,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 23,
-        "to": "0,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK 8-Rad assaults (4,2) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (5,3) → (6,0) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "4,2"
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad moved (4,0) → (7,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "7,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (5,10) → (4,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (6,9) → (5,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "5,8"
       }
     },
     {
@@ -2917,11 +3087,38 @@
     },
     {
       "round": 6,
-      "text": "British Infantry Section moved (5,3) → (4,5) (3 CP).",
+      "text": "British Infantry Section moved (5,2) → (5,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "4,5"
+        "unit": 4,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement set up facing SouthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 25,
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 24,
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier moved (10,4) → (10,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "10,5"
       }
     },
     {
@@ -2944,29 +3141,21 @@
     },
     {
       "round": 6,
-      "text": "DAK Assault Grenadiers moved (5,6) → (8,5) (3 CP).",
+      "text": "DAK Command Tiger moved (7,7) → (5,7), facing NorthEast (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "8,5"
+        "unit": 13,
+        "to": "5,7",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 6,
-      "text": "DAK Panzer III turned right to face SouthEast.",
-      "action": {
-        "type": "rotate",
-        "unit": 19,
-        "ticks": -1
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Panzer III moved (0,5) → (1,6) (2 CP).",
+      "text": "DAK StuG III D Assault Gun moved (2,9) → (2,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 24,
-        "to": "1,6"
+        "unit": 17,
+        "to": "2,8"
       }
     },
     {
@@ -2989,11 +3178,20 @@
     },
     {
       "round": 6,
-      "text": "British Infantry Section assaults (8,5) (3 CP).",
+      "text": "British Churchill moved (12,1) → (10,1) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "8,5"
+        "unit": 23,
+        "to": "10,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section moved (10,9) → (9,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "9,9"
       }
     },
     {
@@ -3016,21 +3214,20 @@
     },
     {
       "round": 6,
-      "text": "DAK Assault Grenadiers assaults (6,4) (2 CP).",
+      "text": "DAK 8-Rad moved (7,0) → (8,2) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "6,4"
+        "unit": 18,
+        "to": "8,2"
       }
     },
     {
       "round": 6,
-      "text": "DAK Command Tiger moved (0,7) → (1,7), facing NorthEast (1 CP).",
+      "text": "DAK StuG III D Assault Gun moved (4,7) → (3,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "1,7",
-        "facing": "NorthEast"
+        "unit": 14,
+        "to": "3,7"
       }
     },
     {
@@ -3053,20 +3250,20 @@
     },
     {
       "round": 6,
-      "text": "British Universal Carrier moved (9,1) → (7,2) (2 CP).",
+      "text": "British Universal Carrier moved (10,5) → (10,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "7,2"
+        "unit": 12,
+        "to": "10,3"
       }
     },
     {
       "round": 6,
-      "text": "British Infantry Section moved (6,4) → (7,5) (1 CP).",
+      "text": "British Infantry Section moved (4,5) → (4,6) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 5,
-        "to": "7,5"
+        "to": "4,6"
       }
     },
     {
@@ -3089,11 +3286,20 @@
     },
     {
       "round": 6,
-      "text": "DAK 8-Rad assaults (6,3) (4 CP).",
+      "text": "DAK Assault Grenadiers moved (5,8) → (7,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "6,3"
+        "unit": 2,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (8,5) → (9,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "9,3"
       }
     },
     {
@@ -3116,37 +3322,110 @@
     },
     {
       "round": 6,
-      "text": "British Universal Carrier moved (7,2) → (8,3) (1 CP).",
+      "text": "British Infantry Section got out at (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 15,
-        "to": "8,3"
+        "to": "8,5"
       }
     },
     {
       "round": 6,
-      "text": "British Mortar Emplacement packed up.",
+      "text": "British Universal Carrier moved (6,1) → (6,2) (1 CP).",
       "action": {
-        "type": "packUp",
-        "unit": 22
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "6,2"
       }
     },
     {
       "round": 6,
-      "text": "British Mortar Emplacement set up facing SouthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 22,
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 6,
-      "text": "British ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "British ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
         "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (7,7) → (6,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "6,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (9,3) → (7,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section moved (4,6) → (5,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Royal Engineers moved (12,5) → (11,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers retreats (6,8) → (1,7).",
+      "action": {
+        "type": "retreat",
+        "unit": 2,
+        "to": "1,7"
       }
     },
     {
@@ -3167,81 +3446,96 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: DAK Assault Grenadiers at (6,4) −5 from Mortar Emplacement, Universal Carrier, Infantry Section, Infantry Section, HE rolled 0, 1 of 2 defense blocked, DESTROYED; British Infantry Section at (4,5) −4 from Flakvierling, 8-Rad, Panzer III, 3 of 4 defense blocked, DESTROYED; British Universal Carrier at (8,3) −1 from 8-Rad, 1 of 3 defense blocked; DAK 8-Rad at (2,4) −2 from Infantry Section, 0 of 1 defense blocked, DESTROYED; British Mortar Emplacement at (6,3) −1 from 8-Rad, 1 of 1 defense blocked. Neutralized (4,5). XP DAK +6, British +4. VP DAK +1, British +2. British Infantry Section took (8,5).",
+      "text": "Damage phase: DAK Assault Grenadiers at (7,2) −1 from Churchill; British Infantry Section at (5,8) −1 from Assault Grenadiers; British Universal Carrier at (6,2) −1 from 8-Rad, Assault Grenadiers, Assault Grenadiers, 5 of 6 defense blocked; DAK Command Tiger at (5,7) −3 from StuG III D Assault Gun, Infantry Section, Mortar Emplacement (incl. HE Splash), HE rolled 3, 1 of 2 defense blocked; DAK StuG III D Assault Gun at (3,7) −1 from Mortar Emplacement, HE rolled 2, 1 of 1 defense blocked; DAK 8-Rad at (8,2) −4 from Universal Carrier, Churchill, 1 of 1 defense blocked, DESTROYED; British Mortar Emplacement at (3,6) −3 from Command Tiger, StuG III D Assault Gun, StuG III D Assault Gun, 8-Rad (incl. HE Splash), HE rolled 0, 3 of 6 defense blocked, DESTROYED. Neutralized (6,0), (5,3), (8,5), (9,9). XP DAK +5, British +6. VP DAK +1, British +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 14,
-            "target": 10
+            "attacker": 18,
+            "target": 11
           },
           {
-            "attacker": 17,
-            "target": 15
+            "attacker": 1,
+            "target": 11
           },
           {
             "attacker": 7,
-            "target": 25
+            "target": 11
           },
           {
-            "attacker": 16,
-            "target": 10
-          },
-          {
-            "attacker": 19,
-            "target": 10,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 19,
-            "target": 10,
+            "attacker": 13,
+            "target": 24,
             "only": "ArmorPiercing"
           },
           {
-            "attacker": 10,
-            "target": 16
+            "attacker": 17,
+            "only": "HighExplosive",
+            "hex": "4,5"
           },
           {
-            "attacker": 22,
-            "target": 2
+            "attacker": 14,
+            "only": "HighExplosive",
+            "hex": "4,6"
           },
           {
-            "attacker": 15,
-            "target": 2
+            "attacker": 13,
+            "target": 24,
+            "only": "AntiInfantry"
           },
           {
-            "attacker": 4,
-            "target": 2
+            "attacker": 17,
+            "target": 24,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 20,
+            "target": 24
+          },
+          {
+            "attacker": 3,
+            "target": 5
+          },
+          {
+            "attacker": 11,
+            "target": 18
+          },
+          {
+            "attacker": 23,
+            "target": 18,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 25,
+            "target": 14
+          },
+          {
+            "attacker": 23,
+            "target": 1,
+            "only": "AntiInfantry"
           },
           {
             "attacker": 5,
-            "target": 2
+            "target": 13
+          },
+          {
+            "attacker": 24,
+            "target": 13
           }
         ],
-        "dice": "SSFPAIPSFHISA"
+        "dice": "SSPHFAPPPHPFHSHAIFFHHF"
       }
     },
     {
       "round": 6,
-      "text": "DAK 8-Rad's assault failed: retreated to (4,1).",
+      "text": "Supply: DAK Assault Grenadiers (U7) captures (6,0).",
       "action": {
-        "type": "resolveAssault",
-        "unit": 7,
-        "retreatTo": "4,1"
+        "type": "captureFlag",
+        "hex": "6,0"
       }
     },
     {
       "round": 6,
-      "text": "DAK 8-Rad's assault failed: retreated to (5,3).",
-      "action": {
-        "type": "resolveAssault",
-        "unit": 17,
-        "retreatTo": "5,3"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: DAK 8-Rad (U17) neutralizes British's flag at (5,3).",
+      "text": "Supply: British Infantry Section (U4) captures (5,3).",
       "action": {
         "type": "captureFlag",
         "hex": "5,3"
@@ -3249,7 +3543,23 @@
     },
     {
       "round": 6,
-      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 1 Munitions. Stockpile 3 Manpower, 8 Fuel, 2 Munitions.",
+      "text": "Supply: British Infantry Section (U15) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: British Infantry Section (U10) captures (9,9).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "9,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: DAK collects 5 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 16). Stockpile 6 Manpower, 5 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -3257,7 +3567,7 @@
     },
     {
       "round": 6,
-      "text": "Supply: British collects 5 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 25). Stockpile 5 Manpower, 5 Fuel, 4 Munitions.",
+      "text": "Supply: British collects 3 Manpower, 5 Fuel and 4 Munitions and scores 3 VP (now 18). Stockpile 3 Manpower, 8 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3265,7 +3575,515 @@
     },
     {
       "round": 6,
-      "text": "Supply: VP DAK 11 – British 28 (+3 VP to British for the most Victory flags). GAME OVER: British wins.",
+      "text": "Supply: VP DAK 16 – British 18; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK StuG III D Assault Gun repaired +1 for 2 Munitions (now 3/3).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 14
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK unlocked Elite Vehicle Doctrine tier 3 (Panther Command Tank) for 5 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement: HE Splash for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK unlocked Elite Vehicle Doctrine tier 4 (Command Maneuvers) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK bought Command Panther at (0,7) for 3 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Command Panther",
+        "hex": "0,7",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Churchill: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK bought SdKfz 250 Half-track at (0,1) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SdKfz 250 Half-track",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British unlocked Royal Engineer Regiment tier 2 (Vehicle Crew Repairs) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "British bought Mortar Emplacement at (4,3) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Mortar Emplacement",
+        "hex": "4,3",
+        "builder": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 2,
+        "card": {
+          "top": 2,
+          "bottom": 3
+        }
+      }
+    },
+    {
+      "round": 7,
+      "text": "British picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 2,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section assaults (6,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (6,2) → (6,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "6,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (10,3) → (9,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "9,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, DAK turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (6,0) → (5,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK StuG III D Assault Gun moved (2,8) → (3,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "3,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (1,7) → (0,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section moved (5,8) → (5,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section built sandbags facing NorthWest at (5,10).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "NorthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK StuG III D Assault Gun moved (3,7) → (4,9), facing East (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "4,9",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers assaults (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (7,2) → (7,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (9,3) → (6,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "6,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, DAK turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (7,4) → (5,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Command Panther moved (0,7) → (1,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 27,
+        "to": "1,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section retreats (9,9) → (12,3).",
+      "action": {
+        "type": "retreat",
+        "unit": 10,
+        "to": "12,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: DAK Assault Grenadiers at (5,4) −4 from Mortar Emplacement, Universal Carrier (incl. HE Splash), HE rolled 3, DESTROYED; DAK Assault Grenadiers at (5,10) −3 from StuG III D Assault Gun, StuG III D Assault Gun, Infantry Section (incl. HE Splash), HE rolled 1, 0 of 1 defense blocked, DESTROYED; British Infantry Section at (5,10) −3 from Assault Grenadiers, StuG III D Assault Gun, StuG III D Assault Gun (incl. HE Splash), HE rolled 1; DAK Assault Grenadiers at (5,3) −6 from Mortar Emplacement, Universal Carrier (incl. HE Splash), HE rolled 3, DESTROYED; British Universal Carrier at (6,1) −0 from Assault Grenadiers, 1 of 2 defense blocked; British Mortar Emplacement at (6,3) −2 from Assault Grenadiers, 1 of 3 defense blocked; British Mortar Emplacement at (4,3) −3 from 8-Rad, Mortar Emplacement (incl. HE Splash), HE rolled 3, 1 of 1 defense blocked, DESTROYED. Neutralized (5,3). XP DAK +8, British +5. VP DAK +1, British +3. Defenses destroyed at (5,10). British Infantry Section took (6,0).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 7,
+            "target": 11
+          },
+          {
+            "attacker": 1,
+            "target": 25
+          },
+          {
+            "attacker": 3,
+            "target": 5
+          },
+          {
+            "attacker": 14,
+            "target": 5,
+            "only": "HighExplosive"
+          },
+          {
+            "attacker": 17,
+            "target": 5,
+            "only": "HighExplosive"
+          },
+          {
+            "attacker": 20,
+            "target": 29
+          },
+          {
+            "attacker": 25,
+            "hex": "4,4"
+          },
+          {
+            "attacker": 11,
+            "target": 7
+          },
+          {
+            "attacker": 12,
+            "target": 1
+          },
+          {
+            "attacker": 5,
+            "target": 3
+          }
+        ],
+        "dice": "SAIHSIPAFSP"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: British Infantry Section (U4) captures (6,0) from DAK.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: British Infantry Section (U5) captures (5,10) from DAK.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: British collects 5 Manpower, 5 Fuel and 3 Munitions and scores 4 VP (now 25). Stockpile 6 Manpower, 10 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 3 Manpower, 3 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: VP DAK 17 – British 28 (+3 VP to British for the most Victory flags). GAME OVER: British wins.",
       "action": {
         "type": "checkVictory"
       }

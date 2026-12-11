@@ -7,42 +7,39 @@
   "actions": [
     {
       "round": 1,
-      "text": "Match to 21 VP with the Operations Deck: OKW goes first in round 1.",
+      "text": "British was dealt Lend Lease Assault Tactics, Elite Vehicle Doctrine, Special Weapons Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Lend Lease Assault Tactics",
+          "Elite Vehicle Doctrine",
+          "Special Weapons Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW was dealt Scavenge Doctrine, Elite Armored Doctrine, Firestorm Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Scavenge Doctrine",
+          "Elite Armored Doctrine",
+          "Firestorm Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: British goes first in round 1.",
       "action": {
         "type": "startMatch",
-        "firstTeam": 2,
+        "firstTeam": 1,
         "victoryPoints": 21,
-        "operationsDeck": true
-      }
-    },
-    {
-      "round": 1,
-      "text": "British placed Infantry Section at (4,0) (starting infantry, 2 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Infantry Section",
-        "hex": "4,0"
-      }
-    },
-    {
-      "round": 1,
-      "text": "British placed Infantry Section at (10,0) (starting infantry, 1 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Infantry Section",
-        "hex": "10,0"
-      }
-    },
-    {
-      "round": 1,
-      "text": "British placed Infantry Section at (8,0) (starting infantry, 0 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Infantry Section",
-        "hex": "8,0"
+        "operationsDeck": true,
+        "coreCommanders": true
       }
     },
     {
@@ -77,10 +74,40 @@
     },
     {
       "round": 1,
-      "text": "— Round 1: OKW draws an Operations card —",
+      "text": "British placed Infantry Section at (4,0) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "4,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (10,0) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "10,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British placed Infantry Section at (8,0) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1: British draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
           "top": 2,
           "bottom": 4
@@ -89,11 +116,38 @@
     },
     {
       "round": 1,
-      "text": "OKW picks the short Operation (2–4 turns).",
+      "text": "British picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
-        "side": "Top"
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (4,0) → (6,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
       }
     },
     {
@@ -110,7 +164,7 @@
       "text": "OKW Sturmpioneers moved (4,10) → (4,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
+        "unit": 2,
         "to": "4,7"
       }
     },
@@ -121,60 +175,6 @@
         "type": "endTurn",
         "team": 2,
         "turn": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1, British turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "British Infantry Section moved (4,0) → (4,3) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "4,3"
-      }
-    },
-    {
-      "round": 1,
-      "text": "British ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1, OKW turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 2
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW Volksgrenadiers moved (7,10) → (8,7) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "8,7"
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 2
       }
     },
     {
@@ -191,13 +191,13 @@
       "text": "British Infantry Section moved (10,0) → (11,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "11,3"
       }
     },
     {
       "round": 1,
-      "text": "British ends turn 2. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "British ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -206,10 +206,119 @@
     },
     {
       "round": 1,
-      "text": "OKW is done retreating.",
+      "text": "— Round 1, OKW turn 2 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Volksgrenadiers moved (7,10) → (8,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section moved (8,0) → (8,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Volksgrenadiers moved (1,10) → (1,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "1,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
       }
     },
     {
@@ -218,6 +327,14 @@
       "action": {
         "type": "endRetreats",
         "team": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
       }
     },
     {
@@ -231,15 +348,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: British Infantry Section (U1) captures (4,3).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "4,3"
-      }
-    },
-    {
-      "round": 1,
-      "text": "Supply: British Infantry Section (U2) captures (11,3).",
+      "text": "Supply: British Infantry Section (U5) captures (11,3).",
       "action": {
         "type": "captureFlag",
         "hex": "11,3"
@@ -247,7 +356,15 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW Sturmpioneers (U5) captures (4,7).",
+      "text": "Supply: OKW Volksgrenadiers (U3) captures (1,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,7"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Supply: OKW Sturmpioneers (U2) captures (4,7).",
       "action": {
         "type": "captureFlag",
         "hex": "4,7"
@@ -255,7 +372,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (8,7).",
+      "text": "Supply: OKW Volksgrenadiers (U1) captures (8,7).",
       "action": {
         "type": "captureFlag",
         "hex": "8,7"
@@ -263,18 +380,18 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW collects 2 Manpower, 3 Fuel and 2 Munitions. Stockpile 8 Manpower, 9 Fuel, 8 Munitions.",
+      "text": "Supply: British collects 2 Manpower, 1 Fuel and 2 Munitions. Stockpile 8 Manpower, 7 Fuel, 8 Munitions.",
       "action": {
         "type": "collectIncome",
-        "team": 2
+        "team": 1
       }
     },
     {
       "round": 1,
-      "text": "Supply: British collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 9 Manpower, 8 Fuel, 8 Munitions.",
+      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 9 Manpower, 9 Fuel, 9 Munitions.",
       "action": {
         "type": "collectIncome",
-        "team": 1
+        "team": 2
       }
     },
     {
@@ -286,21 +403,60 @@
     },
     {
       "round": 1,
-      "text": "OKW bought SWS Supply Truck at (4,10) for 2 Manpower, 1 Fuel.",
+      "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "SWS Supply Truck",
-        "hex": "4,10"
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 1,
-      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "text": "OKW chose Elite Armored Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Elite Armored Doctrine",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW unlocked Elite Armored Doctrine tier 1 (Elite Armored Doctrine) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 Sight & Range for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 1,
-        "slot": 0,
+        "unit": 4,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW bought SWS Supply Truck at (5,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 1,
         "option": 0
       }
     },
@@ -316,46 +472,6 @@
     },
     {
       "round": 1,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW Volksgrenadiers: +1 AI for 4 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 2,
-        "option": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 3,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 1,
       "text": "British bought Universal Carrier at (4,0) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
@@ -366,12 +482,12 @@
     },
     {
       "round": 1,
-      "text": "OKW bought SWS Supply Truck at (6,10) for 2 Manpower, 1 Fuel.",
+      "text": "OKW Volksgrenadiers: +1 AI for 4 Munitions.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "SWS Supply Truck",
-        "hex": "6,10"
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 2,
+        "option": 1
       }
     },
     {
@@ -386,12 +502,12 @@
     },
     {
       "round": 1,
-      "text": "OKW bought Stuka Halftrack at (5,9) for 1 Manpower, 4 Fuel.",
+      "text": "OKW bought SWS Supply Truck at (4,10) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Stuka Halftrack",
-        "hex": "5,9"
+        "unit": "SWS Supply Truck",
+        "hex": "4,10"
       }
     },
     {
@@ -406,12 +522,12 @@
     },
     {
       "round": 1,
-      "text": "OKW bought SWS Supply Truck at (5,10) for 2 Manpower, 1 Fuel.",
+      "text": "OKW bought Stuka Halftrack at (7,10) for 1 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "SWS Supply Truck",
-        "hex": "5,10"
+        "unit": "Stuka Halftrack",
+        "hex": "7,10"
       }
     },
     {
@@ -424,12 +540,22 @@
     },
     {
       "round": 1,
-      "text": "OKW Volksgrenadiers: +1 AP for 4 Munitions.",
+      "text": "OKW Volksgrenadiers: +1 AI for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 6,
+        "unit": 1,
         "slot": 2,
-        "option": 0
+        "option": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW bought SWS Supply Truck at (6,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "6,10"
       }
     },
     {
@@ -444,15 +570,16 @@
       "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 2,
-      "text": "— Round 2: British draws an Operations card —",
+      "text": "— Round 2: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
           "top": 3,
           "bottom": 5
@@ -461,11 +588,56 @@
     },
     {
       "round": 2,
-      "text": "British picks the long Operation (3–5 turns).",
+      "text": "OKW picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Bottom"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Volksgrenadiers moved (1,7) → (0,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Stuka Halftrack moved (7,10) → (8,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "8,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW SWS Supply Truck moved (4,10) → (4,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "4,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
       }
     },
     {
@@ -491,7 +663,7 @@
       "text": "British Universal Carrier moved (7,0) → (7,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
+        "unit": 12,
         "to": "7,1"
       }
     },
@@ -506,11 +678,11 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, OKW turn 1 —",
+      "text": "— Round 2, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 1
+        "turn": 2
       }
     },
     {
@@ -518,35 +690,17 @@
       "text": "OKW Volksgrenadiers moved (8,7) → (10,8) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
+        "unit": 1,
         "to": "10,8"
       }
     },
     {
       "round": 2,
-      "text": "OKW Stuka Halftrack moved (5,9) → (5,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "5,8"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW SWS Supply Truck moved (5,10) → (5,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "5,9"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW ends turn 1.",
+      "text": "OKW ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 1
+        "turn": 2
       }
     },
     {
@@ -563,7 +717,7 @@
       "text": "British Infantry Section moved (11,3) → (11,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "11,6"
       }
     },
@@ -578,87 +732,6 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, OKW turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Sturmpioneers moved (4,7) → (5,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "5,5"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Sturmpioneers built sandbags facing NorthEast at (5,5).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 5,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "NorthEast"
-          }
-        ]
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, British turn 3 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 3
-      }
-    },
-    {
-      "round": 2,
-      "text": "British Infantry Section got out at (0,4) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "0,4"
-      }
-    },
-    {
-      "round": 2,
-      "text": "British Infantry Section built a tank trap at (4,3).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 1,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
-      }
-    },
-    {
-      "round": 2,
-      "text": "British ends turn 3.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 3
-      }
-    },
-    {
-      "round": 2,
       "text": "— Round 2, OKW turn 3 —",
       "action": {
         "type": "beginTurn",
@@ -668,11 +741,24 @@
     },
     {
       "round": 2,
-      "text": "OKW Volksgrenadiers moved (1,10) → (1,7) (3 CP).",
+      "text": "OKW Stuka Halftrack moved (8,10) → (9,8) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "1,7"
+        "unit": 13,
+        "to": "9,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Sturmpioneers built barbed wire at (4,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
@@ -686,29 +772,29 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, British turn 4 —",
+      "text": "— Round 2, British turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 2,
-      "text": "British Infantry Section moved (8,0) → (8,3) (3 CP).",
+      "text": "British Infantry Section moved (6,3) → (3,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "8,3"
+        "unit": 4,
+        "to": "3,4"
       }
     },
     {
       "round": 2,
-      "text": "British ends turn 4.",
+      "text": "British ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -722,20 +808,11 @@
     },
     {
       "round": 2,
-      "text": "OKW Stuka Halftrack moved (5,8) → (6,7) (1 CP).",
+      "text": "OKW Sturmpioneers moved (4,7) → (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "6,7"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW SWS Supply Truck moved (5,9) → (4,7) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "4,7"
+        "unit": 2,
+        "to": "5,5"
       }
     },
     {
@@ -749,42 +826,38 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, British turn 5 —",
+      "text": "— Round 2, British turn 4 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 5
+        "turn": 4
       }
     },
     {
       "round": 2,
-      "text": "British Infantry Section built barbed wire at (4,3).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 1,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 2,
-      "text": "British Universal Carrier moved (7,1) → (6,3) (2 CP).",
+      "text": "British Infantry Section moved (8,3) → (7,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "6,3"
+        "unit": 6,
+        "to": "7,5"
       }
     },
     {
       "round": 2,
-      "text": "British ends turn 5.",
+      "text": "British Universal Carrier moved (7,1) → (7,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 5
+        "turn": 4
       }
     },
     {
@@ -798,7 +871,7 @@
     },
     {
       "round": 2,
-      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "text": "OKW ends turn 5.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -807,10 +880,38 @@
     },
     {
       "round": 2,
-      "text": "British is done retreating.",
+      "text": "— Round 2, British turn 5 —",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section got out at (4,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Sturmpioneers retreats (5,5) → (1,10).",
+      "action": {
+        "type": "retreat",
+        "unit": 2,
+        "to": "1,10"
       }
     },
     {
@@ -823,13 +924,29 @@
     },
     {
       "round": 2,
-      "text": "Damage phase: British Infantry Section at (4,3) −0 from Sturmpioneers, 1 of 2 defense blocked; British Infantry Section at (11,6) −2 from Volksgrenadiers; OKW Volksgrenadiers at (10,8) −0 from Infantry Section, 2 of 2 defense blocked; OKW Sturmpioneers at (5,5) −0 from Infantry Section, Universal Carrier, 2 of 2 defense blocked. XP British +3, OKW +3. Defenses destroyed at (5,5).",
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: OKW Volksgrenadiers at (10,8) −0 from Infantry Section, 2 of 2 defense blocked; OKW Volksgrenadiers at (0,4) −2 from Infantry Section, Universal Carrier, 0 of 1 defense blocked; British Infantry Section at (11,6) −4 from Volksgrenadiers, Stuka Halftrack, HE rolled 2, DESTROYED; British Universal Carrier at (1,2) −0 from Volksgrenadiers, 2 of 2 defense blocked. XP British +4, OKW +3. VP OKW +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 2,
-            "target": 4
+            "attacker": 5,
+            "target": 1
+          },
+          {
+            "attacker": 4,
+            "target": 3
+          },
+          {
+            "attacker": 9,
+            "target": 3
           },
           {
             "attacker": 1,
@@ -840,15 +957,11 @@
             "target": 5
           },
           {
-            "attacker": 4,
-            "target": 2
-          },
-          {
-            "attacker": 5,
-            "target": 1
+            "attacker": 3,
+            "target": 9
           }
         ],
-        "dice": "IPPAIA"
+        "dice": "IHFAPHI"
       }
     },
     {
@@ -861,7 +974,23 @@
     },
     {
       "round": 2,
-      "text": "Supply: British Infantry Section (U11) captures (0,4).",
+      "text": "Supply: British Universal Carrier (U12) captures (7,2).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: British Infantry Section (U10) captures (4,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: OKW Volksgrenadiers (U3) captures (0,4).",
       "action": {
         "type": "captureFlag",
         "hex": "0,4"
@@ -869,31 +998,15 @@
     },
     {
       "round": 2,
-      "text": "Supply: OKW Sturmpioneers (U5) captures (5,5).",
+      "text": "Supply: British Infantry Section (U6) captures (7,5).",
       "action": {
         "type": "captureFlag",
-        "hex": "5,5"
+        "hex": "7,5"
       }
     },
     {
       "round": 2,
-      "text": "Supply: British Infantry Section (U2) captures (11,6).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "11,6"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (1,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "1,7"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (10,8).",
+      "text": "Supply: OKW Volksgrenadiers (U1) captures (10,8).",
       "action": {
         "type": "captureFlag",
         "hex": "10,8"
@@ -901,15 +1014,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: British collects 4 Manpower, 4 Fuel and 2 Munitions and scores 3 VP (now 3). Stockpile 5 Manpower, 10 Fuel, 4 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: OKW collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 2). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 3). Stockpile 5 Manpower, 4 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -917,36 +1022,17 @@
     },
     {
       "round": 2,
-      "text": "Supply: VP British 3 – OKW 2; the game ends at 21. On to purchases.",
+      "text": "Supply: British collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 2). Stockpile 4 Manpower, 8 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP British 2 – OKW 3; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
-      }
-    },
-    {
-      "round": 2,
-      "text": "British chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 1,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 2,
-      "text": "British unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 2,
-        "commander": "Chris's Infantry Doctrine"
       }
     },
     {
@@ -956,113 +1042,64 @@
         "type": "buildTier",
         "team": 2,
         "tier": 3,
-        "truck": 14
+        "truck": 11
       }
     },
     {
       "round": 2,
-      "text": "British unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "text": "British chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Elite Vehicle Doctrine",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 2,
+      "text": "British unlocked Elite Vehicle Doctrine tier 1 (Elite Vehicles Doctrine) for 2 XP.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 1,
-        "tier": 2
+        "tier": 1
       }
     },
     {
       "round": 2,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 13,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "British built the Platoon Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
-      "action": {
-        "type": "buildTier",
-        "team": 1,
-        "tier": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "British built the Company Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buildTier",
-        "team": 1,
-        "tier": 3
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "British bought Churchill at (8,0) for 2 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Churchill",
-        "hex": "8,0",
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW bought Raketenwerfer at (6,10) in the SWS Supply Truck for 3 Manpower.",
+      "text": "OKW bought Obersoldaten at (6,10) in the SWS Supply Truck for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Raketenwerfer",
+        "unit": "Obersoldaten",
         "hex": "6,10"
       }
     },
     {
       "round": 2,
-      "text": "British is done buying.",
+      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
       "action": {
-        "type": "endPurchases",
-        "team": 1
+        "type": "eliteVehicle",
+        "unit": 12
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Obersoldaten: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -1075,75 +1112,79 @@
     },
     {
       "round": 2,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British bought Universal Carrier at (8,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Universal Carrier",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
       "text": "Round 2 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 3,
-      "text": "— Round 3: OKW draws an Operations card —",
+      "text": "— Round 3: British draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
-          "top": 3,
-          "bottom": 4
+          "top": 2,
+          "bottom": 5
         }
       }
     },
     {
       "round": 3,
-      "text": "OKW picks the long Operation (3–5 turns).",
+      "text": "British picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
+        "team": 1,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 3,
-      "text": "— Round 3, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Volksgrenadiers assaults (11,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "11,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Sturmpioneers moved (5,5) → (4,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "4,5"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW SWS Supply Truck moved (6,10) → (7,10) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "7,10"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
       }
     },
     {
@@ -1157,34 +1198,46 @@
     },
     {
       "round": 3,
-      "text": "British Infantry Section moved (11,6) → (10,8) (2 CP).",
+      "text": "British Universal Carrier assaults (0,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "10,8"
+        "unit": 9,
+        "to": "0,4"
       }
     },
     {
       "round": 3,
-      "text": "British Infantry Section built sandbags facing NorthEast at (10,8).",
+      "text": "British Infantry Section built barbed wire at (7,5).",
       "action": {
         "type": "buildDefenses",
-        "unit": 2,
+        "unit": 6,
         "pieces": [
           {
-            "kind": "Sandbags",
-            "facing": "NorthEast"
+            "kind": "BarbedWire"
           }
         ]
       }
     },
     {
       "round": 3,
-      "text": "British Universal Carrier moved (1,2) → (2,3) (1 CP).",
+      "text": "British Infantry Section built a tank trap at (7,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (8,0) → (8,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "2,3"
+        "unit": 17,
+        "to": "8,1"
       }
     },
     {
@@ -1198,38 +1251,56 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, OKW turn 2 —",
+      "text": "— Round 3, OKW turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 3,
-      "text": "OKW Stuka Halftrack moved (6,7) → (7,8) (2 CP).",
+      "text": "OKW Volksgrenadiers moved (0,4) → (1,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "7,8"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Volksgrenadiers moved (1,7) → (1,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
+        "unit": 3,
         "to": "1,5"
       }
     },
     {
       "round": 3,
-      "text": "OKW ends turn 2.",
+      "text": "OKW Volksgrenadiers moved (10,8) → (11,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW SWS Supply Truck moved (6,10) → (6,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Stuka Halftrack moved (9,8) → (8,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -1246,7 +1317,7 @@
       "text": "British Infantry Section moved (4,3) → (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 10,
         "to": "5,5"
       }
     },
@@ -1261,11 +1332,20 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, OKW turn 3 —",
+      "text": "— Round 3, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW SWS Supply Truck moved (6,9) → (6,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "6,7"
       }
     },
     {
@@ -1279,29 +1359,11 @@
     },
     {
       "round": 3,
-      "text": "OKW Raketenwerfer got out at (8,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "8,9"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Raketenwerfer set up facing NorthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 17,
-        "facing": "NorthEast"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW ends turn 3.",
+      "text": "OKW ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -1315,24 +1377,20 @@
     },
     {
       "round": 3,
-      "text": "British Infantry Section built barbed wire at (0,4).",
+      "text": "British Universal Carrier moved (7,2) → (6,3) (2 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 11,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "6,3"
       }
     },
     {
       "round": 3,
-      "text": "British Infantry Section moved (8,3) → (7,5) (2 CP).",
+      "text": "British Infantry Section moved (7,5) → (8,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "7,5"
+        "unit": 6,
+        "to": "8,5"
       }
     },
     {
@@ -1342,6 +1400,60 @@
         "type": "endTurn",
         "team": 1,
         "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Sturmpioneers moved (1,10) → (0,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (8,1) → (7,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "7,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
@@ -1364,37 +1476,65 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, British turn 4 —",
+      "text": "— Round 3, British turn 5 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 5
       }
     },
     {
       "round": 3,
-      "text": "British Infantry Section moved (0,4) → (1,7) (3 CP).",
+      "text": "British Infantry Section assaults (1,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "1,7"
+        "unit": 4,
+        "to": "1,5"
       }
     },
     {
       "round": 3,
-      "text": "British ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "British ends turn 5.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 5
       }
     },
     {
       "round": 3,
-      "text": "OKW is done retreating.",
+      "text": "— Round 3, OKW turn 5 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Volksgrenadiers moved (1,5) → (2,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Sturmpioneers moved (0,8) → (0,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "0,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
       }
     },
     {
@@ -1407,57 +1547,53 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: British Infantry Section at (5,5) −2 from Sturmpioneers; British Infantry Section at (10,8) −4 from Stuka Halftrack, Volksgrenadiers, Raketenwerfer, HE rolled 3, 2 of 3 defense blocked, DESTROYED; OKW Volksgrenadiers at (11,6) −1 from Infantry Section, 1 of 2 defense blocked; OKW Volksgrenadiers at (1,5) −0 from Universal Carrier, Infantry Section, 2 of 4 defense blocked; British Universal Carrier at (2,3) −1 from Schwerer Panzer HQ; OKW Schwerer Panzer HQ at (4,7) −0 from Infantry Section, 1 of 1 defense blocked. Neutralized (5,5), (1,7), (10,8). XP British +5, OKW +4. VP OKW +1. Defenses destroyed at (0,4), (10,8). OKW Volksgrenadiers took (11,6).",
+      "text": "OKW is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 2,
-            "target": 4
-          },
-          {
-            "attacker": 1,
-            "target": 15
-          },
-          {
-            "attacker": 9,
-            "target": 6
-          },
-          {
-            "attacker": 11,
-            "target": 6
-          },
-          {
-            "attacker": 6,
-            "hex": "0,4"
-          },
-          {
-            "attacker": 12,
-            "target": 2
-          },
-          {
-            "attacker": 4,
-            "target": 2
-          },
-          {
-            "attacker": 5,
-            "target": 1
-          },
-          {
-            "attacker": 15,
-            "target": 9
-          },
-          {
-            "attacker": 17,
-            "target": 2
-          }
-        ],
-        "dice": "HISHHFHPISFH"
+        "type": "endRetreats",
+        "team": 2
       }
     },
     {
       "round": 3,
-      "text": "Supply: British Infantry Section (U1) captures (5,5).",
+      "text": "Damage phase: OKW Volksgrenadiers at (2,6) −1 from Infantry Section, 0 of 3 defense blocked, DESTROYED; British Infantry Section at (1,5) −3 from Volksgrenadiers, Sturmpioneers. XP British +2, OKW +3. VP British +1. Defenses destroyed at (7,5). British Infantry Section took (1,5). British Universal Carrier took (0,4).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 4,
+            "target": 3
+          },
+          {
+            "attacker": 10,
+            "hex": "4,7"
+          },
+          {
+            "attacker": 13,
+            "hex": "7,5"
+          },
+          {
+            "attacker": 3,
+            "target": 4
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          }
+        ],
+        "dice": "SSS"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British Universal Carrier (U9) captures (0,4) from OKW.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British Infantry Section (U10) captures (5,5).",
       "action": {
         "type": "captureFlag",
         "hex": "5,5"
@@ -1465,15 +1601,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: British Infantry Section (U3) captures (7,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "7,5"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (11,6) from British.",
+      "text": "Supply: OKW Volksgrenadiers (U1) captures (11,6).",
       "action": {
         "type": "captureFlag",
         "hex": "11,6"
@@ -1481,23 +1609,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: British Infantry Section (U11) captures (1,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "1,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: OKW collects 2 Manpower, 4 Fuel and 2 Munitions and scores 1 VP (now 4). Stockpile 2 Manpower, 4 Fuel, 4 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: British collects 5 Manpower, 3 Fuel and 5 Munitions and scores 4 VP (now 7). Stockpile 6 Manpower, 4 Fuel, 6 Munitions.",
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 5 Munitions and scores 4 VP (now 7). Stockpile 6 Manpower, 11 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1505,19 +1617,17 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP British 7 – OKW 4; the game ends at 21. On to purchases.",
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 5). Stockpile 4 Manpower, 5 Fuel, 4 Munitions.",
       "action": {
-        "type": "checkVictory"
+        "type": "collectIncome",
+        "team": 2
       }
     },
     {
       "round": 3,
-      "text": "OKW Raketenwerfer: Speed Die for 1 XP.",
+      "text": "Supply: VP British 7 – OKW 5; the game ends at 21. On to purchases.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 17,
-        "slot": 0,
-        "option": 0
+        "type": "checkVictory"
       }
     },
     {
@@ -1525,53 +1635,23 @@
       "text": "British Universal Carrier: +1 Defense for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 13,
+        "unit": 17,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 3,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "text": "OKW unlocked Elite Armored Doctrine tier 2 (Heavy Luchs) for 4 XP. Its free unit is ready to place.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 2,
-        "tier": 1
+        "tier": 2
       }
     },
     {
       "round": 3,
-      "text": "British Infantry Section: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 3,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW SWS Supply Truck: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Infantry Section: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 11,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Raketenwerfer: +1 AP for 3 Munitions.",
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 17,
@@ -1581,33 +1661,73 @@
     },
     {
       "round": 3,
-      "text": "British Churchill: +1 fixed AI for 3 Munitions.",
+      "text": "OKW placed a free Luchs Light Tank at (1,10) (commander tier 2).",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 16,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW bought Luchs Light Tank at (0,10) for 2 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buyUnit",
+        "type": "spawnCommanderUnit",
         "team": 2,
+        "tier": 2,
         "unit": "Luchs Light Tank",
-        "hex": "0,10",
+        "hex": "1,10",
         "facing": "NorthEast"
       }
     },
     {
       "round": 3,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "text": "OKW SWS Supply Truck: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 11,
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 17
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Stuka Halftrack: HE Splash for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
         "slot": 1,
         "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW bought Panther at (4,8) for 3 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Panther",
+        "hex": "4,8",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British bought Infantry Section at (9,0) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "9,0"
       }
     },
     {
@@ -1616,38 +1736,6 @@
       "action": {
         "type": "endPurchases",
         "team": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "British bought Mortar Emplacement at (6,6) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Mortar Emplacement",
-        "hex": "6,6",
-        "builder": 3
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Mortar Emplacement: HE Splash for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 19,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "British bought Bofors Emplacement at (2,7) for 3 Manpower, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Bofors Emplacement",
-        "hex": "2,7",
-        "builder": 11
       }
     },
     {
@@ -1662,90 +1750,29 @@
       "round": 3,
       "text": "Round 3 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 4,
-      "text": "— Round 4: British draws an Operations card —",
+      "text": "— Round 4: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 2,
-          "bottom": 4
+          "top": 4,
+          "bottom": 5
         }
       }
     },
     {
       "round": 4,
-      "text": "British picks the long Operation (3–5 turns).",
+      "text": "OKW picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
-        "side": "Bottom"
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, British turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Mortar Emplacement set up facing West.",
-      "action": {
-        "type": "setUp",
-        "unit": 19,
-        "facing": "West"
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Infantry Section built barbed wire at (7,5).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 3,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Infantry Section built barbed wire at (5,5).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 1,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Universal Carrier moved (2,3) → (1,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "1,2"
-      }
-    },
-    {
-      "round": 4,
-      "text": "British ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
+        "team": 2,
+        "side": "Top"
       }
     },
     {
@@ -1759,20 +1786,29 @@
     },
     {
       "round": 4,
-      "text": "OKW Volksgrenadiers assaults (1,2) (3 CP).",
+      "text": "OKW SWS Supply Truck moved (6,7) → (4,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "1,2"
+        "unit": 14,
+        "to": "4,6"
       }
     },
     {
       "round": 4,
-      "text": "OKW SWS Supply Truck moved (7,10) → (8,10) (1 CP).",
+      "text": "OKW Sturmpioneers assaults (1,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "8,10"
+        "unit": 2,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Stuka Halftrack moved (8,8) → (7,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "7,8"
       }
     },
     {
@@ -1786,29 +1822,38 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, British turn 2 —",
+      "text": "— Round 4, British turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 4,
-      "text": "British Universal Carrier moved (1,2) → (0,5) (3 CP).",
+      "text": "British Infantry Section moved (5,5) → (2,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier moved (0,4) → (1,4) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "0,5"
+        "to": "1,4"
       }
     },
     {
       "round": 4,
-      "text": "British ends turn 2.",
+      "text": "British ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -1822,29 +1867,29 @@
     },
     {
       "round": 4,
-      "text": "OKW Luchs Light Tank moved (0,10) → (1,8), facing NorthWest (2 CP).",
+      "text": "OKW Panther moved (4,8) → (3,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "1,8",
-        "facing": "NorthWest"
+        "unit": 19,
+        "to": "3,6"
       }
     },
     {
       "round": 4,
-      "text": "OKW Raketenwerfer packed up.",
+      "text": "OKW Obersoldaten got out at (5,5) (1 CP).",
       "action": {
-        "type": "packUp",
-        "unit": 17
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "5,5"
       }
     },
     {
       "round": 4,
-      "text": "OKW Raketenwerfer set up facing NorthWest.",
+      "text": "OKW Volksgrenadiers moved (11,6) → (11,5) (1 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 17,
-        "facing": "NorthWest"
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,5"
       }
     },
     {
@@ -1858,29 +1903,29 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, British turn 3 —",
+      "text": "— Round 4, British turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 4,
-      "text": "British Infantry Section moved (7,5) → (8,7) (3 CP).",
+      "text": "British Infantry Section moved (8,5) → (5,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "8,7"
+        "unit": 6,
+        "to": "5,6"
       }
     },
     {
       "round": 4,
-      "text": "British ends turn 3.",
+      "text": "British ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -1894,20 +1939,11 @@
     },
     {
       "round": 4,
-      "text": "OKW Volksgrenadiers moved (11,6) → (10,8) (2 CP).",
+      "text": "OKW Obersoldaten moved (5,5) → (7,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "10,8"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Sturmpioneers moved (4,5) → (3,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "3,4"
+        "unit": 16,
+        "to": "7,5"
       }
     },
     {
@@ -1921,29 +1957,29 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, British turn 4 —",
+      "text": "— Round 4, British turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 4,
-      "text": "British Infantry Section assaults (4,7) (3 CP).",
+      "text": "British Universal Carrier assaults (7,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "4,7"
+        "unit": 12,
+        "to": "7,5"
       }
     },
     {
       "round": 4,
-      "text": "British ends turn 4.",
+      "text": "British ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -1957,16 +1993,25 @@
     },
     {
       "round": 4,
-      "text": "OKW Sturmpioneers moved (3,4) → (0,4) (3 CP).",
+      "text": "OKW SWS Supply Truck moved (4,6) → (5,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "0,4"
+        "unit": 14,
+        "to": "5,5"
       }
     },
     {
       "round": 4,
-      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "OKW Volksgrenadiers moved (11,5) → (11,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -1975,10 +2020,38 @@
     },
     {
       "round": 4,
-      "text": "British is done retreating.",
+      "text": "— Round 4, British turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section moved (1,5) → (1,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier moved (7,3) → (6,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "6,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
@@ -1991,109 +2064,108 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: British Infantry Section at (8,7) −2 from Volksgrenadiers, 0 of 2 defense blocked; OKW Sturmpioneers at (0,4) −1 from Universal Carrier; British Universal Carrier at (0,5) −1 from Volksgrenadiers, 1 of 1 defense blocked, DESTROYED; British Infantry Section at (4,7) −4 from Mortar Emplacement, Schwerer Panzer HQ (incl. HE Splash), HE rolled 3, 0 of 1 defense blocked; OKW Stuka Halftrack at (7,8) −1 from Infantry Section, 1 of 1 defense blocked; OKW Schwerer Panzer HQ at (4,7) −3 from Mortar Emplacement, Infantry Section, Infantry Section (incl. HE Splash), HE rolled 3, 3 of 3 defense blocked, DESTROYED; British Mortar Emplacement at (6,6) −1 from Stuka Halftrack, Raketenwerfer, HE rolled 1, 2 of 2 defense blocked; British Bofors Emplacement at (2,7) −1 from Luchs Light Tank, 1 of 2 defense blocked. Neutralized (0,4), (8,7). XP British +5, OKW +7. VP British +1, OKW +1. OKW Volksgrenadiers took (1,2). British Infantry Section took (4,7).",
+      "text": "British is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 19,
-            "target": 15
-          },
-          {
-            "attacker": 11,
-            "target": 15
-          },
-          {
-            "attacker": 1,
-            "target": 15
-          },
-          {
-            "attacker": 3,
-            "target": 12
-          },
-          {
-            "attacker": 9,
-            "target": 5
-          },
-          {
-            "attacker": 6,
-            "target": 9
-          },
-          {
-            "attacker": 12,
-            "target": 19
-          },
-          {
-            "attacker": 17,
-            "target": 19
-          },
-          {
-            "attacker": 4,
-            "target": 3
-          },
-          {
-            "attacker": 18,
-            "target": 20
-          },
-          {
-            "attacker": 15,
-            "target": 11
-          }
-        ],
-        "dice": "HAFFHSAPIPPSIHAF"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (1,2) from British.",
-      "action": {
-        "type": "captureFlag",
-        "hex": "1,2"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: OKW Sturmpioneers (U5) captures (0,4).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "0,4"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: British Infantry Section (U11) captures (4,7) from OKW.",
-      "action": {
-        "type": "captureFlag",
-        "hex": "4,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: British Infantry Section (U3) captures (8,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (10,8).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "10,8"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: British collects 5 Manpower, 4 Fuel and 6 Munitions and scores 2 VP (now 10). Stockpile 6 Manpower, 5 Fuel, 6 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 1
       }
     },
     {
       "round": 4,
-      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 1 Munitions and scores 4 VP (now 9). Stockpile 3 Manpower, 4 Fuel, 2 Munitions.",
+      "text": "Damage phase: OKW Sturmpioneers at (1,5) −3 from Infantry Section, Universal Carrier, Infantry Section, DESTROYED; British Infantry Section at (1,7) −1 from Sturmpioneers, Schwerer Panzer HQ, 1 of 1 defense blocked; British Infantry Section at (5,6) −2 from Stuka Halftrack (incl. HE Splash), HE rolled 3, 1 of 1 defense blocked; British Universal Carrier at (1,4) −2 from Panther, 1 of 1 defense blocked, DESTROYED; British Infantry Section at (2,4) −1 from Panther; British Universal Carrier at (7,5) −1 from Obersoldaten, 1 of 3 defense blocked; OKW SWS Supply Truck at (5,5) −3 from Universal Carrier, Universal Carrier, 2 of 2 defense blocked, DESTROYED; OKW Obersoldaten at (7,5) −1 from Infantry Section. Neutralized (11,3), (5,5), (1,7). XP British +5, OKW +8. VP British +2, OKW +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 12,
+            "target": 14
+          },
+          {
+            "attacker": 17,
+            "target": 14
+          },
+          {
+            "attacker": 6,
+            "target": 16
+          },
+          {
+            "attacker": 4,
+            "target": 2
+          },
+          {
+            "attacker": 9,
+            "target": 2
+          },
+          {
+            "attacker": 10,
+            "target": 2
+          },
+          {
+            "attacker": 19,
+            "target": 9,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 16,
+            "target": 12
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 15,
+            "target": 4
+          },
+          {
+            "attacker": 13,
+            "hex": "5,7"
+          },
+          {
+            "attacker": 19,
+            "target": 10,
+            "only": "AntiInfantry"
+          }
+        ],
+        "dice": "AHPIISIAII"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Universal Carrier's assault failed: retreated to (7,4).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 12,
+        "retreatTo": "7,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: OKW Volksgrenadiers (U1) captures (11,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: OKW Obersoldaten (U16) captures (7,5) from British.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: British Infantry Section (U4) captures (1,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 9). Stockpile 5 Manpower, 4 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2101,43 +2173,110 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP British 10 – OKW 9; the game ends at 21. On to purchases.",
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 11). Stockpile 6 Manpower, 15 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP British 11 – OKW 9; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "British unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "OKW unlocked Elite Armored Doctrine tier 3 (Grand Assault) for 4 XP. Its free unit is ready to place.",
       "action": {
         "type": "unlockCommanderTier",
-        "team": 1,
+        "team": 2,
         "tier": 3
       }
     },
     {
       "round": 4,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 2
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 4,
-      "text": "British placed a free Infantry Section at (4,0) (commander tier 3).",
+      "text": "OKW placed a free Kettenkrad at (0,10) (commander tier 3).",
       "action": {
         "type": "spawnCommanderUnit",
-        "team": 1,
+        "team": 2,
         "tier": 3,
-        "unit": "Infantry Section",
-        "hex": "4,0"
+        "unit": "Kettenkrad",
+        "hex": "0,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW unlocked Elite Armored Doctrine tier 4 (Sturmtiger Reinforcements) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 4
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 4,
       "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Panther: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British built the Platoon Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
         "unit": 1,
@@ -2147,52 +2286,53 @@
     },
     {
       "round": 4,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "British built the Company Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
+        "type": "buildTier",
+        "team": 1,
         "tier": 3
       }
     },
     {
       "round": 4,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "text": "OKW bought Sturmtiger at (3,10) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sturmtiger",
+        "hex": "3,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British bought Churchill at (8,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Churchill",
+        "hex": "8,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Panther: +1 Sight for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 21,
+        "unit": 19,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "OKW placed a free Obersoldaten at (2,10) (commander tier 3).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 3,
-        "unit": "Obersoldaten",
-        "hex": "2,10"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW bought Stuka Halftrack at (6,10) for 1 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Stuka Halftrack",
-        "hex": "6,10"
-      }
-    },
-    {
-      "round": 4,
-      "text": "British bought Churchill at (5,0) for 2 Manpower, 4 Fuel.",
+      "text": "British bought Churchill at (10,0) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Churchill",
-        "hex": "5,0",
+        "hex": "10,0",
         "facing": "SouthWest"
       }
     },
@@ -2202,17 +2342,6 @@
       "action": {
         "type": "endPurchases",
         "team": 2
-      }
-    },
-    {
-      "round": 4,
-      "text": "British bought Bofors Emplacement at (3,8) for 3 Manpower, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Bofors Emplacement",
-        "hex": "3,8",
-        "builder": 11
       }
     },
     {
@@ -2227,73 +2356,29 @@
       "round": 4,
       "text": "Round 4 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 5,
-      "text": "— Round 5: OKW draws an Operations card —",
+      "text": "— Round 5: British draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
           "top": 4,
-          "bottom": 3
+          "bottom": 5
         }
       }
     },
     {
       "round": 5,
-      "text": "OKW picks the short Operation (2–4 turns).",
+      "text": "British picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
-        "side": "Top"
-      }
-    },
-    {
-      "round": 5,
-      "text": "— Round 5, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Volksgrenadiers moved (1,2) → (3,4) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "3,4"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Stuka Halftrack moved (6,10) → (6,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 23,
-        "to": "6,9"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW SWS Supply Truck moved (8,10) → (9,10) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "9,10"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
+        "team": 1,
+        "side": "Bottom"
       }
     },
     {
@@ -2307,50 +2392,20 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section built a tank trap at (5,5).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 1,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Infantry Section built barbed wire at (8,7).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 3,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Infantry Section built a tank trap at (8,7).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 3,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Universal Carrier moved (6,3) → (5,3) (1 CP).",
+      "text": "British Infantry Section assaults (7,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "5,3"
+        "unit": 6,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section moved (1,7) → (0,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "0,7"
       }
     },
     {
@@ -2364,46 +2419,47 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 2 —",
+      "text": "— Round 5, OKW turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 5,
-      "text": "OKW Raketenwerfer packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 17
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Raketenwerfer moved (8,9) → (7,7) (2 CP).",
+      "text": "OKW Obersoldaten moved (7,5) → (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "7,7"
+        "unit": 16,
+        "to": "5,5"
       }
     },
     {
       "round": 5,
-      "text": "OKW Raketenwerfer set up facing NorthWest.",
+      "text": "OKW Luchs Light Tank moved (1,10) → (1,9) (1 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 17,
-        "facing": "NorthWest"
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "1,9"
       }
     },
     {
       "round": 5,
-      "text": "OKW ends turn 2.",
+      "text": "OKW Kettenkrad moved (0,10) → (1,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "1,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -2417,20 +2473,11 @@
     },
     {
       "round": 5,
-      "text": "British Universal Carrier moved (5,3) → (3,2) (2 CP).",
+      "text": "British Infantry Section assaults (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "3,2"
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Bofors Emplacement set up facing SouthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 25,
-        "facing": "SouthEast"
+        "unit": 10,
+        "to": "5,5"
       }
     },
     {
@@ -2444,29 +2491,47 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 3 —",
+      "text": "— Round 5, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 5,
-      "text": "OKW Sturmpioneers moved (0,4) → (1,7) (3 CP).",
+      "text": "OKW Obersoldaten moved (5,5) → (4,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "1,7"
+        "unit": 16,
+        "to": "4,5"
       }
     },
     {
       "round": 5,
-      "text": "OKW ends turn 3.",
+      "text": "OKW Sturmtiger moved (3,10) → (4,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "4,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Stuka Halftrack moved (7,8) → (7,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -2480,20 +2545,21 @@
     },
     {
       "round": 5,
-      "text": "British Bofors Emplacement set up facing West.",
+      "text": "British Infantry Section moved (0,7) → (0,5) (2 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 20,
-        "facing": "West"
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "0,5"
       }
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (4,7) → (5,8) (2 CP).",
+      "text": "British Churchill moved (10,0) → (10,1), facing SouthEast (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "5,8"
+        "unit": 24,
+        "to": "10,1",
+        "facing": "SouthEast"
       }
     },
     {
@@ -2507,52 +2573,30 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 4 —",
+      "text": "— Round 5, OKW turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 5,
-      "text": "OKW Sturmpioneers built sandbags facing SouthEast at (1,7).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 5,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "SouthEast"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Stuka Halftrack moved (7,8) → (7,10) (2 CP).",
+      "text": "OKW Panther moved (3,6) → (6,7), facing NorthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "7,10"
+        "unit": 19,
+        "to": "6,7",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 5,
-      "text": "OKW Stuka Halftrack assaults (5,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 23,
-        "to": "5,8"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW ends turn 4.",
+      "text": "OKW ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -2566,25 +2610,16 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (8,7) → (6,7) (2 CP).",
+      "text": "British Universal Carrier moved (7,4) → (9,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "6,7"
+        "unit": 12,
+        "to": "9,6"
       }
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (5,5) → (5,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "5,6"
-      }
-    },
-    {
-      "round": 5,
-      "text": "British ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "British ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -2593,10 +2628,111 @@
     },
     {
       "round": 5,
-      "text": "OKW is done retreating.",
+      "text": "— Round 5, OKW turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Luchs Light Tank moved (1,9) → (1,7), facing East (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "1,7",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Volksgrenadiers moved (11,3) → (12,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section moved (9,0) → (11,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "British ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Volksgrenadiers moved (12,3) → (11,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Stuka Halftrack moved (7,7) → (7,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "7,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Infantry Section retreats (0,5) → (3,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 4,
+        "to": "3,0"
       }
     },
     {
@@ -2609,89 +2745,79 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: OKW Sturmpioneers at (1,7) −1 from Mortar Emplacement (incl. HE Splash), HE rolled 1; OKW Volksgrenadiers at (3,4) −1 from Universal Carrier, 1 of 5 defense blocked; OKW OKW Battlegroup at (4,10) −0 from Bofors Emplacement, 2 of 2 defense blocked; British Infantry Section at (5,8) −1 from Stuka Halftrack, HE rolled 1, DESTROYED; OKW Luchs Light Tank at (1,8) −0 from Mortar Emplacement (incl. HE Splash), HE rolled 1, 1 of 1 defense blocked; British Mortar Emplacement at (6,6) −4 from Stuka Halftrack, HE rolled 4, DESTROYED; British Bofors Emplacement at (2,7) −3 from Mortar Emplacement, Obersoldaten, Sturmpioneers, Luchs Light Tank (incl. HE Splash), HE rolled 1, 4 of 5 defense blocked, DESTROYED; OKW Stuka Halftrack at (5,8) −4 from Infantry Section, Infantry Section, Infantry Section, 2 of 3 defense blocked, DESTROYED. Neutralized (1,7). XP British +9, OKW +5. VP British +1, OKW +3. Defenses destroyed at (5,5), (7,5), (1,7), (8,7).",
+      "text": "OKW is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 19,
-            "hex": "2,7"
-          },
-          {
-            "attacker": 1,
-            "target": 23
-          },
-          {
-            "attacker": 3,
-            "target": 23
-          },
-          {
-            "attacker": 11,
-            "target": 23
-          },
-          {
-            "attacker": 13,
-            "target": 6
-          },
-          {
-            "attacker": 25,
-            "target": 8
-          },
-          {
-            "attacker": 12,
-            "target": 11
-          },
-          {
-            "attacker": 23,
-            "target": 19
-          },
-          {
-            "attacker": 22,
-            "target": 20
-          },
-          {
-            "attacker": 17,
-            "hex": "7,5"
-          },
-          {
-            "attacker": 6,
-            "hex": "5,5"
-          },
-          {
-            "attacker": 5,
-            "target": 20
-          },
-          {
-            "attacker": 18,
-            "target": 20
-          },
-          {
-            "attacker": 4,
-            "hex": "8,7"
-          }
-        ],
-        "dice": "FIPHHSIIHFAHHHSHPHISIP"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW Sturmpioneers (U5) captures (1,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "1,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW collects 4 Manpower, 3 Fuel and 2 Munitions and scores 4 VP (now 16). Stockpile 6 Manpower, 3 Fuel, 4 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 2
       }
     },
     {
       "round": 5,
-      "text": "Supply: British collects 4 Manpower, 4 Fuel and 5 Munitions and scores 2 VP (now 13). Stockpile 5 Manpower, 5 Fuel, 5 Munitions.",
+      "text": "Damage phase: OKW Volksgrenadiers at (11,5) −3 from Universal Carrier, Infantry Section, 1 of 4 defense blocked; British Infantry Section at (7,5) −5 from Stuka Halftrack, Obersoldaten, Panther (incl. HE Splash), HE rolled 2, DESTROYED; British Infantry Section at (5,5) −2 from Stuka Halftrack, Sturmtiger, Schwerer Panzer HQ (incl. HE Splash), HE rolled 2, 1 of 1 defense blocked; British Universal Carrier at (9,6) −2 from Volksgrenadiers, 0 of 4 defense blocked, DESTROYED; OKW Obersoldaten at (4,5) −1 from Infantry Section, 1 of 4 defense blocked; OKW Panther at (6,7) −0 from Sturmtiger (incl. HE Splash), HE rolled 0. Neutralized (11,3), (1,7). XP British +5, OKW +4. VP OKW +2. British Infantry Section took (5,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 12,
+            "target": 1
+          },
+          {
+            "attacker": 10,
+            "target": 16
+          },
+          {
+            "attacker": 20,
+            "target": 1
+          },
+          {
+            "attacker": 13,
+            "hex": "6,5"
+          },
+          {
+            "attacker": 16,
+            "target": 6
+          },
+          {
+            "attacker": 22,
+            "only": "HighExplosive",
+            "hex": "5,6"
+          },
+          {
+            "attacker": 1,
+            "target": 12
+          },
+          {
+            "attacker": 15,
+            "target": 10
+          },
+          {
+            "attacker": 19,
+            "target": 6,
+            "only": "AntiInfantry"
+          }
+        ],
+        "dice": "IISSSFPFAFFFFSSPS"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: British Infantry Section (U20) captures (11,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: British Infantry Section (U10) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 14). Stockpile 4 Manpower, 6 Fuel, 6 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2699,116 +2825,26 @@
     },
     {
       "round": 5,
-      "text": "Supply: VP British 13 – OKW 16; the game ends at 21. On to purchases.",
+      "text": "Supply: OKW collects 3 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 14). Stockpile 6 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP British 14 – OKW 14; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 5,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "British unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
+      "text": "British unlocked Elite Vehicle Doctrine tier 2 (Crew Self Repair) for 4 XP. Its free unit is ready to place.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 1,
-        "tier": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW placed a free Obersoldaten with +1 AI, Speed Die at (6,10) (commander tier 4).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 4,
-        "unit": "Obersoldaten",
-        "hex": "6,10"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Volksgrenadiers healed +1 for 2 Munitions (now 5/5).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 6
-      }
-    },
-    {
-      "round": 5,
-      "text": "British placed a free Infantry Section with +1 Health, +1 AP at (11,0) (commander tier 4).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 4,
-        "unit": "Infantry Section",
-        "hex": "11,0",
-        "options": [
-          0,
-          0
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "British traded 2 XP for 1 Fuel.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 1,
-        "resource": "Fuel"
-      }
-    },
-    {
-      "round": 5,
-      "text": "British traded 2 XP for 1 Fuel.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 1,
-        "resource": "Fuel"
-      }
-    },
-    {
-      "round": 5,
-      "text": "British traded 2 XP for 1 Fuel.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 1,
-        "resource": "Fuel"
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Churchill: +1 fixed AI for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 24,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Luchs Light Tank: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Infantry Section healed +1 for 2 Munitions (now 4/5).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 1
+        "tier": 2
       }
     },
     {
@@ -2822,60 +2858,100 @@
     },
     {
       "round": 5,
-      "text": "OKW Volksgrenadiers healed +1 for 2 Munitions (now 5/5).",
+      "text": "OKW traded 2 XP for 1 Fuel.",
       "action": {
-        "type": "commanderHeal",
-        "unit": 4
+        "type": "tradeExperience",
+        "team": 2,
+        "resource": "Fuel"
       }
     },
     {
       "round": 5,
-      "text": "British bought Mortar Emplacement at (5,8) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "text": "OKW Sturmtiger: +1 Defense for 2 Munitions.",
       "action": {
-        "type": "buyUnit",
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British placed a free Universal Carrier at (10,0) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
         "team": 1,
-        "unit": "Mortar Emplacement",
-        "hex": "5,8",
-        "builder": 3
+        "tier": 2,
+        "unit": "Universal Carrier",
+        "hex": "10,0"
       }
     },
     {
       "round": 5,
-      "text": "OKW bought SWS Supply Truck at (5,10) for 2 Manpower, 1 Fuel.",
+      "text": "British Universal Carrier became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 25
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW bought SWS Supply Truck at (1,10) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "SWS Supply Truck",
-        "hex": "5,10"
+        "hex": "1,10"
       }
     },
     {
       "round": 5,
-      "text": "British bought Mortar Emplacement at (6,6) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
       "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Mortar Emplacement",
-        "hex": "6,6",
-        "builder": 1
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 5,
-      "text": "OKW bought Obersoldaten at (5,10) in the SWS Supply Truck for 4 Manpower.",
+      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 26,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW bought Obersoldaten at (1,10) in the SWS Supply Truck for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Obersoldaten",
-        "hex": "5,10"
+        "hex": "1,10"
       }
     },
     {
       "round": 5,
-      "text": "British is done buying.",
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
       "action": {
-        "type": "endPurchases",
-        "team": 1
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 2,
+        "option": 0
       }
     },
     {
@@ -2888,75 +2964,71 @@
     },
     {
       "round": 5,
+      "text": "British Churchill: Remove Slow for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 0,
+        "option": 1
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Mortar Emplacement at (4,6) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Mortar Emplacement",
+        "hex": "4,6",
+        "builder": 10
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Mortar Emplacement at (10,4) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Mortar Emplacement",
+        "hex": "10,4",
+        "builder": 20
+      }
+    },
+    {
+      "round": 5,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 5,
       "text": "Round 5 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 6,
-      "text": "— Round 6: British draws an Operations card —",
+      "text": "— Round 6: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 4,
-          "bottom": 5
+          "top": 2,
+          "bottom": 4
         }
       }
     },
     {
       "round": 6,
-      "text": "British picks the long Operation (3–5 turns).",
+      "text": "OKW picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 6,
-      "text": "— Round 6, British turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "British Universal Carrier moved (3,2) → (1,2) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "1,2"
-      }
-    },
-    {
-      "round": 6,
-      "text": "British Mortar Emplacement set up facing SouthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 30,
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 6,
-      "text": "British Mortar Emplacement set up facing NorthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 28,
-        "facing": "NorthWest"
-      }
-    },
-    {
-      "round": 6,
-      "text": "British ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
       }
     },
     {
@@ -2970,27 +3042,20 @@
     },
     {
       "round": 6,
-      "text": "OKW Raketenwerfer packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 17
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW Raketenwerfer moved (7,7) → (6,9) (2 CP).",
+      "text": "OKW Kettenkrad moved (1,8) → (0,4) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "6,9"
+        "unit": 21,
+        "to": "0,4"
       }
     },
     {
       "round": 6,
-      "text": "OKW Raketenwerfer set up facing NorthWest.",
+      "text": "OKW Panther moved (6,7) → (5,8), facing NorthWest (1 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 17,
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "5,8",
         "facing": "NorthWest"
       }
     },
@@ -3005,43 +3070,29 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, British turn 2 —",
+      "text": "— Round 6, British turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 6,
-      "text": "British Infantry Section moved (6,7) → (5,9) (2 CP).",
+      "text": "British Infantry Section moved (11,3) → (11,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "5,9"
+        "unit": 20,
+        "to": "11,6"
       }
     },
     {
       "round": 6,
-      "text": "British Infantry Section built sandbags facing West at (4,0).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 21,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "West"
-          }
-        ]
-      }
-    },
-    {
-      "round": 6,
-      "text": "British ends turn 2.",
+      "text": "British ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -3055,20 +3106,20 @@
     },
     {
       "round": 6,
-      "text": "OKW SWS Supply Truck moved (5,10) → (2,8) (4 CP).",
+      "text": "OKW Obersoldaten moved (4,5) → (1,2) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 29,
-        "to": "2,8"
+        "unit": 16,
+        "to": "1,2"
       }
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten moved (6,10) → (5,10) (1 CP).",
+      "text": "OKW Stuka Halftrack moved (7,8) → (8,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 26,
-        "to": "5,10"
+        "unit": 13,
+        "to": "8,8"
       }
     },
     {
@@ -3082,38 +3133,55 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, British turn 3 —",
+      "text": "— Round 6, British turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 6,
-      "text": "British Infantry Section moved (5,9) → (3,10) (2 CP).",
+      "text": "British Infantry Section built a tank trap at (5,5).",
       "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "3,10"
+        "type": "buildDefenses",
+        "unit": 10,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
       }
     },
     {
       "round": 6,
-      "text": "British Churchill moved (8,0) → (9,1) (1 CP).",
+      "text": "British Infantry Section built barbed wire at (5,5).",
       "action": {
-        "type": "moveUnit",
-        "unit": 16,
-        "to": "9,1"
+        "type": "buildDefenses",
+        "unit": 10,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
       "round": 6,
-      "text": "British ends turn 3.",
+      "text": "British Mortar Emplacement set up facing SouthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 28,
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -3127,29 +3195,21 @@
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten got out at (1,9) (2 CP).",
+      "text": "OKW Luchs Light Tank moved (1,7) → (4,7), facing NorthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 31,
-        "to": "1,9"
+        "unit": 18,
+        "to": "4,7",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 6,
-      "text": "OKW Sturmpioneers moved (1,7) → (0,8) (1 CP).",
+      "text": "OKW SWS Supply Truck moved (1,10) → (2,10) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "0,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW Stuka Halftrack moved (7,10) → (8,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "8,9"
+        "unit": 26,
+        "to": "2,10"
       }
     },
     {
@@ -3163,38 +3223,29 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, British turn 4 —",
+      "text": "— Round 6, British turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 6,
-      "text": "British Infantry Section moved (5,6) → (3,6) (2 CP).",
+      "text": "British Universal Carrier moved (10,0) → (10,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "3,6"
+        "unit": 25,
+        "to": "10,3"
       }
     },
     {
       "round": 6,
-      "text": "British Churchill moved (9,1) → (8,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 16,
-        "to": "8,2"
-      }
-    },
-    {
-      "round": 6,
-      "text": "British ends turn 4.",
+      "text": "British ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -3208,20 +3259,20 @@
     },
     {
       "round": 6,
-      "text": "OKW Volksgrenadiers moved (3,4) → (5,5) (2 CP).",
+      "text": "OKW Volksgrenadiers moved (11,5) → (12,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "5,5"
+        "unit": 1,
+        "to": "12,7"
       }
     },
     {
       "round": 6,
-      "text": "OKW Luchs Light Tank moved (1,8) → (2,7) (1 CP).",
+      "text": "OKW SWS Supply Truck moved (2,10) → (3,9) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "2,7"
+        "unit": 26,
+        "to": "3,9"
       }
     },
     {
@@ -3235,88 +3286,61 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, British turn 5 —",
+      "text": "— Round 6, British turn 4 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 5
+        "turn": 4
       }
     },
     {
       "round": 6,
-      "text": "British Infantry Section moved (3,6) → (4,8) (2 CP).",
+      "text": "British Infantry Section moved (5,5) → (5,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "4,8"
+        "unit": 10,
+        "to": "5,4"
       }
     },
     {
       "round": 6,
-      "text": "British Infantry Section built sandbags facing SouthWest at (4,0).",
+      "text": "British Mortar Emplacement set up facing SouthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 29,
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section built sandbags facing West at (3,0).",
       "action": {
         "type": "buildDefenses",
-        "unit": 21,
+        "unit": 4,
         "pieces": [
           {
             "kind": "Sandbags",
-            "facing": "SouthWest"
+            "facing": "West"
           }
         ]
       }
     },
     {
       "round": 6,
-      "text": "British ends turn 5.",
+      "text": "British ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 5
+        "turn": 4
       }
     },
     {
       "round": 6,
-      "text": "— Round 6, OKW turn 5 —",
+      "text": "OKW Volksgrenadiers retreats (12,7) → (8,10).",
       "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW Luchs Light Tank moved (2,7) → (2,9), facing SouthEast (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 18,
-        "to": "2,9",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW SWS Supply Truck moved (9,10) → (11,9) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "11,9"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "British is done retreating.",
-      "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "retreat",
+        "unit": 1,
+        "to": "8,10"
       }
     },
     {
@@ -3329,81 +3353,85 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: British Infantry Section at (4,8) −3 from Obersoldaten, Volksgrenadiers, 1 of 1 defense blocked; British Infantry Section at (3,10) −4 from Luchs Light Tank, Obersoldaten, DESTROYED; OKW Volksgrenadiers at (5,5) −0 from Mortar Emplacement, HE rolled 1, 1 of 1 defense blocked; OKW OKW Battlegroup at (4,10) −3 from Mortar Emplacement, Bofors Emplacement, HE rolled 2, 1 of 2 defense blocked, DESTROYED; British Mortar Emplacement at (5,8) −3 from Stuka Halftrack, Obersoldaten, Raketenwerfer, HE rolled 1, 3 of 4 defense blocked, DESTROYED; OKW SWS Supply Truck at (2,8) −2 from Infantry Section, Infantry Section, 2 of 2 defense blocked, DESTROYED. Neutralized (1,2), (5,5). XP British +6, OKW +6. VP British +2, OKW +2.",
+      "text": "British is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 1,
-            "target": 29
-          },
-          {
-            "attacker": 3,
-            "target": 29
-          },
-          {
-            "attacker": 30,
-            "target": 8
-          },
-          {
-            "attacker": 25,
-            "target": 8
-          },
-          {
-            "attacker": 28,
-            "target": 6
-          },
-          {
-            "attacker": 12,
-            "target": 28
-          },
-          {
-            "attacker": 26,
-            "target": 28
-          },
-          {
-            "attacker": 17,
-            "target": 28
-          },
-          {
-            "attacker": 22,
-            "target": 1
-          },
-          {
-            "attacker": 6,
-            "target": 1
-          },
-          {
-            "attacker": 18,
-            "target": 3
-          },
-          {
-            "attacker": 31,
-            "target": 3
-          }
-        ],
-        "dice": "PSIASHFHPFPISHPI"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (5,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "5,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: British collects 4 Manpower, 4 Fuel and 4 Munitions and scores 1 VP (now 16). Stockpile 5 Manpower, 6 Fuel, 4 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 1
       }
     },
     {
       "round": 6,
-      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions and scores 4 VP (now 22). Stockpile 3 Manpower, 6 Fuel, 3 Munitions.",
+      "text": "Damage phase: OKW Panther at (5,8) −0 from Mortar Emplacement, HE rolled 1, 1 of 2 defense blocked; British Mortar Emplacement at (4,6) −3 from Sturmtiger, Obersoldaten, Panther, Luchs Light Tank, Schwerer Panzer HQ (incl. HE Splash), HE rolled 1, 9 of 10 defense blocked, DESTROYED. Neutralized (1,2), (0,4), (11,6). XP British +3, OKW +2. VP OKW +1. Defenses destroyed at (5,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 28,
+            "target": 19
+          },
+          {
+            "attacker": 22,
+            "only": "HighExplosive",
+            "hex": "5,6"
+          },
+          {
+            "attacker": 27,
+            "target": 28
+          },
+          {
+            "attacker": 19,
+            "target": 28,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 18,
+            "target": 28
+          },
+          {
+            "attacker": 22,
+            "target": 28,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 15,
+            "target": 28
+          },
+          {
+            "attacker": 19,
+            "target": 28,
+            "only": "AntiInfantry"
+          }
+        ],
+        "dice": "SIISIPHAPIHSAPII"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: OKW Obersoldaten (U16) captures (1,2).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: OKW Kettenkrad (U21) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: British Infantry Section (U20) captures (11,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 3 Munitions and scores 4 VP (now 19). Stockpile 4 Manpower, 9 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3411,7 +3439,596 @@
     },
     {
       "round": 6,
-      "text": "Supply: VP British 16 – OKW 25 (+3 VP to OKW for the most Victory flags). GAME OVER: OKW wins.",
+      "text": "Supply: British collects 3 Manpower, 4 Fuel and 4 Munitions and scores 2 VP (now 16). Stockpile 3 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP British 16 – OKW 19; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Stuka Halftrack: +1 Range for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 13,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 29,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Luchs Light Tank: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement: HE Splash for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 29,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW bought Panther at (7,10) for 3 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Panther",
+        "hex": "7,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Churchill: Remove Slow for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 24,
+        "slot": 0,
+        "option": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW bought Stuka Halftrack at (6,10) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Stuka Halftrack",
+        "hex": "6,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British bought Mortar Emplacement at (5,5) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Mortar Emplacement",
+        "hex": "5,5",
+        "builder": 10
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Mortar Emplacement: +1 Defense for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 32,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7: British draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 7,
+      "text": "British picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section moved (11,6) → (10,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Mortar Emplacement set up facing SouthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 32,
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Stuka Halftrack moved (8,8) → (11,6) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Obersoldaten moved (1,2) → (2,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "2,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Luchs Light Tank moved (4,7) → (4,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "4,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW SWS Supply Truck moved (3,9) → (3,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 26,
+        "to": "3,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section moved (5,4) → (7,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section moved (3,0) → (4,0) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "4,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, OKW turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Sturmtiger moved (4,8) → (6,7), facing NorthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "6,7",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Panther moved (7,10) → (8,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 30,
+        "to": "8,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Universal Carrier moved (10,3) → (10,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "10,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Churchill moved (8,0) → (8,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "8,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Panther moved (5,8) → (8,7), facing SouthEast (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "8,7",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, British turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section built sandbags facing SouthWest at (7,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 10,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Churchill moved (8,1) → (7,3), facing SouthEast (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "7,3",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 7,
+      "text": "British ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Obersoldaten moved (2,1) → (4,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "4,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Stuka Halftrack moved (6,10) → (5,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 31,
+        "to": "5,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "British is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: British Infantry Section at (4,0) −2 from Obersoldaten, DESTROYED; British Infantry Section at (7,5) −4 from Sturmtiger, Stuka Halftrack (incl. HE Splash), HE rolled 4, 2 of 2 defense blocked, DESTROYED; OKW Stuka Halftrack at (11,6) −4 from Universal Carrier, Mortar Emplacement, Infantry Section (incl. HE Splash), HE rolled 1, 1 of 3 defense blocked, DESTROYED; OKW Obersoldaten at (4,1) −1 from Infantry Section, 0 of 2 defense blocked; OKW Panther at (8,7) −1 from Mortar Emplacement, Infantry Section, HE rolled 1, 1 of 2 defense blocked; British Infantry Section at (10,8) −3 from Volksgrenadiers, Panther, Panther, 7 of 7 defense blocked; British Mortar Emplacement at (5,5) −5 from Sturmtiger, Stuka Halftrack, Obersoldaten, Luchs Light Tank, Schwerer Panzer HQ (incl. HE Splash), HE rolled 4, 4 of 5 defense blocked, DESTROYED. Neutralized (7,5), (11,6), (10,8). XP British +7, OKW +6. VP British +1, OKW +3. Defenses destroyed at (7,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 25,
+            "target": 13
+          },
+          {
+            "attacker": 29,
+            "target": 13
+          },
+          {
+            "attacker": 20,
+            "target": 13
+          },
+          {
+            "attacker": 32,
+            "target": 19
+          },
+          {
+            "attacker": 10,
+            "target": 19
+          },
+          {
+            "attacker": 4,
+            "target": 16
+          },
+          {
+            "attacker": 16,
+            "target": 4
+          },
+          {
+            "attacker": 22,
+            "only": "HighExplosive",
+            "hex": "6,5"
+          },
+          {
+            "attacker": 31,
+            "target": 32
+          },
+          {
+            "attacker": 13,
+            "hex": "8,5"
+          },
+          {
+            "attacker": 27,
+            "target": 32
+          },
+          {
+            "attacker": 18,
+            "target": 32
+          },
+          {
+            "attacker": 22,
+            "target": 10,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 1,
+            "target": 20
+          },
+          {
+            "attacker": 19,
+            "target": 20,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 30,
+            "target": 20,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 19,
+            "target": 20,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 30,
+            "target": 20,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 15,
+            "target": 32
+          }
+        ],
+        "dice": "SIHSHSAAFSISSFPFIPPIPPIAAIPSAHH"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: British Infantry Section (U20) captures (10,8).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: British collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 19). Stockpile 5 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: OKW collects 3 Manpower, 4 Fuel and 2 Munitions and scores 2 VP (now 24). Stockpile 3 Manpower, 4 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: VP British 19 – OKW 24. GAME OVER: OKW wins.",
       "action": {
         "type": "checkVictory"
       }

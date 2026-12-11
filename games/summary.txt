@@ -1,70 +1,99 @@
-2026-12-10 13:09: 60 games on Across the Don, Moro River, Trois Ponts, seed 1
-game 001: Across the Don: US (left) vs Wehrmacht (right): US wins, US 25 – Wehrmacht 17, 6 rounds, 336 actions, 13s
-game 002: Across the Don: Wehrmacht (left) vs US (right): US wins, Wehrmacht 21 – US 22, 8 rounds, 455 actions, 30s
-game 003: Moro River: US (top) vs Wehrmacht (bottom): Wehrmacht wins, US 10 – Wehrmacht 27, 7 rounds, 403 actions, 32s
-game 004: Moro River: Wehrmacht (top) vs US (bottom): Wehrmacht wins, Wehrmacht 25 – US 15, 6 rounds, 347 actions, 19s
-game 005: Trois Ponts: US (top) vs Soviet (bottom): Soviet wins, US 12 – Soviet 27, 6 rounds, 364 actions, 17s
-game 006: Trois Ponts: Soviet (top) vs US (bottom): Soviet wins, Soviet 24 – US 8, 5 rounds, 288 actions, 11s
-game 007: Across the Don: US (left) vs Soviet (right): US wins, US 27 – Soviet 18, 7 rounds, 430 actions, 27s
-game 008: Across the Don: Soviet (left) vs US (right): US wins, Soviet 17 – US 27, 6 rounds, 366 actions, 18s
-game 009: Moro River: US (top) vs British (bottom): US wins, US 25 – British 9, 6 rounds, 365 actions, 26s
-game 010: Moro River: British (top) vs US (bottom): US wins, British 13 – US 24, 6 rounds, 363 actions, 23s
-game 011: Trois Ponts: US (top) vs British (bottom): US wins, US 28 – British 23, 7 rounds, 397 actions, 20s
-game 012: Trois Ponts: British (top) vs US (bottom): British wins, British 24 – US 16, 6 rounds, 355 actions, 18s
-game 013: Across the Don: US (left) vs OKW (right): US wins, US 21 – OKW 14, 6 rounds, 352 actions, 22s
-game 014: Across the Don: OKW (left) vs US (right): OKW wins, OKW 21 – US 12, 6 rounds, 354 actions, 19s
-game 015: Moro River: US (top) vs OKW (bottom): US wins, US 24 – OKW 12, 6 rounds, 365 actions, 25s
-game 016: Moro River: OKW (top) vs US (bottom): OKW wins, OKW 25 – US 13, 7 rounds, 408 actions, 27s
-game 017: Trois Ponts: US (top) vs DAK (bottom): DAK wins, US 12 – DAK 29, 6 rounds, 347 actions, 13s
-game 018: Trois Ponts: DAK (top) vs US (bottom): DAK wins, DAK 26 – US 12, 6 rounds, 376 actions, 21s
-game 019: Across the Don: US (left) vs DAK (right): DAK wins, US 20 – DAK 28, 7 rounds, 459 actions, 33s
-game 020: Across the Don: DAK (left) vs US (right): DAK wins, DAK 24 – US 17, 6 rounds, 371 actions, 17s
-game 021: Moro River: Wehrmacht (top) vs Soviet (bottom): Wehrmacht wins, Wehrmacht 27 – Soviet 15, 7 rounds, 410 actions, 25s
-game 022: Moro River: Soviet (top) vs Wehrmacht (bottom): Wehrmacht wins, Soviet 16 – Wehrmacht 28, 7 rounds, 409 actions, 26s
-game 023: Trois Ponts: Wehrmacht (top) vs Soviet (bottom): Wehrmacht wins, Wehrmacht 24 – Soviet 23, 7 rounds, 404 actions, 23s
-game 024: Trois Ponts: Soviet (top) vs Wehrmacht (bottom): Soviet wins, Soviet 28 – Wehrmacht 19, 7 rounds, 395 actions, 23s
-game 025: Across the Don: Wehrmacht (left) vs British (right): British wins, Wehrmacht 15 – British 28, 6 rounds, 326 actions, 14s
-game 026: Across the Don: British (left) vs Wehrmacht (right): Wehrmacht wins, British 21 – Wehrmacht 24, 7 rounds, 396 actions, 16s
-game 027: Moro River: Wehrmacht (top) vs British (bottom): Wehrmacht wins, Wehrmacht 26 – British 16, 7 rounds, 397 actions, 22s
-game 028: Moro River: British (top) vs Wehrmacht (bottom): Wehrmacht wins, British 8 – Wehrmacht 25, 9 rounds, 521 actions, 32s
-game 029: Trois Ponts: Wehrmacht (top) vs OKW (bottom): Wehrmacht wins, Wehrmacht 22 – OKW 13, 6 rounds, 312 actions, 14s
-game 030: Trois Ponts: OKW (top) vs Wehrmacht (bottom): Wehrmacht wins, OKW 23 – Wehrmacht 26, 7 rounds, 395 actions, 27s
-game 031: Across the Don: Wehrmacht (left) vs OKW (right): OKW wins, Wehrmacht 21 – OKW 26, 8 rounds, 401 actions, 21s
-game 032: Across the Don: OKW (left) vs Wehrmacht (right): OKW wins, OKW 23 – Wehrmacht 20, 8 rounds, 454 actions, 21s
-game 033: Moro River: Wehrmacht (top) vs DAK (bottom): Wehrmacht wins, Wehrmacht 24 – DAK 14, 7 rounds, 442 actions, 37s
-game 034: Moro River: DAK (top) vs Wehrmacht (bottom): DAK wins, DAK 23 – Wehrmacht 23, 10 rounds, 602 actions, 30s
-game 035: Trois Ponts: Wehrmacht (top) vs DAK (bottom): Wehrmacht wins, Wehrmacht 29 – DAK 21, 8 rounds, 483 actions, 38s
-game 036: Trois Ponts: DAK (top) vs Wehrmacht (bottom): Wehrmacht wins, DAK 20 – Wehrmacht 29, 8 rounds, 497 actions, 21s
-game 037: Across the Don: Soviet (left) vs British (right): British wins, Soviet 16 – British 30, 6 rounds, 339 actions, 10s
-game 038: Across the Don: British (left) vs Soviet (right): Soviet wins, British 16 – Soviet 26, 6 rounds, 375 actions, 11s
-game 039: Moro River: Soviet (top) vs British (bottom): Soviet wins, Soviet 26 – British 13, 6 rounds, 343 actions, 12s
-game 040: Moro River: British (top) vs Soviet (bottom): British wins, British 27 – Soviet 17, 7 rounds, 421 actions, 22s
-game 041: Trois Ponts: Soviet (top) vs OKW (bottom): OKW wins, Soviet 21 – OKW 27, 7 rounds, 390 actions, 17s
-game 042: Trois Ponts: OKW (top) vs Soviet (bottom): Soviet wins, OKW 20 – Soviet 26, 6 rounds, 301 actions, 16s
-game 043: Across the Don: Soviet (left) vs OKW (right): OKW wins, Soviet 15 – OKW 25, 6 rounds, 336 actions, 12s
-game 044: Across the Don: OKW (left) vs Soviet (right): OKW wins, OKW 21 – Soviet 18, 7 rounds, 383 actions, 15s
-game 045: Moro River: Soviet (top) vs DAK (bottom): Soviet wins, Soviet 26 – DAK 16, 7 rounds, 447 actions, 38s
-game 046: Moro River: DAK (top) vs Soviet (bottom): Soviet wins, DAK 12 – Soviet 21, 6 rounds, 367 actions, 28s
-game 047: Trois Ponts: Soviet (top) vs DAK (bottom): Soviet wins, Soviet 28 – DAK 18, 7 rounds, 421 actions, 18s
-game 048: Trois Ponts: DAK (top) vs Soviet (bottom): Soviet wins, DAK 19 – Soviet 23, 7 rounds, 435 actions, 30s
-game 049: Across the Don: British (left) vs OKW (right): OKW wins, British 16 – OKW 28, 7 rounds, 354 actions, 14s
-game 050: Across the Don: OKW (left) vs British (right): OKW wins, OKW 27 – British 17, 7 rounds, 403 actions, 8s
-game 051: Moro River: British (top) vs OKW (bottom): OKW wins, British 16 – OKW 25, 6 rounds, 348 actions, 17s
-game 052: Moro River: OKW (top) vs British (bottom): British wins, OKW 12 – British 24, 6 rounds, 323 actions, 5s
-game 053: Trois Ponts: British (top) vs DAK (bottom): British wins, British 24 – DAK 21, 7 rounds, 438 actions, 18s
-game 054: Trois Ponts: DAK (top) vs British (bottom): British wins, DAK 19 – British 21, 6 rounds, 348 actions, 4s
-game 055: Across the Don: British (left) vs DAK (right): British wins, British 29 – DAK 16, 7 rounds, 408 actions, 13s
-game 056: Across the Don: DAK (left) vs British (right): British wins, DAK 11 – British 28, 6 rounds, 344 actions, 5s
-game 057: Moro River: OKW (top) vs DAK (bottom): DAK wins, OKW 17 – DAK 23, 7 rounds, 422 actions, 16s
-game 058: Moro River: DAK (top) vs OKW (bottom): DAK wins, DAK 22 – OKW 21, 8 rounds, 464 actions, 7s
-game 059: Trois Ponts: OKW (top) vs DAK (bottom): OKW wins, OKW 23 – DAK 22, 7 rounds, 412 actions, 15s
-game 060: Trois Ponts: DAK (top) vs OKW (bottom): OKW wins, DAK 21 – OKW 25, 7 rounds, 401 actions, 4s
+2026-12-11 12:25: 60 games on Across the Don, Moro River, Trois Ponts, seed 1
+game 001: Across the Don: US (left) vs Wehrmacht (right): Wehrmacht wins, US 16 – Wehrmacht 27, 7 rounds, 419 actions, 53s
+game 002: Across the Don: Wehrmacht (left) vs US (right): US wins, Wehrmacht 12 – US 27, 7 rounds, 397 actions, 18s
+game 003: Moro River: US (top) vs Wehrmacht (bottom): Wehrmacht wins, US 17 – Wehrmacht 25, 7 rounds, 420 actions, 47s
+game 004: Moro River: Wehrmacht (top) vs US (bottom): Wehrmacht wins, Wehrmacht 26 – US 15, 6 rounds, 343 actions, 26s
+game 005: Trois Ponts: US (top) vs Soviet (bottom): Soviet wins, US 10 – Soviet 26, 6 rounds, 356 actions, 24s
+game 006: Trois Ponts: Soviet (top) vs US (bottom): Soviet wins, Soviet 28 – US 13, 6 rounds, 364 actions, 24s
+game 007: Across the Don: US (left) vs Soviet (right): US wins, US 21 – Soviet 15, 6 rounds, 373 actions, 41s
+game 008: Across the Don: Soviet (left) vs US (right): Soviet wins, Soviet 26 – US 11, 7 rounds, 440 actions, 23s
+game 009: Moro River: US (top) vs British (bottom): US wins, US 30 – British 23, 8 rounds, 459 actions, 53s
+game 010: Moro River: British (top) vs US (bottom): British wins, British 25 – US 12, 6 rounds, 342 actions, 19s
+game 011: Trois Ponts: US (top) vs British (bottom): US wins, US 23 – British 22, 7 rounds, 399 actions, 30s
+game 012: Trois Ponts: British (top) vs US (bottom): British wins, British 25 – US 18, 7 rounds, 410 actions, 24s
+game 013: Across the Don: US (left) vs OKW (right): US wins, US 22 – OKW 14, 6 rounds, 353 actions, 32s
+game 014: Across the Don: OKW (left) vs US (right): US wins, OKW 11 – US 26, 6 rounds, 341 actions, 22s
+game 015: Moro River: US (top) vs OKW (bottom): OKW wins, US 17 – OKW 27, 7 rounds, 412 actions, 40s
+game 016: Moro River: OKW (top) vs US (bottom): US wins, OKW 16 – US 24, 7 rounds, 423 actions, 35s
+game 017: Trois Ponts: US (top) vs DAK (bottom): DAK wins, US 15 – DAK 28, 7 rounds, 434 actions, 38s
+game 018: Trois Ponts: DAK (top) vs US (bottom): DAK wins, DAK 23 – US 21, 7 rounds, 427 actions, 33s
+game 019: Across the Don: US (left) vs DAK (right): US wins, US 25 – DAK 19, 8 rounds, 490 actions, 46s
+game 020: Across the Don: DAK (left) vs US (right): US wins, DAK 19 – US 30, 8 rounds, 506 actions, 36s
+game 021: Moro River: Wehrmacht (top) vs Soviet (bottom): Soviet wins, Wehrmacht 11 – Soviet 24, 6 rounds, 372 actions, 33s
+game 022: Moro River: Soviet (top) vs Wehrmacht (bottom): Wehrmacht wins, Soviet 13 – Wehrmacht 28, 7 rounds, 419 actions, 39s
+game 023: Trois Ponts: Wehrmacht (top) vs Soviet (bottom): Wehrmacht wins, Wehrmacht 25 – Soviet 19, 7 rounds, 413 actions, 36s
+game 024: Trois Ponts: Soviet (top) vs Wehrmacht (bottom): Wehrmacht wins, Soviet 21 – Wehrmacht 23, 6 rounds, 347 actions, 17s
+game 025: Across the Don: Wehrmacht (left) vs British (right): British wins, Wehrmacht 20 – British 25, 7 rounds, 396 actions, 28s
+game 026: Across the Don: British (left) vs Wehrmacht (right): Wehrmacht wins, British 16 – Wehrmacht 27, 7 rounds, 423 actions, 19s
+game 027: Moro River: Wehrmacht (top) vs British (bottom): Wehrmacht wins, Wehrmacht 28 – British 17, 7 rounds, 426 actions, 27s
+game 028: Moro River: British (top) vs Wehrmacht (bottom): Wehrmacht wins, British 11 – Wehrmacht 26, 7 rounds, 412 actions, 33s
+game 029: Trois Ponts: Wehrmacht (top) vs OKW (bottom): OKW wins, Wehrmacht 15 – OKW 27, 7 rounds, 384 actions, 23s
+game 030: Trois Ponts: OKW (top) vs Wehrmacht (bottom): OKW wins, OKW 25 – Wehrmacht 10, 7 rounds, 367 actions, 23s
+game 031: Across the Don: Wehrmacht (left) vs OKW (right): OKW wins, Wehrmacht 15 – OKW 28, 7 rounds, 380 actions, 35s
+game 032: Across the Don: OKW (left) vs Wehrmacht (right): OKW wins, OKW 24 – Wehrmacht 11, 6 rounds, 315 actions, 13s
+game 033: Moro River: Wehrmacht (top) vs DAK (bottom): Wehrmacht wins, Wehrmacht 24 – DAK 11, 7 rounds, 409 actions, 42s
+game 034: Moro River: DAK (top) vs Wehrmacht (bottom): Wehrmacht wins, DAK 12 – Wehrmacht 23, 7 rounds, 416 actions, 36s
+game 035: Trois Ponts: Wehrmacht (top) vs DAK (bottom): DAK wins, Wehrmacht 19 – DAK 26, 8 rounds, 491 actions, 54s
+game 036: Trois Ponts: DAK (top) vs Wehrmacht (bottom): Wehrmacht wins, DAK 21 – Wehrmacht 23, 7 rounds, 398 actions, 25s
+game 037: Across the Don: Soviet (left) vs British (right): Soviet wins, Soviet 22 – British 19, 7 rounds, 421 actions, 25s
+game 038: Across the Don: British (left) vs Soviet (right): British wins, British 24 – Soviet 15, 6 rounds, 362 actions, 17s
+game 039: Moro River: Soviet (top) vs British (bottom): Soviet wins, Soviet 26 – British 19, 7 rounds, 431 actions, 26s
+game 040: Moro River: British (top) vs Soviet (bottom): British wins, British 22 – Soviet 19, 7 rounds, 412 actions, 31s
+game 041: Trois Ponts: Soviet (top) vs OKW (bottom): OKW wins, Soviet 21 – OKW 27, 7 rounds, 382 actions, 23s
+game 042: Trois Ponts: OKW (top) vs Soviet (bottom): OKW wins, OKW 25 – Soviet 18, 6 rounds, 343 actions, 25s
+game 043: Across the Don: Soviet (left) vs OKW (right): OKW wins, Soviet 19 – OKW 27, 7 rounds, 413 actions, 32s
+game 044: Across the Don: OKW (left) vs Soviet (right): Soviet wins, OKW 21 – Soviet 22, 7 rounds, 411 actions, 20s
+game 045: Moro River: Soviet (top) vs DAK (bottom): Soviet wins, Soviet 27 – DAK 17, 7 rounds, 451 actions, 55s
+game 046: Moro River: DAK (top) vs Soviet (bottom): Soviet wins, DAK 13 – Soviet 24, 7 rounds, 433 actions, 39s
+game 047: Trois Ponts: Soviet (top) vs DAK (bottom): DAK wins, Soviet 12 – DAK 29, 6 rounds, 342 actions, 21s
+game 048: Trois Ponts: DAK (top) vs Soviet (bottom): Soviet wins, DAK 12 – Soviet 24, 6 rounds, 378 actions, 33s
+game 049: Across the Don: British (left) vs OKW (right): OKW wins, British 16 – OKW 30, 7 rounds, 397 actions, 12s
+game 050: Across the Don: OKW (left) vs British (right): OKW wins, OKW 23 – British 19, 7 rounds, 403 actions, 12s
+game 051: Moro River: British (top) vs OKW (bottom): OKW wins, British 19 – OKW 24, 7 rounds, 412 actions, 26s
+game 052: Moro River: OKW (top) vs British (bottom): British wins, OKW 12 – British 26, 6 rounds, 346 actions, 7s
+game 053: Trois Ponts: British (top) vs DAK (bottom): British wins, British 23 – DAK 21, 7 rounds, 432 actions, 23s
+game 054: Trois Ponts: DAK (top) vs British (bottom): British wins, DAK 20 – British 21, 6 rounds, 364 actions, 9s
+game 055: Across the Don: British (left) vs DAK (right): DAK wins, British 20 – DAK 24, 7 rounds, 424 actions, 19s
+game 056: Across the Don: DAK (left) vs British (right): British wins, DAK 17 – British 28, 7 rounds, 423 actions, 11s
+game 057: Moro River: OKW (top) vs DAK (bottom): DAK wins, OKW 5 – DAK 30, 6 rounds, 335 actions, 22s
+game 058: Moro River: DAK (top) vs OKW (bottom): OKW wins, DAK 10 – OKW 24, 7 rounds, 402 actions, 9s
+game 059: Trois Ponts: OKW (top) vs DAK (bottom): DAK wins, OKW 11 – DAK 27, 6 rounds, 333 actions, 12s
+game 060: Trois Ponts: DAK (top) vs OKW (bottom): DAK wins, DAK 25 – OKW 14, 6 rounds, 319 actions, 10s
 
 Wins (row vs column, either side; total leaves out mirror games):
                      US  Wehrmacht     Soviet    British        OKW        DAK      total
-US                    -     2/4        2/4        3/4        2/4        0/4        45%
-Wehrmacht        2/4             -     3/4        3/4        2/4        3/4        65%
-Soviet           2/4        1/4             -     2/4        1/4        4/4        50%
-British          1/4        1/4        2/4             -     1/4        4/4        45%
-OKW              2/4        2/4        3/4        3/4             -     2/4        60%
-DAK              4/4        1/4        0/4        0/4        2/4             -     35%
+US                    -     1/4        1/4        2/4        3/4        2/4        45%
+Wehrmacht        3/4             -     3/4        3/4        0/4        3/4        60%
+Soviet           3/4        1/4             -     2/4        1/4        3/4        50%
+British          2/4        1/4        2/4             -     1/4        3/4        45%
+OKW              1/4        4/4        3/4        3/4             -     1/4        60%
+DAK              2/4        1/4        1/4        1/4        3/4             -     40%
+
+Commanders (60 games, 26 different ones picked):
+  Elite Vehicle Doctrine: drawn 63, picked 28 (44% of draws), won 12 of 28 (43%), tiers unlocked 28/27/15/10, abilities used 161
+  Chris's Infantry Doctrine: drawn 62, picked 22 (35% of draws), won 12 of 22 (55%), tiers unlocked 18/17/15/13, abilities used 49
+  Elite Troops Doctrine: drawn 12, picked 6 (50% of draws), won 5 of 6 (83%), tiers unlocked 4/3/2/2, abilities used 6
+  Armored Airpower Support: drawn 14, picked 5 (36% of draws), won 3 of 5 (60%), tiers unlocked 3/2/2/1, abilities used 7
+  Breakthrough Doctrine: drawn 8, picked 5 (63% of draws), won 4 of 5 (80%), tiers unlocked 2/2/1/1, abilities used 1
+  Spearhead Doctrine: drawn 13, picked 4 (31% of draws), won 0 of 4 (0%), tiers unlocked 3/3/3/3, abilities used 5
+  Special Weapons Doctrine: drawn 13, picked 4 (31% of draws), won 2 of 4 (50%), tiers unlocked 4/4/3/3, abilities used 12
+  Infantry Support Regiment: drawn 12, picked 4 (33% of draws), won 2 of 4 (50%), tiers unlocked 4/4/4/2, abilities used 3
+  Mobile Support Company: drawn 11, picked 4 (36% of draws), won 2 of 4 (50%), tiers unlocked 4/4/4/3, abilities used 28
+  Mechanized Doctrine: drawn 7, picked 4 (57% of draws), won 3 of 4 (75%), tiers unlocked 4/4/1/0, abilities used 1
+  Elite Armored Doctrine: drawn 6, picked 4 (67% of draws), won 2 of 4 (50%), tiers unlocked 4/4/4/4, abilities used 6
+  Defensive Warfare: drawn 14, picked 3 (21% of draws), won 0 of 3 (0%), tiers unlocked 3/3/3/2, abilities used 5
+  Soviet Ranged Tactics: drawn 13, picked 3 (23% of draws), won 1 of 3 (33%), tiers unlocked 3/3/3/1, abilities used 2
+  Ranger Company: drawn 11, picked 3 (27% of draws), won 2 of 3 (67%), tiers unlocked 3/2/2/1, abilities used 0
+  Armored Assault Tactics: drawn 10, picked 3 (30% of draws), won 2 of 3 (67%), tiers unlocked 2/2/0/0, abilities used 2
+  Grand Offense Doctrine: drawn 5, picked 3 (60% of draws), won 1 of 3 (33%), tiers unlocked 3/3/3/2, abilities used 2
+  Elite Artillery Tactics: drawn 12, picked 2 (17% of draws), won 0 of 2 (0%), tiers unlocked 2/2/1/0, abilities used 3
+  Lend Lease Assault Tactics: drawn 11, picked 2 (18% of draws), won 1 of 2 (50%), tiers unlocked 2/2/2/1, abilities used 1
+  Airborne Company: drawn 9, picked 2 (22% of draws), won 1 of 2 (50%), tiers unlocked 2/2/2/2, abilities used 4
+  Panzerkorps Doctrine: drawn 8, picked 2 (25% of draws), won 1 of 2 (50%), tiers unlocked 2/2/2/0, abilities used 1
+  Firestorm Doctrine: drawn 7, picked 2 (29% of draws), won 1 of 2 (50%), tiers unlocked 2/2/2/1, abilities used 2
+  Armor Company: drawn 10, picked 1 (10% of draws), won 0 of 1 (0%), tiers unlocked 1/0/0/0, abilities used 0
+  Fortifications Doctrine: drawn 7, picked 1 (14% of draws), won 1 of 1 (100%), tiers unlocked 1/0/0/0, abilities used 0
+  Festung Armor Doctrine: drawn 6, picked 1 (17% of draws), won 1 of 1 (100%), tiers unlocked 1/1/1/1, abilities used 3
+  Mechanized Company: drawn 5, picked 1 (20% of draws), won 0 of 1 (0%), tiers unlocked 1/1/1/1, abilities used 2
+  Royal Engineer Regiment: drawn 4, picked 1 (25% of draws), won 1 of 1 (100%), tiers unlocked 1/1/0/0, abilities used 0
+  Scavenge Doctrine: drawn 7, picked 0 (0% of draws), tiers unlocked 0/0/0/0, abilities used 0

@@ -7,12 +7,39 @@
   "actions": [
     {
       "round": 1,
+      "text": "DAK was dealt Elite Vehicle Doctrine, Chris's Infantry Doctrine, Defensive Warfare.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Elite Vehicle Doctrine",
+          "Chris's Infantry Doctrine",
+          "Defensive Warfare"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW was dealt Fortifications Doctrine, Breakthrough Doctrine, Firestorm Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Fortifications Doctrine",
+          "Breakthrough Doctrine",
+          "Firestorm Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
       "text": "Match to 21 VP with the Operations Deck: OKW goes first in round 1.",
       "action": {
         "type": "startMatch",
         "firstTeam": 2,
         "victoryPoints": 21,
-        "operationsDeck": true
+        "operationsDeck": true,
+        "coreCommanders": true
       }
     },
     {
@@ -27,22 +54,22 @@
     },
     {
       "round": 1,
-      "text": "DAK placed Assault Grenadiers at (0,0) (starting infantry, 1 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Assault Grenadiers",
-        "hex": "0,0"
-      }
-    },
-    {
-      "round": 1,
-      "text": "DAK placed Assault Grenadiers at (2,0) (starting infantry, 0 free left).",
+      "text": "DAK placed Assault Grenadiers at (2,0) (starting infantry, 1 free left).",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Assault Grenadiers",
         "hex": "2,0"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK placed Assault Grenadiers at (3,0) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Assault Grenadiers",
+        "hex": "3,0"
       }
     },
     {
@@ -83,7 +110,7 @@
         "team": 2,
         "card": {
           "top": 2,
-          "bottom": 4
+          "bottom": 5
         }
       }
     },
@@ -134,7 +161,7 @@
     },
     {
       "round": 1,
-      "text": "DAK Assault Grenadiers moved (0,0) → (0,4) (4 CP).",
+      "text": "DAK Assault Grenadiers moved (2,0) → (0,4) (4 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
@@ -152,11 +179,11 @@
     },
     {
       "round": 1,
-      "text": "DAK Assault Grenadiers moved (2,0) → (3,1) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (3,0) → (4,1) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
-        "to": "3,1"
+        "to": "4,1"
       }
     },
     {
@@ -206,7 +233,7 @@
     },
     {
       "round": 1,
-      "text": "DAK Assault Grenadiers moved (3,1) → (4,3) (2 CP).",
+      "text": "DAK Assault Grenadiers moved (4,1) → (4,3) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
@@ -224,7 +251,7 @@
     },
     {
       "round": 1,
-      "text": "DAK ends turn 2. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "DAK ends turn 2. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -313,12 +340,32 @@
     },
     {
       "round": 1,
-      "text": "OKW bought SWS Supply Truck at (12,10) for 2 Manpower, 1 Fuel.",
+      "text": "OKW chose Breakthrough Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Breakthrough Doctrine",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW bought SWS Supply Truck at (11,10) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "SWS Supply Truck",
-        "hex": "12,10"
+        "hex": "11,10"
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Elite Vehicle Doctrine",
+        "sandbox": false
       }
     },
     {
@@ -362,22 +409,22 @@
     },
     {
       "round": 1,
-      "text": "DAK bought 8-Rad at (7,0) for 2 Manpower, 3 Fuel.",
+      "text": "DAK bought 8-Rad at (8,0) for 2 Manpower, 3 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "8-Rad",
-        "hex": "7,0"
+        "hex": "8,0"
       }
     },
     {
       "round": 1,
-      "text": "OKW bought SWS Supply Truck at (10,10) for 2 Manpower, 1 Fuel.",
+      "text": "OKW bought SWS Supply Truck at (12,10) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "SWS Supply Truck",
-        "hex": "10,10"
+        "hex": "12,10"
       }
     },
     {
@@ -402,12 +449,12 @@
     },
     {
       "round": 1,
-      "text": "DAK bought SdKfz 250 Half-track at (9,0) for 3 Manpower.",
+      "text": "DAK bought SdKfz 250 Half-track at (7,0) for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "SdKfz 250 Half-track",
-        "hex": "9,0"
+        "hex": "7,0"
       }
     },
     {
@@ -422,12 +469,12 @@
     },
     {
       "round": 1,
-      "text": "DAK bought Assault Grenadiers at (9,0) in the SdKfz 250 Half-track for 2 Manpower.",
+      "text": "DAK bought Assault Grenadiers at (7,0) in the SdKfz 250 Half-track for 2 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Assault Grenadiers",
-        "hex": "9,0"
+        "hex": "7,0"
       }
     },
     {
@@ -450,7 +497,8 @@
       "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -460,18 +508,18 @@
         "type": "drawOperation",
         "team": 1,
         "card": {
-          "top": 3,
-          "bottom": 5
+          "top": 4,
+          "bottom": 3
         }
       }
     },
     {
       "round": 2,
-      "text": "DAK picks the long Operation (3–5 turns).",
+      "text": "DAK picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
         "team": 1,
-        "side": "Bottom"
+        "side": "Top"
       }
     },
     {
@@ -485,7 +533,7 @@
     },
     {
       "round": 2,
-      "text": "DAK SdKfz 250 Half-track moved (9,0) → (8,4) (4 CP).",
+      "text": "DAK SdKfz 250 Half-track moved (7,0) → (8,4) (4 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 12,
@@ -512,11 +560,11 @@
     },
     {
       "round": 2,
-      "text": "DAK 8-Rad moved (7,0) → (7,1) (1 CP).",
+      "text": "DAK 8-Rad moved (8,0) → (9,1) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "7,1"
+        "to": "9,1"
       }
     },
     {
@@ -566,15 +614,6 @@
     },
     {
       "round": 2,
-      "text": "OKW SWS Supply Truck moved (10,10) → (11,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "11,9"
-      }
-    },
-    {
-      "round": 2,
       "text": "OKW ends turn 1.",
       "action": {
         "type": "endTurn",
@@ -593,11 +632,29 @@
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers assaults (1,8) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (11,2) → (12,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (4,4) → (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (1,5) → (2,5) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "1,8"
+        "to": "2,5"
       }
     },
     {
@@ -620,7 +677,7 @@
     },
     {
       "round": 2,
-      "text": "OKW SWS Supply Truck moved (11,9) → (12,6) (3 CP).",
+      "text": "OKW SWS Supply Truck moved (12,10) → (12,6) (4 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 10,
@@ -647,29 +704,20 @@
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers moved (11,2) → (12,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "12,1"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK Assault Grenadiers moved (4,4) → (5,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "5,5"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK 8-Rad moved (7,1) → (6,1) (1 CP).",
+      "text": "DAK 8-Rad moved (9,1) → (9,2) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "6,1"
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (2,5) → (2,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "2,6"
       }
     },
     {
@@ -728,11 +776,20 @@
     },
     {
       "round": 2,
-      "text": "DAK 8-Rad moved (6,1) → (5,2) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (5,5) → (7,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "5,2"
+        "unit": 3,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (2,6) → (2,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "2,5"
       }
     },
     {
@@ -755,87 +812,29 @@
     },
     {
       "round": 2,
-      "text": "OKW SWS Supply Truck moved (4,9) → (2,6) (3 CP).",
+      "text": "OKW Sturmpioneers moved (8,5) → (8,6) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "2,6"
+        "unit": 6,
+        "to": "8,6"
       }
     },
     {
       "round": 2,
-      "text": "OKW ends turn 4.",
+      "text": "OKW SWS Supply Truck moved (4,9) → (5,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
         "turn": 4
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, DAK turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK Assault Grenadiers moved (5,5) → (3,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "3,6"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, OKW turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Sturmpioneers built barbed wire at (8,5).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers moved (1,8) → (0,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "0,6"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
       }
     },
     {
@@ -856,36 +855,28 @@
     },
     {
       "round": 2,
-      "text": "Damage phase: DAK Assault Grenadiers at (1,8) −1 from Volksgrenadiers; DAK Assault Grenadiers at (3,6) −2 from Volksgrenadiers; OKW Sturmpioneers at (8,5) −0 from Assault Grenadiers, 1 of 2 defense blocked; OKW SWS Supply Truck at (2,6) −3 from Assault Grenadiers, Assault Grenadiers, 0 of 3 defense blocked, DESTROYED; DAK SdKfz 250 Half-track at (8,4) −2 from Sturmpioneers, 0 of 2 defense blocked, DESTROYED. XP DAK +5, OKW +6. VP DAK +2, OKW +2. DAK Assault Grenadiers took (1,8).",
+      "text": "Damage phase: DAK Assault Grenadiers at (7,5) −2 from Volksgrenadiers; OKW Sturmpioneers at (8,6) −2 from Assault Grenadiers, Assault Grenadiers; DAK SdKfz 250 Half-track at (8,4) −0 from Sturmpioneers, 1 of 1 defense blocked. XP DAK +2, OKW +3.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 13,
+            "attacker": 3,
             "target": 6
           },
           {
-            "attacker": 3,
-            "target": 11
-          },
-          {
-            "attacker": 2,
-            "target": 11
-          },
-          {
-            "attacker": 6,
-            "target": 12
+            "attacker": 13,
+            "target": 6
           },
           {
             "attacker": 5,
             "target": 3
           },
           {
-            "attacker": 4,
-            "target": 2
+            "attacker": 6,
+            "target": 12
           }
         ],
-        "dice": "IPFFFFF"
+        "dice": "H"
       }
     },
     {
@@ -898,14 +889,6 @@
     },
     {
       "round": 2,
-      "text": "Supply: OKW Sturmpioneers (U6) captures (8,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,5"
-      }
-    },
-    {
-      "round": 2,
       "text": "Supply: OKW SWS Supply Truck (U10) captures (12,6).",
       "action": {
         "type": "captureFlag",
@@ -914,7 +897,15 @@
     },
     {
       "round": 2,
-      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 5). Stockpile 3 Manpower, 3 Fuel, 5 Munitions.",
+      "text": "Supply: OKW SWS Supply Truck (U11) captures (5,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,7"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 3). Stockpile 3 Manpower, 3 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -922,7 +913,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: OKW collects 3 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 6). Stockpile 5 Manpower, 2 Fuel, 2 Munitions.",
+      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 3). Stockpile 5 Manpower, 3 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -930,23 +921,14 @@
     },
     {
       "round": 2,
-      "text": "Supply: VP DAK 5 – OKW 6; the game ends at 21. On to purchases.",
+      "text": "Supply: VP DAK 3 – OKW 3; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 2,
-      "text": "DAK chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 1,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "text": "DAK unlocked Elite Vehicle Doctrine tier 1 (Elite Vehicles Doctrine) for 2 XP.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 1,
@@ -955,30 +937,38 @@
     },
     {
       "round": 2,
-      "text": "OKW chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 2,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 2,
       "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 4,
+        "unit": 5,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "text": "DAK 8-Rad became an Elite Vehicle: no Speed Dice, +1 Defense die.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 2
+        "type": "eliteVehicle",
+        "unit": 9
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW built the Schwerer Panzer HQ (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3,
+        "truck": 10
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK SdKfz 250 Half-track became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 12
       }
     },
     {
@@ -986,19 +976,19 @@
       "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 4,
+        "unit": 5,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "text": "DAK bought 8-Rad at (7,0) for 2 Manpower, 3 Fuel.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 1,
-        "slot": 0,
-        "option": 0
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "8-Rad",
+        "hex": "7,0"
       }
     },
     {
@@ -1006,67 +996,29 @@
       "text": "OKW SWS Supply Truck: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 10,
+        "unit": 11,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 1,
+        "unit": 15,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "OKW bought Raketenwerfer at (6,10) for 3 Manpower.",
+      "text": "OKW bought Obersoldaten at (12,5) for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Raketenwerfer",
-        "hex": "6,10"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 3,
-        "slot": 2,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Raketenwerfer: Speed Die for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 14,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK bought 8-Rad at (9,0) for 2 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "8-Rad",
-        "hex": "9,0"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 2
+        "unit": "Obersoldaten",
+        "hex": "12,5"
       }
     },
     {
@@ -1079,9 +1031,38 @@
     },
     {
       "round": 2,
+      "text": "OKW Obersoldaten: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Obersoldaten: +1 AI for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 2,
       "text": "Round 2 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1091,18 +1072,18 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 4,
-          "bottom": 3
+          "top": 3,
+          "bottom": 4
         }
       }
     },
     {
       "round": 3,
-      "text": "OKW picks the long Operation (3–5 turns).",
+      "text": "OKW picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
         "team": 2,
-        "side": "Bottom"
+        "side": "Top"
       }
     },
     {
@@ -1116,20 +1097,29 @@
     },
     {
       "round": 3,
-      "text": "OKW Volksgrenadiers moved (0,6) → (0,4) (2 CP).",
+      "text": "OKW Sturmpioneers moved (8,6) → (8,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "0,4"
+        "unit": 6,
+        "to": "8,7"
       }
     },
     {
       "round": 3,
-      "text": "OKW Raketenwerfer moved (6,10) → (5,8) (2 CP).",
+      "text": "OKW Obersoldaten moved (12,5) → (10,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "5,8"
+        "unit": 16,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW SWS Supply Truck moved (5,7) → (5,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "5,5"
       }
     },
     {
@@ -1152,38 +1142,29 @@
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (12,1) → (12,5) (4 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "12,5"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK Assault Grenadiers moved (1,8) → (1,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "1,9"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK Assault Grenadiers moved (3,6) → (4,6) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (7,5) → (11,5) (4 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
-        "to": "4,6"
+        "to": "11,5"
       }
     },
     {
       "round": 3,
-      "text": "DAK 8-Rad moved (9,0) → (9,1) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (12,1) → (11,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "11,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK 8-Rad moved (7,0) → (7,1) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 15,
-        "to": "9,1"
+        "to": "7,1"
       }
     },
     {
@@ -1206,11 +1187,20 @@
     },
     {
       "round": 3,
-      "text": "OKW Sturmpioneers moved (8,5) → (5,5) (3 CP).",
+      "text": "OKW Obersoldaten moved (10,4) → (11,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "5,5"
+        "unit": 16,
+        "to": "11,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Schwerer Panzer HQ set up facing West.",
+      "action": {
+        "type": "setUp",
+        "unit": 14,
+        "facing": "West"
       }
     },
     {
@@ -1233,20 +1223,20 @@
     },
     {
       "round": 3,
-      "text": "DAK 8-Rad assaults (5,5) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (2,5) → (1,9) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "5,5"
+        "unit": 2,
+        "to": "1,9"
       }
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (4,6) → (5,6) (1 CP).",
+      "text": "DAK Assault Grenadiers got out at (9,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "5,6"
+        "unit": 13,
+        "to": "9,3"
       }
     },
     {
@@ -1269,29 +1259,11 @@
     },
     {
       "round": 3,
-      "text": "OKW Raketenwerfer moved (5,8) → (5,7) (1 CP).",
+      "text": "OKW Volksgrenadiers got out at (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "5,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Raketenwerfer set up facing NorthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 14,
-        "facing": "NorthEast"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW SWS Supply Truck moved (12,6) → (11,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "11,8"
+        "unit": 5,
+        "to": "8,5"
       }
     },
     {
@@ -1314,38 +1286,20 @@
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (12,5) → (12,6) (1 CP).",
+      "text": "DAK 8-Rad moved (7,1) → (5,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "12,6"
+        "unit": 15,
+        "to": "5,3"
       }
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (5,6) → (5,4) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "5,4"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK ends turn 3. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "DAK ends turn 3. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
         "turn": 3
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Sturmpioneers retreats (5,5) → (3,10).",
-      "action": {
-        "type": "retreat",
-        "unit": 6,
-        "to": "3,10"
       }
     },
     {
@@ -1358,6 +1312,15 @@
     },
     {
       "round": 3,
+      "text": "DAK Assault Grenadiers retreats (11,5) → (7,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "7,0"
+      }
+    },
+    {
+      "round": 3,
       "text": "DAK is done retreating.",
       "action": {
         "type": "endRetreats",
@@ -1366,48 +1329,60 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: DAK 8-Rad at (5,5) −1 from Raketenwerfer; OKW SWS Supply Truck at (11,8) −1 from Assault Grenadiers, 0 of 1 defense blocked; OKW Raketenwerfer at (5,7) −2 from 8-Rad. Neutralized (0,4), (12,6), (1,9). XP DAK +3, OKW +2. DAK 8-Rad took (5,5).",
+      "text": "Damage phase: DAK Assault Grenadiers at (1,9) −1 from Volksgrenadiers; OKW Volksgrenadiers at (1,8) −0 from Assault Grenadiers, 1 of 4 defense blocked; OKW SWS Supply Truck at (5,5) −2 from 8-Rad, 0 of 1 defense blocked; DAK SdKfz 250 Half-track at (8,4) −3 from Obersoldaten, Volksgrenadiers, 2 of 5 defense blocked, DESTROYED; OKW Obersoldaten at (11,3) −4 from 8-Rad, Assault Grenadiers, Assault Grenadiers, DESTROYED. Neutralized (1,9). XP DAK +5, OKW +4. VP DAK +1, OKW +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
             "attacker": 9,
-            "target": 14
+            "target": 16
+          },
+          {
+            "attacker": 15,
+            "target": 11
           },
           {
             "attacker": 1,
-            "target": 10
+            "target": 16
           },
           {
-            "attacker": 14,
-            "target": 9
+            "attacker": 13,
+            "target": 16
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 16,
+            "target": 12
+          },
+          {
+            "attacker": 5,
+            "target": 12
+          },
+          {
+            "attacker": 4,
+            "target": 2
           }
         ],
-        "dice": "F"
+        "dice": "AAAAFFFFPI"
       }
     },
     {
       "round": 3,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (0,4).",
+      "text": "Supply: OKW SWS Supply Truck (U11) captures (5,5).",
       "action": {
         "type": "captureFlag",
-        "hex": "0,4"
+        "hex": "5,5"
       }
     },
     {
       "round": 3,
-      "text": "Supply: DAK Assault Grenadiers (U1) captures (12,6).",
+      "text": "Supply: OKW Volksgrenadiers (U5) captures (8,5).",
       "action": {
         "type": "captureFlag",
-        "hex": "12,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: OKW Raketenwerfer (U14) captures (5,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "5,7"
+        "hex": "8,5"
       }
     },
     {
@@ -1420,7 +1395,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: OKW collects 2 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 8). Stockpile 4 Manpower, 5 Fuel, 5 Munitions.",
+      "text": "Supply: OKW collects 2 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 7). Stockpile 2 Manpower, 3 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -1428,7 +1403,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: DAK collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 8). Stockpile 5 Manpower, 2 Fuel, 4 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 7). Stockpile 5 Manpower, 2 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1436,18 +1411,87 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP DAK 8 – OKW 8; the game ends at 21. On to purchases.",
+      "text": "Supply: VP DAK 7 – OKW 7; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 3,
-      "text": "OKW Sturmpioneers: +1 AP for 2 XP.",
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 6,
+        "unit": 4,
         "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK unlocked Elite Vehicle Doctrine tier 2 (Crew Self Repair) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK placed a free 8-Rad at (8,0) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 1,
+        "tier": 2,
+        "unit": "8-Rad",
+        "hex": "8,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK 8-Rad became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 15
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW bought Luchs Light Tank at (4,10) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Luchs Light Tank",
+        "hex": "4,10",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Luchs Light Tank: Speed Die for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 1,
         "option": 0
       }
     },
@@ -1456,39 +1500,25 @@
       "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 15,
+        "unit": 17,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 3,
-      "text": "OKW Volksgrenadiers: +1 AP for 4 Munitions.",
+      "text": "OKW is done buying.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 2,
-        "option": 0
+        "type": "endPurchases",
+        "team": 2
       }
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "text": "DAK 8-Rad became an Elite Vehicle: no Speed Dice, +1 Defense die.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW bought Stuka Halftrack at (4,10) for 1 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Stuka Halftrack",
-        "hex": "4,10"
+        "type": "eliteVehicle",
+        "unit": 17
       }
     },
     {
@@ -1503,32 +1533,12 @@
     },
     {
       "round": 3,
-      "text": "OKW Stuka Halftrack: +1 Range for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 16,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
       "text": "DAK bought Assault Grenadiers at (9,0) in the SdKfz 250 Half-track for 2 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Assault Grenadiers",
         "hex": "9,0"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW bought SWS Supply Truck at (5,10) for 2 Manpower, 1 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "SWS Supply Truck",
-        "hex": "5,10"
       }
     },
     {
@@ -1541,27 +1551,10 @@
     },
     {
       "round": 3,
-      "text": "OKW SWS Supply Truck: +1 Health for 1 XP.",
+      "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: DAK Assault Grenadiers +1.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 19,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "Round 3 ends: pins and retreats cleared, CP restored.",
-      "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1571,8 +1564,8 @@
         "type": "drawOperation",
         "team": 1,
         "card": {
-          "top": 4,
-          "bottom": 5
+          "top": 2,
+          "bottom": 4
         }
       }
     },
@@ -1599,44 +1592,35 @@
       "text": "DAK SdKfz 250 Half-track moved (9,0) → (8,4) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
+        "unit": 19,
         "to": "8,4"
       }
     },
     {
       "round": 4,
-      "text": "DAK 8-Rad moved (5,5) → (4,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "4,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers took a No Fire die: +1 Fuel production.",
-      "action": {
-        "type": "toggleProduction",
-        "unit": 1,
-        "resource": "Fuel"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers took a No Fire die: +1 Manpower production.",
-      "action": {
-        "type": "toggleProduction",
-        "unit": 2,
-        "resource": "Manpower"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers moved (5,4) → (5,5) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (7,0) → (7,1) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
-        "to": "5,5"
+        "to": "7,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (9,3) → (8,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (1,9) → (0,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "0,10"
       }
     },
     {
@@ -1659,38 +1643,30 @@
     },
     {
       "round": 4,
-      "text": "OKW Sturmpioneers assaults (1,9) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (1,8) → (1,9) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
+        "unit": 4,
         "to": "1,9"
       }
     },
     {
       "round": 4,
-      "text": "OKW Stuka Halftrack moved (4,10) → (5,9) (1 CP).",
+      "text": "OKW SWS Supply Truck moved (5,5) → (2,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "5,9"
+        "unit": 11,
+        "to": "2,6"
       }
     },
     {
       "round": 4,
-      "text": "OKW SWS Supply Truck moved (11,8) → (12,7) (1 CP).",
+      "text": "OKW Luchs Light Tank moved (4,10) → (4,9), facing West (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "12,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW SWS Supply Truck moved (5,10) → (6,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 19,
-        "to": "6,9"
+        "unit": 18,
+        "to": "4,9",
+        "facing": "West"
       }
     },
     {
@@ -1713,11 +1689,20 @@
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers moved (1,9) → (1,6) (3 CP).",
+      "text": "DAK 8-Rad moved (5,3) → (3,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "1,6"
+        "unit": 15,
+        "to": "3,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (8,3) → (7,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "7,4"
       }
     },
     {
@@ -1740,37 +1725,20 @@
     },
     {
       "round": 4,
-      "text": "OKW Raketenwerfer packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 14
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Raketenwerfer moved (5,7) → (5,8) (1 CP).",
+      "text": "OKW SWS Supply Truck moved (2,6) → (1,6) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "5,8"
+        "unit": 11,
+        "to": "1,6"
       }
     },
     {
       "round": 4,
-      "text": "OKW Raketenwerfer set up facing NorthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 14,
-        "facing": "NorthWest"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Stuka Halftrack moved (5,9) → (4,8) (1 CP).",
+      "text": "OKW Volksgrenadiers moved (8,5) → (9,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "4,8"
+        "unit": 5,
+        "to": "9,6"
       }
     },
     {
@@ -1793,20 +1761,20 @@
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers moved (5,5) → (5,7) (2 CP).",
+      "text": "DAK Assault Grenadiers moved (0,10) → (1,8) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "5,7"
+        "unit": 2,
+        "to": "1,8"
       }
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers moved (1,6) → (1,5) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (7,4) → (8,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "1,5"
+        "unit": 13,
+        "to": "8,5"
       }
     },
     {
@@ -1829,11 +1797,12 @@
     },
     {
       "round": 4,
-      "text": "OKW Volksgrenadiers moved (0,4) → (2,6) (3 CP).",
+      "text": "OKW Luchs Light Tank moved (4,9) → (4,6), facing SouthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "2,6"
+        "unit": 18,
+        "to": "4,6",
+        "facing": "SouthEast"
       }
     },
     {
@@ -1856,20 +1825,11 @@
     },
     {
       "round": 4,
-      "text": "DAK 8-Rad moved (4,5) → (6,5) (2 CP).",
+      "text": "DAK 8-Rad moved (9,2) → (10,5) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "6,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK 8-Rad moved (9,1) → (9,2) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "9,2"
+        "to": "10,5"
       }
     },
     {
@@ -1892,101 +1852,29 @@
     },
     {
       "round": 4,
-      "text": "OKW Stuka Halftrack moved (4,8) → (2,8) (2 CP).",
+      "text": "OKW Sturmpioneers moved (8,7) → (6,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "2,8"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW SWS Supply Truck moved (12,7) → (11,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "11,6"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW ends turn 4.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, DAK turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers moved (5,7) → (6,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "6,6"
       }
     },
     {
       "round": 4,
-      "text": "DAK 8-Rad moved (9,2) → (10,3) (1 CP).",
+      "text": "OKW Volksgrenadiers moved (9,6) → (9,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "10,3"
+        "unit": 5,
+        "to": "9,5"
       }
     },
     {
       "round": 4,
-      "text": "DAK ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, OKW turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW SWS Supply Truck moved (11,6) → (12,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "12,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW SWS Supply Truck moved (6,9) → (6,7) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 19,
-        "to": "6,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 5
+        "turn": 4
       }
     },
     {
@@ -2007,45 +1895,61 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: DAK Assault Grenadiers at (1,5) −3 from Stuka Halftrack, Volksgrenadiers, HE rolled 3, 2 of 3 defense blocked, DESTROYED; DAK 8-Rad at (6,5) −1 from Raketenwerfer; OKW SWS Supply Truck at (6,7) −0 from Assault Grenadiers, 2 of 2 defense blocked. XP DAK +3, OKW +3. VP OKW +1. Defenses destroyed at (8,5). OKW Sturmpioneers took (1,9).",
+      "text": "Damage phase: DAK Assault Grenadiers at (1,8) −0 from Volksgrenadiers, 1 of 3 defense blocked; OKW Volksgrenadiers at (1,9) −0 from Assault Grenadiers, 1 of 1 defense blocked; OKW Volksgrenadiers at (9,5) −2 from 8-Rad, Assault Grenadiers, 1 of 1 defense blocked; DAK 8-Rad at (10,5) −0 from Schwerer Panzer HQ, 1 of 1 defense blocked; OKW SWS Supply Truck at (1,6) −2 from 8-Rad, 0 of 1 defense blocked, DESTROYED; DAK Assault Grenadiers at (8,5) −1 from Sturmpioneers; DAK 8-Rad at (3,4) −0 from Luchs Light Tank, 2 of 3 defense blocked; DAK SdKfz 250 Half-track at (8,4) −1 from Volksgrenadiers, 1 of 2 defense blocked. Neutralized (8,5), (1,9). XP DAK +4, OKW +7. VP DAK +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 9,
-            "hex": "8,5"
+            "attacker": 15,
+            "target": 11
           },
           {
-            "attacker": 3,
+            "attacker": 9,
+            "target": 5
+          },
+          {
+            "attacker": 13,
+            "target": 5
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 5,
             "target": 19
+          },
+          {
+            "attacker": 6,
+            "target": 13
           },
           {
             "attacker": 14,
             "target": 9
           },
           {
-            "attacker": 16,
-            "target": 2
+            "attacker": 18,
+            "target": 15
           },
           {
             "attacker": 4,
             "target": 2
           }
         ],
-        "dice": "HIHPFPA"
+        "dice": "ASIHHHFHHHPF"
       }
     },
     {
       "round": 4,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (2,6).",
+      "text": "Supply: DAK Assault Grenadiers (U13) captures (8,5).",
       "action": {
         "type": "captureFlag",
-        "hex": "2,6"
+        "hex": "8,5"
       }
     },
     {
       "round": 4,
-      "text": "Supply: OKW Sturmpioneers (U6) captures (1,9) from DAK.",
+      "text": "Supply: OKW Volksgrenadiers (U4) captures (1,9).",
       "action": {
         "type": "captureFlag",
         "hex": "1,9"
@@ -2053,7 +1957,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 2 Munitions and scores 2 VP (now 10). Stockpile 3 Manpower, 5 Fuel, 3 Munitions.",
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 11). Stockpile 3 Manpower, 4 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2061,7 +1965,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: OKW collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 12). Stockpile 5 Manpower, 3 Fuel, 4 Munitions.",
+      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 10). Stockpile 3 Manpower, 3 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2069,39 +1973,65 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP DAK 10 – OKW 12; the game ends at 21. On to purchases.",
+      "text": "Supply: VP DAK 11 – OKW 10; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "DAK SdKfz 250 Half-track: +1 Health for 1 XP.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 3
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 4,
-      "text": "OKW built the Schwerer Panzer HQ (Tier 3) for 1 Manpower, 3 Fuel.",
+      "text": "OKW Sturmpioneers: +1 AP for 2 XP.",
       "action": {
-        "type": "buildTier",
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK SdKfz 250 Half-track repaired +1 for 2 Munitions (now 3/3).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 19
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW bought SWS Supply Truck at (3,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
         "team": 2,
-        "tier": 3,
-        "truck": 10
+        "unit": "SWS Supply Truck",
+        "hex": "3,10"
       }
     },
     {
       "round": 4,
-      "text": "DAK placed a free Assault Grenadiers at (2,0) (commander tier 3).",
+      "text": "DAK SdKfz 250 Half-track became an Elite Vehicle: no Speed Dice, +1 Defense die.",
       "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 3,
-        "unit": "Assault Grenadiers",
-        "hex": "2,0"
+        "type": "eliteVehicle",
+        "unit": 19
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW SWS Supply Truck: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -2109,84 +2039,29 @@
       "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 18,
+        "unit": 1,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
         "slot": 0,
         "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Stuka Halftrack: HE Splash for 4 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 16,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK built the DAK Panzerarmee Kommand (Tier 3) for 1 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buildTier",
-        "team": 1,
-        "tier": 3
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK bought Flakvierling at (1,0) for 2 Manpower, 1 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Flakvierling",
-        "hex": "1,0"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 2
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Flakvierling: +1 AI for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 22,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW bought Obersoldaten at (11,6) for 4 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Obersoldaten",
-        "hex": "11,6"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 1
       }
     },
     {
@@ -2199,9 +2074,39 @@
     },
     {
       "round": 4,
-      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
       "action": {
-        "type": "finishRound"
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK bought StuG III D Assault Gun at (0,0) for 1 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "StuG III D Assault Gun",
+        "hex": "0,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: DAK Assault Grenadiers +1.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -2211,18 +2116,18 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 2,
-          "bottom": 4
+          "top": 3,
+          "bottom": 5
         }
       }
     },
     {
       "round": 5,
-      "text": "OKW picks the long Operation (3–5 turns).",
+      "text": "OKW picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
         "team": 2,
-        "side": "Bottom"
+        "side": "Top"
       }
     },
     {
@@ -2236,29 +2141,21 @@
     },
     {
       "round": 5,
-      "text": "OKW Volksgrenadiers moved (2,6) → (5,5) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (9,5) → (7,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "5,5"
+        "unit": 5,
+        "to": "7,4"
       }
     },
     {
       "round": 5,
-      "text": "OKW SWS Supply Truck moved (6,7) → (6,8) (1 CP).",
+      "text": "OKW Luchs Light Tank moved (4,6) → (6,5), facing NorthEast (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "6,8"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Stuka Halftrack moved (2,8) → (3,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 16,
-        "to": "3,8"
+        "unit": 18,
+        "to": "6,5",
+        "facing": "NorthEast"
       }
     },
     {
@@ -2281,56 +2178,20 @@
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers moved (2,0) → (0,4) (4 CP).",
+      "text": "DAK Assault Grenadiers assaults (12,6) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 21,
-        "to": "0,4"
+        "unit": 1,
+        "to": "12,6"
       }
     },
     {
       "round": 5,
-      "text": "DAK 8-Rad moved (6,5) → (7,5) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (8,5) → (9,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "7,5"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Assault Grenadiers moved (6,6) → (6,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "6,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Flakvierling moved (1,0) → (2,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 22,
-        "to": "2,1"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK SdKfz 250 Half-track moved (8,4) → (9,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
+        "unit": 13,
         "to": "9,5"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK 8-Rad moved (10,3) → (11,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "11,3"
       }
     },
     {
@@ -2353,28 +2214,29 @@
     },
     {
       "round": 5,
-      "text": "OKW Raketenwerfer packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 14
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Raketenwerfer moved (5,8) → (4,9) (2 CP).",
+      "text": "OKW Volksgrenadiers moved (7,4) → (8,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "4,9"
+        "unit": 5,
+        "to": "8,5"
       }
     },
     {
       "round": 5,
-      "text": "OKW Raketenwerfer set up facing NorthEast.",
+      "text": "OKW Sturmpioneers moved (6,6) → (7,4) (2 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 14,
-        "facing": "NorthEast"
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW SWS Supply Truck moved (3,10) → (3,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "3,9"
       }
     },
     {
@@ -2397,11 +2259,20 @@
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers assaults (4,9) (3 CP).",
+      "text": "DAK 8-Rad moved (3,4) → (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "4,9"
+        "unit": 15,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad moved (10,5) → (10,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "10,6"
       }
     },
     {
@@ -2424,20 +2295,29 @@
     },
     {
       "round": 5,
-      "text": "OKW Sturmpioneers moved (1,9) → (3,9) (2 CP).",
+      "text": "OKW Luchs Light Tank assaults (5,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "3,9"
+        "unit": 18,
+        "to": "5,5"
       }
     },
     {
       "round": 5,
-      "text": "OKW Obersoldaten moved (11,6) → (11,5) (1 CP).",
+      "text": "OKW Sturmpioneers assaults (8,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
-        "to": "11,5"
+        "unit": 6,
+        "to": "8,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW SWS Supply Truck moved (3,9) → (3,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "3,8"
       }
     },
     {
@@ -2460,34 +2340,24 @@
     },
     {
       "round": 5,
-      "text": "DAK SdKfz 250 Half-track moved (9,5) → (8,6) (1 CP).",
+      "text": "DAK 8-Rad switched to capturing (no fire).",
+      "action": {
+        "type": "toggleCapture",
+        "unit": 15
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad moved (10,6) → (12,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "8,6"
+        "unit": 9,
+        "to": "12,5"
       }
     },
     {
       "round": 5,
-      "text": "DAK Flakvierling moved (2,1) → (2,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 22,
-        "to": "2,2"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Flakvierling set up facing SouthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 22,
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK ends turn 3.",
+      "text": "DAK ends turn 3. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -2496,97 +2366,11 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 4 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Obersoldaten moved (11,5) → (10,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 23,
-        "to": "10,6"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Schwerer Panzer HQ set up facing NorthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 20,
-        "facing": "NorthWest"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Sturmpioneers built sandbags facing East at (3,9).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "East"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW ends turn 4.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "— Round 5, DAK turn 4 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK SdKfz 250 Half-track moved (8,6) → (8,4) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "8,4"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK 8-Rad moved (7,5) → (8,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "8,5"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Raketenwerfer retreats (4,9) → (6,10).",
+      "text": "OKW Volksgrenadiers retreats (1,9) → (3,10).",
       "action": {
         "type": "retreat",
-        "unit": 14,
-        "to": "6,10"
+        "unit": 4,
+        "to": "3,10"
       }
     },
     {
@@ -2599,6 +2383,15 @@
     },
     {
       "round": 5,
+      "text": "DAK Assault Grenadiers retreats (9,5) → (6,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 13,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 5,
       "text": "DAK is done retreating.",
       "action": {
         "type": "endRetreats",
@@ -2607,41 +2400,67 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: DAK Assault Grenadiers at (12,6) −1 from Obersoldaten, 1 of 2 defense blocked; DAK Assault Grenadiers at (4,9) −4 from Sturmpioneers, Stuka Halftrack (incl. HE Splash), HE rolled 2, 1 of 1 defense blocked, DESTROYED; OKW Stuka Halftrack at (3,8) −1 from Assault Grenadiers, 1 of 2 defense blocked. Neutralized (0,4), (8,5). XP DAK +3, OKW +3. VP OKW +1.",
+      "text": "Damage phase: DAK Assault Grenadiers at (12,6) −1 from Schwerer Panzer HQ, 0 of 1 defense blocked; OKW Sturmpioneers at (8,4) −1 from Assault Grenadiers, DESTROYED; OKW Schwerer Panzer HQ at (12,6) −2 from 8-Rad, Assault Grenadiers, 3 of 4 defense blocked; DAK 8-Rad at (5,5) −1 from Luchs Light Tank, 1 of 3 defense blocked; DAK SdKfz 250 Half-track at (8,4) −2 from Sturmpioneers, Volksgrenadiers, 3 of 5 defense blocked; OKW SWS Supply Truck at (3,8) −0 from Assault Grenadiers, 1 of 1 defense blocked. Neutralized (8,5). XP DAK +4, OKW +5. VP DAK +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 3,
-            "target": 16
+            "attacker": 20,
+            "target": 6
+          },
+          {
+            "attacker": 9,
+            "target": 14
+          },
+          {
+            "attacker": 1,
+            "target": 14
+          },
+          {
+            "attacker": 2,
+            "target": 21
           },
           {
             "attacker": 6,
-            "target": 3
+            "target": 19
           },
           {
-            "attacker": 16,
-            "hex": "5,9"
+            "attacker": 5,
+            "target": 19
           },
           {
-            "attacker": 23,
+            "attacker": 18,
+            "target": 15
+          },
+          {
+            "attacker": 14,
             "target": 1
           }
         ],
-        "dice": "SHPIPIS"
+        "dice": "SHAASPFSSIASIP"
       }
     },
     {
       "round": 5,
-      "text": "Supply: DAK Assault Grenadiers (U21) captures (0,4).",
+      "text": "DAK Assault Grenadiers's assault failed: retreated to (12,7).",
       "action": {
-        "type": "captureFlag",
-        "hex": "0,4"
+        "type": "resolveAssault",
+        "unit": 1,
+        "retreatTo": "12,7"
       }
     },
     {
       "round": 5,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (5,5).",
+      "text": "OKW Luchs Light Tank's assault failed: retreated to (4,6).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 18,
+        "retreatTo": "4,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: DAK 8-Rad (U15) captures (5,5) from OKW.",
       "action": {
         "type": "captureFlag",
         "hex": "5,5"
@@ -2649,7 +2468,15 @@
     },
     {
       "round": 5,
-      "text": "Supply: OKW collects 4 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 15). Stockpile 4 Manpower, 2 Fuel, 3 Munitions.",
+      "text": "Supply: OKW Volksgrenadiers (U5) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 13). Stockpile 4 Manpower, 5 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2657,7 +2484,7 @@
     },
     {
       "round": 5,
-      "text": "Supply: DAK collects 3 Manpower, 4 Fuel and 2 Munitions and scores 3 VP (now 13). Stockpile 3 Manpower, 5 Fuel, 3 Munitions.",
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 15). Stockpile 5 Manpower, 2 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2665,48 +2492,47 @@
     },
     {
       "round": 5,
-      "text": "Supply: VP DAK 13 – OKW 15; the game ends at 21. On to purchases.",
+      "text": "Supply: VP DAK 15 – OKW 13; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 5,
-      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
+      "text": "OKW Volksgrenadiers: +1 AI for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 19,
-        "slot": 1,
-        "option": 0
+        "unit": 4,
+        "slot": 2,
+        "option": 1
       }
     },
     {
       "round": 5,
-      "text": "DAK SdKfz 250 Half-track: +1 Health for 1 XP.",
+      "text": "DAK SdKfz 250 Half-track repaired +1 for 2 Munitions (now 2/3).",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 17,
-        "slot": 0,
-        "option": 0
+        "type": "commanderHeal",
+        "unit": 19
       }
     },
     {
       "round": 5,
-      "text": "OKW bought Obersoldaten at (3,10) for 4 Manpower.",
+      "text": "OKW bought Panther at (11,6) for 3 Manpower, 5 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Obersoldaten",
-        "hex": "3,10"
+        "unit": "Panther",
+        "hex": "11,6",
+        "facing": "NorthWest"
       }
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "text": "DAK StuG III D Assault Gun: +1 fixed HE for 2 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 2,
+        "unit": 22,
+        "slot": 0,
         "option": 0
       }
     },
@@ -2720,13 +2546,50 @@
     },
     {
       "round": 5,
-      "text": "DAK bought Command Tiger at (9,0) for 2 Manpower, 5 Fuel.",
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK bought SdKfz 250 Half-track at (9,0) for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "Command Tiger",
-        "hex": "9,0",
-        "facing": "SouthEast"
+        "unit": "SdKfz 250 Half-track",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK SdKfz 250 Half-track became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 24
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK bought Assault Grenadiers at (9,0) in the SdKfz 250 Half-track for 2 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Assault Grenadiers",
+        "hex": "9,0"
       }
     },
     {
@@ -2739,9 +2602,10 @@
     },
     {
       "round": 5,
-      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: OKW Raketenwerfer +1, OKW Stuka Halftrack +1.",
+      "text": "Round 5 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -2752,17 +2616,17 @@
         "team": 1,
         "card": {
           "top": 4,
-          "bottom": 5
+          "bottom": 3
         }
       }
     },
     {
       "round": 6,
-      "text": "DAK picks the long Operation (3–5 turns).",
+      "text": "DAK picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
         "team": 1,
-        "side": "Bottom"
+        "side": "Top"
       }
     },
     {
@@ -2776,29 +2640,47 @@
     },
     {
       "round": 6,
-      "text": "DAK 8-Rad moved (8,5) → (8,9) (4 CP).",
+      "text": "DAK Assault Grenadiers assaults (12,6) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "8,9"
+        "unit": 1,
+        "to": "12,6"
       }
     },
     {
       "round": 6,
-      "text": "DAK Assault Grenadiers took a No Fire die: +1 Fuel production.",
+      "text": "DAK Assault Grenadiers moved (1,8) → (1,9) (1 CP).",
       "action": {
-        "type": "toggleProduction",
-        "unit": 21,
-        "resource": "Fuel"
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "1,9"
       }
     },
     {
       "round": 6,
-      "text": "DAK 8-Rad moved (11,3) → (12,3) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (7,1) → (7,4) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "12,3"
+        "unit": 3,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers assaults (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (6,0) → (7,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "7,1"
       }
     },
     {
@@ -2821,29 +2703,30 @@
     },
     {
       "round": 6,
-      "text": "OKW Volksgrenadiers moved (5,5) → (8,5) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (8,5) → (11,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "8,5"
+        "unit": 5,
+        "to": "11,5"
       }
     },
     {
       "round": 6,
-      "text": "OKW Raketenwerfer moved (6,10) → (7,9) (1 CP).",
+      "text": "OKW SWS Supply Truck moved (3,8) → (4,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "7,9"
+        "unit": 21,
+        "to": "4,7"
       }
     },
     {
       "round": 6,
-      "text": "OKW Stuka Halftrack moved (3,8) → (4,8) (1 CP).",
+      "text": "OKW Luchs Light Tank moved (4,6) → (5,6), facing SouthEast (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "4,8"
+        "unit": 18,
+        "to": "5,6",
+        "facing": "SouthEast"
       }
     },
     {
@@ -2866,11 +2749,11 @@
     },
     {
       "round": 6,
-      "text": "DAK SdKfz 250 Half-track moved (8,4) → (5,5) (4 CP).",
+      "text": "DAK Assault Grenadiers got into the SdKfz 250 Half-track at (8,4) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "5,5"
+        "unit": 25,
+        "to": "8,4"
       }
     },
     {
@@ -2893,11 +2776,21 @@
     },
     {
       "round": 6,
-      "text": "OKW Sturmpioneers moved (3,9) → (4,6) (3 CP).",
+      "text": "OKW Panther moved (11,6) → (10,5), facing East (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "4,6"
+        "unit": 23,
+        "to": "10,5",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Volksgrenadiers moved (3,10) → (4,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "4,9"
       }
     },
     {
@@ -2920,28 +2813,11 @@
     },
     {
       "round": 6,
-      "text": "DAK Assault Grenadiers assaults (6,8) (3 CP).",
+      "text": "DAK SdKfz 250 Half-track moved (8,4) → (10,1) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "6,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK 8-Rad moved (12,3) → (12,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "12,4"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Assault Grenadiers dropped its No Fire die and can fire again.",
-      "action": {
-        "type": "toggleProduction",
-        "unit": 1
+        "unit": 19,
+        "to": "10,1"
       }
     },
     {
@@ -2964,20 +2840,28 @@
     },
     {
       "round": 6,
-      "text": "OKW SWS Supply Truck assaults (5,5) (3 CP).",
+      "text": "OKW Schwerer Panzer HQ packed up.",
       "action": {
-        "type": "moveUnit",
-        "unit": 19,
-        "to": "5,5"
+        "type": "packUp",
+        "unit": 14
       }
     },
     {
       "round": 6,
-      "text": "OKW Raketenwerfer set up facing East.",
+      "text": "OKW Schwerer Panzer HQ set up facing NorthWest.",
       "action": {
         "type": "setUp",
         "unit": 14,
-        "facing": "East"
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW SWS Supply Truck moved (4,7) → (4,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "4,6"
       }
     },
     {
@@ -3000,28 +2884,11 @@
     },
     {
       "round": 6,
-      "text": "DAK Flakvierling packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 22
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Flakvierling moved (2,2) → (1,4) (2 CP).",
+      "text": "DAK 8-Rad moved (12,5) → (9,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "1,4"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Flakvierling set up facing West.",
-      "action": {
-        "type": "setUp",
-        "unit": 22,
-        "facing": "West"
+        "unit": 9,
+        "to": "9,6"
       }
     },
     {
@@ -3044,16 +2911,26 @@
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten moved (10,6) → (8,7) (3 CP).",
+      "text": "OKW Luchs Light Tank moved (5,6) → (7,6), facing SouthEast (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
-        "to": "8,7"
+        "unit": 18,
+        "to": "7,6",
+        "facing": "SouthEast"
       }
     },
     {
       "round": 6,
-      "text": "OKW ends turn 4.",
+      "text": "OKW SWS Supply Truck moved (4,6) → (4,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -3062,73 +2939,10 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, DAK turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Assault Grenadiers moved (0,4) → (2,7) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 21,
-        "to": "2,7"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "— Round 6, OKW turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW Obersoldaten moved (3,10) → (3,7) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 24,
-        "to": "3,7"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 6,
       "text": "DAK is done retreating.",
       "action": {
         "type": "endRetreats",
         "team": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW Raketenwerfer retreats (7,9) → (3,10).",
-      "action": {
-        "type": "retreat",
-        "unit": 14,
-        "to": "3,10"
       }
     },
     {
@@ -3141,45 +2955,47 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: DAK 8-Rad at (8,9) −4 from Obersoldaten, Stuka Halftrack (incl. HE Splash), HE rolled 3, 1 of 3 defense blocked, DESTROYED; DAK SdKfz 250 Half-track at (5,5) −5 from Sturmpioneers, Volksgrenadiers, Obersoldaten, 2 of 4 defense blocked, DESTROYED; DAK Assault Grenadiers at (6,8) −3 from Stuka Halftrack (incl. HE Splash), HE rolled 3; OKW Schwerer Panzer HQ at (12,7) −1 from 8-Rad, Assault Grenadiers, 4 of 4 defense blocked. XP DAK +4, OKW +4. VP OKW +2. DAK Assault Grenadiers took (6,8). OKW SWS Supply Truck took (5,5).",
+      "text": "Damage phase: DAK Assault Grenadiers at (12,6) −1 from Panther, Schwerer Panzer HQ, 1 of 1 defense blocked; OKW Volksgrenadiers at (11,5) −0 from Assault Grenadiers, 1 of 3 defense blocked; DAK 8-Rad at (9,6) −5 from Panther, Volksgrenadiers, Luchs Light Tank, 2 of 5 defense blocked, DESTROYED; OKW Schwerer Panzer HQ at (12,6) −1 from 8-Rad, 1 of 1 defense blocked, DESTROYED. Neutralized (1,9). XP DAK +4, OKW +4. VP DAK +1, OKW +1. DAK Assault Grenadiers took (12,6). DAK Assault Grenadiers took (8,5).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 15,
-            "target": 20
+            "attacker": 9,
+            "target": 14
           },
           {
             "attacker": 1,
-            "target": 20
+            "target": 5
           },
           {
             "attacker": 23,
+            "target": 9,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 5,
             "target": 9
           },
           {
-            "attacker": 16,
-            "hex": "7,9"
+            "attacker": 18,
+            "target": 9
           },
           {
-            "attacker": 6,
-            "target": 17
+            "attacker": 23,
+            "target": 1,
+            "only": "AntiInfantry"
           },
           {
-            "attacker": 4,
-            "target": 17
-          },
-          {
-            "attacker": 24,
-            "target": 17
+            "attacker": 14,
+            "target": 1
           }
         ],
-        "dice": "HASAFPFSHHIHA"
+        "dice": "PPSISSAHSP"
       }
     },
     {
       "round": 6,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (8,5).",
+      "text": "Supply: DAK Assault Grenadiers (U20) captures (8,5) from OKW.",
       "action": {
         "type": "captureFlag",
         "hex": "8,5"
@@ -3187,566 +3003,39 @@
     },
     {
       "round": 6,
-      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 2 Munitions and scores 3 VP (now 16). Stockpile 4 Manpower, 3 Fuel, 2 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: OKW collects 4 Manpower, 2 Fuel and 3 Munitions and scores 3 VP (now 20). Stockpile 4 Manpower, 4 Fuel, 4 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: VP DAK 16 – OKW 20; the game ends at 21. On to purchases.",
-      "action": {
-        "type": "checkVictory"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 4
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 3
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK placed a free Assault Grenadiers with Close Range Firepower, Close Range Firepower, +1 Health at (8,0) (commander tier 4).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 4,
-        "unit": "Assault Grenadiers",
-        "hex": "8,0"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK traded 2 XP for 1 Fuel.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 1,
-        "resource": "Fuel"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Assault Grenadiers healed +1 for 2 Munitions (now 4/4).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW placed a free Obersoldaten at (12,8) (commander tier 3).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 3,
-        "unit": "Obersoldaten",
-        "hex": "12,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW Raketenwerfer: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 14,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK bought Panzer III at (7,0) for 3 Manpower, 2 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Panzer III",
-        "hex": "7,0",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW bought Stuka Halftrack at (4,10) for 1 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Stuka Halftrack",
-        "hex": "4,10"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW bought Raketenwerfer at (5,10) for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Raketenwerfer",
-        "hex": "5,10"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 2
-      }
-    },
-    {
-      "round": 6,
-      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: OKW Raketenwerfer +1.",
-      "action": {
-        "type": "finishRound"
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7: OKW draws an Operations card —",
-      "action": {
-        "type": "drawOperation",
-        "team": 2,
-        "card": {
-          "top": 2,
-          "bottom": 3
-        }
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW picks the long Operation (3–5 turns).",
-      "action": {
-        "type": "pickOperation",
-        "team": 2,
-        "side": "Bottom"
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW Sturmpioneers moved (4,6) → (2,5) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "2,5"
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW SWS Supply Truck moved (5,5) → (4,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 19,
-        "to": "4,6"
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW Raketenwerfer set up facing NorthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 14,
-        "facing": "NorthEast"
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7, DAK turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Assault Grenadiers moved (2,7) → (1,9) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 21,
-        "to": "1,9"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Flakvierling packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 22
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Flakvierling moved (1,4) → (2,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 22,
-        "to": "2,3"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Flakvierling set up facing SouthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 22,
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Assault Grenadiers moved (6,8) → (6,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 18,
-        "to": "6,7"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Assault Grenadiers moved (12,6) → (11,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "11,6"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK 8-Rad moved (12,4) → (11,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "11,4"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Assault Grenadiers moved (8,0) → (8,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 26,
-        "to": "8,1"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Panzer III moved (7,0) → (7,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 28,
-        "to": "7,1"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7, OKW turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 2
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW Obersoldaten moved (12,8) → (12,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 27,
-        "to": "12,6"
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW Sturmpioneers moved (2,5) → (2,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "2,4"
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW Stuka Halftrack moved (4,8) → (3,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 16,
-        "to": "3,8"
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 2
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7, DAK turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Assault Grenadiers moved (6,7) → (5,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 18,
-        "to": "5,5"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK 8-Rad moved (11,4) → (10,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "10,4"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7, OKW turn 3 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 3
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW Obersoldaten assaults (5,5) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 24,
-        "to": "5,5"
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW ends turn 3.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 3
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7, DAK turn 3 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 3
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Assault Grenadiers moved (5,5) → (5,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 18,
-        "to": "5,4"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Assault Grenadiers moved (8,1) → (8,3) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 26,
-        "to": "8,3"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 3
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW Volksgrenadiers retreats (8,5) → (6,10).",
-      "action": {
-        "type": "retreat",
-        "unit": 4,
-        "to": "6,10"
-      }
-    },
-    {
-      "round": 7,
-      "text": "OKW is done retreating.",
-      "action": {
-        "type": "endRetreats",
-        "team": 2
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK is done retreating.",
-      "action": {
-        "type": "endRetreats",
-        "team": 1
-      }
-    },
-    {
-      "round": 7,
-      "text": "Damage phase: DAK Assault Grenadiers at (11,6) −1 from Obersoldaten, Schwerer Panzer HQ, 2 of 3 defense blocked; DAK Assault Grenadiers at (5,4) −5 from Obersoldaten, Stuka Halftrack (incl. HE Splash), HE rolled 4, 1 of 4 defense blocked, DESTROYED; OKW Schwerer Panzer HQ at (12,7) −2 from 8-Rad, Assault Grenadiers, 3 of 4 defense blocked, DESTROYED; DAK Flakvierling at (2,3) −2 from Sturmpioneers, 1 of 2 defense blocked, DESTROYED; OKW Obersoldaten at (5,5) −6 from Assault Grenadiers, Stuka Halftrack (incl. HE Splash), HE rolled 4, DESTROYED. Neutralized (12,6), (1,9). XP DAK +5, OKW +6. VP DAK +2, OKW +2.",
-      "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 15,
-            "target": 20
-          },
-          {
-            "attacker": 1,
-            "target": 20
-          },
-          {
-            "attacker": 18,
-            "target": 24
-          },
-          {
-            "attacker": 6,
-            "target": 22
-          },
-          {
-            "attacker": 24,
-            "target": 18
-          },
-          {
-            "attacker": 16,
-            "target": 18
-          },
-          {
-            "attacker": 27,
-            "target": 1
-          },
-          {
-            "attacker": 20,
-            "target": 1
-          }
-        ],
-        "dice": "HHPIFSFFPAIIFAF"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Supply: DAK Assault Grenadiers (U26) captures (8,3).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,3"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Supply: OKW Obersoldaten (U27) captures (12,6).",
+      "text": "Supply: DAK Assault Grenadiers (U1) captures (12,6) from OKW.",
       "action": {
         "type": "captureFlag",
         "hex": "12,6"
       }
     },
     {
-      "round": 7,
-      "text": "Supply: DAK Assault Grenadiers (U21) captures (1,9).",
+      "round": 6,
+      "text": "Supply: DAK Assault Grenadiers (U2) captures (1,9).",
       "action": {
         "type": "captureFlag",
         "hex": "1,9"
       }
     },
     {
-      "round": 7,
-      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 25). Stockpile 3 Manpower, 3 Fuel, 4 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
-      }
-    },
-    {
-      "round": 7,
-      "text": "Supply: DAK collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 21). Stockpile 5 Manpower, 5 Fuel, 3 Munitions.",
+      "round": 6,
+      "text": "Supply: DAK collects 4 Manpower, 3 Fuel and 2 Munitions and scores 6 VP (now 22). Stockpile 4 Manpower, 5 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
       }
     },
     {
-      "round": 7,
-      "text": "Supply: VP DAK 21 – OKW 25. GAME OVER: OKW wins.",
+      "round": 6,
+      "text": "Supply: OKW collects 2 Manpower, 2 Fuel and 3 Munitions. Stockpile 3 Manpower, 2 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP DAK 25 – OKW 14 (+3 VP to DAK for the most Victory flags). GAME OVER: DAK wins.",
       "action": {
         "type": "checkVictory"
       }

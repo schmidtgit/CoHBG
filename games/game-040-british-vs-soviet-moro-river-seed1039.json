@@ -7,12 +7,39 @@
   "actions": [
     {
       "round": 1,
+      "text": "British was dealt Infantry Support Regiment, Elite Vehicle Doctrine, Lend Lease Assault Tactics.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Infantry Support Regiment",
+          "Elite Vehicle Doctrine",
+          "Lend Lease Assault Tactics"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet was dealt Soviet Ranged Tactics, Armored Assault Tactics, Elite Vehicle Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Soviet Ranged Tactics",
+          "Armored Assault Tactics",
+          "Elite Vehicle Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
       "text": "Match to 21 VP with the Operations Deck: British goes first in round 1.",
       "action": {
         "type": "startMatch",
         "firstTeam": 1,
         "victoryPoints": 21,
-        "operationsDeck": true
+        "operationsDeck": true,
+        "coreCommanders": true
       }
     },
     {
@@ -107,11 +134,11 @@
     },
     {
       "round": 1,
-      "text": "British Infantry Section moved (4,0) → (4,3) (3 CP).",
+      "text": "British Infantry Section moved (7,0) → (6,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "4,3"
+        "unit": 6,
+        "to": "6,3"
       }
     },
     {
@@ -152,11 +179,11 @@
     },
     {
       "round": 1,
-      "text": "Soviet Conscripts moved (6,10) → (6,9) (1 CP).",
+      "text": "Soviet Conscripts moved (6,10) → (7,9) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
-        "to": "6,9"
+        "to": "7,9"
       }
     },
     {
@@ -179,11 +206,11 @@
     },
     {
       "round": 1,
-      "text": "British Infantry Section moved (9,0) → (8,3) (3 CP).",
+      "text": "British Infantry Section moved (4,0) → (4,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "8,3"
+        "unit": 4,
+        "to": "4,3"
       }
     },
     {
@@ -206,7 +233,7 @@
     },
     {
       "round": 1,
-      "text": "Soviet Conscripts moved (6,9) → (5,6) (3 CP).",
+      "text": "Soviet Conscripts moved (7,9) → (5,6) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
@@ -233,11 +260,11 @@
     },
     {
       "round": 1,
-      "text": "British Infantry Section moved (7,0) → (6,3) (3 CP).",
+      "text": "British Infantry Section moved (9,0) → (11,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "6,3"
+        "unit": 5,
+        "to": "11,3"
       }
     },
     {
@@ -365,6 +392,14 @@
     },
     {
       "round": 1,
+      "text": "Supply: British Infantry Section (U5) captures (11,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "11,3"
+      }
+    },
+    {
+      "round": 1,
       "text": "Supply: Soviet Conscripts (U2) captures (1,7).",
       "action": {
         "type": "captureFlag",
@@ -381,7 +416,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: British collects 2 Manpower, 2 Fuel and 1 Munitions. Stockpile 8 Manpower, 8 Fuel, 7 Munitions.",
+      "text": "Supply: British collects 3 Manpower, 2 Fuel and 2 Munitions. Stockpile 9 Manpower, 8 Fuel, 8 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -404,12 +439,32 @@
     },
     {
       "round": 1,
-      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "text": "British chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Elite Vehicle Doctrine",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 4,
-        "slot": 0,
+        "slot": 1,
         "option": 0
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Elite Vehicle Doctrine",
+        "sandbox": false
       }
     },
     {
@@ -423,11 +478,11 @@
     },
     {
       "round": 1,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
         "unit": 4,
-        "slot": 1,
+        "slot": 0,
         "option": 0
       }
     },
@@ -445,7 +500,7 @@
       "text": "British Infantry Section: +1 AP for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 5,
+        "unit": 6,
         "slot": 1,
         "option": 0
       }
@@ -472,12 +527,12 @@
     },
     {
       "round": 1,
-      "text": "Soviet bought M3A1 Scout Car at (6,10) for 2 Manpower, 1 Fuel.",
+      "text": "Soviet bought M3A1 Scout Car at (7,10) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "M3A1 Scout Car",
-        "hex": "6,10"
+        "hex": "7,10"
       }
     },
     {
@@ -502,12 +557,12 @@
     },
     {
       "round": 1,
-      "text": "British bought Universal Carrier at (11,0) for 2 Manpower, 1 Fuel.",
+      "text": "British bought Universal Carrier at (9,0) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Universal Carrier",
-        "hex": "11,0"
+        "hex": "9,0"
       }
     },
     {
@@ -560,7 +615,8 @@
       "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -570,8 +626,8 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 3,
-          "bottom": 4
+          "top": 4,
+          "bottom": 5
         }
       }
     },
@@ -622,11 +678,11 @@
     },
     {
       "round": 2,
-      "text": "Soviet M3A1 Scout Car moved (6,10) → (7,10) (1 CP).",
+      "text": "Soviet M3A1 Scout Car moved (7,10) → (8,9) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 8,
-        "to": "7,10"
+        "to": "8,9"
       }
     },
     {
@@ -667,20 +723,20 @@
     },
     {
       "round": 2,
-      "text": "British Universal Carrier moved (11,0) → (11,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "11,1"
-      }
-    },
-    {
-      "round": 2,
       "text": "British Universal Carrier moved (8,0) → (8,1) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
         "to": "8,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (9,0) → (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "10,1"
       }
     },
     {
@@ -730,20 +786,24 @@
     },
     {
       "round": 2,
-      "text": "British Infantry Section moved (8,3) → (7,5) (2 CP).",
+      "text": "British Infantry Section moved (6,3) → (7,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
+        "unit": 6,
         "to": "7,5"
       }
     },
     {
       "round": 2,
-      "text": "British Universal Carrier moved (8,1) → (7,2) (1 CP).",
+      "text": "British Infantry Section built barbed wire at (11,3).",
       "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "7,2"
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
@@ -766,24 +826,11 @@
     },
     {
       "round": 2,
-      "text": "Soviet M3A1 Scout Car moved (7,10) → (8,8) (2 CP).",
+      "text": "Soviet M3A1 Scout Car moved (8,9) → (10,7) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 8,
-        "to": "8,8"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet Conscripts built a tank trap at (11,6).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 1,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
+        "to": "10,7"
       }
     },
     {
@@ -806,25 +853,11 @@
     },
     {
       "round": 2,
-      "text": "British Universal Carrier moved (11,1) → (11,3) (2 CP).",
+      "text": "British Universal Carrier moved (8,1) → (6,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "11,3"
-      }
-    },
-    {
-      "round": 2,
-      "text": "British Infantry Section built sandbags facing SouthWest at (6,3).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "SouthWest"
-          }
-        ]
+        "unit": 7,
+        "to": "6,3"
       }
     },
     {
@@ -887,37 +920,51 @@
     },
     {
       "round": 2,
-      "text": "British Infantry Section built sandbags facing West at (7,5).",
+      "text": "British Infantry Section moved (11,3) → (11,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Infantry Section built sandbags facing NorthWest at (7,5).",
       "action": {
         "type": "buildDefenses",
-        "unit": 5,
+        "unit": 6,
         "pieces": [
           {
             "kind": "Sandbags",
-            "facing": "West"
+            "facing": "NorthWest"
           }
         ]
       }
     },
     {
       "round": 2,
-      "text": "British Infantry Section built barbed wire at (7,2).",
+      "text": "British ends turn 4.",
       "action": {
-        "type": "buildDefenses",
-        "unit": 9,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
       "round": 2,
-      "text": "British Infantry Section built a tank trap at (7,2).",
+      "text": "— Round 2, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built a tank trap at (11,6).",
       "action": {
         "type": "buildDefenses",
-        "unit": 9,
+        "unit": 1,
         "pieces": [
           {
             "kind": "TankTrap"
@@ -927,11 +974,65 @@
     },
     {
       "round": 2,
-      "text": "British ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "Soviet Conscripts built barbed wire at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, British turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier moved (10,1) → (11,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "British ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 5
       }
     },
     {
@@ -952,44 +1053,56 @@
     },
     {
       "round": 2,
-      "text": "Damage phase: Soviet Conscripts at (0,4) −1 from Infantry Section, 1 of 1 defense blocked; Soviet Conscripts at (5,5) −2 from Infantry Section, Infantry Section, 1 of 1 defense blocked; British Infantry Section at (1,2) −1 from Conscripts; British Infantry Section at (7,5) −0 from Conscripts, 1 of 2 defense blocked. XP British +3, Soviet +3. Defenses destroyed at (7,2).",
+      "text": "Damage phase: Soviet Conscripts at (11,6) −2 from Infantry Section, Universal Carrier; Soviet Conscripts at (0,4) −1 from Infantry Section, 1 of 1 defense blocked; Soviet Conscripts at (5,5) −2 from Infantry Section, Universal Carrier, Infantry Section, 2 of 3 defense blocked; British Infantry Section at (1,2) −1 from Conscripts; British Universal Carrier at (11,4) −0 from Conscripts, 1 of 1 defense blocked. XP British +4, Soviet +3. Defenses destroyed at (5,5), (11,6).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 5,
+            "attacker": 6,
             "target": 3
+          },
+          {
+            "attacker": 5,
+            "target": 1
+          },
+          {
+            "attacker": 10,
+            "target": 1
           },
           {
             "attacker": 4,
             "target": 2
           },
           {
-            "attacker": 6,
+            "attacker": 7,
             "target": 3
           },
           {
-            "attacker": 7,
-            "hex": "7,2"
+            "attacker": 9,
+            "target": 3
           },
           {
-            "attacker": 9,
-            "hex": "7,2"
+            "attacker": 8,
+            "hex": "11,6"
           },
           {
             "attacker": 2,
             "target": 4
           },
           {
-            "attacker": 1,
-            "hex": "11,6"
+            "attacker": 3,
+            "hex": "5,5"
           },
           {
-            "attacker": 3,
-            "target": 5
+            "attacker": 12,
+            "hex": "5,5"
+          },
+          {
+            "attacker": 1,
+            "target": 10
           }
         ],
-        "dice": "PHHI"
+        "dice": "IHFIP"
       }
     },
     {
@@ -998,22 +1111,6 @@
       "action": {
         "type": "captureFlag",
         "hex": "1,2"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: British Universal Carrier (U7) captures (7,2).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "7,2"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: British Universal Carrier (U10) captures (11,3).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "11,3"
       }
     },
     {
@@ -1034,7 +1131,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: British Infantry Section (U5) captures (7,5).",
+      "text": "Supply: British Infantry Section (U6) captures (7,5).",
       "action": {
         "type": "captureFlag",
         "hex": "7,5"
@@ -1066,7 +1163,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: British collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 2). Stockpile 4 Manpower, 9 Fuel, 5 Munitions.",
+      "text": "Supply: British collects 4 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 2). Stockpile 5 Manpower, 8 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1081,15 +1178,6 @@
     },
     {
       "round": 2,
-      "text": "Soviet chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 2,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 2,
       "text": "Soviet Conscripts: +1 Flame for 2 XP.",
       "action": {
         "type": "buyUpgrade",
@@ -1100,20 +1188,31 @@
     },
     {
       "round": 2,
-      "text": "British chose Elite Vehicle Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 1,
-        "commander": "Elite Vehicle Doctrine"
-      }
-    },
-    {
-      "round": 2,
-      "text": "British unlocked Elite Vehicle Doctrine tier 1 (Speed for Defense) for 2 XP.",
+      "text": "British unlocked Elite Vehicle Doctrine tier 1 (Elite Vehicles Doctrine) for 2 XP.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 1,
         "tier": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -1146,22 +1245,22 @@
     },
     {
       "round": 2,
-      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "text": "British Universal Carrier: +1 Defense for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 5,
+        "unit": 10,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 2,
-      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "text": "Soviet bought Sniper Squad at (7,10) for 3 Manpower.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 1,
-        "option": 0
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sniper Squad",
+        "hex": "7,10"
       }
     },
     {
@@ -1176,12 +1275,10 @@
     },
     {
       "round": 2,
-      "text": "Soviet bought Sniper Squad at (5,10) for 3 Manpower.",
+      "text": "Soviet is done buying.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Sniper Squad",
-        "hex": "5,10"
+        "type": "endPurchases",
+        "team": 2
       }
     },
     {
@@ -1190,14 +1287,6 @@
       "action": {
         "type": "eliteVehicle",
         "unit": 10
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 2
       }
     },
     {
@@ -1230,7 +1319,8 @@
       "round": 2,
       "text": "Round 2 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1241,7 +1331,7 @@
         "team": 1,
         "card": {
           "top": 3,
-          "bottom": 5
+          "bottom": 4
         }
       }
     },
@@ -1265,41 +1355,11 @@
     },
     {
       "round": 3,
-      "text": "British Infantry Section built barbed wire at (1,2).",
+      "text": "British Infantry Section moved (11,5) → (10,8) (3 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 4,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Infantry Section built barbed wire at (7,5).",
-      "action": {
-        "type": "buildDefenses",
+        "type": "moveUnit",
         "unit": 5,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Infantry Section built a tank trap at (1,2).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 4,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
+        "to": "10,8"
       }
     },
     {
@@ -1322,35 +1382,50 @@
     },
     {
       "round": 3,
-      "text": "Soviet Sniper Squad got into the M3A1 Scout Car at (4,7) (3 CP).",
+      "text": "Soviet Sniper Squad moved (7,10) → (8,7) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 13,
-        "to": "4,7"
+        "to": "8,7"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts built barbed wire at (5,5).",
+      "text": "Soviet Conscripts moved (5,5) → (5,6) (1 CP).",
       "action": {
-        "type": "buildDefenses",
+        "type": "moveUnit",
         "unit": 3,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "to": "5,6"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts built barbed wire at (0,4).",
+      "text": "Soviet M3A1 Scout Car assaults (10,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (11,6) → (12,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "12,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built sandbags facing East at (0,4).",
       "action": {
         "type": "buildDefenses",
         "unit": 2,
         "pieces": [
           {
-            "kind": "BarbedWire"
+            "kind": "Sandbags",
+            "facing": "East"
           }
         ]
       }
@@ -1362,24 +1437,6 @@
         "type": "moveUnit",
         "unit": 12,
         "to": "4,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet M3A1 Scout Car moved (8,8) → (8,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 8,
-        "to": "8,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Conscripts moved (11,6) → (10,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "10,6"
       }
     },
     {
@@ -1402,10 +1459,10 @@
     },
     {
       "round": 3,
-      "text": "British Universal Carrier moved (11,3) → (9,6) (3 CP).",
+      "text": "British Infantry Section moved (7,5) → (9,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
+        "unit": 6,
         "to": "9,6"
       }
     },
@@ -1429,11 +1486,24 @@
     },
     {
       "round": 3,
-      "text": "Soviet M3A1 Scout Car moved (8,7) → (10,7) (3 CP).",
+      "text": "Soviet Conscripts moved (5,6) → (7,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 8,
-        "to": "10,7"
+        "unit": 3,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built barbed wire at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
@@ -1456,24 +1526,24 @@
     },
     {
       "round": 3,
-      "text": "British Infantry Section moved (7,5) → (8,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "8,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Infantry Section built barbed wire at (7,2).",
+      "text": "British Infantry Section built barbed wire at (1,2).",
       "action": {
         "type": "buildDefenses",
-        "unit": 9,
+        "unit": 4,
         "pieces": [
           {
             "kind": "BarbedWire"
           }
         ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (11,4) → (11,6) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "11,6"
       }
     },
     {
@@ -1496,24 +1566,20 @@
     },
     {
       "round": 3,
-      "text": "Soviet Sniper Squad moved (5,7) → (4,5) (2 CP).",
+      "text": "Soviet Sniper Squad moved (5,7) → (7,8) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "4,5"
+        "to": "7,8"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts built a tank trap at (5,5).",
+      "text": "Soviet Conscripts retreats (12,7) → (7,10).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 3,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
+        "type": "retreat",
+        "unit": 1,
+        "to": "7,10"
       }
     },
     {
@@ -1536,11 +1602,20 @@
     },
     {
       "round": 3,
-      "text": "British Universal Carrier moved (7,2) → (5,3) (3 CP).",
+      "text": "British Infantry Section assaults (0,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "5,3"
+        "unit": 4,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Universal Carrier moved (9,0) → (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "10,1"
       }
     },
     {
@@ -1563,119 +1638,43 @@
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts built sandbags facing NorthEast at (5,5).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 3,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "NorthEast"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Sniper Squad moved (4,5) → (3,5) (1 CP).",
+      "text": "Soviet Conscripts moved (0,4) → (0,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "3,5"
+        "unit": 2,
+        "to": "0,3"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts built a tank trap at (0,4).",
+      "text": "Soviet M3A1 Scout Car moved (4,6) → (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (0,3).",
       "action": {
         "type": "buildDefenses",
         "unit": 2,
         "pieces": [
           {
-            "kind": "TankTrap"
+            "kind": "Sandbags",
+            "facing": "SouthEast"
           }
         ]
       }
     },
     {
       "round": 3,
-      "text": "Soviet ends turn 4.",
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
         "turn": 4
-      }
-    },
-    {
-      "round": 3,
-      "text": "— Round 3, British turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Infantry Section got out at (3,4) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "3,4"
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Infantry Section moved (1,2) → (2,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "2,3"
-      }
-    },
-    {
-      "round": 3,
-      "text": "British ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 3,
-      "text": "— Round 3, Soviet turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Conscripts assaults (2,3) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "2,3"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Conscripts assaults (9,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "9,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
       }
     },
     {
@@ -1688,15 +1687,6 @@
     },
     {
       "round": 3,
-      "text": "Soviet Sniper Squad retreats (3,5) → (0,10).",
-      "action": {
-        "type": "retreat",
-        "unit": 11,
-        "to": "0,10"
-      }
-    },
-    {
-      "round": 3,
       "text": "Soviet is done retreating.",
       "action": {
         "type": "endRetreats",
@@ -1705,37 +1695,33 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: Soviet Conscripts at (5,5) −3 from Infantry Section, Universal Carrier, Infantry Section, 0 of 2 defense blocked, DESTROYED; British Universal Carrier at (5,3) −1 from Sniper Squad, 1 of 3 defense blocked; Soviet M3A1 Scout Car at (10,7) −2 from Infantry Section, Universal Carrier, 2 of 2 defense blocked, DESTROYED; British Infantry Section at (3,4) −1 from M3A1 Scout Car, 1 of 3 defense blocked; British Universal Carrier at (9,6) −1 from M3A1 Scout Car, Conscripts, 2 of 4 defense blocked. XP British +3, Soviet +6. VP British +2. Defenses destroyed at (0,4), (5,5), (7,5).",
+      "text": "Damage phase: British Infantry Section at (10,8) −1 from Sniper Squad, 1 of 1 defense blocked; British Infantry Section at (9,6) −4 from M3A1 Scout Car, Sniper Squad, DESTROYED; British Universal Carrier at (6,3) −0 from M3A1 Scout Car, 2 of 4 defense blocked; Soviet M3A1 Scout Car at (10,8) −3 from Universal Carrier, Infantry Section, Infantry Section, 2 of 4 defense blocked, DESTROYED; Soviet M3A1 Scout Car at (5,5) −1 from Universal Carrier, Infantry Section, 1 of 3 defense blocked. Neutralized (7,5), (11,6). XP British +4, Soviet +5. VP British +1, Soviet +1. Defenses destroyed at (0,4). British Infantry Section took (0,4).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 5,
-            "target": 8
+            "attacker": 4,
+            "hex": "0,4"
           },
           {
             "attacker": 10,
             "target": 8
           },
           {
-            "attacker": 4,
-            "hex": "0,4"
+            "attacker": 6,
+            "target": 8
           },
           {
-            "attacker": 6,
-            "target": 3
+            "attacker": 5,
+            "target": 8
           },
           {
             "attacker": 7,
-            "target": 3
+            "target": 12
           },
           {
             "attacker": 9,
-            "target": 3
-          },
-          {
-            "attacker": 3,
-            "hex": "7,5"
+            "target": 12
           },
           {
             "attacker": 2,
@@ -1743,45 +1729,59 @@
           },
           {
             "attacker": 8,
-            "target": 10
+            "target": 6
           },
           {
-            "attacker": 1,
-            "target": 10
-          },
-          {
-            "attacker": 13,
-            "target": 7
+            "attacker": 11,
+            "target": 6
           },
           {
             "attacker": 12,
-            "target": 9
+            "target": 7
+          },
+          {
+            "attacker": 13,
+            "target": 5
           }
         ],
-        "dice": "FFFFHAAFPFFHIS"
+        "dice": "IPHFPASFHPFF"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts's assault failed: retreated to (10,7).",
+      "text": "Supply: British Infantry Section (U4) captures (0,4) from Soviet.",
       "action": {
-        "type": "resolveAssault",
-        "unit": 1,
-        "retreatTo": "10,7"
+        "type": "captureFlag",
+        "hex": "0,4"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts's assault failed: retreated to (1,4).",
+      "text": "Supply: Soviet Conscripts (U3) captures (7,5).",
       "action": {
-        "type": "resolveAssault",
-        "unit": 2,
-        "retreatTo": "1,4"
+        "type": "captureFlag",
+        "hex": "7,5"
       }
     },
     {
       "round": 3,
-      "text": "Supply: British collects 4 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 6). Stockpile 6 Manpower, 11 Fuel, 6 Munitions.",
+      "text": "Supply: Soviet Sniper Squad (U13) captures (8,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British Infantry Section (U5) captures (10,8) from Soviet.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: British collects 5 Manpower, 3 Fuel and 2 Munitions and scores 3 VP (now 6). Stockpile 8 Manpower, 10 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1789,7 +1789,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: Soviet collects 3 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 9). Stockpile 3 Manpower, 8 Fuel, 4 Munitions.",
+      "text": "Supply: Soviet collects 3 Manpower, 3 Fuel and 5 Munitions and scores 2 VP (now 8). Stockpile 3 Manpower, 7 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -1797,7 +1797,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP British 6 – Soviet 9; the game ends at 21. On to purchases.",
+      "text": "Supply: VP British 6 – Soviet 8; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
@@ -1807,39 +1807,18 @@
       "text": "British Universal Carrier: +1 Defense for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 10,
+        "unit": 14,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "text": "Soviet unlocked Elite Vehicle Doctrine tier 1 (Elite Vehicles Doctrine) for 2 XP.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 1,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "British Universal Carrier: +1 Defense for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 7,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 0,
-        "option": 0
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
       }
     },
     {
@@ -1847,19 +1826,17 @@
       "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 6,
+        "unit": 9,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 3,
-      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "text": "Soviet M3A1 Scout Car became an Elite Vehicle: no Speed Dice, +1 Defense die.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 13,
-        "slot": 0,
-        "option": 0
+        "type": "eliteVehicle",
+        "unit": 12
       }
     },
     {
@@ -1867,8 +1844,8 @@
       "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 14,
-        "slot": 1,
+        "unit": 10,
+        "slot": 2,
         "option": 0
       }
     },
@@ -1877,59 +1854,39 @@
       "text": "Soviet Sniper Squad: +1 AP for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 11,
+        "unit": 13,
         "slot": 1,
         "option": 1
       }
     },
     {
       "round": 3,
-      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 14,
-        "slot": 2,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet bought SU-85 Tank Destroyer at (7,10) for 2 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "SU-85 Tank Destroyer",
-        "hex": "7,10",
-        "facing": "NorthEast"
-      }
-    },
-    {
-      "round": 3,
-      "text": "British bought Infantry Section at (8,0) for 4 Manpower.",
+      "text": "British bought Infantry Section at (9,0) for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Infantry Section",
-        "hex": "8,0"
+        "hex": "9,0"
       }
     },
     {
       "round": 3,
-      "text": "Soviet bought SU-76 Assault Gun at (6,10) for 1 Manpower, 4 Fuel.",
+      "text": "Soviet bought Sniper Squad at (2,10) for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "SU-76 Assault Gun",
-        "hex": "6,10",
-        "facing": "NorthEast"
+        "unit": "Sniper Squad",
+        "hex": "2,10"
       }
     },
     {
       "round": 3,
-      "text": "British is done buying.",
+      "text": "British Infantry Section: +1 Health for 1 XP.",
       "action": {
-        "type": "endPurchases",
-        "team": 1
+        "type": "buyUpgrade",
+        "unit": 15,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -1942,9 +1899,38 @@
     },
     {
       "round": 3,
-      "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: British Universal Carrier +1, British Universal Carrier +1.",
+      "text": "British bought Infantry Section at (5,0) for 4 Manpower.",
       "action": {
-        "type": "finishRound"
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Infantry Section",
+        "hex": "5,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 17,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "British is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: Soviet Conscripts +1.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1954,7 +1940,7 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 2,
+          "top": 3,
           "bottom": 4
         }
       }
@@ -1979,29 +1965,20 @@
     },
     {
       "round": 4,
-      "text": "Soviet Conscripts moved (10,7) → (7,5) (4 CP).",
+      "text": "Soviet Conscripts moved (7,5) → (4,3) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (7,10) → (8,9) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 1,
-        "to": "7,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet M3A1 Scout Car moved (4,6) → (3,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "3,6"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Conscripts moved (1,4) → (1,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "1,3"
+        "to": "8,9"
       }
     },
     {
@@ -2024,11 +2001,11 @@
     },
     {
       "round": 4,
-      "text": "British Universal Carrier moved (9,0) → (8,3) (3 CP).",
+      "text": "British Infantry Section moved (5,0) → (5,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "8,3"
+        "unit": 17,
+        "to": "5,3"
       }
     },
     {
@@ -2051,11 +2028,34 @@
     },
     {
       "round": 4,
-      "text": "Soviet SU-76 Assault Gun moved (6,10) → (8,8) (3 CP).",
+      "text": "Soviet Conscripts retreats (4,3) → (4,9).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "4,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad moved (2,10) → (2,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "8,8"
+        "unit": 16,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts built sandbags facing SouthWest at (0,3).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthWest"
+          }
+        ]
       }
     },
     {
@@ -2078,11 +2078,24 @@
     },
     {
       "round": 4,
-      "text": "British Infantry Section moved (8,6) → (10,8) (3 CP).",
+      "text": "British Infantry Section got out at (7,5) (2 CP).",
       "action": {
         "type": "moveUnit",
+        "unit": 9,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section built barbed wire at (10,8).",
+      "action": {
+        "type": "buildDefenses",
         "unit": 5,
-        "to": "10,8"
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
@@ -2105,21 +2118,20 @@
     },
     {
       "round": 4,
-      "text": "Soviet SU-85 Tank Destroyer moved (7,10) → (7,8), facing NorthEast (2 CP).",
+      "text": "Soviet Sniper Squad moved (8,7) → (8,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "7,8",
-        "facing": "NorthEast"
+        "unit": 13,
+        "to": "8,8"
       }
     },
     {
       "round": 4,
-      "text": "Soviet Sniper Squad moved (0,10) → (1,9) (1 CP).",
+      "text": "Soviet Conscripts moved (8,9) → (7,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "1,9"
+        "unit": 1,
+        "to": "7,7"
       }
     },
     {
@@ -2142,20 +2154,37 @@
     },
     {
       "round": 4,
-      "text": "British Infantry Section moved (2,3) → (0,4) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "0,4"
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Universal Carrier moved (9,6) → (10,6) (1 CP).",
+      "text": "British Universal Carrier moved (11,6) → (10,6) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 10,
         "to": "10,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section built barbed wire at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section built a tank trap at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
       }
     },
     {
@@ -2178,29 +2207,11 @@
     },
     {
       "round": 4,
-      "text": "Soviet M3A1 Scout Car moved (3,6) → (3,5) (1 CP).",
+      "text": "Soviet M3A1 Scout Car moved (5,5) → (6,7) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 12,
-        "to": "3,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Conscripts assaults (0,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "0,4"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Sniper Squad moved (1,9) → (1,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "1,8"
+        "to": "6,7"
       }
     },
     {
@@ -2223,19 +2234,10 @@
     },
     {
       "round": 4,
-      "text": "British Infantry Section moved (3,4) → (2,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "2,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Infantry Section built sandbags facing SouthWest at (8,0).",
+      "text": "British Infantry Section built sandbags facing SouthWest at (7,5).",
       "action": {
         "type": "buildDefenses",
-        "unit": 16,
+        "unit": 9,
         "pieces": [
           {
             "kind": "Sandbags",
@@ -2246,20 +2248,20 @@
     },
     {
       "round": 4,
-      "text": "British ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "British Infantry Section moved (10,8) → (11,6) (2 CP).",
       "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 4
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "11,6"
       }
     },
     {
       "round": 4,
-      "text": "Soviet Sniper Squad retreats (1,8) → (0,10).",
+      "text": "British ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
       "action": {
-        "type": "retreat",
-        "unit": 11,
-        "to": "0,10"
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
@@ -2280,74 +2282,61 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: Soviet Conscripts at (7,5) −3 from Universal Carrier, DESTROYED; Soviet Conscripts at (0,4) −2 from Infantry Section, Infantry Section, 1 of 1 defense blocked; British Infantry Section at (0,4) −2 from Sniper Squad; British Infantry Section at (2,5) −2 from M3A1 Scout Car; British Universal Carrier at (8,3) −1 from Conscripts, 1 of 2 defense blocked. Neutralized (7,5), (10,8). XP British +3, Soviet +5. VP British +1. Defenses destroyed at (1,2), (11,6).",
+      "text": "Damage phase: Soviet Conscripts at (0,3) −0 from Infantry Section, 2 of 3 defense blocked; British Infantry Section at (0,4) −1 from Conscripts; British Infantry Section at (7,5) −1 from M3A1 Scout Car, Conscripts, 2 of 2 defense blocked; British Universal Carrier at (10,6) −2 from Sniper Squad, 1 of 4 defense blocked, DESTROYED; Soviet M3A1 Scout Car at (6,7) −0 from Infantry Section, 1 of 3 defense blocked. Neutralized (7,5). XP British +4, Soviet +4. VP Soviet +1. Defenses destroyed at (0,3), (7,5), (10,8).",
       "action": {
         "type": "damagePhase",
         "attacks": [
-          {
-            "attacker": 14,
-            "target": 1
-          },
-          {
-            "attacker": 5,
-            "hex": "11,6"
-          },
           {
             "attacker": 4,
             "target": 2
           },
           {
             "attacker": 9,
-            "target": 2
+            "target": 12
           },
           {
-            "attacker": 1,
-            "target": 14
+            "attacker": 11,
+            "hex": "10,8"
           },
           {
             "attacker": 2,
-            "hex": "1,2"
+            "target": 4
           },
           {
             "attacker": 13,
-            "target": 4
+            "target": 10
           },
           {
             "attacker": 12,
             "target": 9
+          },
+          {
+            "attacker": 1,
+            "target": 9
           }
         ],
-        "dice": "IHS"
+        "dice": "HAHAISPSFPFI"
       }
     },
     {
       "round": 4,
-      "text": "Soviet Conscripts's assault failed: retreated to (0,5).",
-      "action": {
-        "type": "resolveAssault",
-        "unit": 2,
-        "retreatTo": "0,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: British Infantry Section (U4) captures (0,4) from Soviet.",
+      "text": "Supply: British Infantry Section (U9) captures (7,5).",
       "action": {
         "type": "captureFlag",
-        "hex": "0,4"
+        "hex": "7,5"
       }
     },
     {
       "round": 4,
-      "text": "Supply: British Infantry Section (U5) captures (10,8).",
+      "text": "Supply: British Infantry Section (U5) captures (11,6).",
       "action": {
         "type": "captureFlag",
-        "hex": "10,8"
+        "hex": "11,6"
       }
     },
     {
       "round": 4,
-      "text": "Supply: Soviet collects 2 Manpower, 3 Fuel and 4 Munitions and scores 2 VP (now 11). Stockpile 2 Manpower, 3 Fuel, 4 Munitions.",
+      "text": "Supply: Soviet collects 3 Manpower, 3 Fuel and 4 Munitions and scores 1 VP (now 10). Stockpile 3 Manpower, 10 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2355,7 +2344,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: British collects 5 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 10). Stockpile 7 Manpower, 15 Fuel, 3 Munitions.",
+      "text": "Supply: British collects 5 Manpower, 4 Fuel and 3 Munitions and scores 5 VP (now 11). Stockpile 5 Manpower, 14 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2363,48 +2352,59 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP British 10 – Soviet 11; the game ends at 21. On to purchases.",
+      "text": "Supply: VP British 11 – Soviet 10; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "Soviet SU-85 Tank Destroyer: +1 fixed AP for 2 XP.",
+      "text": "Soviet unlocked Elite Vehicle Doctrine tier 2 (Crew Self Repair) for 4 XP. Its free unit is ready to place.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 15,
-        "slot": 0,
-        "option": 0
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
       }
     },
     {
       "round": 4,
-      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 14,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet SU-76 Assault Gun: +1 Health for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 17,
+        "unit": 7,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "text": "Soviet placed a free T-70 Light Tank at (7,10) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 2,
+        "unit": "T-70 Light Tank",
+        "hex": "7,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 1,
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
         "option": 0
       }
     },
@@ -2413,7 +2413,7 @@
       "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 11,
+        "unit": 13,
         "slot": 0,
         "option": 0
       }
@@ -2429,12 +2429,12 @@
     },
     {
       "round": 4,
-      "text": "Soviet bought M3A1 Scout Car at (7,10) for 2 Manpower, 1 Fuel.",
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "M3A1 Scout Car",
-        "hex": "7,10"
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -2448,22 +2448,22 @@
     },
     {
       "round": 4,
-      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "text": "Soviet bought Sniper Squad at (6,10) for 3 Manpower.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 0,
-        "option": 0
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sniper Squad",
+        "hex": "6,10"
       }
     },
     {
       "round": 4,
-      "text": "British bought Churchill at (9,0) for 2 Manpower, 4 Fuel.",
+      "text": "British bought Churchill at (5,0) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Churchill",
-        "hex": "9,0",
+        "hex": "5,0",
         "facing": "SouthWest"
       }
     },
@@ -2477,33 +2477,6 @@
     },
     {
       "round": 4,
-      "text": "British Churchill became an Elite Vehicle: no Speed Dice, +1 Defense die.",
-      "action": {
-        "type": "eliteVehicle",
-        "unit": 19
-      }
-    },
-    {
-      "round": 4,
-      "text": "British bought Churchill at (7,0) for 2 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Churchill",
-        "hex": "7,0",
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 4,
-      "text": "British Churchill became an Elite Vehicle: no Speed Dice, +1 Defense die.",
-      "action": {
-        "type": "eliteVehicle",
-        "unit": 20
-      }
-    },
-    {
-      "round": 4,
       "text": "British is done buying.",
       "action": {
         "type": "endPurchases",
@@ -2512,9 +2485,15 @@
     },
     {
       "round": 4,
-      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: Soviet M3A1 Scout Car +1. Repairs: Soviet Conscripts → M3A1 Scout Car.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": [
+          {
+            "mechanic": 1,
+            "target": 12
+          }
+        ]
       }
     },
     {
@@ -2549,7 +2528,7 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (2,5) → (5,5) (3 CP).",
+      "text": "British Infantry Section moved (7,5) → (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
@@ -2576,25 +2555,43 @@
     },
     {
       "round": 5,
-      "text": "Soviet Conscripts moved (0,5) → (4,5) (4 CP).",
+      "text": "Soviet Sniper Squad moved (8,8) → (10,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "10,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (7,7) → (7,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (4,9) → (4,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (0,3) → (1,3) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "4,5"
+        "to": "1,3"
       }
     },
     {
       "round": 5,
-      "text": "Soviet M3A1 Scout Car moved (3,5) → (2,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "2,4"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet M3A1 Scout Car moved (7,10) → (8,9) (1 CP).",
+      "text": "Soviet T-70 Light Tank moved (7,10) → (8,9) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 18,
@@ -2621,11 +2618,11 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section moved (0,4) → (3,4) (3 CP).",
+      "text": "British Universal Carrier assaults (7,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "3,4"
+        "unit": 7,
+        "to": "7,5"
       }
     },
     {
@@ -2648,11 +2645,20 @@
     },
     {
       "round": 5,
-      "text": "Soviet M3A1 Scout Car moved (2,4) → (3,2) (3 CP).",
+      "text": "Soviet Conscripts got into the M3A1 Scout Car at (6,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "3,2"
+        "unit": 1,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (4,8) → (4,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "4,7"
       }
     },
     {
@@ -2675,10 +2681,23 @@
     },
     {
       "round": 5,
-      "text": "British Universal Carrier moved (8,3) → (5,2) (3 CP).",
+      "text": "British Infantry Section built barbed wire at (11,6).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "British Churchill moved (5,0) → (5,2) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
+        "unit": 20,
         "to": "5,2"
       }
     },
@@ -2702,21 +2721,11 @@
     },
     {
       "round": 5,
-      "text": "Soviet SU-85 Tank Destroyer moved (7,8) → (9,8), facing NorthEast (2 CP).",
+      "text": "Soviet Sniper Squad moved (6,10) → (4,8) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "9,8",
-        "facing": "NorthEast"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet Sniper Squad got out at (4,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "4,2"
+        "unit": 19,
+        "to": "4,8"
       }
     },
     {
@@ -2739,33 +2748,11 @@
     },
     {
       "round": 5,
-      "text": "British Universal Carrier moved (10,6) → (11,6) (1 CP).",
+      "text": "British Infantry Section moved (5,3) → (3,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "11,6"
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Infantry Section built a tank trap at (10,8).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 5,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Churchill moved (7,0) → (6,0) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "6,0"
+        "unit": 17,
+        "to": "3,5"
       }
     },
     {
@@ -2788,11 +2775,11 @@
     },
     {
       "round": 5,
-      "text": "Soviet SU-76 Assault Gun moved (8,8) → (9,6) (3 CP).",
+      "text": "Soviet Sniper Squad assaults (3,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "9,6"
+        "unit": 16,
+        "to": "3,5"
       }
     },
     {
@@ -2806,11 +2793,11 @@
     },
     {
       "round": 5,
-      "text": "British Infantry Section retreats (5,5) → (5,0).",
+      "text": "British Infantry Section retreats (0,4) → (4,0).",
       "action": {
         "type": "retreat",
-        "unit": 9,
-        "to": "5,0"
+        "unit": 4,
+        "to": "4,0"
       }
     },
     {
@@ -2823,15 +2810,6 @@
     },
     {
       "round": 5,
-      "text": "Soviet Sniper Squad retreats (4,2) → (2,8).",
-      "action": {
-        "type": "retreat",
-        "unit": 13,
-        "to": "2,8"
-      }
-    },
-    {
-      "round": 5,
       "text": "Soviet is done retreating.",
       "action": {
         "type": "endRetreats",
@@ -2840,41 +2818,74 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: Soviet Conscripts at (4,5) −1 from Infantry Section, 1 of 1 defense blocked, DESTROYED; British Infantry Section at (3,4) −2 from Conscripts, DESTROYED; British Universal Carrier at (11,6) −2 from SU-85 Tank Destroyer, 2 of 2 defense blocked, DESTROYED; Soviet M3A1 Scout Car at (3,2) −2 from Universal Carrier, 1 of 2 defense blocked, DESTROYED; British Universal Carrier at (5,2) −0 from M3A1 Scout Car, 2 of 4 defense blocked; Soviet SU-76 Assault Gun at (9,6) −1 from Infantry Section. Neutralized (11,6). XP British +6, Soviet +6. VP British +2, Soviet +2.",
+      "text": "Damage phase: Soviet Conscripts at (4,7) −0 from Infantry Section, 1 of 2 defense blocked; British Universal Carrier at (7,5) −0 from Sniper Squad, M3A1 Scout Car, Conscripts, 5 of 7 defense blocked; British Infantry Section at (5,5) −4 from Conscripts, Sniper Squad, DESTROYED; Soviet M3A1 Scout Car at (6,7) −1 from Universal Carrier, 1 of 3 defense blocked; Soviet Sniper Squad at (3,5) −1 from Infantry Section. Neutralized (5,5), (10,8). XP British +5, Soviet +3. VP Soviet +1. Defenses destroyed at (1,2), (0,4). British Universal Carrier took (7,5).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 14,
+            "attacker": 7,
             "target": 12
           },
           {
-            "attacker": 4,
-            "target": 2
+            "attacker": 17,
+            "target": 16
           },
           {
-            "attacker": 5,
-            "target": 17
-          },
-          {
-            "attacker": 15,
-            "target": 10
+            "attacker": 9,
+            "target": 3
           },
           {
             "attacker": 2,
-            "target": 4
+            "hex": "1,2"
+          },
+          {
+            "attacker": 16,
+            "hex": "0,4"
+          },
+          {
+            "attacker": 3,
+            "target": 9
+          },
+          {
+            "attacker": 19,
+            "target": 9
+          },
+          {
+            "attacker": 11,
+            "target": 7
           },
           {
             "attacker": 12,
-            "target": 14
+            "target": 7
+          },
+          {
+            "attacker": 1,
+            "target": 7
           }
         ],
-        "dice": "PAPAIAHAS"
+        "dice": "ASPSIFPIPSPI"
       }
     },
     {
       "round": 5,
-      "text": "Supply: British collects 5 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 15). Stockpile 6 Manpower, 6 Fuel, 3 Munitions.",
+      "text": "Soviet Sniper Squad's assault failed: retreated to (3,6).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 16,
+        "retreatTo": "3,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet Sniper Squad (U13) captures (10,8).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,8"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: British collects 4 Manpower, 4 Fuel and 3 Munitions and scores 4 VP (now 15). Stockpile 5 Manpower, 9 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2882,7 +2893,7 @@
     },
     {
       "round": 5,
-      "text": "Supply: Soviet collects 2 Manpower, 2 Fuel and 4 Munitions and scores 1 VP (now 14). Stockpile 2 Manpower, 4 Fuel, 5 Munitions.",
+      "text": "Supply: Soviet collects 4 Manpower, 3 Fuel and 3 Munitions and scores 1 VP (now 12). Stockpile 4 Manpower, 13 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2890,14 +2901,41 @@
     },
     {
       "round": 5,
-      "text": "Supply: VP British 15 – Soviet 14; the game ends at 21. On to purchases.",
+      "text": "Supply: VP British 15 – Soviet 12; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 5,
-      "text": "British Infantry Section: +1 Health for 1 XP.",
+      "text": "British Churchill: +1 fixed AI for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet M3A1 Scout Car repaired +1 for 2 Munitions (now 2/2).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 12
+      }
+    },
+    {
+      "round": 5,
+      "text": "British unlocked Elite Vehicle Doctrine tier 2 (Crew Self Repair) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
         "unit": 16,
@@ -2907,132 +2945,75 @@
     },
     {
       "round": 5,
-      "text": "Soviet Sniper Squad: +1 AP for 4 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 13,
-        "slot": 1,
-        "option": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "British Churchill: +1 Defense for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 19,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "British unlocked Elite Vehicle Doctrine tier 2 (Paid Repair) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 2
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet SU-76 Assault Gun: Speed Die for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 17,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "British placed a free Universal Carrier at (4,0) (commander tier 2).",
+      "text": "British placed a free Universal Carrier at (6,0) (commander tier 2).",
       "action": {
         "type": "spawnCommanderUnit",
         "team": 1,
         "tier": 2,
         "unit": "Universal Carrier",
-        "hex": "4,0"
+        "hex": "6,0"
       }
     },
     {
       "round": 5,
-      "text": "British Universal Carrier: +1 Flame (no more Transport or Capture) for 3 Munitions.",
+      "text": "British bought Churchill at (7,0) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Churchill",
+        "hex": "7,0",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 21,
+        "unit": 1,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "British bought Mortar Emplacement at (2,4) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Mortar Emplacement",
+        "hex": "2,4",
+        "builder": 17
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 5,
-      "text": "Soviet unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "text": "British Mortar Emplacement: HE Splash for 2 XP.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 2
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 5,
-      "text": "British bought Mortar Emplacement at (5,4) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Mortar Emplacement",
-        "hex": "5,4",
-        "builder": 6
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 3
-      }
-    },
-    {
-      "round": 5,
-      "text": "British bought Mortar Emplacement at (10,7) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Mortar Emplacement",
-        "hex": "10,7",
-        "builder": 5
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet placed a free Sniper Squad at (2,10) (commander tier 3).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 3,
-        "unit": "Sniper Squad",
-        "hex": "2,10"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet bought SU-85 Tank Destroyer at (7,10) for 2 Manpower, 4 Fuel.",
+      "text": "Soviet bought SU-85 Tank Destroyer at (1,10) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "SU-85 Tank Destroyer",
-        "hex": "7,10",
+        "hex": "1,10",
         "facing": "NorthEast"
       }
     },
@@ -3046,6 +3027,17 @@
     },
     {
       "round": 5,
+      "text": "Soviet bought SU-85 Tank Destroyer at (0,10) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SU-85 Tank Destroyer",
+        "hex": "0,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 5,
       "text": "Soviet is done buying.",
       "action": {
         "type": "endPurchases",
@@ -3054,9 +3046,10 @@
     },
     {
       "round": 5,
-      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: British Infantry Section +1, British Universal Carrier +1.",
+      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: British Infantry Section +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -3066,7 +3059,7 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 3,
+          "top": 2,
           "bottom": 4
         }
       }
@@ -3091,29 +3084,30 @@
     },
     {
       "round": 6,
-      "text": "Soviet SU-76 Assault Gun moved (9,6) → (9,5) (1 CP).",
+      "text": "Soviet Conscripts assaults (7,5) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "9,5"
+        "unit": 3,
+        "to": "7,5"
       }
     },
     {
       "round": 6,
-      "text": "Soviet Sniper Squad moved (2,8) → (2,5) (3 CP).",
+      "text": "Soviet Conscripts moved (1,3) → (0,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "2,5"
+        "unit": 2,
+        "to": "0,4"
       }
     },
     {
       "round": 6,
-      "text": "Soviet M3A1 Scout Car moved (8,9) → (7,8) (1 CP).",
+      "text": "Soviet T-70 Light Tank moved (8,9) → (8,8), facing NorthWest (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 18,
-        "to": "7,8"
+        "to": "8,8",
+        "facing": "NorthWest"
       }
     },
     {
@@ -3136,29 +3130,20 @@
     },
     {
       "round": 6,
-      "text": "British Infantry Section moved (6,3) → (5,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "5,5"
-      }
-    },
-    {
-      "round": 6,
       "text": "British Mortar Emplacement set up facing SouthEast.",
       "action": {
         "type": "setUp",
-        "unit": 22,
+        "unit": 23,
         "facing": "SouthEast"
       }
     },
     {
       "round": 6,
-      "text": "British Universal Carrier moved (4,0) → (3,0) (1 CP).",
+      "text": "British Infantry Section moved (3,5) → (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 21,
-        "to": "3,0"
+        "unit": 17,
+        "to": "5,5"
       }
     },
     {
@@ -3181,21 +3166,29 @@
     },
     {
       "round": 6,
-      "text": "Soviet SU-85 Tank Destroyer moved (7,10) → (8,8), facing East (2 CP).",
+      "text": "Soviet Sniper Squad moved (3,6) → (3,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 25,
-        "to": "8,8",
-        "facing": "East"
+        "unit": 16,
+        "to": "3,5"
       }
     },
     {
       "round": 6,
-      "text": "Soviet M3A1 Scout Car moved (7,8) → (8,7) (1 CP).",
+      "text": "Soviet Sniper Squad moved (4,8) → (4,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "8,7"
+        "unit": 19,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer moved (1,10) → (2,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "2,9"
       }
     },
     {
@@ -3218,20 +3211,24 @@
     },
     {
       "round": 6,
-      "text": "British Mortar Emplacement set up facing NorthWest.",
+      "text": "British Universal Carrier moved (7,5) → (8,3) (2 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 23,
-        "facing": "NorthWest"
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "8,3"
       }
     },
     {
       "round": 6,
-      "text": "British Infantry Section moved (10,8) → (11,6) (2 CP).",
+      "text": "British Infantry Section built a tank trap at (11,6).",
       "action": {
-        "type": "moveUnit",
+        "type": "buildDefenses",
         "unit": 5,
-        "to": "11,6"
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
       }
     },
     {
@@ -3254,11 +3251,11 @@
     },
     {
       "round": 6,
-      "text": "Soviet Sniper Squad moved (0,10) → (2,7) (3 CP).",
+      "text": "Soviet M3A1 Scout Car moved (6,7) → (3,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "2,7"
+        "unit": 12,
+        "to": "3,6"
       }
     },
     {
@@ -3281,21 +3278,20 @@
     },
     {
       "round": 6,
-      "text": "British Churchill moved (9,0) → (8,2), facing SouthEast (2 CP).",
+      "text": "British Churchill moved (7,0) → (7,2) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "8,2",
-        "facing": "SouthEast"
+        "unit": 22,
+        "to": "7,2"
       }
     },
     {
       "round": 6,
-      "text": "British Universal Carrier moved (3,0) → (3,1) (1 CP).",
+      "text": "British Infantry Section moved (11,6) → (11,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 21,
-        "to": "3,1"
+        "unit": 5,
+        "to": "11,7"
       }
     },
     {
@@ -3318,12 +3314,20 @@
     },
     {
       "round": 6,
-      "text": "Soviet SU-76 Assault Gun moved (9,5) → (11,7), facing West (3 CP).",
+      "text": "Soviet Conscripts got out at (1,2) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "11,7",
-        "facing": "West"
+        "unit": 1,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad retreats (3,5) → (1,10).",
+      "action": {
+        "type": "retreat",
+        "unit": 16,
+        "to": "1,10"
       }
     },
     {
@@ -3346,33 +3350,25 @@
     },
     {
       "round": 6,
-      "text": "British Mortar Emplacement packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 23
-      }
-    },
-    {
-      "round": 6,
-      "text": "British Mortar Emplacement set up facing West.",
-      "action": {
-        "type": "setUp",
-        "unit": 23,
-        "facing": "West"
-      }
-    },
-    {
-      "round": 6,
-      "text": "British Universal Carrier moved (5,2) → (6,3) (1 CP).",
+      "text": "British Churchill moved (5,2) → (4,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "6,3"
+        "unit": 20,
+        "to": "4,3"
       }
     },
     {
       "round": 6,
-      "text": "British ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "British Infantry Section got into the Universal Carrier at (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "10,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -3397,45 +3393,79 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: Soviet SU-76 Assault Gun at (11,7) −1 from Infantry Section; Soviet M3A1 Scout Car at (8,7) −0 from Mortar Emplacement, Mortar Emplacement, HE rolled 2, 2 of 2 defense blocked; British Mortar Emplacement at (10,7) −6 from SU-76 Assault Gun, SU-85 Tank Destroyer, M3A1 Scout Car, HE rolled 3, 3 of 6 defense blocked, DESTROYED. Neutralized (5,5). XP British +4, Soviet +2. VP Soviet +1. Defenses destroyed at (10,8).",
+      "text": "Damage phase: Soviet Conscripts at (1,2) −2 from Churchill, 2 of 2 defense blocked; Soviet Conscripts at (7,5) −4 from Mortar Emplacement, Universal Carrier, Infantry Section (incl. HE Splash), HE rolled 1, DESTROYED; British Universal Carrier at (8,3) −1 from Conscripts, 1 of 3 defense blocked; Soviet Sniper Squad at (10,8) −1 from Infantry Section; British Mortar Emplacement at (2,4) −5 from Conscripts, Conscripts, M3A1 Scout Car, Sniper Squad, 3 of 6 defense blocked, DESTROYED. Neutralized (1,2), (0,4). XP British +5, Soviet +4. VP British +1, Soviet +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 22,
-            "target": 18
-          },
-          {
             "attacker": 23,
-            "target": 18
+            "target": 3
           },
           {
-            "attacker": 5,
-            "target": 17
+            "attacker": 7,
+            "target": 3
           },
           {
             "attacker": 17,
+            "target": 3
+          },
+          {
+            "attacker": 20,
+            "target": 1,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 20,
+            "target": 1,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 5,
+            "target": 13
+          },
+          {
+            "attacker": 3,
+            "target": 7
+          },
+          {
+            "attacker": 1,
             "target": 23
           },
           {
-            "attacker": 15,
+            "attacker": 2,
             "target": 23
           },
           {
-            "attacker": 25,
-            "hex": "10,8"
+            "attacker": 12,
+            "target": 23
           },
           {
-            "attacker": 18,
+            "attacker": 19,
             "target": 23
           }
         ],
-        "dice": "ISIFAPAAAFAIFFA"
+        "dice": "SPIIIIHFHSSHH"
       }
     },
     {
       "round": 6,
-      "text": "Supply: British Infantry Section (U6) captures (5,5).",
+      "text": "Supply: Soviet Conscripts (U1) captures (1,2).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "1,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Soviet Conscripts (U2) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: British Infantry Section (U17) captures (5,5).",
       "action": {
         "type": "captureFlag",
         "hex": "5,5"
@@ -3443,23 +3473,7 @@
     },
     {
       "round": 6,
-      "text": "Supply: British Infantry Section (U5) captures (11,6).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "11,6"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: Soviet M3A1 Scout Car (U18) captures (8,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,7"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: Soviet collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 3 Manpower, 3 Fuel, 4 Munitions.",
+      "text": "Supply: Soviet collects 5 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 16). Stockpile 5 Manpower, 9 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3467,7 +3481,7 @@
     },
     {
       "round": 6,
-      "text": "Supply: British collects 5 Manpower, 5 Fuel and 4 Munitions and scores 5 VP (now 20). Stockpile 7 Manpower, 5 Fuel, 4 Munitions.",
+      "text": "Supply: British collects 3 Manpower, 3 Fuel and 4 Munitions and scores 3 VP (now 19). Stockpile 4 Manpower, 5 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -3475,18 +3489,95 @@
     },
     {
       "round": 6,
-      "text": "Supply: VP British 20 – Soviet 15; the game ends at 21. On to purchases.",
+      "text": "Supply: VP British 19 – Soviet 16; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 6,
-      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 18,
+        "unit": 19,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Universal Carrier repaired +1 for 2 Munitions (now 2/2).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 7
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer: +1 fixed AP for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Infantry Section: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 15,
         "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer: +1 Sight for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "British Churchill: +1 Defense for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought M3A1 Scout Car at (6,10) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M3A1 Scout Car",
+        "hex": "6,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "British unlocked Elite Vehicle Doctrine tier 3 (Panther Command Tank) for 5 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 26,
+        "slot": 0,
         "option": 0
       }
     },
@@ -3500,22 +3591,23 @@
     },
     {
       "round": 6,
-      "text": "Soviet bought Sniper Squad at (7,10) for 3 Manpower.",
+      "text": "Soviet bought Sniper Squad at (6,10) in the M3A1 Scout Car for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Sniper Squad",
-        "hex": "7,10"
+        "hex": "6,10"
       }
     },
     {
       "round": 6,
-      "text": "British Universal Carrier: +1 Defense for 1 XP.",
+      "text": "British bought Command Panther at (5,0) for 3 Manpower, 5 Fuel.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 21,
-        "slot": 0,
-        "option": 0
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Command Panther",
+        "hex": "5,0",
+        "facing": "SouthWest"
       }
     },
     {
@@ -3528,77 +3620,6 @@
     },
     {
       "round": 6,
-      "text": "British Mortar Emplacement: HE Splash for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 22,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
-      "text": "British Infantry Section: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 9,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
-      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 22,
-        "slot": 1,
-        "option": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "British bought Mortar Emplacement at (10,6) for 2 Manpower, 3 Fuel, built by the Infantry Section.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Mortar Emplacement",
-        "hex": "10,6",
-        "builder": 5
-      }
-    },
-    {
-      "round": 6,
-      "text": "British Mortar Emplacement: Camouflage for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 27,
-        "slot": 1,
-        "option": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "British bought 6 Pounder Anti Tank Gun at (7,0) for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "6 Pounder Anti Tank Gun",
-        "hex": "7,0"
-      }
-    },
-    {
-      "round": 6,
-      "text": "British 6 Pounder Anti Tank Gun: +1 AP for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 28,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
       "text": "British is done buying.",
       "action": {
         "type": "endPurchases",
@@ -3607,9 +3628,10 @@
     },
     {
       "round": 6,
-      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: British Infantry Section +1.",
+      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: British Infantry Section +1, Soviet Sniper Squad +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -3619,18 +3641,18 @@
         "type": "drawOperation",
         "team": 1,
         "card": {
-          "top": 3,
-          "bottom": 5
+          "top": 4,
+          "bottom": 3
         }
       }
     },
     {
       "round": 7,
-      "text": "British picks the long Operation (3–5 turns).",
+      "text": "British picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
         "team": 1,
-        "side": "Bottom"
+        "side": "Top"
       }
     },
     {
@@ -3644,33 +3666,37 @@
     },
     {
       "round": 7,
-      "text": "British 6 Pounder Anti Tank Gun moved (7,0) → (7,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 28,
-        "to": "7,1"
-      }
-    },
-    {
-      "round": 7,
-      "text": "British 6 Pounder Anti Tank Gun set up facing SouthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 28,
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 7,
-      "text": "British Infantry Section built a tank trap at (11,6).",
+      "text": "British Infantry Section built barbed wire at (5,5).",
       "action": {
         "type": "buildDefenses",
-        "unit": 5,
+        "unit": 17,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Infantry Section built a tank trap at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 17,
         "pieces": [
           {
             "kind": "TankTrap"
           }
         ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "British Churchill moved (7,2) → (7,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "7,3"
       }
     },
     {
@@ -3693,20 +3719,55 @@
     },
     {
       "round": 7,
-      "text": "Soviet M3A1 Scout Car moved (8,7) → (10,8) (3 CP).",
+      "text": "Soviet Sniper Squad moved (7,8) → (7,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "10,8"
+        "unit": 11,
+        "to": "7,5"
       }
     },
     {
       "round": 7,
-      "text": "Soviet SU-76 Assault Gun moved (11,7) → (11,9) (2 CP).",
+      "text": "Soviet Conscripts built a tank trap at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts built a tank trap at (1,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "TankTrap"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (6,10) → (6,9) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "11,9"
+        "unit": 26,
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet T-70 Light Tank moved (8,8) → (9,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "9,8"
       }
     },
     {
@@ -3729,38 +3790,20 @@
     },
     {
       "round": 7,
-      "text": "British Infantry Section built barbed wire at (5,5).",
+      "text": "British Universal Carrier assaults (7,5) (2 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "7,5"
       }
     },
     {
       "round": 7,
-      "text": "British Mortar Emplacement set up facing SouthWest.",
+      "text": "British Infantry Section moved (4,0) → (4,1) (1 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 27,
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 7,
-      "text": "British Infantry Section built sandbags facing SouthWest at (11,6).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 5,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "SouthWest"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "4,1"
       }
     },
     {
@@ -3783,11 +3826,24 @@
     },
     {
       "round": 7,
-      "text": "Soviet Sniper Squad moved (2,7) → (0,4) (3 CP).",
+      "text": "Soviet M3A1 Scout Car moved (6,9) → (6,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "0,4"
+        "unit": 26,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts built barbed wire at (0,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 2,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
       }
     },
     {
@@ -3810,32 +3866,20 @@
     },
     {
       "round": 7,
-      "text": "British Mortar Emplacement packed up.",
+      "text": "British Churchill moved (7,3) → (7,4) (1 CP).",
       "action": {
-        "type": "packUp",
-        "unit": 22
-      }
-    },
-    {
-      "round": 7,
-      "text": "British Mortar Emplacement set up facing West.",
-      "action": {
-        "type": "setUp",
+        "type": "moveUnit",
         "unit": 22,
-        "facing": "West"
+        "to": "7,4"
       }
     },
     {
       "round": 7,
-      "text": "British Infantry Section built a tank trap at (5,5).",
+      "text": "British Churchill moved (4,3) → (2,2) (2 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "2,2"
       }
     },
     {
@@ -3858,11 +3902,20 @@
     },
     {
       "round": 7,
-      "text": "Soviet Sniper Squad moved (2,5) → (1,2) (3 CP).",
+      "text": "Soviet M3A1 Scout Car moved (6,7) → (5,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "1,2"
+        "unit": 26,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (1,2) → (0,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "0,3"
       }
     },
     {
@@ -3885,24 +3938,11 @@
     },
     {
       "round": 7,
-      "text": "British Universal Carrier assaults (1,2) (2 CP).",
+      "text": "British Command Panther moved (5,0) → (7,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 21,
-        "to": "1,2"
-      }
-    },
-    {
-      "round": 7,
-      "text": "British Infantry Section built barbed wire at (11,6).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 5,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "unit": 28,
+        "to": "7,3"
       }
     },
     {
@@ -3925,25 +3965,16 @@
     },
     {
       "round": 7,
-      "text": "Soviet SU-85 Tank Destroyer moved (9,8) → (10,7) (1 CP).",
+      "text": "Soviet Sniper Squad moved (1,10) → (3,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "10,7"
+        "unit": 16,
+        "to": "3,7"
       }
     },
     {
       "round": 7,
-      "text": "Soviet Sniper Squad moved (7,10) → (6,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 26,
-        "to": "6,8"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Soviet ends turn 4.",
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -3952,65 +3983,11 @@
     },
     {
       "round": 7,
-      "text": "— Round 7, British turn 5 —",
+      "text": "British Infantry Section retreats (5,5) → (4,0).",
       "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 7,
-      "text": "British Universal Carrier moved (5,3) → (3,1) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "3,1"
-      }
-    },
-    {
-      "round": 7,
-      "text": "British ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 7,
-      "text": "— Round 7, Soviet turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 7,
-      "text": "Soviet Sniper Squad moved (1,2) → (1,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "1,3"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Soviet Sniper Squad moved (2,10) → (3,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 24,
-        "to": "3,8"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Soviet ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
+        "type": "retreat",
+        "unit": 17,
+        "to": "4,0"
       }
     },
     {
@@ -4023,11 +4000,11 @@
     },
     {
       "round": 7,
-      "text": "Soviet Sniper Squad retreats (1,3) → (0,9).",
+      "text": "Soviet Sniper Squad retreats (7,5) → (3,10).",
       "action": {
         "type": "retreat",
-        "unit": 13,
-        "to": "0,9"
+        "unit": 11,
+        "to": "3,10"
       }
     },
     {
@@ -4040,53 +4017,34 @@
     },
     {
       "round": 7,
-      "text": "Damage phase: British Infantry Section at (11,6) −1 from M3A1 Scout Car, 1 of 2 defense blocked; British Infantry Section at (5,5) −2 from Sniper Squad; Soviet M3A1 Scout Car at (10,8) −3 from Infantry Section, Mortar Emplacement, HE rolled 4, 3 of 4 defense blocked, DESTROYED; British Mortar Emplacement at (10,6) −6 from SU-76 Assault Gun, SU-85 Tank Destroyer, SU-85 Tank Destroyer, HE rolled 3, 4 of 7 defense blocked, DESTROYED. Neutralized (0,4), (10,8). XP British +3, Soviet +5. VP British +1, Soviet +1. Defenses destroyed at (5,5), (11,6). British Universal Carrier took (1,2).",
+      "text": "Damage phase: British Infantry Section at (11,7) −1 from T-70 Light Tank; Soviet Sniper Squad at (10,8) −1 from Infantry Section. XP British +2, Soviet +2. Defenses destroyed at (1,2), (5,5). British Universal Carrier took (7,5).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
+            "attacker": 20,
+            "only": "ArmorPiercing",
+            "hex": "1,2"
+          },
+          {
             "attacker": 5,
-            "target": 18
+            "target": 13
           },
           {
-            "attacker": 27,
-            "target": 18
-          },
-          {
-            "attacker": 17,
-            "target": 27
-          },
-          {
-            "attacker": 15,
-            "target": 27
-          },
-          {
-            "attacker": 24,
-            "target": 6
+            "attacker": 12,
+            "hex": "5,5"
           },
           {
             "attacker": 18,
             "target": 5
-          },
-          {
-            "attacker": 25,
-            "target": 27
           }
         ],
-        "dice": "SPHHFIIPIAPSPSFPHA"
+        "dice": ""
       }
     },
     {
       "round": 7,
-      "text": "Supply: Soviet Sniper Squad (U11) captures (0,4).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "0,4"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Supply: British collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 24). Stockpile 6 Manpower, 6 Fuel, 4 Munitions.",
+      "text": "Supply: British collects 3 Manpower, 3 Fuel and 4 Munitions and scores 3 VP (now 22). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -4094,7 +4052,7 @@
     },
     {
       "round": 7,
-      "text": "Supply: Soviet collects 3 Manpower, 4 Fuel and 3 Munitions and scores 1 VP (now 17). Stockpile 3 Manpower, 7 Fuel, 4 Munitions.",
+      "text": "Supply: Soviet collects 5 Manpower, 4 Fuel and 3 Munitions and scores 3 VP (now 19). Stockpile 5 Manpower, 12 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -4102,7 +4060,7 @@
     },
     {
       "round": 7,
-      "text": "Supply: VP British 27 – Soviet 17 (+3 VP to British for the most Victory flags). GAME OVER: British wins.",
+      "text": "Supply: VP British 22 – Soviet 19. GAME OVER: British wins.",
       "action": {
         "type": "checkVictory"
       }

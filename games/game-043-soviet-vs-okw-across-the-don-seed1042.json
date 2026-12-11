@@ -7,12 +7,69 @@
   "actions": [
     {
       "round": 1,
-      "text": "Match to 21 VP with the Operations Deck: OKW goes first in round 1.",
+      "text": "Soviet was dealt Chris's Infantry Doctrine, Armored Assault Tactics, Elite Artillery Tactics.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Chris's Infantry Doctrine",
+          "Armored Assault Tactics",
+          "Elite Artillery Tactics"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW was dealt Elite Armored Doctrine, Fortifications Doctrine, Elite Vehicle Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Elite Armored Doctrine",
+          "Fortifications Doctrine",
+          "Elite Vehicle Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: Soviet goes first in round 1.",
       "action": {
         "type": "startMatch",
-        "firstTeam": 2,
+        "firstTeam": 1,
         "victoryPoints": 21,
-        "operationsDeck": true
+        "operationsDeck": true,
+        "coreCommanders": true
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Sturmpioneers at (12,3) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sturmpioneers",
+        "hex": "12,3"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Volksgrenadiers at (12,1) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Volksgrenadiers",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW placed Sturmpioneers at (12,9) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Sturmpioneers",
+        "hex": "12,9"
       }
     },
     {
@@ -47,80 +104,23 @@
     },
     {
       "round": 1,
-      "text": "OKW placed Volksgrenadiers at (12,3) (starting infantry, 2 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Volksgrenadiers",
-        "hex": "12,3"
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW placed Sturmpioneers at (12,1) (starting infantry, 1 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Sturmpioneers",
-        "hex": "12,1"
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW placed Volksgrenadiers at (12,9) (starting infantry, 0 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Volksgrenadiers",
-        "hex": "12,9"
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1: OKW draws an Operations card —",
+      "text": "— Round 1: Soviet draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
-          "top": 3,
-          "bottom": 4
+          "top": 2,
+          "bottom": 5
         }
       }
     },
     {
       "round": 1,
-      "text": "OKW picks the short Operation (2–4 turns).",
+      "text": "Soviet picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
-        "side": "Top"
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW Sturmpioneers moved (12,1) → (9,1) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "9,1"
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
+        "team": 1,
+        "side": "Bottom"
       }
     },
     {
@@ -137,7 +137,7 @@
       "text": "Soviet Conscripts moved (0,5) → (4,5) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 4,
         "to": "4,5"
       }
     },
@@ -146,7 +146,7 @@
       "text": "Soviet Conscripts moved (0,1) → (1,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "1,1"
       }
     },
@@ -155,7 +155,7 @@
       "text": "Soviet Conscripts moved (0,9) → (1,9) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "1,9"
       }
     },
@@ -170,29 +170,29 @@
     },
     {
       "round": 1,
-      "text": "— Round 1, OKW turn 2 —",
+      "text": "— Round 1, OKW turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 1,
-      "text": "OKW Volksgrenadiers moved (12,3) → (9,3) (3 CP).",
+      "text": "OKW Sturmpioneers moved (12,3) → (9,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
+        "unit": 1,
         "to": "9,3"
       }
     },
     {
       "round": 1,
-      "text": "OKW ends turn 2.",
+      "text": "OKW ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -209,7 +209,7 @@
       "text": "Soviet Conscripts moved (1,9) → (3,9) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "3,9"
       }
     },
@@ -218,7 +218,7 @@
       "text": "Soviet Conscripts moved (1,1) → (1,2) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "1,2"
       }
     },
@@ -233,29 +233,29 @@
     },
     {
       "round": 1,
-      "text": "— Round 1, OKW turn 3 —",
+      "text": "— Round 1, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 1,
-      "text": "OKW Volksgrenadiers moved (12,9) → (9,9) (3 CP).",
+      "text": "OKW Sturmpioneers moved (12,9) → (9,9) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
+        "unit": 3,
         "to": "9,9"
       }
     },
     {
       "round": 1,
-      "text": "OKW ends turn 3.",
+      "text": "OKW ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -272,7 +272,7 @@
       "text": "Soviet Conscripts moved (1,2) → (3,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "3,3"
       }
     },
@@ -281,7 +281,7 @@
       "text": "Soviet Conscripts built barbed wire at (3,9).",
       "action": {
         "type": "buildDefenses",
-        "unit": 2,
+        "unit": 5,
         "pieces": [
           {
             "kind": "BarbedWire"
@@ -291,7 +291,7 @@
     },
     {
       "round": 1,
-      "text": "Soviet ends turn 3. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "Soviet ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -300,10 +300,101 @@
     },
     {
       "round": 1,
-      "text": "OKW is done retreating.",
+      "text": "— Round 1, OKW turn 3 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW Volksgrenadiers moved (12,1) → (9,1) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "9,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
       }
     },
     {
@@ -316,12 +407,20 @@
     },
     {
       "round": 1,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
       "text": "Damage phase: no attacks. XP Soviet +1, OKW +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 2,
+            "attacker": 5,
             "hex": "3,9"
           }
         ],
@@ -330,7 +429,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW Sturmpioneers (U5) captures (9,1).",
+      "text": "Supply: OKW Volksgrenadiers (U2) captures (9,1).",
       "action": {
         "type": "captureFlag",
         "hex": "9,1"
@@ -338,7 +437,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (9,3).",
+      "text": "Supply: OKW Sturmpioneers (U1) captures (9,3).",
       "action": {
         "type": "captureFlag",
         "hex": "9,3"
@@ -346,7 +445,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: Soviet Conscripts (U1) captures (4,5).",
+      "text": "Supply: Soviet Conscripts (U4) captures (4,5).",
       "action": {
         "type": "captureFlag",
         "hex": "4,5"
@@ -354,7 +453,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: Soviet Conscripts (U2) captures (3,9).",
+      "text": "Supply: Soviet Conscripts (U5) captures (3,9).",
       "action": {
         "type": "captureFlag",
         "hex": "3,9"
@@ -362,18 +461,10 @@
     },
     {
       "round": 1,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (9,9).",
+      "text": "Supply: OKW Sturmpioneers (U3) captures (9,9).",
       "action": {
         "type": "captureFlag",
         "hex": "9,9"
-      }
-    },
-    {
-      "round": 1,
-      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 9 Manpower, 9 Fuel, 9 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
       }
     },
     {
@@ -386,9 +477,46 @@
     },
     {
       "round": 1,
+      "text": "Supply: OKW collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 9 Manpower, 9 Fuel, 9 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
       "text": "Supply: VP Soviet 1 – OKW 0; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet chose Elite Artillery Tactics.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Elite Artillery Tactics",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet built the Support Kampaneye (Tier 2) for 1 Manpower, 2 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 1,
+      "text": "OKW chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Elite Vehicle Doctrine",
+        "sandbox": false
       }
     },
     {
@@ -403,11 +531,11 @@
     },
     {
       "round": 1,
-      "text": "Soviet built the Support Kampaneye (Tier 2) for 1 Manpower, 2 Fuel.",
+      "text": "Soviet built the Armor Kampaneye (Tier 3) for 1 Manpower, 3 Fuel.",
       "action": {
         "type": "buildTier",
         "team": 1,
-        "tier": 2
+        "tier": 3
       }
     },
     {
@@ -422,11 +550,12 @@
     },
     {
       "round": 1,
-      "text": "Soviet built the Armor Kampaneye (Tier 3) for 1 Manpower, 3 Fuel.",
+      "text": "Soviet bought M3A1 Scout Car at (0,7) for 2 Manpower, 1 Fuel.",
       "action": {
-        "type": "buildTier",
+        "type": "buyUnit",
         "team": 1,
-        "tier": 3
+        "unit": "M3A1 Scout Car",
+        "hex": "0,7"
       }
     },
     {
@@ -441,12 +570,12 @@
     },
     {
       "round": 1,
-      "text": "Soviet bought M3A1 Scout Car at (0,7) for 2 Manpower, 1 Fuel.",
+      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
       "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "M3A1 Scout Car",
-        "hex": "0,7"
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -454,29 +583,9 @@
       "text": "OKW Volksgrenadiers: +1 AI for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 6,
+        "unit": 2,
         "slot": 2,
         "option": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 1,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 0,
-        "option": 0
       }
     },
     {
@@ -491,32 +600,32 @@
     },
     {
       "round": 1,
-      "text": "OKW bought Stuka Halftrack at (12,9) for 1 Manpower, 4 Fuel.",
+      "text": "OKW bought SWS Supply Truck at (12,9) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Stuka Halftrack",
+        "unit": "SWS Supply Truck",
         "hex": "12,9"
       }
     },
     {
       "round": 1,
-      "text": "Soviet Sniper Squad: +1 AP for 4 Munitions.",
+      "text": "Soviet Sniper Squad: +1 AI for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 11,
         "slot": 1,
-        "option": 1
+        "option": 0
       }
     },
     {
       "round": 1,
-      "text": "OKW Volksgrenadiers: +1 AI for 4 Munitions.",
+      "text": "OKW bought Stuka Halftrack at (11,3) for 1 Manpower, 4 Fuel.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 2,
-        "option": 1
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Stuka Halftrack",
+        "hex": "11,3"
       }
     },
     {
@@ -531,12 +640,12 @@
     },
     {
       "round": 1,
-      "text": "OKW bought SWS Supply Truck at (12,1) for 2 Manpower, 1 Fuel.",
+      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "SWS Supply Truck",
-        "hex": "12,1"
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -559,28 +668,74 @@
       "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 2,
-      "text": "— Round 2: Soviet draws an Operations card —",
+      "text": "— Round 2: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 3,
-          "bottom": 4
+          "top": 2,
+          "bottom": 3
         }
       }
     },
     {
       "round": 2,
-      "text": "Soviet picks the long Operation (3–5 turns).",
+      "text": "OKW picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Bottom"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Sturmpioneers moved (9,3) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Stuka Halftrack moved (11,3) → (10,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "10,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW SWS Supply Truck moved (12,9) → (11,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "11,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
       }
     },
     {
@@ -594,24 +749,20 @@
     },
     {
       "round": 2,
-      "text": "Soviet M3A1 Scout Car moved (0,7) → (4,7) (4 CP).",
+      "text": "Soviet Conscripts moved (3,9) → (5,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "4,7"
+        "unit": 5,
+        "to": "5,10"
       }
     },
     {
       "round": 2,
-      "text": "Soviet Conscripts built a tank trap at (3,9).",
+      "text": "Soviet M3A1 Scout Car moved (0,7) → (1,6) (2 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 2,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "1,6"
       }
     },
     {
@@ -619,7 +770,7 @@
       "text": "Soviet Conscripts moved (3,3) → (3,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "3,4"
       }
     },
@@ -628,7 +779,7 @@
       "text": "Soviet M3A1 Scout Car moved (0,1) → (1,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
+        "unit": 14,
         "to": "1,1"
       }
     },
@@ -637,7 +788,7 @@
       "text": "Soviet Conscripts moved (4,5) → (5,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 4,
         "to": "5,5"
       }
     },
@@ -652,87 +803,6 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers moved (9,3) → (8,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "8,5"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers moved (9,9) → (8,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "8,8"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW SWS Supply Truck moved (12,5) → (11,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "11,6"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Stuka Halftrack moved (12,9) → (11,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "11,8"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, Soviet turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet Conscripts moved (3,9) → (5,10) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "5,10"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 2,
       "text": "— Round 2, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
@@ -742,11 +812,11 @@
     },
     {
       "round": 2,
-      "text": "OKW Sturmpioneers moved (9,1) → (6,0) (3 CP).",
+      "text": "OKW Sturmpioneers moved (9,9) → (7,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "6,0"
+        "unit": 3,
+        "to": "7,7"
       }
     },
     {
@@ -760,29 +830,29 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, Soviet turn 3 —",
+      "text": "— Round 2, Soviet turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 2,
-      "text": "Soviet Sniper Squad got out at (7,7) (3 CP).",
+      "text": "Soviet Sniper Squad got out at (4,7) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "7,7"
+        "to": "4,7"
       }
     },
     {
       "round": 2,
-      "text": "Soviet ends turn 3.",
+      "text": "Soviet ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -796,20 +866,11 @@
     },
     {
       "round": 2,
-      "text": "OKW Volksgrenadiers assaults (7,7) (2 CP).",
+      "text": "OKW Volksgrenadiers moved (9,1) → (6,0) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "7,7"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Stuka Halftrack moved (11,8) → (10,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "10,8"
+        "unit": 2,
+        "to": "6,0"
       }
     },
     {
@@ -823,11 +884,11 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, Soviet turn 4 —",
+      "text": "— Round 2, Soviet turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -835,74 +896,35 @@
       "text": "Soviet Conscripts moved (3,4) → (5,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "5,3"
       }
     },
     {
       "round": 2,
-      "text": "Soviet Conscripts built barbed wire at (5,3).",
+      "text": "Soviet M3A1 Scout Car moved (1,6) → (2,5) (1 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 3,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "2,5"
       }
     },
     {
       "round": 2,
-      "text": "Soviet ends turn 4.",
+      "text": "Soviet ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 2,
-      "text": "— Round 2, OKW turn 4 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Stuka Halftrack moved (10,8) → (9,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "9,6"
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet Sniper Squad retreats (7,7) → (1,7).",
+      "text": "OKW Sturmpioneers retreats (7,7) → (12,7).",
       "action": {
         "type": "retreat",
-        "unit": 11,
-        "to": "1,7"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet is done retreating.",
-      "action": {
-        "type": "endRetreats",
-        "team": 1
+        "unit": 3,
+        "to": "12,7"
       }
     },
     {
@@ -915,25 +937,24 @@
     },
     {
       "round": 2,
-      "text": "Damage phase: no attacks. XP Soviet +1, OKW +1. Defenses destroyed at (5,3). OKW Volksgrenadiers took (7,7).",
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Damage phase: no attacks. XP Soviet +1, OKW +1.",
       "action": {
         "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 1,
-            "hex": "5,3"
-          },
-          {
-            "attacker": 3,
-            "hex": "5,3"
-          }
-        ],
+        "attacks": [],
         "dice": ""
       }
     },
     {
       "round": 2,
-      "text": "Supply: OKW Sturmpioneers (U5) captures (6,0).",
+      "text": "Supply: OKW Volksgrenadiers (U2) captures (6,0).",
       "action": {
         "type": "captureFlag",
         "hex": "6,0"
@@ -941,7 +962,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: Soviet Conscripts (U3) captures (5,3).",
+      "text": "Supply: Soviet Conscripts (U6) captures (5,3).",
       "action": {
         "type": "captureFlag",
         "hex": "5,3"
@@ -949,7 +970,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: OKW Volksgrenadiers (U4) captures (8,5).",
+      "text": "Supply: OKW Sturmpioneers (U1) captures (8,5).",
       "action": {
         "type": "captureFlag",
         "hex": "8,5"
@@ -957,18 +978,18 @@
     },
     {
       "round": 2,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (7,7).",
+      "text": "Supply: Soviet Conscripts (U5) captures (5,10).",
       "action": {
         "type": "captureFlag",
-        "hex": "7,7"
+        "hex": "5,10"
       }
     },
     {
       "round": 2,
-      "text": "Supply: Soviet Conscripts (U2) captures (5,10).",
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 2). Stockpile 5 Manpower, 4 Fuel, 6 Munitions.",
       "action": {
-        "type": "captureFlag",
-        "hex": "5,10"
+        "type": "collectIncome",
+        "team": 2
       }
     },
     {
@@ -981,47 +1002,9 @@
     },
     {
       "round": 2,
-      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 3). Stockpile 5 Manpower, 4 Fuel, 5 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: VP Soviet 4 – OKW 3; the game ends at 21. On to purchases.",
+      "text": "Supply: VP Soviet 4 – OKW 2; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 13,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 1,
-        "option": 0
       }
     },
     {
@@ -1031,27 +1014,67 @@
         "type": "buildTier",
         "team": 2,
         "tier": 3,
-        "truck": 9
+        "truck": 12
       }
     },
     {
       "round": 2,
-      "text": "Soviet bought Sniper Squad at (0,5) for 3 Manpower.",
+      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 14,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 2,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet bought Sniper Squad at (0,1) for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Sniper Squad",
-        "hex": "0,5"
+        "hex": "0,1"
       }
     },
     {
       "round": 2,
-      "text": "OKW bought Obersoldaten at (12,1) in the SWS Supply Truck for 4 Manpower.",
+      "text": "OKW bought Obersoldaten at (12,5) in the SWS Supply Truck for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Obersoldaten",
-        "hex": "12,1"
+        "hex": "12,5"
       }
     },
     {
@@ -1084,73 +1107,29 @@
       "round": 2,
       "text": "Round 2 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 3,
-      "text": "— Round 3: OKW draws an Operations card —",
+      "text": "— Round 3: Soviet draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
-          "top": 2,
-          "bottom": 4
+          "top": 3,
+          "bottom": 5
         }
       }
     },
     {
       "round": 3,
-      "text": "OKW picks the long Operation (3–5 turns).",
+      "text": "Soviet picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
+        "team": 1,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 3,
-      "text": "— Round 3, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Volksgrenadiers moved (7,7) → (6,4) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "6,4"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW SWS Supply Truck moved (12,1) → (11,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "11,2"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Stuka Halftrack moved (9,6) → (10,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "10,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
       }
     },
     {
@@ -1164,46 +1143,11 @@
     },
     {
       "round": 3,
-      "text": "Soviet M3A1 Scout Car moved (4,7) → (7,7) (3 CP).",
+      "text": "Soviet Conscripts moved (5,10) → (7,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
+        "unit": 5,
         "to": "7,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Conscripts moved (5,5) → (5,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "5,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Conscripts built barbed wire at (5,10).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 2,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Conscripts built a tank trap at (5,10).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 2,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
       }
     },
     {
@@ -1211,7 +1155,7 @@
       "text": "Soviet Conscripts built barbed wire at (5,3).",
       "action": {
         "type": "buildDefenses",
-        "unit": 3,
+        "unit": 6,
         "pieces": [
           {
             "kind": "BarbedWire"
@@ -1221,11 +1165,43 @@
     },
     {
       "round": 3,
+      "text": "Soviet Sniper Squad got into the M3A1 Scout Car at (1,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet M3A1 Scout Car moved (2,5) → (2,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 3,
       "text": "Soviet M3A1 Scout Car moved (1,1) → (1,2) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
+        "unit": 14,
         "to": "1,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts built sandbags facing East at (5,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "East"
+          }
+        ]
       }
     },
     {
@@ -1239,6 +1215,83 @@
     },
     {
       "round": 3,
+      "text": "— Round 3, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW SWS Supply Truck moved (12,5) → (10,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Stuka Halftrack moved (10,5) → (9,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 13,
+        "to": "9,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Sturmpioneers built sandbags facing West at (12,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts moved (5,3) → (8,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 3,
       "text": "— Round 3, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
@@ -1248,10 +1301,10 @@
     },
     {
       "round": 3,
-      "text": "OKW Stuka Halftrack moved (10,6) → (9,8) (2 CP).",
+      "text": "OKW Stuka Halftrack moved (9,6) → (9,8) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
+        "unit": 13,
         "to": "9,8"
       }
     },
@@ -1275,60 +1328,6 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, Soviet turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Sniper Squad moved (1,7) → (4,7) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "4,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "— Round 3, OKW turn 3 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 3
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW SWS Supply Truck moved (11,2) → (8,2) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "8,2"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW ends turn 3.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 3
-      }
-    },
-    {
-      "round": 3,
       "text": "— Round 3, Soviet turn 3 —",
       "action": {
         "type": "beginTurn",
@@ -1338,11 +1337,11 @@
     },
     {
       "round": 3,
-      "text": "Soviet Sniper Squad moved (0,5) → (3,5) (3 CP).",
+      "text": "Soviet Conscripts moved (5,5) → (7,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "3,5"
+        "unit": 4,
+        "to": "7,5"
       }
     },
     {
@@ -1356,51 +1355,29 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, OKW turn 4 —",
+      "text": "— Round 3, OKW turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 3,
-      "text": "OKW Sturmpioneers built barbed wire at (6,0).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 5,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Sturmpioneers moved (6,0) → (5,1) (2 CP).",
+      "text": "OKW Volksgrenadiers moved (6,0) → (7,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "5,1"
+        "unit": 2,
+        "to": "7,3"
       }
     },
     {
       "round": 3,
-      "text": "OKW Obersoldaten got out at (8,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "8,3"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW ends turn 4.",
+      "text": "OKW ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -1414,16 +1391,25 @@
     },
     {
       "round": 3,
-      "text": "Soviet M3A1 Scout Car moved (1,2) → (4,3) (3 CP).",
+      "text": "Soviet Sniper Squad moved (4,7) → (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "4,3"
+        "unit": 11,
+        "to": "5,5"
       }
     },
     {
       "round": 3,
-      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "Soviet M3A1 Scout Car moved (1,2) → (2,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "2,3"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -1432,10 +1418,83 @@
     },
     {
       "round": 3,
-      "text": "OKW is done retreating.",
+      "text": "— Round 3, OKW turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Sturmpioneers moved (8,5) → (5,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "5,6"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet M3A1 Scout Car moved (2,4) → (4,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "4,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Sturmpioneers moved (12,7) → (11,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
       }
     },
     {
@@ -1448,57 +1507,57 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: Soviet Conscripts at (5,3) −3 from Volksgrenadiers, Sturmpioneers, DESTROYED; OKW Volksgrenadiers at (8,5) −0 from M3A1 Scout Car, 2 of 4 defense blocked; OKW Sturmpioneers at (5,1) −2 from M3A1 Scout Car, Conscripts, 1 of 2 defense blocked; OKW Volksgrenadiers at (6,4) −0 from Conscripts, 1 of 2 defense blocked; Soviet M3A1 Scout Car at (7,7) −3 from Stuka Halftrack, Volksgrenadiers, HE rolled 3, 2 of 5 defense blocked, DESTROYED. Neutralized (7,7). XP Soviet +6, OKW +3. VP OKW +2. Defenses destroyed at (5,3).",
+      "text": "OKW is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 13,
-            "target": 5
-          },
-          {
-            "attacker": 3,
-            "target": 5
-          },
-          {
-            "attacker": 10,
-            "target": 4
-          },
-          {
-            "attacker": 1,
-            "target": 6
-          },
-          {
-            "attacker": 6,
-            "target": 3
-          },
-          {
-            "attacker": 5,
-            "target": 3
-          },
-          {
-            "attacker": 12,
-            "target": 10
-          },
-          {
-            "attacker": 4,
-            "target": 10
-          }
-        ],
-        "dice": "HIPAHFSAHPAFHFS"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 7). Stockpile 4 Manpower, 5 Fuel, 5 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 2
       }
     },
     {
       "round": 3,
-      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 7). Stockpile 5 Manpower, 5 Fuel, 4 Munitions.",
+      "text": "Damage phase: OKW Sturmpioneers at (5,6) −4 from M3A1 Scout Car, Conscripts, Conscripts, 0 of 1 defense blocked, DESTROYED; OKW Volksgrenadiers at (7,3) −1 from Conscripts, 0 of 1 defense blocked; Soviet Conscripts at (7,7) −3 from Obersoldaten, Stuka Halftrack, HE rolled 3, 2 of 2 defense blocked, DESTROYED; Soviet Sniper Squad at (5,5) −2 from Sturmpioneers, DESTROYED. XP Soviet +5, OKW +4. VP Soviet +1, OKW +2. Defenses destroyed at (5,3), (5,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 9,
+            "target": 1
+          },
+          {
+            "attacker": 4,
+            "target": 1
+          },
+          {
+            "attacker": 5,
+            "target": 1
+          },
+          {
+            "attacker": 6,
+            "target": 2
+          },
+          {
+            "attacker": 1,
+            "target": 11
+          },
+          {
+            "attacker": 2,
+            "hex": "5,3"
+          },
+          {
+            "attacker": 17,
+            "target": 5
+          },
+          {
+            "attacker": 13,
+            "target": 5
+          }
+        ],
+        "dice": "FSIHPH"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 8). Stockpile 5 Manpower, 5 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1506,37 +1565,17 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP Soviet 7 – OKW 7; the game ends at 21. On to purchases.",
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 6). Stockpile 4 Manpower, 5 Fuel, 6 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP Soviet 8 – OKW 6; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 2,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 1,
-        "commander": "Chris's Infantry Doctrine"
       }
     },
     {
@@ -1544,14 +1583,58 @@
       "text": "Soviet Conscripts: +1 Flame for 2 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 1,
+        "unit": 6,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 3,
-      "text": "OKW Volksgrenadiers: +1 Health for 1 XP.",
+      "text": "OKW unlocked Elite Vehicle Doctrine tier 1 (Elite Vehicles Doctrine) for 2 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet unlocked Elite Artillery Tactics tier 1 (Elite Artillery Tactics) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW Stuka Halftrack became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 13
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "OKW SWS Supply Truck became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 10
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 4,
@@ -1561,33 +1644,24 @@
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "OKW bought Panther at (12,9) for 3 Manpower, 5 Fuel.",
+      "text": "OKW bought Panther at (10,9) for 3 Manpower, 5 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Panther",
-        "hex": "12,9",
+        "hex": "10,9",
         "facing": "West"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "text": "Soviet bought SU-85 Tank Destroyer at (0,7) for 2 Manpower, 4 Fuel.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 11,
-        "slot": 0,
-        "option": 0
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-85 Tank Destroyer",
+        "hex": "0,7",
+        "facing": "East"
       }
     },
     {
@@ -1602,12 +1676,12 @@
     },
     {
       "round": 3,
-      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
+      "text": "Soviet bought Sniper Squad at (0,1) for 3 Manpower.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 13,
-        "slot": 1,
-        "option": 0
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "0,1"
       }
     },
     {
@@ -1616,37 +1690,6 @@
       "action": {
         "type": "endPurchases",
         "team": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 16,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet bought SU-85 Tank Destroyer at (0,1) for 2 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "SU-85 Tank Destroyer",
-        "hex": "0,1",
-        "facing": "East"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet bought Sniper Squad at (0,3) for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Sniper Squad",
-        "hex": "0,3"
       }
     },
     {
@@ -1661,64 +1704,29 @@
       "round": 3,
       "text": "Round 3 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 4,
-      "text": "— Round 4: Soviet draws an Operations card —",
+      "text": "— Round 4: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 3,
-          "bottom": 4
+          "top": 4,
+          "bottom": 3
         }
       }
     },
     {
       "round": 4,
-      "text": "Soviet picks the long Operation (3–5 turns).",
+      "text": "OKW picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
-        "side": "Bottom"
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, Soviet turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Sniper Squad moved (4,7) → (7,7) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "7,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Conscripts moved (5,10) → (6,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "6,9"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
+        "team": 2,
+        "side": "Top"
       }
     },
     {
@@ -1732,38 +1740,21 @@
     },
     {
       "round": 4,
-      "text": "OKW Volksgrenadiers assaults (7,7) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (7,3) → (5,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "7,7"
+        "unit": 2,
+        "to": "5,3"
       }
     },
     {
       "round": 4,
-      "text": "OKW Stuka Halftrack moved (9,8) → (8,8) (1 CP).",
+      "text": "OKW Panther moved (10,9) → (9,9), facing NorthWest (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "8,8"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Obersoldaten got into the SWS Supply Truck at (8,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "8,2"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW SWS Supply Truck moved (8,2) → (8,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "8,3"
+        "unit": 18,
+        "to": "9,9",
+        "facing": "NorthWest"
       }
     },
     {
@@ -1777,38 +1768,69 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, Soviet turn 2 —",
+      "text": "— Round 4, Soviet turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 4,
-      "text": "Soviet Conscripts moved (5,6) → (8,5) (3 CP).",
+      "text": "Soviet Elite Artillery Tactics (1 CP + 1 Munitions): (9,8) and the hexes around it are seen this round.",
+      "action": {
+        "type": "commanderAbility",
+        "team": 1,
+        "tier": 1,
+        "hexes": [
+          "9,8"
+        ],
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (8,3) → (8,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 6,
         "to": "8,5"
       }
     },
     {
       "round": 4,
-      "text": "Soviet Sniper Squad moved (3,5) → (3,4) (1 CP).",
+      "text": "Soviet M3A1 Scout Car moved (2,3) → (2,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "3,4"
+        "unit": 14,
+        "to": "2,4"
       }
     },
     {
       "round": 4,
-      "text": "Soviet ends turn 2.",
+      "text": "Soviet M3A1 Scout Car moved (4,7) → (5,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "5,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (7,5) → (6,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "6,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -1822,11 +1844,20 @@
     },
     {
       "round": 4,
-      "text": "OKW SWS Supply Truck moved (8,3) → (5,3) (3 CP).",
+      "text": "OKW Panther moved (9,9) → (8,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "5,3"
+        "unit": 18,
+        "to": "8,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW Sturmpioneers moved (11,5) → (9,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "9,5"
       }
     },
     {
@@ -1840,29 +1871,29 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, Soviet turn 3 —",
+      "text": "— Round 4, Soviet turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 4,
-      "text": "Soviet M3A1 Scout Car moved (4,3) → (6,0) (4 CP).",
+      "text": "Soviet Conscripts moved (6,4) → (7,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "6,0"
+        "unit": 4,
+        "to": "7,7"
       }
     },
     {
       "round": 4,
-      "text": "Soviet ends turn 3.",
+      "text": "Soviet ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -1876,11 +1907,11 @@
     },
     {
       "round": 4,
-      "text": "OKW Panther moved (12,9) → (9,9) (3 CP).",
+      "text": "OKW SWS Supply Truck moved (10,7) → (8,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "9,9"
+        "unit": 10,
+        "to": "8,10"
       }
     },
     {
@@ -1894,29 +1925,38 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, Soviet turn 4 —",
+      "text": "— Round 4, Soviet turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 4,
-      "text": "Soviet Sniper Squad moved (0,3) → (2,2) (3 CP).",
+      "text": "Soviet M3A1 Scout Car moved (5,8) → (5,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 20,
-        "to": "2,2"
+        "unit": 9,
+        "to": "5,7"
       }
     },
     {
       "round": 4,
-      "text": "Soviet ends turn 4.",
+      "text": "Soviet SU-85 Tank Destroyer moved (0,7) → (2,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -1930,16 +1970,30 @@
     },
     {
       "round": 4,
-      "text": "OKW Volksgrenadiers moved (6,4) → (4,5) (3 CP).",
+      "text": "OKW Obersoldaten got out at (5,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "4,5"
+        "unit": 17,
+        "to": "5,10"
       }
     },
     {
       "round": 4,
-      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "OKW Sturmpioneers built sandbags facing West at (9,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -1948,19 +2002,38 @@
     },
     {
       "round": 4,
-      "text": "Soviet is done retreating.",
+      "text": "— Round 4, Soviet turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
       "round": 4,
-      "text": "OKW Sturmpioneers retreats (5,1) → (11,1).",
+      "text": "Soviet M3A1 Scout Car moved (5,7) → (4,8) (1 CP).",
       "action": {
-        "type": "retreat",
-        "unit": 5,
-        "to": "11,1"
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "4,8"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad moved (0,1) → (1,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
@@ -1973,84 +2046,51 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: Soviet Conscripts at (8,5) −0 from Schwerer Panzer HQ, 1 of 4 defense blocked; Soviet Conscripts at (6,9) −3 from Stuka Halftrack, Volksgrenadiers, Panther, HE rolled 0, 0 of 1 defense blocked, DESTROYED; OKW Volksgrenadiers at (7,7) −3 from Conscripts, Conscripts, 1 of 1 defense blocked; Soviet Sniper Squad at (7,7) −2 from Panther, 1 of 3 defense blocked; OKW SWS Supply Truck at (5,3) −0 from Sniper Squad, 2 of 2 defense blocked; Soviet Sniper Squad at (3,4) −3 from Volksgrenadiers, Obersoldaten, 1 of 3 defense blocked, DESTROYED; OKW Panther at (9,9) −0 from Sniper Squad, 1 of 2 defense blocked. Neutralized (6,0), (5,3), (4,5), (8,5). XP Soviet +6, OKW +5. VP OKW +2. Defenses destroyed at (6,0).",
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: OKW Sturmpioneers at (9,5) −1 from Conscripts, 1 of 2 defense blocked; Soviet Conscripts at (7,7) −3 from Stuka Halftrack, Panther, HE rolled 2, 3 of 5 defense blocked; Soviet Conscripts at (8,5) −0 from Sturmpioneers, 2 of 3 defense blocked; Soviet M3A1 Scout Car at (4,8) −1 from Obersoldaten, 1 of 1 defense blocked. Neutralized (5,3), (8,5), (5,10). XP Soviet +2, OKW +4. Defenses destroyed at (9,5).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 20,
-            "target": 14
-          },
-          {
-            "attacker": 13,
-            "hex": "6,0"
-          },
-          {
-            "attacker": 1,
-            "target": 4
-          },
-          {
-            "attacker": 2,
-            "target": 4
-          },
-          {
-            "attacker": 11,
-            "target": 18
-          },
-          {
-            "attacker": 12,
-            "target": 2
-          },
-          {
-            "attacker": 4,
-            "target": 2
-          },
-          {
-            "attacker": 18,
-            "target": 2,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 18,
-            "target": 11,
-            "only": "ArmorPiercing"
-          },
-          {
             "attacker": 6,
-            "target": 16
+            "target": 3
           },
           {
             "attacker": 17,
-            "target": 16
+            "target": 9
           },
           {
-            "attacker": 15,
-            "target": 1
+            "attacker": 13,
+            "target": 4
+          },
+          {
+            "attacker": 18,
+            "target": 4,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 18,
+            "target": 4,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 3,
+            "target": 6
           }
         ],
-        "dice": "IHAPFSFIFFPPPPFFPH"
+        "dice": "APAPPHHFSIPAP"
       }
     },
     {
       "round": 4,
-      "text": "OKW Volksgrenadiers's assault failed: retreated to (8,7).",
-      "action": {
-        "type": "resolveAssault",
-        "unit": 4,
-        "retreatTo": "8,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: Soviet M3A1 Scout Car (U13) captures (6,0).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "6,0"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: OKW SWS Supply Truck (U14) captures (5,3).",
+      "text": "Supply: OKW Volksgrenadiers (U2) captures (5,3).",
       "action": {
         "type": "captureFlag",
         "hex": "5,3"
@@ -2058,15 +2098,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: OKW Volksgrenadiers (U6) captures (4,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "4,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: Soviet Conscripts (U1) captures (8,5).",
+      "text": "Supply: Soviet Conscripts (U6) captures (8,5).",
       "action": {
         "type": "captureFlag",
         "hex": "8,5"
@@ -2074,7 +2106,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: Soviet Sniper Squad (U11) captures (7,7).",
+      "text": "Supply: Soviet Conscripts (U4) captures (7,7).",
       "action": {
         "type": "captureFlag",
         "hex": "7,7"
@@ -2082,15 +2114,15 @@
     },
     {
       "round": 4,
-      "text": "Supply: Soviet collects 5 Manpower, 2 Fuel and 2 Munitions and scores 4 VP (now 11). Stockpile 5 Manpower, 3 Fuel, 3 Munitions.",
+      "text": "Supply: OKW Obersoldaten (U17) captures (5,10).",
       "action": {
-        "type": "collectIncome",
-        "team": 1
+        "type": "captureFlag",
+        "hex": "5,10"
       }
     },
     {
       "round": 4,
-      "text": "Supply: OKW collects 3 Manpower, 4 Fuel and 4 Munitions and scores 2 VP (now 11). Stockpile 4 Manpower, 4 Fuel, 6 Munitions.",
+      "text": "Supply: OKW collects 5 Manpower, 3 Fuel and 4 Munitions and scores 3 VP (now 9). Stockpile 6 Manpower, 3 Fuel, 7 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2098,39 +2130,48 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP Soviet 11 – OKW 11; the game ends at 21. On to purchases.",
+      "text": "Supply: Soviet collects 3 Manpower, 3 Fuel and 2 Munitions and scores 3 VP (now 11). Stockpile 3 Manpower, 4 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP Soviet 11 – OKW 9; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "Soviet SU-85 Tank Destroyer: +1 fixed AP for 2 XP.",
+      "text": "OKW unlocked Elite Vehicle Doctrine tier 2 (Crew Self Repair) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 19,
+        "unit": 16,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "OKW Panther: +1 Defense for 1 XP.",
+      "text": "OKW placed a free Luchs Light Tank at (12,5) (commander tier 2).",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 1,
-        "slot": 1,
-        "option": 0
+        "type": "spawnCommanderUnit",
+        "team": 2,
+        "tier": 2,
+        "unit": "Luchs Light Tank",
+        "hex": "12,5",
+        "facing": "West"
       }
     },
     {
@@ -2138,105 +2179,50 @@
       "text": "OKW SWS Supply Truck: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 14,
+        "unit": 10,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "Soviet unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
+      "text": "Soviet SU-85 Tank Destroyer: +1 Sight for 2 Munitions.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 1
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 1,
+        "option": 0
       }
     },
     {
       "round": 4,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 2
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 2
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet bought M3A1 Scout Car at (0,3) for 2 Manpower, 1 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "M3A1 Scout Car",
-        "hex": "0,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW bought Obersoldaten at (12,7) for 4 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Obersoldaten",
-        "hex": "12,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "text": "OKW Luchs Light Tank: Speed Die for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 21,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "OKW Obersoldaten: Speed Die for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 22,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "Soviet bought Sniper Squad at (0,7) for 3 Manpower.",
+      "text": "Soviet bought SU-85 Tank Destroyer at (0,1) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "Sniper Squad",
-        "hex": "0,7"
+        "unit": "SU-85 Tank Destroyer",
+        "hex": "0,1",
+        "facing": "East"
       }
     },
     {
       "round": 4,
-      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
+      "text": "OKW bought SWS Supply Truck at (12,7) for 2 Manpower, 1 Fuel.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 14,
-        "slot": 1,
-        "option": 0
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "12,7"
       }
     },
     {
@@ -2245,6 +2231,16 @@
       "action": {
         "type": "endPurchases",
         "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "OKW bought Obersoldaten at (12,7) in the SWS Supply Truck for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Obersoldaten",
+        "hex": "12,7"
       }
     },
     {
@@ -2259,73 +2255,29 @@
       "round": 4,
       "text": "Round 4 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 5,
-      "text": "— Round 5: OKW draws an Operations card —",
+      "text": "— Round 5: Soviet draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
           "top": 4,
-          "bottom": 3
+          "bottom": 5
         }
       }
     },
     {
       "round": 5,
-      "text": "OKW picks the short Operation (2–4 turns).",
+      "text": "Soviet picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
-        "side": "Top"
-      }
-    },
-    {
-      "round": 5,
-      "text": "— Round 5, OKW turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Volksgrenadiers assaults (7,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "7,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW SWS Supply Truck assaults (6,0) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "6,0"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Obersoldaten moved (12,7) → (11,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 22,
-        "to": "11,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
+        "team": 1,
+        "side": "Bottom"
       }
     },
     {
@@ -2339,29 +2291,38 @@
     },
     {
       "round": 5,
-      "text": "Soviet Sniper Squad moved (7,7) → (4,7) (3 CP).",
+      "text": "Soviet Conscripts moved (7,7) → (6,9) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "4,7"
+        "unit": 4,
+        "to": "6,9"
       }
     },
     {
       "round": 5,
-      "text": "Soviet M3A1 Scout Car moved (6,0) → (6,1) (1 CP).",
+      "text": "Soviet Conscripts moved (8,5) → (8,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "6,1"
+        "unit": 6,
+        "to": "8,3"
       }
     },
     {
       "round": 5,
-      "text": "Soviet M3A1 Scout Car moved (0,3) → (1,3) (1 CP).",
+      "text": "Soviet Sniper Squad moved (1,2) → (2,2) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 21,
-        "to": "1,3"
+        "unit": 20,
+        "to": "2,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet M3A1 Scout Car moved (4,8) → (5,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "5,9"
       }
     },
     {
@@ -2375,38 +2336,38 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 2 —",
+      "text": "— Round 5, OKW turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 5,
-      "text": "OKW Panther moved (9,9) → (7,8) (2 CP).",
+      "text": "OKW Sturmpioneers moved (9,5) → (8,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "7,8"
+        "unit": 3,
+        "to": "8,5"
       }
     },
     {
       "round": 5,
-      "text": "OKW Obersoldaten moved (11,7) → (10,7) (1 CP).",
+      "text": "OKW Obersoldaten moved (5,10) → (7,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "10,7"
+        "unit": 17,
+        "to": "7,7"
       }
     },
     {
       "round": 5,
-      "text": "OKW ends turn 2.",
+      "text": "OKW ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -2420,20 +2381,20 @@
     },
     {
       "round": 5,
-      "text": "Soviet Sniper Squad moved (2,2) → (5,3) (3 CP).",
+      "text": "Soviet Conscripts moved (6,9) → (5,10) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 20,
-        "to": "5,3"
+        "unit": 4,
+        "to": "5,10"
       }
     },
     {
       "round": 5,
-      "text": "Soviet Conscripts moved (8,5) → (7,4) (1 CP).",
+      "text": "Soviet Conscripts assaults (8,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "7,4"
+        "unit": 6,
+        "to": "8,5"
       }
     },
     {
@@ -2447,29 +2408,30 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 3 —",
+      "text": "— Round 5, OKW turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 5,
-      "text": "OKW Obersoldaten moved (10,7) → (8,5) (3 CP).",
+      "text": "OKW Panther moved (8,8) → (6,7), facing SouthWest (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "8,5"
+        "unit": 18,
+        "to": "6,7",
+        "facing": "SouthWest"
       }
     },
     {
       "round": 5,
-      "text": "OKW ends turn 3.",
+      "text": "OKW ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -2483,20 +2445,21 @@
     },
     {
       "round": 5,
-      "text": "Soviet Conscripts moved (7,4) → (6,2) (2 CP).",
+      "text": "Soviet M3A1 Scout Car moved (5,9) → (3,10) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "6,2"
+        "unit": 9,
+        "to": "3,10"
       }
     },
     {
       "round": 5,
-      "text": "Soviet Sniper Squad moved (0,7) → (1,7) (1 CP).",
+      "text": "Soviet SU-85 Tank Destroyer moved (2,7) → (3,7), facing NorthEast (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
-        "to": "1,7"
+        "unit": 19,
+        "to": "3,7",
+        "facing": "NorthEast"
       }
     },
     {
@@ -2510,38 +2473,29 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, OKW turn 4 —",
+      "text": "— Round 5, OKW turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 5,
-      "text": "OKW Volksgrenadiers assaults (5,3) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (5,3) → (4,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "5,3"
+        "unit": 2,
+        "to": "4,5"
       }
     },
     {
       "round": 5,
-      "text": "OKW Obersoldaten got out at (7,0) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "7,0"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW ends turn 4.",
+      "text": "OKW ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -2555,25 +2509,25 @@
     },
     {
       "round": 5,
-      "text": "Soviet M3A1 Scout Car moved (6,1) → (8,1) (2 CP).",
+      "text": "Soviet Sniper Squad got out at (5,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "8,1"
+        "unit": 16,
+        "to": "5,3"
       }
     },
     {
       "round": 5,
-      "text": "Soviet Sniper Squad moved (5,3) → (6,3) (1 CP).",
+      "text": "Soviet M3A1 Scout Car moved (2,4) → (3,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 20,
-        "to": "6,3"
+        "unit": 14,
+        "to": "3,3"
       }
     },
     {
       "round": 5,
-      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "Soviet ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -2582,19 +2536,125 @@
     },
     {
       "round": 5,
-      "text": "OKW Obersoldaten retreats (7,0) → (12,1).",
+      "text": "— Round 5, OKW turn 4 —",
       "action": {
-        "type": "retreat",
-        "unit": 17,
-        "to": "12,1"
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
       }
     },
     {
       "round": 5,
-      "text": "OKW is done retreating.",
+      "text": "OKW Luchs Light Tank moved (12,5) → (9,6), facing NorthWest (3 CP).",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "9,6",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Sturmpioneers moved (8,5) → (7,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet SU-85 Tank Destroyer moved (3,7) → (2,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Sniper Squad moved (2,2) → (4,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "4,2"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts retreats (5,10) → (0,9).",
+      "action": {
+        "type": "retreat",
+        "unit": 4,
+        "to": "0,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "— Round 5, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Sturmpioneers built sandbags facing SouthEast at (7,5).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 3,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW SWS Supply Truck moved (12,7) → (10,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
       }
     },
     {
@@ -2607,69 +2667,77 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: Soviet Conscripts at (6,2) −2 from Obersoldaten; OKW Volksgrenadiers at (7,7) −2 from Sniper Squad, 1 of 2 defense blocked, DESTROYED; OKW SWS Supply Truck at (6,0) −1 from Conscripts, M3A1 Scout Car, Sniper Squad, 5 of 5 defense blocked; Soviet Sniper Squad at (6,3) −2 from Volksgrenadiers, DESTROYED. Neutralized (8,5). XP Soviet +4, OKW +4. VP Soviet +1, OKW +1. Defenses destroyed at (5,10). OKW Volksgrenadiers took (5,3). OKW SWS Supply Truck took (6,0).",
+      "text": "OKW is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 11,
-            "target": 4
-          },
-          {
-            "attacker": 1,
-            "target": 14
-          },
-          {
-            "attacker": 13,
-            "target": 14
-          },
-          {
-            "attacker": 20,
-            "target": 14
-          },
-          {
-            "attacker": 6,
-            "target": 20
-          },
-          {
-            "attacker": 4,
-            "hex": "5,10"
-          },
-          {
-            "attacker": 22,
-            "target": 1
-          }
-        ],
-        "dice": "HFAAIIA"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW SWS Supply Truck (U14) captures (6,0) from Soviet.",
-      "action": {
-        "type": "captureFlag",
-        "hex": "6,0"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW Obersoldaten (U22) captures (8,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,5"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: OKW collects 4 Manpower, 5 Fuel and 4 Munitions and scores 4 VP (now 16). Stockpile 4 Manpower, 9 Fuel, 5 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 2
       }
     },
     {
       "round": 5,
-      "text": "Supply: Soviet collects 4 Manpower, 1 Fuel and 2 Munitions and scores 2 VP (now 14). Stockpile 4 Manpower, 3 Fuel, 2 Munitions.",
+      "text": "Damage phase: OKW Volksgrenadiers at (4,5) −1 from M3A1 Scout Car, Sniper Squad, SU-85 Tank Destroyer, 6 of 7 defense blocked; OKW Sturmpioneers at (7,5) −1 from Conscripts, 1 of 2 defense blocked; Soviet Conscripts at (8,5) −4 from Sturmpioneers, Obersoldaten, DESTROYED; Soviet M3A1 Scout Car at (3,3) −1 from Volksgrenadiers, 1 of 2 defense blocked. Neutralized (5,3), (4,5), (7,7). XP Soviet +4, OKW +3. VP OKW +1. Defenses destroyed at (7,5).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 6,
+            "target": 3
+          },
+          {
+            "attacker": 14,
+            "target": 2
+          },
+          {
+            "attacker": 20,
+            "target": 2
+          },
+          {
+            "attacker": 19,
+            "target": 2
+          },
+          {
+            "attacker": 3,
+            "target": 6
+          },
+          {
+            "attacker": 17,
+            "target": 6
+          },
+          {
+            "attacker": 2,
+            "target": 14
+          }
+        ],
+        "dice": "PHSPAPAFAPS"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet Sniper Squad (U16) captures (5,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: OKW Volksgrenadiers (U2) captures (4,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: OKW Obersoldaten (U17) captures (7,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "7,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet collects 3 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 13). Stockpile 4 Manpower, 2 Fuel, 2 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2677,43 +2745,82 @@
     },
     {
       "round": 5,
-      "text": "Supply: VP Soviet 14 – OKW 16; the game ends at 21. On to purchases.",
+      "text": "Supply: OKW collects 5 Manpower, 4 Fuel and 4 Munitions and scores 4 VP (now 14). Stockpile 5 Manpower, 6 Fuel, 8 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: VP Soviet 13 – OKW 14; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 5,
-      "text": "OKW unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "Soviet SU-85 Tank Destroyer: +1 fixed AP for 2 XP.",
       "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 3
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 5,
-      "text": "Soviet unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "OKW Panther: +1 Defense for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet unlocked Elite Artillery Tactics tier 2 (Veteran Mortars) for 3 XP. Its free unit is ready to place.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 1,
-        "tier": 3
+        "tier": 2
       }
     },
     {
       "round": 5,
-      "text": "OKW placed a free Raketenwerfer at (12,9) (commander tier 3).",
+      "text": "OKW SWS Supply Truck: Reinforce for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet placed a free Mortar Team at (0,7) (commander tier 2).",
       "action": {
         "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 3,
-        "unit": "Raketenwerfer",
-        "hex": "12,9"
+        "team": 1,
+        "tier": 2,
+        "unit": "Mortar Team",
+        "hex": "0,7"
       }
     },
     {
       "round": 5,
-      "text": "OKW Raketenwerfer: +1 AP for 3 Munitions.",
+      "text": "Soviet Mortar Team: +1 indirect HE for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Obersoldaten: Speed Die for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 24,
@@ -2723,54 +2830,23 @@
     },
     {
       "round": 5,
-      "text": "Soviet placed a free Sniper Squad at (0,5) (commander tier 3).",
+      "text": "Soviet bought Sniper Squad at (0,5) for 3 Manpower.",
       "action": {
-        "type": "spawnCommanderUnit",
+        "type": "buyUnit",
         "team": 1,
-        "tier": 3,
         "unit": "Sniper Squad",
         "hex": "0,5"
       }
     },
     {
       "round": 5,
-      "text": "Soviet SU-85 Tank Destroyer: +1 Sight for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 19,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW bought Sturmtiger at (12,7) for 2 Manpower, 6 Fuel.",
+      "text": "OKW bought Sturmtiger at (10,9) for 2 Manpower, 6 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Sturmtiger",
-        "hex": "12,7",
+        "hex": "10,9",
         "facing": "West"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet bought Sniper Squad at (0,7) for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Sniper Squad",
-        "hex": "0,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "OKW Sturmtiger: +1 Defense for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 26,
-        "slot": 1,
-        "option": 0
       }
     },
     {
@@ -2783,12 +2859,22 @@
     },
     {
       "round": 5,
-      "text": "OKW bought SWS Supply Truck at (12,5) for 2 Manpower, 1 Fuel.",
+      "text": "OKW bought Raketenwerfer at (12,9) for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "SWS Supply Truck",
-        "hex": "12,5"
+        "unit": "Raketenwerfer",
+        "hex": "12,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "OKW Raketenwerfer: +1 AP for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 28,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -2801,75 +2887,31 @@
     },
     {
       "round": 5,
-      "text": "Round 5 ends: pins and retreats cleared, CP restored.",
+      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: Soviet Conscripts +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 6,
-      "text": "— Round 6: Soviet draws an Operations card —",
+      "text": "— Round 6: OKW draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 2,
-          "bottom": 4
+          "top": 3,
+          "bottom": 5
         }
       }
     },
     {
       "round": 6,
-      "text": "Soviet picks the long Operation (3–5 turns).",
+      "text": "OKW picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 6,
-      "text": "— Round 6, Soviet turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet Conscripts moved (6,2) → (4,5) (4 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "4,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet M3A1 Scout Car moved (8,1) → (9,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "9,1"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet M3A1 Scout Car moved (1,3) → (2,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 21,
-        "to": "2,3"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
       }
     },
     {
@@ -2883,38 +2925,47 @@
     },
     {
       "round": 6,
-      "text": "OKW Volksgrenadiers assaults (4,5) (3 CP).",
+      "text": "OKW Sturmpioneers moved (7,5) → (8,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "4,5"
+        "unit": 3,
+        "to": "8,5"
       }
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten moved (8,5) → (7,4) (1 CP).",
+      "text": "OKW Panther moved (6,7) → (4,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "7,4"
+        "unit": 18,
+        "to": "4,7"
       }
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten moved (12,1) → (11,2) (1 CP).",
+      "text": "OKW Obersoldaten moved (7,7) → (8,7) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 17,
-        "to": "11,2"
+        "to": "8,7"
       }
     },
     {
       "round": 6,
-      "text": "OKW Stuka Halftrack moved (8,8) → (9,8) (1 CP).",
+      "text": "OKW SWS Supply Truck moved (10,7) → (9,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "9,8"
+        "unit": 23,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Obersoldaten got out at (8,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "8,6"
       }
     },
     {
@@ -2928,47 +2979,56 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, Soviet turn 2 —",
+      "text": "— Round 6, Soviet turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 6,
-      "text": "Soviet M3A1 Scout Car moved (9,1) → (9,0) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "9,0"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet Conscripts retreats (4,5) → (0,3).",
-      "action": {
-        "type": "retreat",
-        "unit": 1,
-        "to": "0,3"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet Sniper Squad moved (0,5) → (2,5) (2 CP).",
+      "text": "Soviet Mortar Team moved (0,7) → (1,6) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 25,
-        "to": "2,5"
+        "to": "1,6"
       }
     },
     {
       "round": 6,
-      "text": "Soviet ends turn 2.",
+      "text": "Soviet Mortar Team set up facing East.",
+      "action": {
+        "type": "setUp",
+        "unit": 25,
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (3,10) → (4,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "4,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (0,9) → (0,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -2982,11 +3042,11 @@
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten moved (7,4) → (7,7) (3 CP).",
+      "text": "OKW Volksgrenadiers moved (4,5) → (2,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "7,7"
+        "unit": 2,
+        "to": "2,6"
       }
     },
     {
@@ -3000,29 +3060,38 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, Soviet turn 3 —",
+      "text": "— Round 6, Soviet turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 6,
-      "text": "Soviet Sniper Squad moved (1,7) → (2,4) (3 CP).",
+      "text": "Soviet Sniper Squad moved (4,2) → (4,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
+        "unit": 20,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (3,3) → (2,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
         "to": "2,4"
       }
     },
     {
       "round": 6,
-      "text": "Soviet ends turn 3.",
+      "text": "Soviet ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -3036,11 +3105,11 @@
     },
     {
       "round": 6,
-      "text": "OKW Sturmpioneers moved (11,1) → (9,3) (3 CP).",
+      "text": "OKW Obersoldaten moved (8,7) → (7,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "9,3"
+        "unit": 17,
+        "to": "7,10"
       }
     },
     {
@@ -3054,38 +3123,29 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, Soviet turn 4 —",
+      "text": "— Round 6, Soviet turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 6,
-      "text": "Soviet M3A1 Scout Car moved (9,0) → (8,1) (2 CP).",
+      "text": "Soviet Sniper Squad moved (5,3) → (6,0) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "8,1"
+        "unit": 16,
+        "to": "6,0"
       }
     },
     {
       "round": 6,
-      "text": "Soviet M3A1 Scout Car moved (2,3) → (3,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 21,
-        "to": "3,3"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet ends turn 4.",
+      "text": "Soviet ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -3099,34 +3159,25 @@
     },
     {
       "round": 6,
-      "text": "OKW Sturmpioneers moved (9,3) → (8,4) (1 CP).",
+      "text": "OKW Raketenwerfer moved (12,9) → (10,8) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "8,4"
+        "unit": 28,
+        "to": "10,8"
       }
     },
     {
       "round": 6,
-      "text": "OKW Obersoldaten moved (11,2) → (9,2) (2 CP).",
+      "text": "OKW Raketenwerfer set up facing West.",
       "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "9,2"
+        "type": "setUp",
+        "unit": 28,
+        "facing": "West"
       }
     },
     {
       "round": 6,
-      "text": "OKW SWS Supply Truck moved (6,0) → (5,0) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "5,0"
-      }
-    },
-    {
-      "round": 6,
-      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "OKW ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -3135,10 +3186,110 @@
     },
     {
       "round": 6,
-      "text": "Soviet is done retreating.",
+      "text": "— Round 6, Soviet turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (4,10) → (5,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (2,4) → (1,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "1,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad moved (0,5) → (1,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 26,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, OKW turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW SWS Supply Truck assaults (5,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "5,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer moved (2,7) → (3,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "3,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (5,10) → (6,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
       }
     },
     {
@@ -3151,45 +3302,83 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: OKW Volksgrenadiers at (4,5) −2 from M3A1 Scout Car, 0 of 1 defense blocked; Soviet M3A1 Scout Car at (8,1) −1 from Obersoldaten, 1 of 2 defense blocked; Soviet M3A1 Scout Car at (3,3) −2 from Volksgrenadiers, 0 of 2 defense blocked, DESTROYED. Neutralized (7,7). XP Soviet +3, OKW +3. VP OKW +1. OKW Volksgrenadiers took (4,5).",
+      "text": "Soviet is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 21,
-            "target": 6
-          },
-          {
-            "attacker": 17,
-            "target": 13
-          },
-          {
-            "attacker": 6,
-            "target": 21
-          }
-        ],
-        "dice": "FFIFF"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: OKW Obersoldaten (U22) captures (7,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "7,7"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: Soviet collects 4 Manpower, 1 Fuel and 1 Munitions and scores 1 VP (now 15). Stockpile 5 Manpower, 4 Fuel, 1 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 1
       }
     },
     {
       "round": 6,
-      "text": "Supply: OKW collects 4 Manpower, 5 Fuel and 5 Munitions and scores 5 VP (now 22). Stockpile 4 Manpower, 7 Fuel, 5 Munitions.",
+      "text": "Damage phase: OKW Volksgrenadiers at (2,6) −0 from M3A1 Scout Car, 2 of 3 defense blocked; Soviet M3A1 Scout Car at (6,9) −1 from Obersoldaten, 1 of 1 defense blocked, DESTROYED; OKW SWS Supply Truck at (5,10) −2 from SU-85 Tank Destroyer, M3A1 Scout Car, 3 of 3 defense blocked; Soviet M3A1 Scout Car at (1,4) −0 from Volksgrenadiers, 2 of 2 defense blocked; OKW Panther at (4,7) −2 from Mortar Team, HE rolled 3, 1 of 3 defense blocked; Soviet SU-85 Tank Destroyer at (3,8) −3 from Panther; Soviet Mortar Team at (1,6) −1 from Panther. Neutralized (6,0), (4,5), (8,5). XP Soviet +5, OKW +5. VP OKW +1. OKW SWS Supply Truck took (5,10).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 19,
+            "target": 10
+          },
+          {
+            "attacker": 9,
+            "target": 10
+          },
+          {
+            "attacker": 25,
+            "target": 18
+          },
+          {
+            "attacker": 14,
+            "target": 2
+          },
+          {
+            "attacker": 17,
+            "target": 9
+          },
+          {
+            "attacker": 2,
+            "target": 14
+          },
+          {
+            "attacker": 18,
+            "target": 19,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 18,
+            "target": 25,
+            "only": "AntiInfantry"
+          }
+        ],
+        "dice": "AIAIAIAIIHPASF"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Soviet Sniper Squad (U16) captures (6,0).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Soviet Sniper Squad (U20) captures (4,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: OKW Sturmpioneers (U3) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 18). Stockpile 4 Manpower, 4 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3197,7 +3386,552 @@
     },
     {
       "round": 6,
-      "text": "Supply: VP Soviet 15 – OKW 25 (+3 VP to OKW for the most Victory flags). GAME OVER: OKW wins.",
+      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 16). Stockpile 5 Manpower, 4 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP Soviet 16 – OKW 18; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Panther repaired +1 for 2 Munitions (now 4/5).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 18
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Mortar Team: HE Splash for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Panther repaired +1 for 2 Munitions (now 5/5).",
+      "action": {
+        "type": "commanderHeal",
+        "unit": 18
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 26,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW unlocked Elite Vehicle Doctrine tier 3 (Panther Command Tank) for 5 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer: +1 fixed AP for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 19,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW Raketenwerfer: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 28,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-85 Tank Destroyer: +1 Sight for 2 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW unlocked Elite Vehicle Doctrine tier 4 (Command Maneuvers) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought M3A1 Scout Car at (0,9) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "M3A1 Scout Car",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW SWS Supply Truck: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought Sniper Squad at (0,9) in the M3A1 Scout Car for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW bought SWS Supply Truck at (12,1) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "SWS Supply Truck",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW bought Luchs Light Tank at (11,2) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Luchs Light Tank",
+        "hex": "11,2",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 6,
+      "text": "OKW is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7: Soviet draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 4
+        }
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts got into the M3A1 Scout Car at (1,4) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "1,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (0,9) → (0,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 29,
+        "to": "0,8"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, OKW turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW SWS Supply Truck moved (5,10) → (8,10) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "8,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Obersoldaten got into the SWS Supply Truck at (8,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "8,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW SWS Supply Truck moved (9,7) → (10,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (4,5) → (6,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 20,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, OKW turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Volksgrenadiers moved (2,6) → (4,5) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (1,4) → (3,3) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (6,0) → (7,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "7,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, OKW turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Obersoldaten moved (8,6) → (5,4) (4 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (3,3) → (2,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-85 Tank Destroyer moved (3,8) → (5,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "5,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, OKW turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Sturmpioneers moved (8,5) → (7,7) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad retreats (6,7) → (0,7).",
+      "action": {
+        "type": "retreat",
+        "unit": 20,
+        "to": "0,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW Sturmpioneers retreats (7,7) → (12,7).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "12,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "OKW is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: OKW Volksgrenadiers at (4,5) −5 from Mortar Team, Conscripts, M3A1 Scout Car, Sniper Squad (incl. HE Splash), HE rolled 1, 2 of 4 defense blocked, DESTROYED; Soviet M3A1 Scout Car at (2,4) −3 from Panther, DESTROYED; OKW Panther at (4,7) −4 from SU-85 Tank Destroyer, Mortar Team (incl. HE Splash), HE rolled 1, 1 of 2 defense blocked; Soviet Mortar Team at (1,6) −2 from Volksgrenadiers, DESTROYED. Neutralized (4,5). XP Soviet +6, OKW +4. VP Soviet +1, OKW +3.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 19,
+            "target": 18
+          },
+          {
+            "attacker": 25,
+            "hex": "3,6"
+          },
+          {
+            "attacker": 4,
+            "target": 2
+          },
+          {
+            "attacker": 14,
+            "target": 2
+          },
+          {
+            "attacker": 26,
+            "target": 2
+          },
+          {
+            "attacker": 18,
+            "target": 14,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 2,
+            "target": 25
+          }
+        ],
+        "dice": "PSFAPSPS"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet collects 4 Manpower, 1 Fuel and 2 Munitions and scores 2 VP (now 19). Stockpile 4 Manpower, 4 Fuel, 2 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: OKW collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 24). Stockpile 4 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: VP Soviet 19 – OKW 27 (+3 VP to OKW for the most Victory flags). GAME OVER: OKW wins.",
       "action": {
         "type": "checkVictory"
       }

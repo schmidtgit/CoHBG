@@ -7,12 +7,39 @@
   "actions": [
     {
       "round": 1,
+      "text": "Wehrmacht was dealt Elite Troops Doctrine, Panzerkorps Doctrine, Elite Vehicle Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Elite Troops Doctrine",
+          "Panzerkorps Doctrine",
+          "Elite Vehicle Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "DAK was dealt Chris's Infantry Doctrine, Defensive Warfare, Elite Vehicle Doctrine.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Chris's Infantry Doctrine",
+          "Defensive Warfare",
+          "Elite Vehicle Doctrine"
+        ]
+      }
+    },
+    {
+      "round": 1,
       "text": "Match to 21 VP with the Operations Deck: Wehrmacht goes first in round 1.",
       "action": {
         "type": "startMatch",
         "firstTeam": 1,
         "victoryPoints": 21,
-        "operationsDeck": true
+        "operationsDeck": true,
+        "coreCommanders": true
       }
     },
     {
@@ -37,12 +64,12 @@
     },
     {
       "round": 1,
-      "text": "DAK placed Assault Grenadiers at (6,10) (starting infantry, 0 free left).",
+      "text": "DAK placed Assault Grenadiers at (9,10) (starting infantry, 0 free left).",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Assault Grenadiers",
-        "hex": "6,10"
+        "hex": "9,10"
       }
     },
     {
@@ -82,18 +109,18 @@
         "type": "drawOperation",
         "team": 1,
         "card": {
-          "top": 3,
-          "bottom": 5
+          "top": 4,
+          "bottom": 3
         }
       }
     },
     {
       "round": 1,
-      "text": "Wehrmacht picks the long Operation (3–5 turns).",
+      "text": "Wehrmacht picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
         "team": 1,
-        "side": "Bottom"
+        "side": "Top"
       }
     },
     {
@@ -152,11 +179,11 @@
     },
     {
       "round": 1,
-      "text": "DAK Assault Grenadiers moved (6,10) → (7,9) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (9,10) → (9,9) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
-        "to": "7,9"
+        "to": "9,9"
       }
     },
     {
@@ -206,11 +233,11 @@
     },
     {
       "round": 1,
-      "text": "DAK Assault Grenadiers moved (7,9) → (5,7) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (9,9) → (9,7) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
-        "to": "5,7"
+        "to": "9,7"
       }
     },
     {
@@ -305,47 +332,11 @@
     },
     {
       "round": 1,
-      "text": "DAK ends turn 4.",
+      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
         "turn": 4
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1, Wehrmacht turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 1,
-      "text": "Wehrmacht ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1, DAK turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 1,
-      "text": "DAK ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
       }
     },
     {
@@ -407,10 +398,10 @@
     },
     {
       "round": 1,
-      "text": "Supply: DAK Assault Grenadiers (U3) captures (5,7).",
+      "text": "Supply: DAK Assault Grenadiers (U3) captures (9,7).",
       "action": {
         "type": "captureFlag",
-        "hex": "5,7"
+        "hex": "9,7"
       }
     },
     {
@@ -431,7 +422,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: DAK collects 2 Manpower, 3 Fuel and 2 Munitions and scores 2 VP (now 2). Stockpile 8 Manpower, 7 Fuel, 6 Munitions.",
+      "text": "Supply: DAK collects 3 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 2). Stockpile 9 Manpower, 6 Fuel, 6 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -446,6 +437,16 @@
     },
     {
       "round": 1,
+      "text": "Wehrmacht chose Elite Vehicle Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Elite Vehicle Doctrine",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
       "text": "Wehrmacht built the Panzergrenadier Kompanie (Tier 2) for 1 Manpower, 2 Fuel.",
       "action": {
         "type": "buildTier",
@@ -455,10 +456,20 @@
     },
     {
       "round": 1,
+      "text": "DAK chose Chris's Infantry Doctrine.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Chris's Infantry Doctrine",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
       "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 2,
+        "unit": 3,
         "slot": 0,
         "option": 0
       }
@@ -494,22 +505,22 @@
     },
     {
       "round": 1,
-      "text": "DAK bought 8-Rad at (10,10) for 2 Manpower, 3 Fuel.",
+      "text": "DAK bought 8-Rad at (6,10) for 2 Manpower, 3 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "8-Rad",
-        "hex": "10,10"
+        "hex": "6,10"
       }
     },
     {
       "round": 1,
-      "text": "Wehrmacht bought SdKfz 222 at (0,0) for 2 Manpower, 3 Fuel.",
+      "text": "Wehrmacht bought SdKfz 222 at (1,0) for 2 Manpower, 3 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "SdKfz 222",
-        "hex": "0,0"
+        "hex": "1,0"
       }
     },
     {
@@ -534,32 +545,32 @@
     },
     {
       "round": 1,
-      "text": "DAK bought SdKfz 250 Half-track at (7,10) for 3 Manpower.",
+      "text": "DAK bought SdKfz 250 Half-track at (10,10) for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "SdKfz 250 Half-track",
-        "hex": "7,10"
+        "hex": "10,10"
       }
     },
     {
       "round": 1,
-      "text": "Wehrmacht bought Panzer Grenadiers at (1,0) for 5 Manpower.",
+      "text": "Wehrmacht bought Panzer Grenadiers at (2,0) for 5 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Panzer Grenadiers",
-        "hex": "1,0"
+        "hex": "2,0"
       }
     },
     {
       "round": 1,
-      "text": "DAK bought Assault Grenadiers at (7,10) in the SdKfz 250 Half-track for 2 Manpower.",
+      "text": "DAK bought Assault Grenadiers at (10,10) in the SdKfz 250 Half-track for 2 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Assault Grenadiers",
-        "hex": "7,10"
+        "hex": "10,10"
       }
     },
     {
@@ -568,16 +579,6 @@
       "action": {
         "type": "endPurchases",
         "team": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 3,
-        "slot": 2,
-        "option": 0
       }
     },
     {
@@ -592,7 +593,8 @@
       "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -602,7 +604,7 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 3,
+          "top": 2,
           "bottom": 5
         }
       }
@@ -627,11 +629,20 @@
     },
     {
       "round": 2,
-      "text": "DAK SdKfz 250 Half-track moved (7,10) → (8,6) (4 CP).",
+      "text": "DAK SdKfz 250 Half-track moved (10,10) → (8,6) (4 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
         "to": "8,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (9,7) → (8,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "8,7"
       }
     },
     {
@@ -645,29 +656,20 @@
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers moved (5,7) → (5,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "5,8"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK 8-Rad moved (10,10) → (10,9) (1 CP).",
+      "text": "DAK 8-Rad moved (6,10) → (7,9) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "10,9"
+        "to": "7,9"
       }
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers moved (12,6) → (11,6) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (12,6) → (12,7) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "11,6"
+        "to": "12,7"
       }
     },
     {
@@ -686,78 +688,6 @@
         "type": "beginTurn",
         "team": 1,
         "turn": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht Grenadiers moved (8,3) → (8,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "8,5"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht SdKfz 222 moved (0,0) → (2,3) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 8,
-        "to": "2,3"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, DAK turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK Assault Grenadiers moved (1,8) → (2,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "2,6"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK 8-Rad moved (10,9) → (9,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "9,8"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, Wehrmacht turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 2
       }
     },
     {
@@ -784,6 +714,78 @@
     },
     {
       "round": 2,
+      "text": "Wehrmacht SdKfz 222 moved (1,0) → (2,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "2,2"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, DAK turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers moved (12,7) → (10,4) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, Wehrmacht turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (8,3) → (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers moved (12,1) → (11,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "11,2"
+      }
+    },
+    {
+      "round": 2,
       "text": "Wehrmacht ends turn 2.",
       "action": {
         "type": "endTurn",
@@ -802,11 +804,20 @@
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers moved (11,6) → (9,7) (3 CP).",
+      "text": "DAK 8-Rad moved (7,9) → (6,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "9,7"
+        "unit": 7,
+        "to": "6,8"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK Assault Grenadiers assaults (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "8,5"
       }
     },
     {
@@ -829,38 +840,20 @@
     },
     {
       "round": 2,
-      "text": "Wehrmacht Grenadiers built sandbags facing SouthWest at (8,5).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "SouthWest"
-          }
-        ]
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht Grenadiers built a tank trap at (12,1).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 4,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht Grenadiers moved (12,1) → (11,2) (1 CP).",
+      "text": "Wehrmacht Grenadiers moved (5,5) → (6,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "11,2"
+        "unit": 5,
+        "to": "6,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Panzer Grenadiers moved (2,0) → (1,2) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 10,
+        "to": "1,2"
       }
     },
     {
@@ -883,11 +876,11 @@
     },
     {
       "round": 2,
-      "text": "DAK Assault Grenadiers moved (5,8) → (7,6) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (1,8) → (2,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "7,6"
+        "unit": 1,
+        "to": "2,6"
       }
     },
     {
@@ -910,11 +903,20 @@
     },
     {
       "round": 2,
-      "text": "Wehrmacht Panzer Grenadiers moved (1,0) → (3,3) (3 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (1,2) → (1,3) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 10,
-        "to": "3,3"
+        "to": "1,3"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222 moved (2,2) → (1,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "1,4"
       }
     },
     {
@@ -937,11 +939,20 @@
     },
     {
       "round": 2,
-      "text": "DAK 8-Rad moved (9,8) → (9,6) (2 CP).",
+      "text": "DAK Assault Grenadiers moved (2,6) → (2,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK 8-Rad moved (6,8) → (6,6) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "9,6"
+        "to": "6,6"
       }
     },
     {
@@ -964,29 +975,16 @@
     },
     {
       "round": 2,
-      "text": "Wehrmacht SdKfz 222 moved (2,3) → (3,4) (2 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (1,4) → (2,4) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 8,
-        "to": "3,4"
+        "to": "2,4"
       }
     },
     {
       "round": 2,
-      "text": "Wehrmacht Grenadiers built barbed wire at (5,5).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 5,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "text": "Wehrmacht ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -1011,13 +1009,17 @@
     },
     {
       "round": 2,
-      "text": "Damage phase: DAK Assault Grenadiers at (2,6) −1 from SdKfz 222, Panzer Grenadiers, 3 of 4 defense blocked; DAK Assault Grenadiers at (7,6) −1 from Grenadiers; Wehrmacht Grenadiers at (8,5) −3 from 8-Rad, Assault Grenadiers, Assault Grenadiers, Assault Grenadiers, 2 of 2 defense blocked; Wehrmacht SdKfz 222 at (3,4) −1 from Assault Grenadiers, 0 of 1 defense blocked. XP Wehrmacht +3, DAK +3. Defenses destroyed at (5,5), (8,5).",
+      "text": "Damage phase: DAK Assault Grenadiers at (2,5) −1 from SdKfz 222, Panzer Grenadiers, 3 of 4 defense blocked; DAK Assault Grenadiers at (10,4) −1 from Grenadiers, HE rolled 0; DAK Assault Grenadiers at (8,5) −2 from Grenadiers, Grenadiers, HE rolled 0; Wehrmacht Grenadiers at (11,2) −0 from Assault Grenadiers, 1 of 3 defense blocked; Wehrmacht Grenadiers at (6,5) −2 from 8-Rad; Wehrmacht Grenadiers at (8,5) −3 from Assault Grenadiers, Assault Grenadiers; Wehrmacht Panzer Grenadiers at (1,3) −1 from Assault Grenadiers. XP Wehrmacht +4, DAK +5.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
             "attacker": 5,
-            "hex": "5,5"
+            "target": 3
+          },
+          {
+            "attacker": 4,
+            "target": 2
           },
           {
             "attacker": 6,
@@ -1033,34 +1035,43 @@
           },
           {
             "attacker": 7,
-            "target": 6
-          },
-          {
-            "attacker": 1,
-            "target": 8
-          },
-          {
-            "attacker": 2,
-            "target": 6
+            "target": 5
           },
           {
             "attacker": 3,
             "target": 6
           },
           {
+            "attacker": 1,
+            "target": 10
+          },
+          {
             "attacker": 11,
             "target": 6
+          },
+          {
+            "attacker": 2,
+            "target": 4
           }
         ],
-        "dice": "HHFAAPF"
+        "dice": "PFAISFPFH"
       }
     },
     {
       "round": 2,
-      "text": "Supply: Wehrmacht Grenadiers (U5) captures (5,5).",
+      "text": "DAK Assault Grenadiers's assault failed: retreated to (7,6).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 3,
+        "retreatTo": "7,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: DAK Assault Grenadiers (U2) captures (10,4).",
       "action": {
         "type": "captureFlag",
-        "hex": "5,5"
+        "hex": "10,4"
       }
     },
     {
@@ -1073,23 +1084,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: DAK Assault Grenadiers (U1) captures (2,6).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "2,6"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: DAK Assault Grenadiers (U2) captures (9,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "9,7"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: DAK collects 4 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 4). Stockpile 4 Manpower, 5 Fuel, 3 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 4). Stockpile 5 Manpower, 3 Fuel, 5 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -1097,7 +1092,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: Wehrmacht collects 3 Manpower, 2 Fuel and 3 Munitions and scores 3 VP (now 4). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
+      "text": "Supply: Wehrmacht collects 3 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 3). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1105,36 +1100,19 @@
     },
     {
       "round": 2,
-      "text": "Supply: VP Wehrmacht 4 – DAK 4; the game ends at 21. On to purchases.",
+      "text": "Supply: VP Wehrmacht 3 – DAK 4; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 2,
-      "text": "DAK chose Chris's Infantry Doctrine.",
+      "text": "DAK SdKfz 250 Half-track: +1 Health for 1 XP.",
       "action": {
-        "type": "chooseCommander",
-        "team": 2,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 1,
-        "commander": "Chris's Infantry Doctrine"
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -1149,11 +1127,32 @@
     },
     {
       "round": 2,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
+      "text": "DAK bought 8-Rad at (5,10) for 2 Manpower, 3 Fuel.",
       "action": {
-        "type": "unlockCommanderTier",
+        "type": "buyUnit",
         "team": 2,
-        "tier": 2
+        "unit": "8-Rad",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 2,
+      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -1167,70 +1166,30 @@
     },
     {
       "round": 2,
-      "text": "DAK built the DAK Panzerarmee Kommand (Tier 3) for 1 Manpower, 3 Fuel.",
-      "action": {
-        "type": "buildTier",
-        "team": 2,
-        "tier": 3
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht Panzer Grenadiers: +1 Defense for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK bought Panzer III at (3,10) for 3 Manpower, 2 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Panzer III",
-        "hex": "3,10",
-        "facing": "NorthWest"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "DAK Panzer III: +1 AI for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 12,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 2,
-      "text": "Wehrmacht bought Mortar Team at (2,0) for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Mortar Team",
-        "hex": "2,0"
-      }
-    },
-    {
-      "round": 2,
       "text": "DAK is done buying.",
       "action": {
         "type": "endPurchases",
         "team": 2
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht SdKfz 222: +1 Defense for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 8,
+        "slot": 1,
+        "option": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Wehrmacht bought Mortar Team at (9,0) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Mortar Team",
+        "hex": "9,0"
       }
     },
     {
@@ -1243,9 +1202,10 @@
     },
     {
       "round": 2,
-      "text": "Round 2 ends: pins and retreats cleared, CP restored. Healed: DAK Assault Grenadiers +1, Wehrmacht SdKfz 222 +1.",
+      "text": "Round 2 ends: pins and retreats cleared, CP restored. Healed: DAK Assault Grenadiers +2.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1256,7 +1216,7 @@
         "team": 1,
         "card": {
           "top": 3,
-          "bottom": 4
+          "bottom": 5
         }
       }
     },
@@ -1280,11 +1240,20 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Mortar Team moved (2,0) → (4,1) (2 CP).",
+      "text": "Wehrmacht Grenadiers moved (6,5) → (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Mortar Team moved (9,0) → (8,0) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 13,
-        "to": "4,1"
+        "to": "8,0"
       }
     },
     {
@@ -1298,11 +1267,11 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht SdKfz 222 assaults (2,6) (2 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (2,4) → (4,4) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 8,
-        "to": "2,6"
+        "to": "4,4"
       }
     },
     {
@@ -1325,16 +1294,25 @@
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers assaults (8,5) (2 CP).",
+      "text": "DAK Assault Grenadiers assaults (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "8,5"
+        "unit": 3,
+        "to": "5,5"
       }
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (2,6) → (0,4) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (10,4) → (11,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (2,5) → (0,4) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 1,
@@ -1343,38 +1321,20 @@
     },
     {
       "round": 3,
-      "text": "DAK SdKfz 250 Half-track moved (8,6) → (9,5) (1 CP).",
+      "text": "DAK SdKfz 250 Half-track assaults (8,5) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "9,5"
+        "to": "8,5"
       }
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (7,6) → (8,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "8,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK Panzer III moved (3,10) → (2,10) (1 CP).",
+      "text": "DAK 8-Rad moved (5,10) → (6,10) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 12,
-        "to": "2,10"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK 8-Rad moved (9,6) → (10,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "10,5"
+        "to": "6,10"
       }
     },
     {
@@ -1397,20 +1357,11 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Grenadiers moved (8,5) → (9,7) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "9,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Wehrmacht Panzer Grenadiers moved (3,3) → (2,4) (1 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (1,3) → (2,6) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 10,
-        "to": "2,4"
+        "to": "2,6"
       }
     },
     {
@@ -1433,21 +1384,11 @@
     },
     {
       "round": 3,
-      "text": "DAK Panzer III moved (2,10) → (2,8), facing SouthEast (2 CP).",
+      "text": "DAK 8-Rad assaults (2,6) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "2,8",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK Assault Grenadiers assaults (9,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "9,7"
+        "unit": 7,
+        "to": "2,6"
       }
     },
     {
@@ -1470,11 +1411,11 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Grenadiers moved (5,5) → (2,5) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (8,5) → (5,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "2,5"
+        "unit": 6,
+        "to": "5,6"
       }
     },
     {
@@ -1497,20 +1438,11 @@
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers moved (0,4) → (0,2) (2 CP).",
+      "text": "DAK 8-Rad moved (6,10) → (6,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "0,2"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK SdKfz 250 Half-track moved (9,5) → (8,4) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "8,4"
+        "unit": 12,
+        "to": "6,7"
       }
     },
     {
@@ -1533,29 +1465,20 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Panzer Grenadiers moved (2,4) → (3,5) (1 CP).",
+      "text": "Wehrmacht Grenadiers moved (5,5) → (6,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "3,5"
+        "unit": 5,
+        "to": "6,4"
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht Grenadiers moved (9,7) → (8,7) (1 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (4,4) → (5,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "8,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Wehrmacht Grenadiers moved (11,2) → (11,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "11,3"
+        "unit": 8,
+        "to": "5,3"
       }
     },
     {
@@ -1578,25 +1501,16 @@
     },
     {
       "round": 3,
-      "text": "DAK Panzer III moved (2,8) → (3,9) (1 CP).",
+      "text": "DAK Assault Grenadiers got out at (7,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "3,9"
+        "unit": 11,
+        "to": "7,4"
       }
     },
     {
       "round": 3,
-      "text": "DAK 8-Rad moved (10,5) → (9,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "9,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "DAK ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -1605,11 +1519,88 @@
     },
     {
       "round": 3,
-      "text": "Wehrmacht Grenadiers retreats (8,7) → (8,1).",
+      "text": "— Round 3, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers moved (11,2) → (10,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers built sandbags facing SouthEast at (10,4).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "— Round 3, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers moved (11,5) → (11,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "11,2"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers retreats (5,6) → (2,0).",
       "action": {
         "type": "retreat",
         "unit": 6,
-        "to": "8,1"
+        "to": "2,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Grenadiers retreats (6,4) → (3,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 5,
+        "to": "3,0"
       }
     },
     {
@@ -1630,16 +1621,78 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: no attacks. XP Wehrmacht +1, DAK +1. DAK Assault Grenadiers took (8,5). DAK Assault Grenadiers took (9,7). Wehrmacht SdKfz 222 took (2,6).",
+      "text": "Damage phase: DAK Assault Grenadiers at (11,2) −1 from Grenadiers, Mortar Team, HE rolled 3, 3 of 3 defense blocked; DAK Assault Grenadiers at (5,5) −1 from SdKfz 222, 1 of 1 defense blocked; DAK 8-Rad at (2,6) −2 from Panzer Grenadiers, 0 of 1 defense blocked; Wehrmacht SdKfz 222 at (5,3) −0 from Assault Grenadiers, 1 of 2 defense blocked; Wehrmacht Panzer Grenadiers at (2,6) −2 from 8-Rad. Neutralized (10,4). XP Wehrmacht +4, DAK +3. DAK Assault Grenadiers took (5,5). DAK SdKfz 250 Half-track took (8,5).",
       "action": {
         "type": "damagePhase",
-        "attacks": [],
-        "dice": ""
+        "attacks": [
+          {
+            "attacker": 10,
+            "target": 7
+          },
+          {
+            "attacker": 8,
+            "target": 3
+          },
+          {
+            "attacker": 4,
+            "target": 2
+          },
+          {
+            "attacker": 13,
+            "target": 2
+          },
+          {
+            "attacker": 2,
+            "hex": "12,1"
+          },
+          {
+            "attacker": 7,
+            "target": 10
+          },
+          {
+            "attacker": 3,
+            "target": 8
+          }
+        ],
+        "dice": "HPPIPPSSH"
       }
     },
     {
       "round": 3,
-      "text": "Supply: DAK Assault Grenadiers (U2) captures (8,5) from Wehrmacht.",
+      "text": "DAK 8-Rad's assault failed: retreated to (2,7).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 7,
+        "retreatTo": "2,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: DAK Assault Grenadiers (U1) captures (0,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "0,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Wehrmacht Grenadiers (U4) captures (10,4).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "10,4"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: DAK Assault Grenadiers (U3) captures (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: DAK SdKfz 250 Half-track (U9) neutralizes Wehrmacht's flag at (8,5).",
       "action": {
         "type": "captureFlag",
         "hex": "8,5"
@@ -1647,7 +1700,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: Wehrmacht SdKfz 222 (U8) neutralizes DAK's flag at (2,6).",
+      "text": "Supply: Wehrmacht Panzer Grenadiers (U10) captures (2,6).",
       "action": {
         "type": "captureFlag",
         "hex": "2,6"
@@ -1655,7 +1708,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: Wehrmacht collects 3 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 6). Stockpile 3 Manpower, 2 Fuel, 4 Munitions.",
+      "text": "Supply: Wehrmacht collects 5 Manpower, 2 Fuel and 3 Munitions and scores 1 VP (now 4). Stockpile 5 Manpower, 2 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1663,7 +1716,7 @@
     },
     {
       "round": 3,
-      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 7). Stockpile 3 Manpower, 3 Fuel, 4 Munitions.",
+      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 2 Munitions and scores 4 VP (now 8). Stockpile 6 Manpower, 3 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -1671,19 +1724,36 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP Wehrmacht 6 – DAK 7; the game ends at 21. On to purchases.",
+      "text": "Supply: VP Wehrmacht 4 – DAK 8; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht bought Kubelwagen at (7,0) for 2 Manpower, 1 Fuel.",
+      "text": "Wehrmacht unlocked Elite Vehicle Doctrine tier 1 (Elite Vehicles Doctrine) for 2 XP.",
       "action": {
-        "type": "buyUnit",
+        "type": "unlockCommanderTier",
         "team": 1,
-        "unit": "Kubelwagen",
-        "hex": "7,0"
+        "tier": 1
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK SdKfz 250 Half-track: Mortar Half-track (no more Transport) for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 9,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht SdKfz 222 became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 8
       }
     },
     {
@@ -1691,14 +1761,34 @@
       "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 3,
+        "unit": 1,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 3,
-      "text": "Wehrmacht Kubelwagen: Speed Die for 2 Munitions.",
+      "text": "Wehrmacht bought Panzer Grenadiers at (0,0) for 5 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Panzer Grenadiers",
+        "hex": "0,0"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 14,
@@ -1708,11 +1798,11 @@
     },
     {
       "round": 3,
-      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 1,
-        "slot": 2,
+        "unit": 11,
+        "slot": 1,
         "option": 0
       }
     },
@@ -1726,12 +1816,62 @@
     },
     {
       "round": 3,
-      "text": "DAK bought 8-Rad at (11,10) for 2 Manpower, 3 Fuel.",
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 3,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK bought 8-Rad at (4,10) for 2 Manpower, 3 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "8-Rad",
-        "hex": "11,10"
+        "hex": "4,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK bought Assault Grenadiers at (12,10) for 4 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Assault Grenadiers",
+        "hex": "12,10"
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -1744,9 +1884,10 @@
     },
     {
       "round": 3,
-      "text": "Round 3 ends: pins and retreats cleared, CP restored.",
+      "text": "Round 3 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1, Wehrmacht Grenadiers +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -1757,7 +1898,7 @@
         "team": 2,
         "card": {
           "top": 2,
-          "bottom": 5
+          "bottom": 4
         }
       }
     },
@@ -1781,38 +1922,82 @@
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers moved (9,7) → (10,4) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "10,4"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers moved (8,5) → (8,3) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "8,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK 8-Rad moved (11,10) → (11,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "11,9"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK SdKfz 250 Half-track moved (8,4) → (8,5) (1 CP).",
+      "text": "DAK SdKfz 250 Half-track moved (8,5) → (9,7) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
+        "to": "9,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK SdKfz 250 Half-track set up facing NorthEast.",
+      "action": {
+        "type": "setUp",
+        "unit": 9,
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (7,4) → (8,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
         "to": "8,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (5,5) → (5,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (0,4) → (2,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (11,2) → (11,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "11,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 8-Rad switched to capturing (no fire).",
+      "action": {
+        "type": "toggleCapture",
+        "unit": 12
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK Assault Grenadiers moved (12,10) → (11,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "11,10"
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK 8-Rad moved (4,10) → (3,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "3,10"
       }
     },
     {
@@ -1835,29 +2020,11 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers moved (11,3) → (12,6) (3 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (2,6) → (1,9) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "12,6"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht Kubelwagen moved (7,0) → (8,2) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "8,2"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht SdKfz 222 moved (2,6) → (2,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 8,
-        "to": "2,7"
+        "unit": 10,
+        "to": "1,9"
       }
     },
     {
@@ -1880,20 +2047,20 @@
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers moved (10,4) → (12,5) (2 CP).",
+      "text": "DAK 8-Rad assaults (1,9) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "12,5"
+        "unit": 7,
+        "to": "1,9"
       }
     },
     {
       "round": 4,
-      "text": "DAK SdKfz 250 Half-track moved (8,5) → (8,4) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (2,5) → (2,6) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "8,4"
+        "unit": 1,
+        "to": "2,6"
       }
     },
     {
@@ -1916,11 +2083,11 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Kubelwagen moved (8,2) → (8,5) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (10,4) → (12,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "8,5"
+        "unit": 4,
+        "to": "12,6"
       }
     },
     {
@@ -1943,29 +2110,11 @@
     },
     {
       "round": 4,
-      "text": "DAK 8-Rad assaults (12,6) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (11,10) → (12,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "12,6"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Panzer III moved (3,9) → (4,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "4,8"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers moved (0,2) → (1,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "1,2"
+        "unit": 16,
+        "to": "12,7"
       }
     },
     {
@@ -1988,25 +2137,20 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht SdKfz 222 moved (2,7) → (5,7) (3 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (5,3) → (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 8,
-        "to": "5,7"
+        "to": "5,5"
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers built sandbags facing SouthWest at (8,1).",
+      "text": "Wehrmacht Panzer Grenadiers moved (0,0) → (1,1) (1 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 6,
-        "pieces": [
-          {
-            "kind": "Sandbags",
-            "facing": "SouthWest"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "1,1"
       }
     },
     {
@@ -2029,20 +2173,20 @@
     },
     {
       "round": 4,
-      "text": "DAK Panzer III moved (4,8) → (6,7) (2 CP).",
+      "text": "DAK 8-Rad assaults (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 12,
-        "to": "6,7"
+        "to": "5,5"
       }
     },
     {
       "round": 4,
-      "text": "DAK Assault Grenadiers moved (8,3) → (7,4) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (11,1) → (11,2) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 2,
-        "to": "7,4"
+        "to": "11,2"
       }
     },
     {
@@ -2065,92 +2209,20 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers moved (2,5) → (0,4) (2 CP).",
+      "text": "Wehrmacht Grenadiers moved (3,0) → (4,3) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 5,
-        "to": "0,4"
+        "to": "4,3"
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht Panzer Grenadiers moved (3,5) → (2,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 10,
-        "to": "2,6"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht ends turn 4.",
+      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
         "turn": 4
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, DAK turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK Assault Grenadiers moved (1,2) → (4,2) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "4,2"
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, Wehrmacht turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht SdKfz 222 assaults (6,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 8,
-        "to": "6,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht Grenadiers moved (8,1) → (10,1) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "10,1"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
       }
     },
     {
@@ -2163,11 +2235,11 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers retreats (12,6) → (9,0).",
+      "text": "Wehrmacht Panzer Grenadiers retreats (1,9) → (1,3).",
       "action": {
         "type": "retreat",
-        "unit": 4,
-        "to": "9,0"
+        "unit": 10,
+        "to": "1,3"
       }
     },
     {
@@ -2180,7 +2252,7 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: DAK Assault Grenadiers at (7,4) −0 from Mortar Team, HE rolled 1, 1 of 3 defense blocked; Wehrmacht SdKfz 222 at (6,7) −2 from Panzer III, 1 of 2 defense blocked; DAK SdKfz 250 Half-track at (8,4) −0 from Kubelwagen, 1 of 1 defense blocked; DAK Panzer III at (6,7) −1 from SdKfz 222; Wehrmacht Mortar Team at (4,1) −0 from Assault Grenadiers, 1 of 1 defense blocked; Wehrmacht Kubelwagen at (8,5) −3 from Assault Grenadiers, Assault Grenadiers, 0 of 3 defense blocked, DESTROYED. Neutralized (8,5). XP Wehrmacht +5, DAK +4. VP DAK +1. DAK 8-Rad took (12,6).",
+      "text": "Damage phase: Wehrmacht Grenadiers at (12,6) −3 from Assault Grenadiers, SdKfz 250 Half-track, HE rolled 1, 1 of 1 defense blocked; Wehrmacht SdKfz 222 at (5,5) −0 from Assault Grenadiers, 3 of 5 defense blocked; DAK 8-Rad at (5,5) −1 from SdKfz 222, Grenadiers, HE rolled 0, 2 of 2 defense blocked; DAK Assault Grenadiers at (12,7) −1 from Grenadiers, HE rolled 1, 1 of 1 defense blocked. Neutralized (2,6), (12,6). XP Wehrmacht +3, DAK +3. DAK 8-Rad took (1,9).",
       "action": {
         "type": "damagePhase",
         "attacks": [
@@ -2189,59 +2261,61 @@
             "target": 12
           },
           {
-            "attacker": 14,
-            "target": 9
+            "attacker": 5,
+            "target": 12
           },
           {
-            "attacker": 13,
-            "target": 2
+            "attacker": 4,
+            "target": 16
           },
           {
             "attacker": 2,
-            "target": 14
+            "hex": "12,1"
           },
           {
-            "attacker": 12,
-            "target": 8,
-            "only": "ArmorPiercing"
+            "attacker": 16,
+            "target": 4
           },
           {
-            "attacker": 12,
-            "target": 8,
-            "only": "AntiInfantry"
+            "attacker": 9,
+            "target": 4
           },
           {
-            "attacker": 11,
-            "target": 14
-          },
-          {
-            "attacker": 1,
-            "target": 13
+            "attacker": 3,
+            "target": 8
           }
         ],
-        "dice": "IFPFIFHAFSS"
+        "dice": "IFAIASHASAIIA"
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht SdKfz 222's assault failed: retreated to (5,6).",
+      "text": "DAK 8-Rad's assault failed: retreated to (4,6).",
       "action": {
         "type": "resolveAssault",
-        "unit": 8,
-        "retreatTo": "5,6"
+        "unit": 12,
+        "retreatTo": "4,6"
       }
     },
     {
       "round": 4,
-      "text": "Supply: Wehrmacht Grenadiers (U5) captures (0,4).",
+      "text": "Supply: Wehrmacht SdKfz 222 (U8) neutralizes DAK's flag at (5,5).",
       "action": {
         "type": "captureFlag",
-        "hex": "0,4"
+        "hex": "5,5"
       }
     },
     {
       "round": 4,
-      "text": "Supply: Wehrmacht Panzer Grenadiers (U10) captures (2,6).",
+      "text": "Supply: DAK Assault Grenadiers (U11) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: DAK Assault Grenadiers (U1) captures (2,6).",
       "action": {
         "type": "captureFlag",
         "hex": "2,6"
@@ -2249,7 +2323,15 @@
     },
     {
       "round": 4,
-      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 10). Stockpile 4 Manpower, 3 Fuel, 4 Munitions.",
+      "text": "Supply: Wehrmacht Grenadiers (U4) captures (12,6).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: DAK collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 11). Stockpile 4 Manpower, 2 Fuel, 2 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2257,7 +2339,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: Wehrmacht collects 4 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 9). Stockpile 5 Manpower, 4 Fuel, 5 Munitions.",
+      "text": "Supply: Wehrmacht collects 4 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 6). Stockpile 4 Manpower, 5 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2265,79 +2347,76 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP Wehrmacht 9 – DAK 10; the game ends at 21. On to purchases.",
+      "text": "Supply: VP Wehrmacht 6 – DAK 11; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "DAK 8-Rad: Speed Die for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "Wehrmacht unlocked Elite Vehicle Doctrine tier 2 (Crew Self Repair) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 2
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 1 (Chris's Infantry Doctrine) for 2 XP.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 2,
-        "tier": 3
+        "tier": 1
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 5,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK placed a free Assault Grenadiers at (3,10) (commander tier 3).",
+      "text": "Wehrmacht placed a free SdKfz 222 at (7,0) (commander tier 2).",
       "action": {
         "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 3,
-        "unit": "Assault Grenadiers",
-        "hex": "3,10"
+        "team": 1,
+        "tier": 2,
+        "unit": "SdKfz 222",
+        "hex": "7,0"
       }
     },
     {
       "round": 4,
-      "text": "DAK bought 8-Rad at (4,10) for 2 Manpower, 3 Fuel.",
+      "text": "Wehrmacht SdKfz 222 became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 17
+      }
+    },
+    {
+      "round": 4,
+      "text": "DAK bought Assault Grenadiers at (10,10) for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "8-Rad",
-        "hex": "4,10"
+        "unit": "Assault Grenadiers",
+        "hex": "10,10"
       }
     },
     {
       "round": 4,
-      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "DAK 8-Rad: +1 Flame for 3 Munitions.",
+      "text": "Wehrmacht SdKfz 222: +1 Defense for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
         "unit": 17,
         "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht Mortar Team: +1 indirect Flame for 2 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 13,
-        "slot": 0,
-        "option": 0
+        "option": 1
       }
     },
     {
@@ -2361,32 +2440,12 @@
     },
     {
       "round": 4,
-      "text": "Wehrmacht Panzer IV: +1 fixed AI for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht Panzer Grenadiers: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 10,
-        "slot": 2,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "Wehrmacht bought Mortar Team at (7,0) for 3 Manpower.",
+      "text": "Wehrmacht bought Kubelwagen at (9,0) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "Mortar Team",
-        "hex": "7,0"
+        "unit": "Kubelwagen",
+        "hex": "9,0"
       }
     },
     {
@@ -2399,9 +2458,10 @@
     },
     {
       "round": 4,
-      "text": "Round 4 ends: pins and retreats cleared, CP restored.",
+      "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -2411,7 +2471,7 @@
         "type": "drawOperation",
         "team": 1,
         "card": {
-          "top": 2,
+          "top": 3,
           "bottom": 4
         }
       }
@@ -2436,20 +2496,20 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Panzer Grenadiers moved (2,6) → (1,9) (3 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (1,1) → (0,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "1,9"
+        "unit": 14,
+        "to": "0,4"
       }
     },
     {
       "round": 5,
-      "text": "Wehrmacht SdKfz 222 moved (5,6) → (7,5) (2 CP).",
+      "text": "Wehrmacht Kubelwagen moved (9,0) → (10,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 8,
-        "to": "7,5"
+        "unit": 20,
+        "to": "10,1"
       }
     },
     {
@@ -2472,56 +2532,46 @@
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers moved (3,10) → (1,6) (4 CP).",
+      "text": "DAK Assault Grenadiers assaults (12,6) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "1,6"
+        "unit": 18,
+        "to": "12,6"
       }
     },
     {
       "round": 5,
-      "text": "DAK SdKfz 250 Half-track moved (8,4) → (9,4) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (8,5) → (7,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "9,4"
+        "unit": 11,
+        "to": "7,4"
       }
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers moved (4,2) → (4,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "4,3"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Assault Grenadiers moved (7,4) → (8,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "8,3"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Assault Grenadiers moved (12,5) → (11,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "11,5"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK 8-Rad moved (12,6) → (11,6) (1 CP).",
+      "text": "DAK 8-Rad moved (1,9) → (0,10) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "11,6"
+        "to": "0,10"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad switched to firing.",
+      "action": {
+        "type": "toggleCapture",
+        "unit": 12
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK 8-Rad moved (3,10) → (4,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "4,9"
       }
     },
     {
@@ -2544,11 +2594,20 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Grenadiers moved (9,0) → (11,3) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (12,6) → (11,4) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 4,
-        "to": "11,3"
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers moved (4,3) → (3,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "3,4"
       }
     },
     {
@@ -2571,20 +2630,20 @@
     },
     {
       "round": 5,
-      "text": "DAK SdKfz 250 Half-track moved (9,4) → (10,2) (2 CP).",
+      "text": "DAK Assault Grenadiers moved (2,6) → (5,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "10,2"
+        "unit": 1,
+        "to": "5,6"
       }
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers moved (11,5) → (10,4) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (12,7) → (12,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "10,4"
+        "unit": 16,
+        "to": "12,5"
       }
     },
     {
@@ -2607,30 +2666,11 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Mortar Team moved (7,0) → (8,0) (1 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (5,5) → (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 19,
-        "to": "8,0"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht Mortar Team set up facing SouthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 19,
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht Panzer IV moved (1,0) → (2,1), facing East (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 18,
-        "to": "2,1",
-        "facing": "East"
+        "unit": 8,
+        "to": "8,5"
       }
     },
     {
@@ -2653,29 +2693,20 @@
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers moved (4,3) → (5,5) (2 CP).",
+      "text": "DAK 8-Rad moved (4,6) → (4,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 12,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 5,
+      "text": "DAK Assault Grenadiers moved (5,4) → (5,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
         "to": "5,5"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK 8-Rad moved (11,6) → (10,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "10,6"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Assault Grenadiers got out at (11,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "11,2"
       }
     },
     {
@@ -2698,11 +2729,20 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht SdKfz 222 moved (7,5) → (9,7) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (3,4) → (2,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 8,
-        "to": "9,7"
+        "unit": 5,
+        "to": "2,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Wehrmacht Grenadiers moved (11,4) → (10,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "10,4"
       }
     },
     {
@@ -2725,34 +2765,25 @@
     },
     {
       "round": 5,
-      "text": "DAK 8-Rad assaults (9,7) (3 CP).",
+      "text": "DAK Assault Grenadiers assaults (8,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "9,7"
+        "unit": 11,
+        "to": "8,5"
       }
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers moved (1,6) → (1,5) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (5,6) → (3,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "1,5"
+        "unit": 1,
+        "to": "3,6"
       }
     },
     {
       "round": 5,
-      "text": "DAK 8-Rad moved (4,10) → (5,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "5,9"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -2761,11 +2792,11 @@
     },
     {
       "round": 5,
-      "text": "Wehrmacht Grenadiers retreats (10,1) → (4,0).",
+      "text": "Wehrmacht Grenadiers retreats (2,6) → (0,0).",
       "action": {
         "type": "retreat",
-        "unit": 6,
-        "to": "4,0"
+        "unit": 5,
+        "to": "0,0"
       }
     },
     {
@@ -2786,65 +2817,58 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: DAK Assault Grenadiers at (10,4) −1 from Grenadiers, Mortar Team, HE rolled 0; Wehrmacht Grenadiers at (11,3) −2 from Assault Grenadiers; Wehrmacht Grenadiers at (0,4) −0 from Assault Grenadiers, 1 of 1 defense blocked; DAK 8-Rad at (10,6) −2 from SdKfz 222, 0 of 1 defense blocked; Wehrmacht SdKfz 222 at (9,7) −2 from 8-Rad, 0 of 1 defense blocked, DESTROYED; DAK Assault Grenadiers at (1,5) −1 from Grenadiers, HE rolled 1, 1 of 2 defense blocked. Neutralized (8,3), (5,5), (1,9). XP Wehrmacht +5, DAK +4. VP DAK +1. DAK 8-Rad took (9,7).",
+      "text": "Damage phase: DAK Assault Grenadiers at (11,2) −0 from Kubelwagen, 1 of 3 defense blocked; Wehrmacht SdKfz 222 at (8,5) −0 from Assault Grenadiers, 3 of 5 defense blocked; DAK SdKfz 250 Half-track at (9,7) −2 from SdKfz 222, 0 of 1 defense blocked; DAK Assault Grenadiers at (8,5) −2 from Mortar Team, HE rolled 2; DAK Assault Grenadiers at (12,5) −0 from Grenadiers, HE rolled 0, 1 of 1 defense blocked. Neutralized (4,3), (0,4). XP Wehrmacht +5, DAK +2. DAK Assault Grenadiers took (12,6).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
             "attacker": 8,
-            "target": 7
+            "target": 9
           },
           {
             "attacker": 4,
-            "target": 3
-          },
-          {
-            "attacker": 19,
-            "target": 3
-          },
-          {
-            "attacker": 5,
             "target": 16
           },
           {
-            "attacker": 7,
-            "target": 8
+            "attacker": 13,
+            "target": 11
           },
           {
-            "attacker": 11,
+            "attacker": 20,
+            "target": 2
+          },
+          {
+            "attacker": 2,
             "hex": "12,1"
           },
           {
-            "attacker": 3,
-            "target": 4
-          },
-          {
-            "attacker": 16,
-            "target": 5
+            "attacker": 11,
+            "target": 8
           }
         ],
-        "dice": "SSHSSAFH"
+        "dice": "SASSIPISFHSI"
       }
     },
     {
       "round": 5,
-      "text": "Supply: DAK Assault Grenadiers (U2) captures (8,3).",
+      "text": "DAK Assault Grenadiers's assault failed: retreated to (7,6).",
+      "action": {
+        "type": "resolveAssault",
+        "unit": 11,
+        "retreatTo": "7,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Wehrmacht Panzer Grenadiers (U14) captures (0,4).",
       "action": {
         "type": "captureFlag",
-        "hex": "8,3"
+        "hex": "0,4"
       }
     },
     {
       "round": 5,
-      "text": "Supply: DAK Assault Grenadiers (U3) captures (10,4).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "10,4"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: DAK Assault Grenadiers (U1) captures (5,5).",
+      "text": "Supply: DAK Assault Grenadiers (U3) captures (5,5).",
       "action": {
         "type": "captureFlag",
         "hex": "5,5"
@@ -2852,15 +2876,23 @@
     },
     {
       "round": 5,
-      "text": "Supply: Wehrmacht Panzer Grenadiers (U10) captures (1,9).",
+      "text": "Supply: Wehrmacht SdKfz 222 (U8) neutralizes DAK's flag at (8,5).",
       "action": {
         "type": "captureFlag",
-        "hex": "1,9"
+        "hex": "8,5"
       }
     },
     {
       "round": 5,
-      "text": "Supply: Wehrmacht collects 5 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 12). Stockpile 5 Manpower, 2 Fuel, 2 Munitions.",
+      "text": "Supply: DAK Assault Grenadiers (U18) captures (12,6) from Wehrmacht.",
+      "action": {
+        "type": "captureFlag",
+        "hex": "12,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Wehrmacht collects 3 Manpower, 3 Fuel and 2 Munitions and scores 2 VP (now 8). Stockpile 3 Manpower, 3 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2868,7 +2900,7 @@
     },
     {
       "round": 5,
-      "text": "Supply: DAK collects 3 Manpower, 4 Fuel and 4 Munitions and scores 2 VP (now 13). Stockpile 5 Manpower, 4 Fuel, 5 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 14). Stockpile 4 Manpower, 4 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2876,114 +2908,69 @@
     },
     {
       "round": 5,
-      "text": "Supply: VP Wehrmacht 12 – DAK 13; the game ends at 21. On to purchases.",
+      "text": "Supply: VP Wehrmacht 8 – DAK 14; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 5,
-      "text": "Wehrmacht Mortar Team: +1 indirect Flame for 2 XP.",
+      "text": "Wehrmacht Grenadiers: Camouflage for 2 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 19,
+        "unit": 6,
         "slot": 0,
         "option": 0
       }
     },
     {
       "round": 5,
-      "text": "DAK unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 2 (Quartermasters) for 1 XP.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 2,
-        "tier": 4
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK placed a free Panzerjaeger with +1 AP, +1 AP, Camouflage at (4,10) (commander tier 4).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 2,
-        "tier": 4,
-        "unit": "Panzerjaeger",
-        "hex": "4,10"
-      }
-    },
-    {
-      "round": 5,
-      "text": "DAK Assault Grenadiers healed +1 for 2 Munitions (now 5/5).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 3
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
         "tier": 2
       }
     },
     {
       "round": 5,
-      "text": "DAK Assault Grenadiers healed +1 for 2 Munitions (now 5/5).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "Wehrmacht Mortar Team: Speed Die for 2 Munitions.",
+      "text": "Wehrmacht Panzer IV: +1 fixed AI for 2 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 13,
+        "unit": 19,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 5,
-      "text": "DAK bought 88mm Flak 36 AT Gun at (7,10) for 4 Manpower.",
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "88mm Flak 36 AT Gun",
-        "hex": "7,10"
+        "type": "buyUpgrade",
+        "unit": 1,
+        "slot": 2,
+        "option": 0
       }
     },
     {
       "round": 5,
-      "text": "Wehrmacht bought Panzer Grenadiers at (2,0) for 5 Manpower.",
+      "text": "Wehrmacht bought Flakpanzer Ostwind at (3,0) for 3 Manpower, 2 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "Panzer Grenadiers",
-        "hex": "2,0"
+        "unit": "Flakpanzer Ostwind",
+        "hex": "3,0",
+        "facing": "SouthEast"
       }
     },
     {
       "round": 5,
-      "text": "DAK bought StuG III D Assault Gun at (3,10) for 1 Manpower, 4 Fuel.",
+      "text": "DAK bought Assault Grenadiers at (4,10) for 4 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "StuG III D Assault Gun",
-        "hex": "3,10",
-        "facing": "NorthWest"
+        "unit": "Assault Grenadiers",
+        "hex": "4,10"
       }
     },
     {
@@ -2996,6 +2983,16 @@
     },
     {
       "round": 5,
+      "text": "DAK Assault Grenadiers: Close Range Firepower for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 22,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
       "text": "DAK is done buying.",
       "action": {
         "type": "endPurchases",
@@ -3004,9 +3001,10 @@
     },
     {
       "round": 5,
-      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1.",
+      "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1, Wehrmacht Grenadiers +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -3017,7 +3015,7 @@
         "team": 2,
         "card": {
           "top": 3,
-          "bottom": 4
+          "bottom": 5
         }
       }
     },
@@ -3041,29 +3039,64 @@
     },
     {
       "round": 6,
-      "text": "DAK Assault Grenadiers moved (10,4) → (8,5) (3 CP).",
+      "text": "DAK SdKfz 250 Half-track packed up.",
       "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "8,5"
+        "type": "packUp",
+        "unit": 9
       }
     },
     {
       "round": 6,
-      "text": "DAK SdKfz 250 Half-track moved (10,2) → (11,0) (2 CP).",
+      "text": "DAK SdKfz 250 Half-track moved (9,7) → (9,8) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 9,
-        "to": "11,0"
+        "to": "9,8"
       }
     },
     {
       "round": 6,
-      "text": "DAK Assault Grenadiers took a No Fire die: +1 Fuel production.",
+      "text": "DAK SdKfz 250 Half-track set up facing NorthWest.",
       "action": {
-        "type": "toggleProduction",
-        "unit": 2,
-        "resource": "Fuel"
+        "type": "setUp",
+        "unit": 9,
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (12,6) → (11,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "11,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (7,6) → (8,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad moved (0,10) → (1,10) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "1,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK 8-Rad moved (4,9) → (5,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "5,9"
       }
     },
     {
@@ -3071,44 +3104,25 @@
       "text": "DAK Assault Grenadiers moved (5,5) → (5,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 3,
         "to": "5,4"
       }
     },
     {
       "round": 6,
-      "text": "DAK 88mm Flak 36 AT Gun set up facing NorthEast.",
+      "text": "DAK Assault Grenadiers moved (3,6) → (3,5) (1 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 21,
-        "facing": "NorthEast"
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "3,5"
       }
     },
     {
       "round": 6,
-      "text": "DAK 8-Rad moved (9,7) → (9,8) (1 CP).",
+      "text": "DAK 8-Rad switched to capturing (no fire).",
       "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "9,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Panzer III moved (6,7) → (6,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "6,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK 8-Rad moved (5,9) → (4,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "4,9"
+        "type": "toggleCapture",
+        "unit": 12
       }
     },
     {
@@ -3131,11 +3145,20 @@
     },
     {
       "round": 6,
-      "text": "Wehrmacht Grenadiers moved (11,3) → (12,6) (3 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (8,5) → (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "12,6"
+        "unit": 8,
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Flakpanzer Ostwind moved (3,0) → (4,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "4,1"
       }
     },
     {
@@ -3158,29 +3181,20 @@
     },
     {
       "round": 6,
-      "text": "DAK 8-Rad assaults (12,6) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "12,6"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Assault Grenadiers got into the SdKfz 250 Half-track at (11,0) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "11,0"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Panzer III moved (6,8) → (6,7) (1 CP).",
+      "text": "DAK 8-Rad assaults (5,5) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 12,
-        "to": "6,7"
+        "to": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (3,5) → (2,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "2,5"
       }
     },
     {
@@ -3203,11 +3217,11 @@
     },
     {
       "round": 6,
-      "text": "Wehrmacht Panzer Grenadiers assaults (4,9) (3 CP).",
+      "text": "Wehrmacht Grenadiers moved (10,4) → (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "4,9"
+        "unit": 4,
+        "to": "8,5"
       }
     },
     {
@@ -3230,12 +3244,20 @@
     },
     {
       "round": 6,
-      "text": "DAK StuG III D Assault Gun moved (3,10) → (1,9), facing East (3 CP).",
+      "text": "DAK Assault Grenadiers assaults (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
-        "to": "1,9",
-        "facing": "East"
+        "unit": 18,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (12,5) → (12,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "12,6"
       }
     },
     {
@@ -3258,12 +3280,12 @@
     },
     {
       "round": 6,
-      "text": "Wehrmacht Panzer IV moved (2,1) → (4,3), facing East (3 CP).",
+      "text": "Wehrmacht Panzer IV moved (1,0) → (3,2), facing SouthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "4,3",
-        "facing": "East"
+        "unit": 19,
+        "to": "3,2",
+        "facing": "SouthEast"
       }
     },
     {
@@ -3286,20 +3308,20 @@
     },
     {
       "round": 6,
-      "text": "DAK Panzerjaeger moved (4,10) → (5,8) (2 CP).",
+      "text": "DAK Assault Grenadiers moved (2,5) → (2,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 20,
-        "to": "5,8"
+        "unit": 1,
+        "to": "2,3"
       }
     },
     {
       "round": 6,
-      "text": "DAK Panzer III moved (6,7) → (5,7) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (4,10) → (5,8) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 12,
-        "to": "5,7"
+        "unit": 22,
+        "to": "5,8"
       }
     },
     {
@@ -3322,46 +3344,74 @@
     },
     {
       "round": 6,
-      "text": "Wehrmacht Grenadiers moved (12,6) → (12,5) (1 CP).",
+      "text": "Wehrmacht Panzer Grenadiers moved (1,3) → (2,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "12,5"
+        "unit": 10,
+        "to": "2,6"
       }
     },
     {
       "round": 6,
-      "text": "Wehrmacht Mortar Team packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 13
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht Mortar Team moved (4,1) → (4,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "4,2"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht Mortar Team set up facing SouthEast.",
-      "action": {
-        "type": "setUp",
-        "unit": 13,
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "Wehrmacht ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
         "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers moved (5,4) → (3,6) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 3,
+        "to": "3,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht SdKfz 222 moved (7,0) → (9,2) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
       }
     },
     {
@@ -3374,6 +3424,24 @@
     },
     {
       "round": 6,
+      "text": "Wehrmacht Grenadiers retreats (8,5) → (6,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 4,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Panzer Grenadiers retreats (2,6) → (1,0).",
+      "action": {
+        "type": "retreat",
+        "unit": 10,
+        "to": "1,0"
+      }
+    },
+    {
+      "round": 6,
       "text": "Wehrmacht is done retreating.",
       "action": {
         "type": "endRetreats",
@@ -3382,82 +3450,67 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: DAK Assault Grenadiers at (5,4) −1 from Mortar Team, Panzer IV, HE rolled 0, 4 of 6 defense blocked; Wehrmacht Grenadiers at (12,5) −1 from 8-Rad, 1 of 1 defense blocked; Wehrmacht Grenadiers at (0,4) −1 from Assault Grenadiers, 0 of 1 defense blocked; DAK 8-Rad at (12,6) −0 from Grenadiers, HE rolled 1, 2 of 2 defense blocked; Wehrmacht Panzer Grenadiers at (4,9) −8 from Panzer III, 8-Rad, Panzerjaeger, StuG III D Assault Gun (incl. HE Splash), HE rolled 1, 1 of 4 defense blocked, DESTROYED; DAK Panzer III at (5,7) −3 from Panzer Grenadiers, DESTROYED; Wehrmacht Mortar Team at (4,2) −1 from Assault Grenadiers; DAK Assault Grenadiers at (1,5) −0 from Grenadiers, HE rolled 0, 1 of 2 defense blocked; DAK 8-Rad at (4,9) −1 from StuG III D Assault Gun (incl. HE Splash), HE rolled 1, 0 of 1 defense blocked. Neutralized (1,9). XP Wehrmacht +6, DAK +6. VP Wehrmacht +1, DAK +1. DAK 8-Rad took (12,6).",
+      "text": "Damage phase: DAK Assault Grenadiers at (2,3) −0 from Panzer Grenadiers, 3 of 4 defense blocked; DAK Assault Grenadiers at (11,2) −2 from SdKfz 222, Mortar Team, Kubelwagen, HE rolled 1, 2 of 4 defense blocked, DESTROYED; Wehrmacht SdKfz 222 at (5,5) −0 from Assault Grenadiers, 1 of 3 defense blocked; DAK 8-Rad at (5,5) −5 from Panzer IV, SdKfz 222, 1 of 3 defense blocked, DESTROYED; Wehrmacht Panzer Grenadiers at (0,4) −1 from Assault Grenadiers, 0 of 1 defense blocked. XP Wehrmacht +4, DAK +5. VP Wehrmacht +2. DAK Assault Grenadiers took (8,5).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 10,
+            "attacker": 19,
+            "target": 12,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 8,
             "target": 12
           },
           {
-            "attacker": 4,
-            "target": 7
-          },
-          {
-            "attacker": 13,
+            "attacker": 14,
             "target": 1
           },
           {
-            "attacker": 5,
-            "target": 16
-          },
-          {
-            "attacker": 18,
-            "target": 1,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 18,
-            "target": 1,
-            "only": "ArmorPiercing"
-          },
-          {
-            "attacker": 11,
-            "hex": "12,1"
-          },
-          {
-            "attacker": 7,
-            "target": 4
-          },
-          {
-            "attacker": 12,
-            "target": 10,
-            "only": "AntiInfantry"
-          },
-          {
             "attacker": 17,
-            "target": 10
+            "target": 2
+          },
+          {
+            "attacker": 13,
+            "target": 2
           },
           {
             "attacker": 20,
-            "target": 10
+            "target": 2
+          },
+          {
+            "attacker": 19,
+            "target": 12,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 2,
+            "hex": "12,1"
           },
           {
             "attacker": 1,
-            "target": 13
+            "target": 14
           },
           {
-            "attacker": 23,
-            "only": "HighExplosive",
-            "hex": "3,9"
-          },
-          {
-            "attacker": 16,
-            "target": 5
-          },
-          {
-            "attacker": 12,
-            "target": 10,
-            "only": "ArmorPiercing"
+            "attacker": 3,
+            "target": 8
           }
         ],
-        "dice": "AFIIHAAPPSPAAHSFFFIIS"
+        "dice": "HPPPISHHSPAPASFS"
       }
     },
     {
       "round": 6,
-      "text": "Supply: DAK Assault Grenadiers (U3) captures (8,5).",
+      "text": "Supply: Wehrmacht SdKfz 222 (U8) neutralizes DAK's flag at (5,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: DAK Assault Grenadiers (U18) captures (8,5).",
       "action": {
         "type": "captureFlag",
         "hex": "8,5"
@@ -3465,7 +3518,7 @@
     },
     {
       "round": 6,
-      "text": "Supply: DAK collects 3 Manpower, 5 Fuel and 4 Munitions and scores 3 VP (now 17). Stockpile 3 Manpower, 5 Fuel, 5 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 17). Stockpile 4 Manpower, 6 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3473,7 +3526,7 @@
     },
     {
       "round": 6,
-      "text": "Supply: Wehrmacht collects 4 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 15). Stockpile 4 Manpower, 4 Fuel, 2 Munitions.",
+      "text": "Supply: Wehrmacht collects 3 Manpower, 3 Fuel and 2 Munitions and scores 2 VP (now 12). Stockpile 3 Manpower, 4 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -3481,24 +3534,23 @@
     },
     {
       "round": 6,
-      "text": "Supply: VP Wehrmacht 15 – DAK 17; the game ends at 21. On to purchases.",
+      "text": "Supply: VP Wehrmacht 12 – DAK 17; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 6,
-      "text": "DAK SdKfz 250 Half-track: +1 Health for 1 XP.",
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 3 (Hardened Soldiers) for 4 XP. Its free unit is ready to place.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 9,
-        "slot": 0,
-        "option": 0
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 3
       }
     },
     {
       "round": 6,
-      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "Wehrmacht unlocked Elite Vehicle Doctrine tier 3 (Panther Command Tank) for 5 XP.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 1,
@@ -3507,107 +3559,79 @@
     },
     {
       "round": 6,
-      "text": "DAK traded 2 XP for 1 Manpower.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 2,
-        "resource": "Manpower"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK traded 2 XP for 1 Manpower.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 2,
-        "resource": "Manpower"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK Assault Grenadiers healed +1 for 2 Munitions (now 5/5).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht placed a free Panzer Grenadiers at (3,0) (commander tier 3).",
+      "text": "DAK placed a free Assault Grenadiers at (11,10) (commander tier 3).",
       "action": {
         "type": "spawnCommanderUnit",
-        "team": 1,
+        "team": 2,
         "tier": 3,
-        "unit": "Panzer Grenadiers",
-        "hex": "3,0"
+        "unit": "Assault Grenadiers",
+        "hex": "11,10"
       }
     },
     {
       "round": 6,
-      "text": "Wehrmacht Mortar Team: Speed Die for 2 Munitions.",
+      "text": "DAK built the DAK Panzerarmee Kommand (Tier 3) for 1 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buildTier",
+        "team": 2,
+        "tier": 3
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht unlocked Elite Vehicle Doctrine tier 4 (Command Maneuvers) for 1 XP.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 1,
+        "tier": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "DAK Assault Grenadiers: +1 Health for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 19,
+        "unit": 11,
+        "slot": 2,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht traded 2 XP for 1 Fuel.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 1,
+        "resource": "Fuel"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht Grenadiers: +1 indirect HE for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 6,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 6,
-      "text": "DAK Assault Grenadiers healed +1 for 2 Munitions (now 4/4).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 16
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht bought Panzer IV at (7,0) for 2 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Panzer IV",
-        "hex": "7,0",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK 8-Rad: Speed Die for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 15,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 6,
-      "text": "Wehrmacht is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "DAK bought Command Tiger at (4,10) for 2 Manpower, 5 Fuel.",
+      "text": "DAK bought Panzer III at (7,10) for 3 Manpower, 2 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Command Tiger",
-        "hex": "4,10",
+        "unit": "Panzer III",
+        "hex": "7,10",
         "facing": "NorthWest"
       }
     },
     {
       "round": 6,
-      "text": "DAK bought SdKfz 250 Half-track at (3,10) for 3 Manpower.",
+      "text": "Wehrmacht Kubelwagen became an Elite Vehicle: no Speed Dice, +1 Defense die.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "SdKfz 250 Half-track",
-        "hex": "3,10"
+        "type": "eliteVehicle",
+        "unit": 20
       }
     },
     {
@@ -3620,9 +3644,37 @@
     },
     {
       "round": 6,
-      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1.",
+      "text": "Wehrmacht Flakpanzer Ostwind became an Elite Vehicle: no Speed Dice, +1 Defense die.",
       "action": {
-        "type": "finishRound"
+        "type": "eliteVehicle",
+        "unit": 21
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht bought Command Panther at (4,0) for 3 Manpower, 5 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Command Panther",
+        "hex": "4,0",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Wehrmacht is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1, Wehrmacht Panzer Grenadiers +1.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -3633,17 +3685,17 @@
         "team": 1,
         "card": {
           "top": 4,
-          "bottom": 3
+          "bottom": 5
         }
       }
     },
     {
       "round": 7,
-      "text": "Wehrmacht picks the short Operation (2–4 turns).",
+      "text": "Wehrmacht picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
         "team": 1,
-        "side": "Top"
+        "side": "Bottom"
       }
     },
     {
@@ -3657,21 +3709,12 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Panzer IV moved (4,3) → (5,5), facing SouthWest (2 CP).",
+      "text": "Wehrmacht Panzer IV moved (3,2) → (3,5), facing SouthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "5,5",
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht Grenadiers moved (12,5) → (11,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "11,5"
+        "unit": 19,
+        "to": "3,5",
+        "facing": "SouthEast"
       }
     },
     {
@@ -3694,47 +3737,56 @@
     },
     {
       "round": 7,
-      "text": "DAK Assault Grenadiers assaults (5,5) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (3,6) → (1,5) (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 3,
-        "to": "5,5"
+        "to": "1,5"
       }
     },
     {
       "round": 7,
-      "text": "DAK 8-Rad moved (9,8) → (11,6) (3 CP).",
+      "text": "DAK Assault Grenadiers assaults (0,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "11,6"
+        "unit": 1,
+        "to": "0,4"
       }
     },
     {
       "round": 7,
-      "text": "DAK Assault Grenadiers moved (8,3) → (7,4) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (8,5) → (7,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 18,
         "to": "7,4"
       }
     },
     {
       "round": 7,
-      "text": "DAK 8-Rad moved (12,6) → (12,5) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (12,6) → (12,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "12,5"
+        "unit": 16,
+        "to": "12,7"
       }
     },
     {
       "round": 7,
-      "text": "DAK 8-Rad moved (4,9) → (3,8) (1 CP).",
+      "text": "DAK Panzer III moved (7,10) → (7,9) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "3,8"
+        "unit": 24,
+        "to": "7,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (11,10) → (11,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "11,9"
       }
     },
     {
@@ -3757,11 +3809,12 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Grenadiers moved (11,5) → (8,5) (3 CP).",
+      "text": "Wehrmacht Flakpanzer Ostwind moved (4,1) → (1,2), facing East (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "8,5"
+        "unit": 21,
+        "to": "1,2",
+        "facing": "East"
       }
     },
     {
@@ -3784,21 +3837,37 @@
     },
     {
       "round": 7,
-      "text": "DAK Assault Grenadiers assaults (8,5) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (1,5) → (1,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "8,5"
+        "unit": 3,
+        "to": "1,4"
       }
     },
     {
       "round": 7,
-      "text": "DAK StuG III D Assault Gun moved (1,9) → (2,9), facing SouthEast (1 CP).",
+      "text": "DAK SdKfz 250 Half-track packed up.",
+      "action": {
+        "type": "packUp",
+        "unit": 9
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK SdKfz 250 Half-track moved (9,8) → (10,9) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 23,
-        "to": "2,9",
-        "facing": "SouthEast"
+        "unit": 9,
+        "to": "10,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK SdKfz 250 Half-track set up facing NorthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 9,
+        "facing": "NorthWest"
       }
     },
     {
@@ -3821,11 +3890,11 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Panzer IV moved (7,0) → (8,3) (3 CP).",
+      "text": "Wehrmacht SdKfz 222 moved (5,5) → (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 25,
-        "to": "8,3"
+        "unit": 8,
+        "to": "8,5"
       }
     },
     {
@@ -3848,37 +3917,11 @@
     },
     {
       "round": 7,
-      "text": "DAK 88mm Flak 36 AT Gun packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 21
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK 88mm Flak 36 AT Gun moved (7,10) → (7,9) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (7,4) → (5,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 21,
-        "to": "7,9"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK 88mm Flak 36 AT Gun set up facing NorthWest.",
-      "action": {
-        "type": "setUp",
-        "unit": 21,
-        "facing": "NorthWest"
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Panzerjaeger moved (5,8) → (6,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "6,8"
+        "unit": 18,
+        "to": "5,5"
       }
     },
     {
@@ -3901,20 +3944,12 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Panzer IV moved (5,5) → (4,4) (1 CP).",
+      "text": "Wehrmacht Command Panther moved (4,0) → (5,3), facing SouthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "4,4"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht Panzer Grenadiers moved (2,0) → (3,2) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 22,
-        "to": "3,2"
+        "unit": 25,
+        "to": "5,3",
+        "facing": "SouthEast"
       }
     },
     {
@@ -3937,25 +3972,26 @@
     },
     {
       "round": 7,
-      "text": "DAK 8-Rad moved (11,6) → (9,6) (2 CP).",
+      "text": "DAK Panzer III moved (7,9) → (6,6), facing SouthWest (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "9,6"
+        "unit": 24,
+        "to": "6,6",
+        "facing": "SouthWest"
       }
     },
     {
       "round": 7,
-      "text": "DAK Panzerjaeger moved (6,8) → (6,7) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (8,7) → (7,6) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 20,
-        "to": "6,7"
+        "unit": 11,
+        "to": "7,6"
       }
     },
     {
       "round": 7,
-      "text": "DAK ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "DAK ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -3964,11 +4000,92 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht Grenadiers retreats (8,5) → (6,0).",
+      "text": "— Round 7, Wehrmacht turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Grenadiers moved (2,0) → (4,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "4,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, DAK turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (5,5) → (6,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "6,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK Assault Grenadiers moved (11,9) → (11,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "11,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK 8-Rad moved (1,10) → (3,10) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK 8-Rad moved (5,9) → (4,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "4,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Panzer Grenadiers retreats (0,4) → (2,0).",
       "action": {
         "type": "retreat",
-        "unit": 4,
-        "to": "6,0"
+        "unit": 14,
+        "to": "2,0"
       }
     },
     {
@@ -3989,65 +4106,60 @@
     },
     {
       "round": 7,
-      "text": "Damage phase: DAK Assault Grenadiers at (8,5) −6 from Mortar Team, Panzer IV, HE rolled 2, 0 of 2 defense blocked, DESTROYED; DAK Assault Grenadiers at (5,5) −5 from Panzer IV, Mortar Team, Panzer Grenadiers, HE rolled 1, 3 of 3 defense blocked, DESTROYED; Wehrmacht Grenadiers at (0,4) −0 from Assault Grenadiers, 1 of 2 defense blocked; DAK Assault Grenadiers at (1,5) −2 from Grenadiers, HE rolled 2, 1 of 2 defense blocked; Wehrmacht Panzer IV at (4,4) −0 from Panzerjaeger, 2 of 2 defense blocked. Neutralized (8,3). XP Wehrmacht +4, DAK +5. VP Wehrmacht +2.",
+      "text": "Damage phase: DAK Assault Grenadiers at (0,4) −4 from Flakpanzer Ostwind, Panzer IV, 1 of 2 defense blocked, DESTROYED; Wehrmacht SdKfz 222 at (8,5) −3 from Assault Grenadiers, SdKfz 250 Half-track, Panzer III, Assault Grenadiers, HE rolled 2, 5 of 8 defense blocked, DESTROYED; DAK Assault Grenadiers at (7,6) −1 from SdKfz 222, 1 of 1 defense blocked. Neutralized (8,5). XP Wehrmacht +4, DAK +3. VP Wehrmacht +1, DAK +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 18,
-            "target": 3,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 13,
-            "target": 3
-          },
-          {
-            "attacker": 22,
-            "target": 3
-          },
-          {
-            "attacker": 19,
+            "attacker": 21,
             "target": 1
           },
           {
-            "attacker": 18,
-            "target": 3,
-            "only": "ArmorPiercing"
-          },
-          {
-            "attacker": 25,
-            "target": 1,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 25,
+            "attacker": 19,
             "target": 1,
             "only": "ArmorPiercing"
           },
           {
-            "attacker": 5,
-            "target": 16
+            "attacker": 8,
+            "target": 11
           },
           {
             "attacker": 11,
-            "hex": "12,1"
+            "target": 8
           },
           {
-            "attacker": 20,
-            "target": 18
+            "attacker": 9,
+            "target": 8
           },
           {
-            "attacker": 16,
-            "target": 5
+            "attacker": 24,
+            "target": 8,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 18,
+            "target": 8
+          },
+          {
+            "attacker": 24,
+            "target": 8,
+            "only": "AntiInfantry"
           }
         ],
-        "dice": "HFSAHPPFPHISII"
+        "dice": "IFHFSHPSSHIAP"
       }
     },
     {
       "round": 7,
-      "text": "Supply: Wehrmacht collects 4 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 19). Stockpile 6 Manpower, 2 Fuel, 2 Munitions.",
+      "text": "Supply: Wehrmacht Grenadiers (U6) captures (4,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "4,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Wehrmacht collects 4 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 15). Stockpile 4 Manpower, 3 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -4055,7 +4167,7 @@
     },
     {
       "round": 7,
-      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 3 Munitions and scores 3 VP (now 20). Stockpile 3 Manpower, 3 Fuel, 4 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 2 Fuel and 2 Munitions and scores 2 VP (now 20). Stockpile 4 Manpower, 3 Fuel, 2 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -4063,57 +4175,9 @@
     },
     {
       "round": 7,
-      "text": "Supply: VP Wehrmacht 19 – DAK 20; the game ends at 21. On to purchases.",
+      "text": "Supply: VP Wehrmacht 15 – DAK 20; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 4
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK SdKfz 250 Half-track: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 27,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht placed a free Panzer Grenadiers with +1 Defense, +1 AP, +1 AP at (9,0) (commander tier 4).",
-      "action": {
-        "type": "spawnCommanderUnit",
-        "team": 1,
-        "tier": 4,
-        "unit": "Panzer Grenadiers",
-        "hex": "9,0"
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht Mortar Team healed +1 for 2 Munitions (now 3/3).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 13
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK Command Tiger: +2 Sight, spots Camo for 2 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 26,
-        "slot": 1,
-        "option": 0
       }
     },
     {
@@ -4127,59 +4191,89 @@
     },
     {
       "round": 7,
-      "text": "Wehrmacht bought Panzer Grenadiers at (7,0) for 5 Manpower.",
+      "text": "Wehrmacht traded 2 XP for 1 Fuel.",
+      "action": {
+        "type": "tradeExperience",
+        "team": 1,
+        "resource": "Fuel"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Command Panther: +1 Sight for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 25,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK unlocked Chris's Infantry Doctrine tier 4 (Medic Training) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht bought Panzer IV at (3,0) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
-        "unit": "Panzer Grenadiers",
-        "hex": "7,0"
+        "unit": "Panzer IV",
+        "hex": "3,0",
+        "facing": "SouthEast"
       }
     },
     {
       "round": 7,
-      "text": "DAK StuG III D Assault Gun: +1 Health for 2 Munitions.",
+      "text": "DAK placed a free Assault Grenadiers with Close Range Firepower, Close Range Firepower, +1 Health at (9,10) (commander tier 4).",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 23,
-        "slot": 1,
-        "option": 1
-      }
-    },
-    {
-      "round": 7,
-      "text": "Wehrmacht is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 1
-      }
-    },
-    {
-      "round": 7,
-      "text": "DAK traded 2 XP for 1 Fuel.",
-      "action": {
-        "type": "tradeExperience",
+        "type": "spawnCommanderUnit",
         "team": 2,
-        "resource": "Fuel"
+        "tier": 4,
+        "unit": "Assault Grenadiers",
+        "hex": "9,10"
       }
     },
     {
       "round": 7,
-      "text": "DAK traded 2 XP for 1 Fuel.",
+      "text": "DAK Assault Grenadiers healed +1 for 2 Munitions (now 4/4).",
       "action": {
-        "type": "tradeExperience",
-        "team": 2,
-        "resource": "Fuel"
+        "type": "commanderHeal",
+        "unit": 16
       }
     },
     {
       "round": 7,
-      "text": "DAK bought Panzer III at (5,10) for 3 Manpower, 2 Fuel.",
+      "text": "Wehrmacht bought Kubelwagen at (9,0) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Kubelwagen",
+        "hex": "9,0"
+      }
+    },
+    {
+      "round": 7,
+      "text": "DAK bought Panzer III at (10,10) for 3 Manpower, 2 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
         "unit": "Panzer III",
-        "hex": "5,10",
+        "hex": "10,10",
         "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Wehrmacht Kubelwagen became an Elite Vehicle: no Speed Dice, +1 Defense die.",
+      "action": {
+        "type": "eliteVehicle",
+        "unit": 28
       }
     },
     {
@@ -4192,9 +4286,18 @@
     },
     {
       "round": 7,
-      "text": "Round 7 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1, Wehrmacht Grenadiers +1.",
+      "text": "Wehrmacht is done buying.",
       "action": {
-        "type": "finishRound"
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Round 7 ends: pins and retreats cleared, CP restored. Healed: Wehrmacht Grenadiers +1, Wehrmacht Panzer Grenadiers +1, Wehrmacht Panzer Grenadiers +1.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
@@ -4204,18 +4307,18 @@
         "type": "drawOperation",
         "team": 2,
         "card": {
-          "top": 4,
+          "top": 2,
           "bottom": 3
         }
       }
     },
     {
       "round": 8,
-      "text": "DAK picks the short Operation (2–4 turns).",
+      "text": "DAK picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
         "team": 2,
-        "side": "Top"
+        "side": "Bottom"
       }
     },
     {
@@ -4229,56 +4332,66 @@
     },
     {
       "round": 8,
-      "text": "DAK SdKfz 250 Half-track moved (11,0) → (12,0) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (7,6) → (8,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "12,0"
+        "unit": 11,
+        "to": "8,5"
       }
     },
     {
       "round": 8,
-      "text": "DAK Assault Grenadiers moved (7,4) → (8,7) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (1,4) → (0,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "8,7"
+        "unit": 3,
+        "to": "0,4"
       }
     },
     {
       "round": 8,
-      "text": "DAK Panzerjaeger moved (6,7) → (6,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "6,8"
-      }
-    },
-    {
-      "round": 8,
-      "text": "DAK Panzer III moved (5,10) → (6,10) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 30,
-        "to": "6,10"
-      }
-    },
-    {
-      "round": 8,
-      "text": "DAK 8-Rad moved (12,5) → (11,4) (1 CP).",
+      "text": "DAK 8-Rad moved (3,10) → (7,10) (4 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 7,
-        "to": "11,4"
+        "to": "7,10"
       }
     },
     {
       "round": 8,
-      "text": "DAK 8-Rad moved (9,6) → (10,4) (2 CP).",
+      "text": "DAK 8-Rad moved (4,9) → (3,10) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 15,
-        "to": "10,4"
+        "to": "3,10"
+      }
+    },
+    {
+      "round": 8,
+      "text": "DAK Assault Grenadiers moved (6,5) → (5,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 8,
+      "text": "DAK Assault Grenadiers moved (12,7) → (11,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "11,8"
+      }
+    },
+    {
+      "round": 8,
+      "text": "DAK Panzer III moved (10,10) → (9,9), facing SouthWest (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 29,
+        "to": "9,9",
+        "facing": "SouthWest"
       }
     },
     {
@@ -4301,11 +4414,20 @@
     },
     {
       "round": 8,
-      "text": "Wehrmacht Panzer Grenadiers moved (3,2) → (5,5) (3 CP).",
+      "text": "Wehrmacht Flakpanzer Ostwind assaults (0,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "5,5"
+        "unit": 21,
+        "to": "0,4"
+      }
+    },
+    {
+      "round": 8,
+      "text": "Wehrmacht Command Panther moved (5,3) → (4,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "4,4"
       }
     },
     {
@@ -4328,11 +4450,21 @@
     },
     {
       "round": 8,
-      "text": "DAK Assault Grenadiers moved (1,5) → (1,9) (4 CP).",
+      "text": "DAK Assault Grenadiers moved (0,4) → (3,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 16,
-        "to": "1,9"
+        "unit": 3,
+        "to": "3,4"
+      }
+    },
+    {
+      "round": 8,
+      "text": "DAK Panzer III moved (6,6) → (7,5), facing SouthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 24,
+        "to": "7,5",
+        "facing": "SouthEast"
       }
     },
     {
@@ -4355,20 +4487,11 @@
     },
     {
       "round": 8,
-      "text": "Wehrmacht Panzer IV moved (8,3) → (8,5) (2 CP).",
+      "text": "Wehrmacht Panzer IV moved (3,5) → (6,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 25,
-        "to": "8,5"
-      }
-    },
-    {
-      "round": 8,
-      "text": "Wehrmacht Panzer Grenadiers moved (9,0) → (10,0) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 28,
-        "to": "10,0"
+        "unit": 19,
+        "to": "6,5"
       }
     },
     {
@@ -4391,29 +4514,20 @@
     },
     {
       "round": 8,
-      "text": "DAK 8-Rad assaults (5,5) (3 CP).",
+      "text": "DAK Assault Grenadiers moved (5,4) → (5,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
+        "unit": 18,
         "to": "5,5"
       }
     },
     {
       "round": 8,
-      "text": "DAK Assault Grenadiers got out at (11,0) (1 CP).",
+      "text": "DAK Assault Grenadiers moved (8,5) → (6,6) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "11,0"
-      }
-    },
-    {
-      "round": 8,
-      "text": "DAK Panzerjaeger moved (6,8) → (5,8) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "5,8"
+        "to": "6,6"
       }
     },
     {
@@ -4436,33 +4550,26 @@
     },
     {
       "round": 8,
-      "text": "Wehrmacht Mortar Team packed up.",
-      "action": {
-        "type": "packUp",
-        "unit": 13
-      }
-    },
-    {
-      "round": 8,
-      "text": "Wehrmacht Mortar Team moved (4,2) → (3,4) (2 CP).",
+      "text": "Wehrmacht Grenadiers moved (4,3) → (5,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "3,4"
+        "unit": 6,
+        "to": "5,4"
       }
     },
     {
       "round": 8,
-      "text": "Wehrmacht Mortar Team set up facing SouthEast.",
+      "text": "Wehrmacht Command Panther moved (4,4) → (4,5), facing SouthEast (1 CP).",
       "action": {
-        "type": "setUp",
-        "unit": 13,
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "4,5",
         "facing": "SouthEast"
       }
     },
     {
       "round": 8,
-      "text": "Wehrmacht ends turn 3.",
+      "text": "Wehrmacht ends turn 3. That was the last turn: the Operations card shows 2 turns (top) and 3 (bottom).",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -4471,56 +4578,11 @@
     },
     {
       "round": 8,
-      "text": "— Round 8, DAK turn 4 —",
+      "text": "DAK Assault Grenadiers retreats (6,6) → (4,10).",
       "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 8,
-      "text": "DAK 8-Rad assaults (8,5) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "8,5"
-      }
-    },
-    {
-      "round": 8,
-      "text": "DAK ends turn 4.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 4
-      }
-    },
-    {
-      "round": 8,
-      "text": "— Round 8, Wehrmacht turn 4 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 4
-      }
-    },
-    {
-      "round": 8,
-      "text": "Wehrmacht Grenadiers moved (0,4) → (1,7) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "1,7"
-      }
-    },
-    {
-      "round": 8,
-      "text": "Wehrmacht ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 4
+        "type": "retreat",
+        "unit": 11,
+        "to": "4,10"
       }
     },
     {
@@ -4541,72 +4603,54 @@
     },
     {
       "round": 8,
-      "text": "Damage phase: DAK Assault Grenadiers at (8,7) −0 from Panzer IV, 1 of 4 defense blocked; DAK SdKfz 250 Half-track at (12,0) −4 from Panzer Grenadiers, 0 of 1 defense blocked, DESTROYED; Wehrmacht Mortar Team at (3,4) −2 from 8-Rad; DAK 8-Rad at (8,5) −5 from Panzer IV, Panzer Grenadiers, Mortar Team, HE rolled 1, 1 of 2 defense blocked, DESTROYED; DAK Assault Grenadiers at (1,9) −2 from Grenadiers, HE rolled 1, DESTROYED; DAK 8-Rad at (5,5) −4 from Panzer IV, Mortar Team, HE rolled 1, 0 of 1 defense blocked, DESTROYED; Wehrmacht Panzer Grenadiers at (5,5) −2 from Panzerjaeger, 88mm Flak 36 AT Gun, 8-Rad, 5 of 5 defense blocked. XP Wehrmacht +6, DAK +7. VP Wehrmacht +4.",
+      "text": "Damage phase: DAK Assault Grenadiers at (3,4) −3 from Grenadiers, Panzer IV, HE rolled 2, 2 of 2 defense blocked, DESTROYED; Wehrmacht Grenadiers at (5,4) −3 from Assault Grenadiers, Assault Grenadiers, Panzer III, 0 of 3 defense blocked; Wehrmacht Panzer IV at (6,5) −1 from Panzer III, 0 of 2 defense blocked; DAK Assault Grenadiers at (5,8) −0 from Command Panther, 1 of 4 defense blocked; DAK Panzer III at (7,5) −3 from Command Panther, DESTROYED. XP Wehrmacht +4, DAK +5. VP Wehrmacht +2. Wehrmacht Flakpanzer Ostwind took (0,4).",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 28,
-            "target": 9
-          },
-          {
-            "attacker": 5,
-            "target": 16
-          },
-          {
-            "attacker": 18,
-            "target": 17,
-            "only": "ArmorPiercing"
-          },
-          {
-            "attacker": 13,
-            "target": 17
-          },
-          {
             "attacker": 25,
-            "target": 15,
+            "target": 24,
             "only": "ArmorPiercing"
           },
           {
-            "attacker": 22,
-            "target": 15
+            "attacker": 6,
+            "target": 3
           },
           {
             "attacker": 19,
-            "target": 15
+            "target": 3,
+            "only": "ArmorPiercing"
           },
           {
             "attacker": 25,
-            "target": 2,
+            "target": 22,
             "only": "AntiInfantry"
           },
           {
-            "attacker": 11,
-            "hex": "12,1"
+            "attacker": 24,
+            "target": 19,
+            "only": "ArmorPiercing"
           },
           {
-            "attacker": 17,
-            "target": 13
+            "attacker": 3,
+            "target": 6
           },
           {
-            "attacker": 20,
-            "target": 22
+            "attacker": 18,
+            "target": 6
           },
           {
-            "attacker": 21,
-            "target": 22
-          },
-          {
-            "attacker": 15,
-            "target": 22
+            "attacker": 24,
+            "target": 6,
+            "only": "AntiInfantry"
           }
         ],
-        "dice": "AFPSFAPSIPSAPPIA"
+        "dice": "HPHFSSFFISIA"
       }
     },
     {
       "round": 8,
-      "text": "Supply: Wehrmacht Panzer Grenadiers (U22) captures (5,5) from DAK.",
+      "text": "Supply: DAK Assault Grenadiers (U18) captures (5,5).",
       "action": {
         "type": "captureFlag",
         "hex": "5,5"
@@ -4614,15 +4658,7 @@
     },
     {
       "round": 8,
-      "text": "Supply: Wehrmacht Panzer IV (U25) neutralizes DAK's flag at (8,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,5"
-      }
-    },
-    {
-      "round": 8,
-      "text": "Supply: DAK collects 3 Manpower, 3 Fuel and 3 Munitions and scores 1 VP (now 21). Stockpile 3 Manpower, 6 Fuel, 3 Munitions.",
+      "text": "Supply: DAK collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 23). Stockpile 5 Manpower, 3 Fuel, 2 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -4630,7 +4666,7 @@
     },
     {
       "round": 8,
-      "text": "Supply: Wehrmacht collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 26). Stockpile 5 Manpower, 5 Fuel, 2 Munitions.",
+      "text": "Supply: Wehrmacht collects 4 Manpower, 3 Fuel and 3 Munitions and scores 2 VP (now 19). Stockpile 4 Manpower, 3 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -4638,7 +4674,7 @@
     },
     {
       "round": 8,
-      "text": "Supply: VP Wehrmacht 29 – DAK 21 (+3 VP to Wehrmacht for the most Victory flags). GAME OVER: Wehrmacht wins.",
+      "text": "Supply: VP Wehrmacht 19 – DAK 26 (+3 VP to DAK for the most Victory flags). GAME OVER: DAK wins.",
       "action": {
         "type": "checkVictory"
       }

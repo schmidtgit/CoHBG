@@ -7,42 +7,39 @@
   "actions": [
     {
       "round": 1,
-      "text": "Match to 21 VP with the Operations Deck: US goes first in round 1.",
+      "text": "Soviet was dealt Chris's Infantry Doctrine, Elite Vehicle Doctrine, Soviet Ranged Tactics.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 1,
+        "cards": [
+          "Chris's Infantry Doctrine",
+          "Elite Vehicle Doctrine",
+          "Soviet Ranged Tactics"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "US was dealt Mechanized Company, Airborne Company, Ranger Company.",
+      "action": {
+        "type": "drawCommanderHand",
+        "team": 2,
+        "cards": [
+          "Mechanized Company",
+          "Airborne Company",
+          "Ranger Company"
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "text": "Match to 21 VP with the Operations Deck: Soviet goes first in round 1.",
       "action": {
         "type": "startMatch",
-        "firstTeam": 2,
+        "firstTeam": 1,
         "victoryPoints": 21,
-        "operationsDeck": true
-      }
-    },
-    {
-      "round": 1,
-      "text": "Soviet placed Conscripts at (0,5) (starting infantry, 2 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Conscripts",
-        "hex": "0,5"
-      }
-    },
-    {
-      "round": 1,
-      "text": "Soviet placed Conscripts at (0,9) (starting infantry, 1 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Conscripts",
-        "hex": "0,9"
-      }
-    },
-    {
-      "round": 1,
-      "text": "Soviet placed Conscripts at (0,1) (starting infantry, 0 free left).",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Conscripts",
-        "hex": "0,1"
+        "operationsDeck": true,
+        "coreCommanders": true
       }
     },
     {
@@ -77,50 +74,53 @@
     },
     {
       "round": 1,
-      "text": "— Round 1: US draws an Operations card —",
+      "text": "Soviet placed Conscripts at (0,5) (starting infantry, 2 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,5"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,9) (starting infantry, 1 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet placed Conscripts at (0,1) (starting infantry, 0 free left).",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Conscripts",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 1,
+      "text": "— Round 1: Soviet draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
-          "top": 3,
-          "bottom": 4
+          "top": 4,
+          "bottom": 3
         }
       }
     },
     {
       "round": 1,
-      "text": "US picks the long Operation (3–5 turns).",
+      "text": "Soviet picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
-        "side": "Bottom"
-      }
-    },
-    {
-      "round": 1,
-      "text": "— Round 1, US turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 1,
-      "text": "US Riflemen moved (12,1) → (9,1) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "9,1"
-      }
-    },
-    {
-      "round": 1,
-      "text": "US ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
+        "team": 1,
+        "side": "Top"
       }
     },
     {
@@ -137,7 +137,7 @@
       "text": "Soviet Conscripts moved (0,5) → (4,5) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 4,
         "to": "4,5"
       }
     },
@@ -146,7 +146,7 @@
       "text": "Soviet Conscripts moved (0,1) → (1,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "1,1"
       }
     },
@@ -155,7 +155,7 @@
       "text": "Soviet Conscripts moved (0,9) → (1,9) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "1,9"
       }
     },
@@ -170,29 +170,29 @@
     },
     {
       "round": 1,
-      "text": "— Round 1, US turn 2 —",
+      "text": "— Round 1, US turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 1,
-      "text": "US Riflemen moved (12,9) → (9,9) (3 CP).",
+      "text": "US Riflemen moved (12,1) → (9,1) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "9,9"
+        "unit": 1,
+        "to": "9,1"
       }
     },
     {
       "round": 1,
-      "text": "US ends turn 2.",
+      "text": "US ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -209,17 +209,17 @@
       "text": "Soviet Conscripts moved (1,9) → (3,9) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "3,9"
       }
     },
     {
       "round": 1,
-      "text": "Soviet Conscripts moved (1,1) → (1,2) (1 CP).",
+      "text": "Soviet Conscripts moved (1,1) → (2,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "1,2"
+        "unit": 6,
+        "to": "2,1"
       }
     },
     {
@@ -233,11 +233,11 @@
     },
     {
       "round": 1,
-      "text": "— Round 1, US turn 3 —",
+      "text": "— Round 1, US turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -245,17 +245,17 @@
       "text": "US Riflemen moved (12,3) → (9,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
+        "unit": 3,
         "to": "9,3"
       }
     },
     {
       "round": 1,
-      "text": "US ends turn 3.",
+      "text": "US ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -269,10 +269,10 @@
     },
     {
       "round": 1,
-      "text": "Soviet Conscripts moved (1,2) → (3,3) (2 CP).",
+      "text": "Soviet Conscripts moved (2,1) → (3,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "3,3"
       }
     },
@@ -281,7 +281,7 @@
       "text": "Soviet Conscripts built barbed wire at (3,9).",
       "action": {
         "type": "buildDefenses",
-        "unit": 2,
+        "unit": 5,
         "pieces": [
           {
             "kind": "BarbedWire"
@@ -300,20 +300,29 @@
     },
     {
       "round": 1,
-      "text": "— Round 1, US turn 4 —",
+      "text": "— Round 1, US turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 1,
-      "text": "US ends turn 4.",
+      "text": "US Riflemen moved (12,9) → (9,9) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 2,
+        "to": "9,9"
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -327,7 +336,7 @@
     },
     {
       "round": 1,
-      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "Soviet ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -336,10 +345,20 @@
     },
     {
       "round": 1,
-      "text": "US is done retreating.",
+      "text": "— Round 1, US turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 1,
+      "text": "US ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
       }
     },
     {
@@ -352,12 +371,20 @@
     },
     {
       "round": 1,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
       "text": "Damage phase: no attacks. XP Soviet +1, US +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 2,
+            "attacker": 5,
             "hex": "3,9"
           }
         ],
@@ -366,7 +393,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: US Riflemen (U4) captures (9,1).",
+      "text": "Supply: US Riflemen (U1) captures (9,1).",
       "action": {
         "type": "captureFlag",
         "hex": "9,1"
@@ -374,7 +401,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: US Riflemen (U6) captures (9,3).",
+      "text": "Supply: US Riflemen (U3) captures (9,3).",
       "action": {
         "type": "captureFlag",
         "hex": "9,3"
@@ -382,7 +409,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: Soviet Conscripts (U1) captures (4,5).",
+      "text": "Supply: Soviet Conscripts (U4) captures (4,5).",
       "action": {
         "type": "captureFlag",
         "hex": "4,5"
@@ -390,7 +417,7 @@
     },
     {
       "round": 1,
-      "text": "Supply: Soviet Conscripts (U2) captures (3,9).",
+      "text": "Supply: Soviet Conscripts (U5) captures (3,9).",
       "action": {
         "type": "captureFlag",
         "hex": "3,9"
@@ -398,18 +425,10 @@
     },
     {
       "round": 1,
-      "text": "Supply: US Riflemen (U5) captures (9,9).",
+      "text": "Supply: US Riflemen (U2) captures (9,9).",
       "action": {
         "type": "captureFlag",
         "hex": "9,9"
-      }
-    },
-    {
-      "round": 1,
-      "text": "Supply: US collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 9 Manpower, 9 Fuel, 9 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 2
       }
     },
     {
@@ -422,6 +441,14 @@
     },
     {
       "round": 1,
+      "text": "Supply: US collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 9 Manpower, 9 Fuel, 9 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
       "text": "Supply: VP Soviet 1 – US 0; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
@@ -429,11 +456,12 @@
     },
     {
       "round": 1,
-      "text": "US built the Company Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
+      "text": "Soviet chose Chris's Infantry Doctrine.",
       "action": {
-        "type": "buildTier",
-        "team": 2,
-        "tier": 2
+        "type": "chooseCommander",
+        "team": 1,
+        "commander": "Chris's Infantry Doctrine",
+        "sandbox": false
       }
     },
     {
@@ -447,11 +475,21 @@
     },
     {
       "round": 1,
-      "text": "US built the Battalion Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
+      "text": "US chose Mechanized Company.",
+      "action": {
+        "type": "chooseCommander",
+        "team": 2,
+        "commander": "Mechanized Company",
+        "sandbox": false
+      }
+    },
+    {
+      "round": 1,
+      "text": "US built the Company Command Post (Tier 2) for 1 Manpower, 2 Fuel.",
       "action": {
         "type": "buildTier",
         "team": 2,
-        "tier": 3
+        "tier": 2
       }
     },
     {
@@ -465,13 +503,11 @@
     },
     {
       "round": 1,
-      "text": "US bought M4A3 Sherman at (12,3) for 2 Manpower, 4 Fuel.",
+      "text": "US built the Battalion Command Post (Tier 3) for 1 Manpower, 3 Fuel.",
       "action": {
-        "type": "buyUnit",
+        "type": "buildTier",
         "team": 2,
-        "unit": "M4A3 Sherman",
-        "hex": "12,3",
-        "facing": "West"
+        "tier": 3
       }
     },
     {
@@ -486,7 +522,18 @@
     },
     {
       "round": 1,
-      "text": "US M4A3 Sherman: Speed Die for 1 XP.",
+      "text": "US bought M4A3 Sherman at (12,9) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M4A3 Sherman",
+        "hex": "12,9",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 1,
+      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
       "action": {
         "type": "buyUpgrade",
         "unit": 7,
@@ -496,22 +543,12 @@
     },
     {
       "round": 1,
-      "text": "Soviet M3A1 Scout Car: +1 AI for 1 XP.",
+      "text": "US M4A3 Sherman: Speed Die for 1 XP.",
       "action": {
         "type": "buyUpgrade",
         "unit": 8,
         "slot": 0,
         "option": 0
-      }
-    },
-    {
-      "round": 1,
-      "text": "US bought Major at (12,9) for 3 Manpower.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Major",
-        "hex": "12,9"
       }
     },
     {
@@ -526,10 +563,12 @@
     },
     {
       "round": 1,
-      "text": "US is done buying.",
+      "text": "US bought Major at (12,7) for 3 Manpower.",
       "action": {
-        "type": "endPurchases",
-        "team": 2
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Major",
+        "hex": "12,7"
       }
     },
     {
@@ -537,9 +576,19 @@
       "text": "Soviet Sniper Squad: +1 AP for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 10,
+        "unit": 9,
         "slot": 1,
         "option": 1
+      }
+    },
+    {
+      "round": 1,
+      "text": "US Major: +2 Sight, spots Camo for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 10,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -554,6 +603,14 @@
     },
     {
       "round": 1,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 1,
       "text": "Soviet is done buying.",
       "action": {
         "type": "endPurchases",
@@ -564,15 +621,16 @@
       "round": 1,
       "text": "Round 1 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 2,
-      "text": "— Round 2: Soviet draws an Operations card —",
+      "text": "— Round 2: US draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
           "top": 4,
           "bottom": 3
@@ -581,11 +639,47 @@
     },
     {
       "round": 2,
-      "text": "Soviet picks the short Operation (2–4 turns).",
+      "text": "US picks the short Operation (2–4 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Top"
+      }
+    },
+    {
+      "round": 2,
+      "text": "— Round 2, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "US Riflemen moved (9,1) → (6,0) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 1,
+        "to": "6,0"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M4A3 Sherman moved (12,9) → (11,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "11,9"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
       }
     },
     {
@@ -602,7 +696,7 @@
       "text": "Soviet Conscripts moved (3,9) → (5,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
+        "unit": 5,
         "to": "5,10"
       }
     },
@@ -611,7 +705,7 @@
       "text": "Soviet M3A1 Scout Car moved (0,7) → (1,6) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 8,
+        "unit": 7,
         "to": "1,6"
       }
     },
@@ -620,7 +714,7 @@
       "text": "Soviet Conscripts moved (3,3) → (3,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "3,4"
       }
     },
@@ -638,7 +732,7 @@
       "text": "Soviet Conscripts moved (4,5) → (5,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
+        "unit": 4,
         "to": "5,5"
       }
     },
@@ -653,70 +747,6 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, US turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "US Riflemen moved (9,1) → (6,0) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 4,
-        "to": "6,0"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US M4A3 Sherman moved (12,3) → (11,3), facing NorthWest (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "11,3",
-        "facing": "NorthWest"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "— Round 2, Soviet turn 2 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet Conscripts moved (5,5) → (7,7) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "7,7"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet ends turn 2.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 2
-      }
-    },
-    {
-      "round": 2,
       "text": "— Round 2, US turn 2 —",
       "action": {
         "type": "beginTurn",
@@ -726,20 +756,11 @@
     },
     {
       "round": 2,
-      "text": "US Riflemen moved (9,3) → (8,5) (2 CP).",
+      "text": "US Riflemen moved (9,9) → (7,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "8,5"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US Riflemen moved (9,9) → (8,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 5,
-        "to": "8,9"
+        "unit": 2,
+        "to": "7,7"
       }
     },
     {
@@ -753,11 +774,11 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, Soviet turn 3 —",
+      "text": "— Round 2, Soviet turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -765,16 +786,16 @@
       "text": "Soviet Conscripts moved (3,4) → (5,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
+        "unit": 6,
         "to": "5,3"
       }
     },
     {
       "round": 2,
-      "text": "Soviet Conscripts built barbed wire at (5,10).",
+      "text": "Soviet Conscripts built barbed wire at (5,3).",
       "action": {
         "type": "buildDefenses",
-        "unit": 2,
+        "unit": 6,
         "pieces": [
           {
             "kind": "BarbedWire"
@@ -784,11 +805,11 @@
     },
     {
       "round": 2,
-      "text": "Soviet ends turn 3.",
+      "text": "Soviet ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -802,11 +823,20 @@
     },
     {
       "round": 2,
-      "text": "US Major moved (12,9) → (10,7) (3 CP).",
+      "text": "US Riflemen moved (9,3) → (8,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "10,7"
+        "unit": 3,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US M4A3 Sherman moved (11,9) → (10,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "10,8"
       }
     },
     {
@@ -820,42 +850,29 @@
     },
     {
       "round": 2,
-      "text": "— Round 2, Soviet turn 4 —",
+      "text": "— Round 2, Soviet turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 2,
-      "text": "Soviet M3A1 Scout Car moved (1,6) → (2,4) (2 CP).",
+      "text": "Soviet Sniper Squad got out at (4,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 8,
-        "to": "2,4"
+        "unit": 9,
+        "to": "4,7"
       }
     },
     {
       "round": 2,
-      "text": "Soviet Conscripts built barbed wire at (5,3).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 3,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet ends turn 4.",
+      "text": "Soviet ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -869,25 +886,26 @@
     },
     {
       "round": 2,
-      "text": "US Riflemen assaults (7,7) (2 CP).",
+      "text": "US M4A3 Sherman moved (10,8) → (9,7), facing East (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "7,7"
+        "unit": 8,
+        "to": "9,7",
+        "facing": "East"
       }
     },
     {
       "round": 2,
-      "text": "US M4A3 Sherman moved (11,3) → (10,3) (1 CP).",
+      "text": "US Major moved (12,7) → (11,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "10,3"
+        "unit": 10,
+        "to": "11,7"
       }
     },
     {
       "round": 2,
-      "text": "US ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "text": "US ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -896,19 +914,38 @@
     },
     {
       "round": 2,
-      "text": "Soviet Conscripts retreats (7,7) → (1,7).",
+      "text": "— Round 2, Soviet turn 4 —",
       "action": {
-        "type": "retreat",
-        "unit": 1,
-        "to": "1,7"
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
       "round": 2,
-      "text": "Soviet is done retreating.",
+      "text": "Soviet Conscripts moved (5,5) → (6,6) (2 CP).",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "6,6"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet M3A1 Scout Car moved (1,6) → (2,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 4 turns (top) and 3 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
@@ -921,25 +958,45 @@
     },
     {
       "round": 2,
-      "text": "Damage phase: no attacks. XP Soviet +1, US +1. US Riflemen took (7,7).",
+      "text": "Soviet is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 2,
-            "hex": "5,10"
-          },
-          {
-            "attacker": 3,
-            "hex": "5,3"
-          }
-        ],
-        "dice": ""
+        "type": "endRetreats",
+        "team": 1
       }
     },
     {
       "round": 2,
-      "text": "Supply: US Riflemen (U4) captures (6,0).",
+      "text": "Damage phase: US Riflemen at (7,7) −4 from Sniper Squad, Conscripts, 0 of 1 defense blocked, DESTROYED; Soviet Conscripts at (6,6) −2 from Riflemen, Riflemen. XP Soviet +2, US +3. VP Soviet +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 9,
+            "target": 2
+          },
+          {
+            "attacker": 4,
+            "target": 2
+          },
+          {
+            "attacker": 6,
+            "hex": "5,3"
+          },
+          {
+            "attacker": 2,
+            "target": 4
+          },
+          {
+            "attacker": 3,
+            "target": 4
+          }
+        ],
+        "dice": "S"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: US Riflemen (U1) captures (6,0).",
       "action": {
         "type": "captureFlag",
         "hex": "6,0"
@@ -947,7 +1004,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: Soviet Conscripts (U3) captures (5,3).",
+      "text": "Supply: Soviet Conscripts (U6) captures (5,3).",
       "action": {
         "type": "captureFlag",
         "hex": "5,3"
@@ -955,7 +1012,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: US Riflemen (U6) captures (8,5).",
+      "text": "Supply: US Riflemen (U3) captures (8,5).",
       "action": {
         "type": "captureFlag",
         "hex": "8,5"
@@ -963,15 +1020,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: US Riflemen (U5) captures (7,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "7,7"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: Soviet Conscripts (U2) captures (5,10).",
+      "text": "Supply: Soviet Conscripts (U5) captures (5,10).",
       "action": {
         "type": "captureFlag",
         "hex": "5,10"
@@ -979,15 +1028,7 @@
     },
     {
       "round": 2,
-      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 4). Stockpile 4 Manpower, 3 Fuel, 5 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 1
-      }
-    },
-    {
-      "round": 2,
-      "text": "Supply: US collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 3). Stockpile 6 Manpower, 4 Fuel, 13 Munitions.",
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 2). Stockpile 6 Manpower, 4 Fuel, 8 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -995,9 +1036,28 @@
     },
     {
       "round": 2,
-      "text": "Supply: VP Soviet 4 – US 3; the game ends at 21. On to purchases.",
+      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 5). Stockpile 4 Manpower, 3 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
+      "text": "Supply: VP Soviet 5 – US 2; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
+      }
+    },
+    {
+      "round": 2,
+      "text": "US bought M10 Wolverine at (12,9) for 2 Manpower, 3 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "M10 Wolverine",
+        "hex": "12,9",
+        "facing": "West"
       }
     },
     {
@@ -1012,22 +1072,21 @@
     },
     {
       "round": 2,
-      "text": "US bought M10 Wolverine at (12,3) for 2 Manpower, 3 Fuel.",
+      "text": "US bought Willys Jeep at (12,7) for 2 Manpower, 1 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "M10 Wolverine",
-        "hex": "12,3",
-        "facing": "West"
+        "unit": "Willys Jeep",
+        "hex": "12,7"
       }
     },
     {
       "round": 2,
-      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 3,
-        "slot": 1,
+        "unit": 9,
+        "slot": 0,
         "option": 0
       }
     },
@@ -1043,30 +1102,12 @@
     },
     {
       "round": 2,
-      "text": "Soviet bought Sniper Squad at (0,7) for 3 Manpower.",
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
       "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "Sniper Squad",
-        "hex": "0,7"
-      }
-    },
-    {
-      "round": 2,
-      "text": "US bought Willys Jeep at (12,5) for 2 Manpower, 1 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Willys Jeep",
-        "hex": "12,5"
-      }
-    },
-    {
-      "round": 2,
-      "text": "Soviet is done buying.",
-      "action": {
-        "type": "endPurchases",
-        "team": 1
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -1079,115 +1120,49 @@
     },
     {
       "round": 2,
+      "text": "Soviet bought Sniper Squad at (0,1) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "0,1"
+      }
+    },
+    {
+      "round": 2,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 2,
       "text": "Round 2 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 3,
-      "text": "— Round 3: US draws an Operations card —",
+      "text": "— Round 3: Soviet draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
-          "top": 4,
-          "bottom": 5
+          "top": 3,
+          "bottom": 4
         }
       }
     },
     {
       "round": 3,
-      "text": "US picks the long Operation (3–5 turns).",
+      "text": "Soviet picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
+        "team": 1,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 3,
-      "text": "— Round 3, US turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 3,
-      "text": "US Riflemen built barbed wire at (6,0).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 4,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "US Riflemen built barbed wire at (7,7).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 5,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "US Riflemen built a tank trap at (6,0).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 4,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
-      }
-    },
-    {
-      "round": 3,
-      "text": "US M10 Wolverine moved (12,3) → (10,4) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "10,4"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US Willys Jeep moved (12,5) → (11,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "11,6"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US M4A3 Sherman moved (10,3) → (9,3), facing NorthWest (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "9,3",
-        "facing": "NorthWest"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
       }
     },
     {
@@ -1201,24 +1176,34 @@
     },
     {
       "round": 3,
-      "text": "Soviet M3A1 Scout Car moved (2,4) → (5,5) (4 CP).",
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (6,6).",
       "action": {
-        "type": "moveUnit",
-        "unit": 8,
-        "to": "5,5"
+        "type": "buildDefenses",
+        "unit": 4,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts built a tank trap at (5,10).",
+      "text": "Soviet Conscripts moved (5,10) → (7,7) (3 CP).",
       "action": {
-        "type": "buildDefenses",
-        "unit": 2,
-        "pieces": [
-          {
-            "kind": "TankTrap"
-          }
-        ]
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Sniper Squad got into the M3A1 Scout Car at (1,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 14,
+        "to": "1,1"
       }
     },
     {
@@ -1226,7 +1211,7 @@
       "text": "Soviet Conscripts built a tank trap at (5,3).",
       "action": {
         "type": "buildDefenses",
-        "unit": 3,
+        "unit": 6,
         "pieces": [
           {
             "kind": "TankTrap"
@@ -1236,20 +1221,20 @@
     },
     {
       "round": 3,
-      "text": "Soviet M3A1 Scout Car moved (1,1) → (2,1) (1 CP).",
+      "text": "Soviet M3A1 Scout Car moved (1,1) → (1,2) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "2,1"
+        "to": "1,2"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts moved (1,7) → (2,7) (1 CP).",
+      "text": "Soviet M3A1 Scout Car moved (2,5) → (2,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "2,7"
+        "unit": 7,
+        "to": "2,4"
       }
     },
     {
@@ -1263,30 +1248,47 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, US turn 2 —",
+      "text": "— Round 3, US turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 3,
-      "text": "US M4A3 Sherman moved (9,3) → (6,3), facing SouthWest (3 CP).",
+      "text": "US Willys Jeep moved (12,7) → (8,8) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "6,3",
-        "facing": "SouthWest"
+        "unit": 13,
+        "to": "8,8"
       }
     },
     {
       "round": 3,
-      "text": "US ends turn 2.",
+      "text": "US M10 Wolverine moved (12,9) → (10,9) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "10,9"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US M4A3 Sherman turned right to face SouthEast.",
+      "action": {
+        "type": "rotate",
+        "unit": 8,
+        "ticks": -1
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -1300,11 +1302,20 @@
     },
     {
       "round": 3,
-      "text": "Soviet M3A1 Scout Car moved (2,1) → (4,0) (3 CP).",
+      "text": "Soviet Sniper Squad moved (4,7) → (6,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet M3A1 Scout Car moved (1,2) → (2,3) (1 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 11,
-        "to": "4,0"
+        "to": "2,3"
       }
     },
     {
@@ -1318,29 +1329,29 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, US turn 3 —",
+      "text": "— Round 3, US turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 3,
-      "text": "US Major moved (10,7) → (8,4) (3 CP).",
+      "text": "US Major got into the Willys Jeep at (8,8) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "8,4"
+        "unit": 10,
+        "to": "8,8"
       }
     },
     {
       "round": 3,
-      "text": "US ends turn 3.",
+      "text": "US ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -1354,20 +1365,20 @@
     },
     {
       "round": 3,
-      "text": "Soviet Sniper Squad got out at (5,6) (1 CP).",
+      "text": "Soviet Conscripts moved (6,6) → (6,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "5,6"
+        "unit": 4,
+        "to": "6,4"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts moved (5,3) → (7,3) (2 CP).",
+      "text": "Soviet M3A1 Scout Car moved (2,3) → (3,3) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "7,3"
+        "unit": 11,
+        "to": "3,3"
       }
     },
     {
@@ -1381,29 +1392,42 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, US turn 4 —",
+      "text": "— Round 3, US turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 3,
-      "text": "US Riflemen moved (8,5) → (6,7) (3 CP).",
+      "text": "US Riflemen assaults (6,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "6,7"
+        "unit": 3,
+        "to": "6,4"
       }
     },
     {
       "round": 3,
-      "text": "US ends turn 4.",
+      "text": "US Riflemen built barbed wire at (6,0).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 1,
+        "pieces": [
+          {
+            "kind": "BarbedWire"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -1417,20 +1441,20 @@
     },
     {
       "round": 3,
-      "text": "Soviet Sniper Squad moved (5,6) → (7,5) (2 CP).",
+      "text": "Soviet Sniper Squad got out at (4,5) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 10,
-        "to": "7,5"
+        "unit": 14,
+        "to": "4,5"
       }
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts moved (2,7) → (3,7) (1 CP).",
+      "text": "Soviet Conscripts moved (7,7) → (6,8) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 1,
-        "to": "3,7"
+        "unit": 5,
+        "to": "6,8"
       }
     },
     {
@@ -1444,73 +1468,47 @@
     },
     {
       "round": 3,
-      "text": "— Round 3, US turn 5 —",
+      "text": "— Round 3, US turn 4 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 5
+        "turn": 4
       }
     },
     {
       "round": 3,
-      "text": "US Riflemen assaults (7,5) (2 CP).",
+      "text": "US Riflemen moved (6,0) → (6,2) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 5,
-        "to": "7,5"
+        "unit": 1,
+        "to": "6,2"
       }
     },
     {
       "round": 3,
-      "text": "US Riflemen moved (6,0) → (7,1) (1 CP).",
+      "text": "US M10 Wolverine moved (10,9) → (9,8) (1 CP).",
       "action": {
         "type": "moveUnit",
+        "unit": 12,
+        "to": "9,8"
+      }
+    },
+    {
+      "round": 3,
+      "text": "US ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet Conscripts retreats (6,4) → (1,5).",
+      "action": {
+        "type": "retreat",
         "unit": 4,
-        "to": "7,1"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US ends turn 5.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 5
-      }
-    },
-    {
-      "round": 3,
-      "text": "— Round 3, Soviet turn 5 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Sniper Squad moved (0,7) → (2,8) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "2,8"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 5
-      }
-    },
-    {
-      "round": 3,
-      "text": "US is done retreating.",
-      "action": {
-        "type": "endRetreats",
-        "team": 2
+        "to": "1,5"
       }
     },
     {
@@ -1523,71 +1521,53 @@
     },
     {
       "round": 3,
-      "text": "Damage phase: Soviet Conscripts at (7,3) −1 from Riflemen; US Riflemen at (7,5) −2 from M3A1 Scout Car; US M4A3 Sherman at (6,3) −0 from Major (incl. HE Splash), HE rolled 1, 1 of 1 defense blocked; Soviet M3A1 Scout Car at (5,5) −2 from Major, M4A3 Sherman (incl. HE Splash), HE rolled 1, 2 of 3 defense blocked, DESTROYED; US Major at (8,4) −1 from Conscripts; Soviet Sniper Squad at (7,5) −2 from Riflemen, Riflemen, DESTROYED. XP Soviet +5, US +4. VP US +2. Defenses destroyed at (6,0), (5,3). US Riflemen took (7,5).",
+      "text": "US is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 11,
-            "hex": "6,0"
-          },
-          {
-            "attacker": 8,
-            "target": 5
-          },
-          {
-            "attacker": 3,
-            "target": 9
-          },
-          {
-            "attacker": 9,
-            "hex": "5,4"
-          },
-          {
-            "attacker": 7,
-            "target": 8,
-            "only": "ArmorPiercing"
-          },
-          {
-            "attacker": 7,
-            "target": 8,
-            "only": "AntiInfantry"
-          },
-          {
-            "attacker": 5,
-            "target": 10
-          },
-          {
-            "attacker": 6,
-            "target": 10
-          },
-          {
-            "attacker": 4,
-            "target": 3
-          }
-        ],
-        "dice": "ISISPH"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: Soviet Conscripts (U1) captures (3,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "3,7"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Supply: US collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 8). Stockpile 6 Manpower, 4 Fuel, 14 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 2
       }
     },
     {
       "round": 3,
-      "text": "Supply: Soviet collects 4 Manpower, 4 Fuel and 2 Munitions and scores 3 VP (now 7). Stockpile 5 Manpower, 7 Fuel, 4 Munitions.",
+      "text": "Damage phase: US Riflemen at (6,2) −1 from Conscripts; US Riflemen at (6,4) −2 from Sniper Squad; Soviet Conscripts at (6,8) −1 from Major (incl. HE Splash), HE rolled 1; Soviet Conscripts at (5,3) −2 from Riflemen, Riflemen; Soviet Sniper Squad at (6,7) −1 from Major (incl. HE Splash), HE rolled 1; US Willys Jeep at (8,8) −2 from Sniper Squad, Conscripts, 2 of 3 defense blocked, DESTROYED. XP Soviet +4, US +6. VP Soviet +2. Defenses destroyed at (5,3). US Riflemen took (6,4).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 9,
+            "target": 13
+          },
+          {
+            "attacker": 5,
+            "target": 13
+          },
+          {
+            "attacker": 14,
+            "target": 3
+          },
+          {
+            "attacker": 6,
+            "target": 1
+          },
+          {
+            "attacker": 10,
+            "target": 5
+          },
+          {
+            "attacker": 1,
+            "target": 6
+          },
+          {
+            "attacker": 3,
+            "target": 6
+          }
+        ],
+        "dice": "FIPSP"
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 2 Munitions and scores 3 VP (now 10). Stockpile 5 Manpower, 5 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -1595,64 +1575,26 @@
     },
     {
       "round": 3,
-      "text": "Supply: VP Soviet 7 – US 8; the game ends at 21. On to purchases.",
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 4). Stockpile 6 Manpower, 4 Fuel, 8 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 3,
+      "text": "Supply: VP Soviet 10 – US 4; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 3,
-      "text": "US chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 2,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 3,
-      "text": "US unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 1
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet chose Chris's Infantry Doctrine.",
-      "action": {
-        "type": "chooseCommander",
-        "team": 1,
-        "commander": "Chris's Infantry Doctrine"
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 3,
+        "unit": 14,
         "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "US unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 2,
-        "tier": 2
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 11,
-        "slot": 1,
         "option": 0
       }
     },
@@ -1669,31 +1611,11 @@
     },
     {
       "round": 3,
-      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "text": "Soviet Conscripts: +1 Health for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 2,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "US M10 Wolverine: Speed Die for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 15,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 3,
-      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 13,
-        "slot": 0,
+        "unit": 5,
+        "slot": 2,
         "option": 0
       }
     },
@@ -1709,12 +1631,32 @@
     },
     {
       "round": 3,
-      "text": "Soviet bought SU-85 Tank Destroyer at (0,5) for 2 Manpower, 4 Fuel.",
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 5,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "US Willys Jeep: Reinforce for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 16,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 3,
+      "text": "Soviet bought SU-85 Tank Destroyer at (0,9) for 2 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "SU-85 Tank Destroyer",
-        "hex": "0,5",
+        "hex": "0,9",
         "facing": "East"
       }
     },
@@ -1728,12 +1670,12 @@
     },
     {
       "round": 3,
-      "text": "Soviet bought Sniper Squad at (0,7) for 3 Manpower.",
+      "text": "Soviet bought Sniper Squad at (0,1) for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Sniper Squad",
-        "hex": "0,7"
+        "hex": "0,1"
       }
     },
     {
@@ -1748,82 +1690,29 @@
       "round": 3,
       "text": "Round 3 ends: pins and retreats cleared, CP restored.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 4,
-      "text": "— Round 4: Soviet draws an Operations card —",
+      "text": "— Round 4: US draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
-          "top": 4,
+          "top": 2,
           "bottom": 5
         }
       }
     },
     {
       "round": 4,
-      "text": "Soviet picks the long Operation (3–5 turns).",
+      "text": "US picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 4,
-      "text": "— Round 4, Soviet turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Conscripts moved (7,3) → (8,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "8,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet M3A1 Scout Car moved (4,0) → (6,0) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 11,
-        "to": "6,0"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Conscripts moved (5,10) → (5,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 2,
-        "to": "5,8"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet Conscripts moved (3,7) → (4,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "4,7"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
       }
     },
     {
@@ -1837,31 +1726,30 @@
     },
     {
       "round": 4,
-      "text": "US M4A3 Sherman assaults (6,0) (3 CP).",
+      "text": "US Riflemen assaults (5,3) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 7,
-        "to": "6,0"
+        "unit": 1,
+        "to": "5,3"
       }
     },
     {
       "round": 4,
-      "text": "US M10 Wolverine moved (10,4) → (8,3), facing SouthEast (3 CP).",
+      "text": "US M4A3 Sherman moved (9,7) → (8,8), facing West (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "8,8",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine moved (9,8) → (7,8) (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 12,
-        "to": "8,3",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US M10 Wolverine moved (12,7) → (10,7), facing SouthWest (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "10,7",
-        "facing": "SouthWest"
+        "to": "7,8"
       }
     },
     {
@@ -1875,11 +1763,11 @@
     },
     {
       "round": 4,
-      "text": "US Willys Jeep moved (11,6) → (10,6) (1 CP).",
+      "text": "US M10 Wolverine moved (12,7) → (11,7) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "10,6"
+        "unit": 15,
+        "to": "11,7"
       }
     },
     {
@@ -1893,29 +1781,47 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, Soviet turn 2 —",
+      "text": "— Round 4, Soviet turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 4,
-      "text": "Soviet Sniper Squad moved (0,7) → (3,7) (3 CP).",
+      "text": "Soviet Conscripts moved (6,8) → (8,5) (4 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "3,7"
+        "unit": 5,
+        "to": "8,5"
       }
     },
     {
       "round": 4,
-      "text": "Soviet ends turn 2.",
+      "text": "Soviet Conscripts moved (5,3) → (5,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "5,2"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (1,5) → (2,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -1929,11 +1835,11 @@
     },
     {
       "round": 4,
-      "text": "US Riflemen moved (6,7) → (4,5) (3 CP).",
+      "text": "US Riflemen moved (6,4) → (7,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 6,
-        "to": "4,5"
+        "unit": 3,
+        "to": "7,7"
       }
     },
     {
@@ -1947,38 +1853,29 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, Soviet turn 3 —",
+      "text": "— Round 4, Soviet turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 4,
-      "text": "Soviet Conscripts moved (5,8) → (5,7) (1 CP).",
+      "text": "Soviet Sniper Squad moved (6,7) → (6,4) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "5,7"
+        "unit": 9,
+        "to": "6,4"
       }
     },
     {
       "round": 4,
-      "text": "Soviet SU-85 Tank Destroyer moved (0,5) → (1,4) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 17,
-        "to": "1,4"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet ends turn 3.",
+      "text": "Soviet ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -1992,11 +1889,30 @@
     },
     {
       "round": 4,
-      "text": "US Riflemen moved (7,1) → (5,3) (3 CP).",
+      "text": "US Riflemen retreats (7,7) → (12,7).",
+      "action": {
+        "type": "retreat",
+        "unit": 3,
+        "to": "12,7"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M4A3 Sherman moved (8,8) → (9,7), facing SouthEast (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "5,3"
+        "unit": 8,
+        "to": "9,7",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine moved (11,7) → (10,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "10,7"
       }
     },
     {
@@ -2010,38 +1926,43 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, Soviet turn 4 —",
+      "text": "— Round 4, Soviet turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 4,
-      "text": "Soviet M3A1 Scout Car moved (6,0) → (5,0) (1 CP).",
+      "text": "Soviet Conscripts built sandbags facing SouthWest at (5,2).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthWest"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Sniper Squad moved (4,5) → (5,4) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 11,
-        "to": "5,0"
+        "unit": 14,
+        "to": "5,4"
       }
     },
     {
       "round": 4,
-      "text": "Soviet Conscripts assaults (4,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 1,
-        "to": "4,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet ends turn 4.",
+      "text": "Soviet ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -2055,20 +1976,11 @@
     },
     {
       "round": 4,
-      "text": "US Major moved (8,4) → (6,6) (3 CP).",
+      "text": "US Willys Jeep moved (11,9) → (8,9) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 9,
-        "to": "6,6"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US Riflemen retreats (7,5) → (12,3).",
-      "action": {
-        "type": "retreat",
-        "unit": 5,
-        "to": "12,3"
+        "unit": 16,
+        "to": "8,9"
       }
     },
     {
@@ -2082,38 +1994,29 @@
     },
     {
       "round": 4,
-      "text": "— Round 4, Soviet turn 5 —",
+      "text": "— Round 4, Soviet turn 4 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 5
+        "turn": 4
       }
     },
     {
       "round": 4,
-      "text": "Soviet Conscripts moved (5,7) → (4,6) (1 CP).",
+      "text": "Soviet Sniper Squad moved (0,1) → (3,1) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 2,
-        "to": "4,6"
+        "unit": 18,
+        "to": "3,1"
       }
     },
     {
       "round": 4,
-      "text": "Soviet Sniper Squad moved (2,8) → (4,8) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 13,
-        "to": "4,8"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet ends turn 5.",
+      "text": "Soviet ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 5
+        "turn": 4
       }
     },
     {
@@ -2127,34 +2030,17 @@
     },
     {
       "round": 4,
-      "text": "US Major moved (6,6) → (5,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 9,
-        "to": "5,6"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US M10 Wolverine moved (8,3) → (7,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "7,3"
-      }
-    },
-    {
-      "round": 4,
-      "text": "US M10 Wolverine moved (10,7) → (9,8) (1 CP).",
+      "text": "US M10 Wolverine moved (10,7) → (9,5), facing NorthEast (2 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 15,
-        "to": "9,8"
+        "to": "9,5",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 4,
-      "text": "US ends turn 5. That was the last turn: the Operations card shows 4 turns (top) and 5 (bottom).",
+      "text": "US ends turn 5.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -2163,10 +2049,39 @@
     },
     {
       "round": 4,
-      "text": "Soviet is done retreating.",
+      "text": "— Round 4, Soviet turn 5 —",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet Conscripts moved (5,2) → (7,1) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "7,1"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet SU-85 Tank Destroyer moved (0,9) → (1,9), facing SouthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "1,9",
+        "facing": "SouthEast"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet ends turn 5. That was the last turn: the Operations card shows 2 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
       }
     },
     {
@@ -2179,83 +2094,67 @@
     },
     {
       "round": 4,
-      "text": "Damage phase: Soviet Conscripts at (4,5) −3 from Major, Riflemen (incl. HE Splash), HE rolled 2, DESTROYED; Soviet Conscripts at (4,6) −3 from Major, Riflemen (incl. HE Splash), HE rolled 2, DESTROYED; Soviet Conscripts at (8,5) −0 from M10 Wolverine, 2 of 5 defense blocked; US Riflemen at (4,5) −1 from Sniper Squad, SU-85 Tank Destroyer, Major (incl. HE Splash), HE rolled 2, 6 of 6 defense blocked; US Major at (5,6) −2 from Conscripts, Conscripts, 1 of 1 defense blocked, DESTROYED; Soviet M3A1 Scout Car at (5,0) −2 from M10 Wolverine, M4A3 Sherman, 3 of 3 defense blocked, DESTROYED. Neutralized (5,3), (8,5). XP Soviet +6, US +6. VP Soviet +1, US +3. Defenses destroyed at (7,7). US M4A3 Sherman took (6,0).",
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Damage phase: US Riflemen at (5,3) −4 from M3A1 Scout Car, Sniper Squad, DESTROYED; Soviet Conscripts at (8,5) −0 from M4A3 Sherman, M10 Wolverine, M10 Wolverine, 7 of 8 defense blocked; Soviet Sniper Squad at (5,4) −1 from Riflemen. Neutralized (8,5). XP Soviet +2, US +4. VP Soviet +1.",
       "action": {
         "type": "damagePhase",
         "attacks": [
           {
-            "attacker": 2,
-            "target": 9
+            "attacker": 6,
+            "hex": "6,0"
+          },
+          {
+            "attacker": 11,
+            "target": 1
+          },
+          {
+            "attacker": 18,
+            "target": 1
           },
           {
             "attacker": 1,
-            "target": 9
+            "target": 14
           },
           {
-            "attacker": 3,
-            "hex": "7,7"
-          },
-          {
-            "attacker": 13,
-            "target": 6
-          },
-          {
-            "attacker": 17,
-            "target": 6
-          },
-          {
-            "attacker": 9,
-            "target": 1
+            "attacker": 8,
+            "target": 5,
+            "only": "AntiInfantry"
           },
           {
             "attacker": 12,
-            "target": 11
-          },
-          {
-            "attacker": 7,
-            "target": 11,
-            "only": "ArmorPiercing"
-          },
-          {
-            "attacker": 6,
-            "target": 2
-          },
-          {
-            "attacker": 4,
-            "target": 1
+            "target": 5
           },
           {
             "attacker": 15,
-            "target": 3
+            "target": 5
           },
           {
-            "attacker": 7,
-            "target": 11,
-            "only": "AntiInfantry"
+            "attacker": 8,
+            "target": 5,
+            "only": "ArmorPiercing"
           }
         ],
-        "dice": "HSFHFSIPAAIHPIAPH"
+        "dice": "AAAPIIPA"
       }
     },
     {
       "round": 4,
-      "text": "Supply: US Riflemen (U4) captures (5,3).",
+      "text": "Supply: Soviet Sniper Squad (U18) captures (3,1).",
       "action": {
         "type": "captureFlag",
-        "hex": "5,3"
+        "hex": "3,1"
       }
     },
     {
       "round": 4,
-      "text": "Supply: US Riflemen (U6) captures (4,5) from Soviet.",
-      "action": {
-        "type": "captureFlag",
-        "hex": "4,5"
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: Soviet Conscripts (U3) captures (8,5).",
+      "text": "Supply: Soviet Conscripts (U5) captures (8,5).",
       "action": {
         "type": "captureFlag",
         "hex": "8,5"
@@ -2263,15 +2162,7 @@
     },
     {
       "round": 4,
-      "text": "Supply: Soviet collects 4 Manpower, 4 Fuel and 1 Munitions and scores 2 VP (now 10). Stockpile 4 Manpower, 7 Fuel, 2 Munitions.",
-      "action": {
-        "type": "collectIncome",
-        "team": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "Supply: US collects 4 Manpower, 4 Fuel and 5 Munitions and scores 4 VP (now 15). Stockpile 6 Manpower, 4 Fuel, 16 Munitions.",
+      "text": "Supply: US collects 4 Manpower, 3 Fuel and 3 Munitions and scores 1 VP (now 5). Stockpile 6 Manpower, 3 Fuel, 11 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -2279,28 +2170,26 @@
     },
     {
       "round": 4,
-      "text": "Supply: VP Soviet 10 – US 15; the game ends at 21. On to purchases.",
+      "text": "Supply: Soviet collects 4 Manpower, 3 Fuel and 4 Munitions and scores 4 VP (now 15). Stockpile 4 Manpower, 4 Fuel, 5 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 4,
+      "text": "Supply: VP Soviet 15 – US 5; the game ends at 21. On to purchases.",
       "action": {
         "type": "checkVictory"
       }
     },
     {
       "round": 4,
-      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 18,
-        "slot": 0,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "US unlocked Chris's Infantry Doctrine tier 3 (Cover Defense) for 4 XP. Its free unit is ready to place.",
+      "text": "US unlocked Mechanized Company tier 1 (Mechanized Company) for 1 XP.",
       "action": {
         "type": "unlockCommanderTier",
         "team": 2,
-        "tier": 3
+        "tier": 1
       }
     },
     {
@@ -2315,22 +2204,42 @@
     },
     {
       "round": 4,
-      "text": "US placed a free Major at (12,9) (commander tier 3).",
+      "text": "US unlocked Mechanized Company tier 2 (Veteran Greyhounds) for 4 XP. Its free unit is ready to place.",
       "action": {
-        "type": "spawnCommanderUnit",
+        "type": "unlockCommanderTier",
         "team": 2,
-        "tier": 3,
-        "unit": "Major",
-        "hex": "12,9"
+        "tier": 2
       }
     },
     {
       "round": 4,
-      "text": "US unlocked Chris's Infantry Doctrine tier 4 (Paid Healing) for 4 XP. Its free unit is ready to place.",
+      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
       "action": {
-        "type": "unlockCommanderTier",
+        "type": "buyUpgrade",
+        "unit": 7,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US placed a free M8 Greyhound with +1 Defense at (12,5) (commander tier 2).",
+      "action": {
+        "type": "spawnCommanderUnit",
         "team": 2,
-        "tier": 4
+        "tier": 2,
+        "unit": "M8 Greyhound",
+        "hex": "12,5"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US M10 Wolverine: +1 AP for 3 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 12,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -2345,63 +2254,11 @@
     },
     {
       "round": 4,
-      "text": "US placed a free Riflemen with +1 AP, +1 AP at (12,7) (commander tier 4).",
+      "text": "US unlocked Mechanized Company tier 3 (Defensive Smoke) for 2 XP.",
       "action": {
-        "type": "spawnCommanderUnit",
+        "type": "unlockCommanderTier",
         "team": 2,
-        "tier": 4,
-        "unit": "Riflemen",
-        "hex": "12,7",
-        "options": [
-          0,
-          0
-        ]
-      }
-    },
-    {
-      "round": 4,
-      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 6
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet unlocked Chris's Infantry Doctrine tier 1 (4 CP Infantry) for 2 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 1
-      }
-    },
-    {
-      "round": 4,
-      "text": "US Riflemen: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 4,
-        "slot": 1,
-        "option": 0
-      }
-    },
-    {
-      "round": 4,
-      "text": "Soviet unlocked Chris's Infantry Doctrine tier 2 (No Fire Production) for 1 XP.",
-      "action": {
-        "type": "unlockCommanderTier",
-        "team": 1,
-        "tier": 2
-      }
-    },
-    {
-      "round": 4,
-      "text": "US Riflemen: +1 AP for 3 Munitions.",
-      "action": {
-        "type": "buyUpgrade",
-        "unit": 6,
-        "slot": 1,
-        "option": 0
+        "tier": 3
       }
     },
     {
@@ -2416,33 +2273,53 @@
     },
     {
       "round": 4,
-      "text": "US Major: +2 Sight, spots Camo for 4 Munitions.",
+      "text": "US Willys Jeep: +1 AI for 1 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 19,
+        "unit": 16,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 4,
-      "text": "Soviet bought SU-76 Assault Gun at (0,1) for 1 Manpower, 4 Fuel.",
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 20,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 4,
+      "text": "US bought Willys Jeep at (12,9) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Willys Jeep",
+        "hex": "12,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "Soviet bought SU-76 Assault Gun at (0,9) for 1 Manpower, 4 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "SU-76 Assault Gun",
-        "hex": "0,1",
+        "hex": "0,9",
         "facing": "East"
       }
     },
     {
       "round": 4,
-      "text": "US bought Willys Jeep at (12,5) for 2 Manpower, 1 Fuel.",
+      "text": "US Willys Jeep: Reinforce for 1 XP.",
       "action": {
-        "type": "buyUnit",
-        "team": 2,
-        "unit": "Willys Jeep",
-        "hex": "12,5"
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 0,
+        "option": 0
       }
     },
     {
@@ -2455,12 +2332,22 @@
     },
     {
       "round": 4,
-      "text": "US bought M8 Greyhound at (12,1) for 2 Manpower, 3 Fuel.",
+      "text": "US bought Major at (12,9) in the Willys Jeep for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "M8 Greyhound",
-        "hex": "12,1"
+        "unit": "Major",
+        "hex": "12,9"
+      }
+    },
+    {
+      "round": 4,
+      "text": "US Major: +2 Sight, spots Camo for 4 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 1,
+        "option": 0
       }
     },
     {
@@ -2475,15 +2362,16 @@
       "round": 4,
       "text": "Round 4 ends: pins and retreats cleared, CP restored. Healed: US Riflemen +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 5,
-      "text": "— Round 5: US draws an Operations card —",
+      "text": "— Round 5: Soviet draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 2,
+        "team": 1,
         "card": {
           "top": 2,
           "bottom": 4
@@ -2492,102 +2380,11 @@
     },
     {
       "round": 5,
-      "text": "US picks the long Operation (3–5 turns).",
+      "text": "Soviet picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 2,
+        "team": 1,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 5,
-      "text": "— Round 5, US turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 2,
-        "turn": 1
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Major got into the Willys Jeep at (10,6) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 19,
-        "to": "10,6"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M10 Wolverine moved (9,8) → (7,8), facing SouthWest (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 15,
-        "to": "7,8",
-        "facing": "SouthWest"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Willys Jeep moved (10,6) → (10,7) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 14,
-        "to": "10,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M4A3 Sherman moved (6,0) → (6,1) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 7,
-        "to": "6,1"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M10 Wolverine moved (7,3) → (7,5) (2 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 12,
-        "to": "7,5"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Willys Jeep moved (11,9) → (11,10) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 16,
-        "to": "11,10"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Willys Jeep moved (12,5) → (11,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 23,
-        "to": "11,6"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M8 Greyhound moved (12,1) → (11,2) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 24,
-        "to": "11,2"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 2,
-        "turn": 1
       }
     },
     {
@@ -2601,20 +2398,38 @@
     },
     {
       "round": 5,
-      "text": "Soviet Sniper Squad moved (4,8) → (7,7) (3 CP).",
+      "text": "Soviet Sniper Squad moved (6,4) → (6,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "7,7"
+        "unit": 9,
+        "to": "6,7"
       }
     },
     {
       "round": 5,
-      "text": "Soviet Conscripts moved (8,5) → (9,5) (1 CP).",
+      "text": "Soviet Conscripts moved (8,5) → (7,5) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "9,5"
+        "unit": 5,
+        "to": "7,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts moved (7,1) → (6,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "6,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts got into the M3A1 Scout Car at (2,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "2,4"
       }
     },
     {
@@ -2628,29 +2443,66 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, US turn 2 —",
+      "text": "— Round 5, US turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 5,
-      "text": "US Willys Jeep moved (10,7) → (8,9) (3 CP).",
+      "text": "US Willys Jeep moved (8,9) → (6,8) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 14,
-        "to": "8,9"
+        "unit": 16,
+        "to": "6,8"
       }
     },
     {
       "round": 5,
-      "text": "US ends turn 2.",
+      "text": "US M10 Wolverine moved (9,5) → (8,3), facing West (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "8,3",
+        "facing": "West"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M4A3 Sherman moved (9,7) → (9,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "9,6"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep moved (12,9) → (11,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "11,9"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine assaults (6,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "6,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -2664,11 +2516,34 @@
     },
     {
       "round": 5,
-      "text": "Soviet Conscripts moved (9,5) → (9,8) (3 CP).",
+      "text": "Soviet Conscripts moved (7,5) → (7,7) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "9,8"
+        "unit": 5,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Sniper Squad retreats (6,7) → (1,5).",
+      "action": {
+        "type": "retreat",
+        "unit": 9,
+        "to": "1,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts built sandbags facing West at (7,7).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 5,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "West"
+          }
+        ]
       }
     },
     {
@@ -2682,29 +2557,38 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, US turn 3 —",
+      "text": "— Round 5, US turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 5,
-      "text": "US Riflemen assaults (9,8) (3 CP).",
+      "text": "US Willys Jeep moved (11,9) → (9,7) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 20,
-        "to": "9,8"
+        "unit": 21,
+        "to": "9,7"
       }
     },
     {
       "round": 5,
-      "text": "US ends turn 3.",
+      "text": "US M8 Greyhound moved (12,5) → (11,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -2718,21 +2602,20 @@
     },
     {
       "round": 5,
-      "text": "Soviet Conscripts moved (9,8) → (9,9) (1 CP).",
+      "text": "Soviet SU-85 Tank Destroyer moved (1,9) → (3,9) (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 3,
-        "to": "9,9"
+        "unit": 17,
+        "to": "3,9"
       }
     },
     {
       "round": 5,
-      "text": "Soviet SU-85 Tank Destroyer moved (1,4) → (2,2), facing East (2 CP).",
+      "text": "Soviet Sniper Squad moved (3,1) → (4,1) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 17,
-        "to": "2,2",
-        "facing": "East"
+        "unit": 18,
+        "to": "4,1"
       }
     },
     {
@@ -2746,42 +2629,30 @@
     },
     {
       "round": 5,
-      "text": "— Round 5, US turn 4 —",
+      "text": "— Round 5, US turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 5,
-      "text": "US Riflemen built barbed wire at (5,3).",
-      "action": {
-        "type": "buildDefenses",
-        "unit": 4,
-        "pieces": [
-          {
-            "kind": "BarbedWire"
-          }
-        ]
-      }
-    },
-    {
-      "round": 5,
-      "text": "US Riflemen moved (5,3) → (3,4) (2 CP).",
+      "text": "US M4A3 Sherman moved (9,6) → (8,8), facing NorthEast (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "3,4"
+        "unit": 8,
+        "to": "8,8",
+        "facing": "NorthEast"
       }
     },
     {
       "round": 5,
-      "text": "US ends turn 4.",
+      "text": "US ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 2,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -2795,16 +2666,17 @@
     },
     {
       "round": 5,
-      "text": "Soviet Sniper Squad moved (3,7) → (5,9) (3 CP).",
+      "text": "Soviet SU-76 Assault Gun moved (0,9) → (2,8), facing East (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "5,9"
+        "unit": 22,
+        "to": "2,8",
+        "facing": "East"
       }
     },
     {
       "round": 5,
-      "text": "Soviet ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "text": "Soviet ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 1,
@@ -2813,10 +2685,56 @@
     },
     {
       "round": 5,
-      "text": "US is done retreating.",
+      "text": "— Round 5, US turn 4 —",
       "action": {
-        "type": "endRetreats",
-        "team": 2
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Major got out at (8,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 23,
+        "to": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US M10 Wolverine moved (8,3) → (7,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "7,4"
+      }
+    },
+    {
+      "round": 5,
+      "text": "US ends turn 4. That was the last turn: the Operations card shows 2 turns (top) and 4 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts retreats (6,1) → (1,1).",
+      "action": {
+        "type": "retreat",
+        "unit": 6,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet Conscripts retreats (7,7) → (1,7).",
+      "action": {
+        "type": "retreat",
+        "unit": 5,
+        "to": "1,7"
       }
     },
     {
@@ -2829,81 +2747,45 @@
     },
     {
       "round": 5,
-      "text": "Damage phase: Soviet Conscripts at (9,9) −2 from Riflemen, Willys Jeep, M10 Wolverine, 4 of 4 defense blocked; Soviet Sniper Squad at (7,7) −0 from M10 Wolverine, 2 of 4 defense blocked; US Willys Jeep at (8,9) −2 from Conscripts, Sniper Squad, 2 of 3 defense blocked, DESTROYED; Soviet SU-85 Tank Destroyer at (2,2) −1 from Riflemen; Soviet Sniper Squad at (5,9) −2 from Major (incl. HE Splash), HE rolled 2; US Riflemen at (9,8) −2 from Sniper Squad. Neutralized (7,7), (9,9). XP Soviet +3, US +7. VP Soviet +2. Defenses destroyed at (5,3), (5,10). US Riflemen took (9,8).",
+      "text": "US is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 3,
-            "target": 14
-          },
-          {
-            "attacker": 18,
-            "target": 14
-          },
-          {
-            "attacker": 13,
-            "target": 20
-          },
-          {
-            "attacker": 17,
-            "hex": "5,3"
-          },
-          {
-            "attacker": 19,
-            "target": 18
-          },
-          {
-            "attacker": 20,
-            "target": 3
-          },
-          {
-            "attacker": 14,
-            "target": 3
-          },
-          {
-            "attacker": 15,
-            "target": 3
-          },
-          {
-            "attacker": 4,
-            "target": 17
-          },
-          {
-            "attacker": 12,
-            "target": 13
-          }
-        ],
-        "dice": "PAIIAHAPAIIIF"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: Soviet Sniper Squad (U13) captures (7,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "7,7"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: Soviet Conscripts (U3) captures (9,9).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "9,9"
-      }
-    },
-    {
-      "round": 5,
-      "text": "Supply: US collects 4 Manpower, 4 Fuel and 2 Munitions and scores 3 VP (now 18). Stockpile 6 Manpower, 4 Fuel, 6 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 2
       }
     },
     {
       "round": 5,
-      "text": "Supply: Soviet collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 15). Stockpile 4 Manpower, 7 Fuel, 4 Munitions.",
+      "text": "US is done with smoke.",
+      "action": {
+        "type": "endSmoke",
+        "team": 2
+      }
+    },
+    {
+      "round": 5,
+      "text": "Damage phase: no attacks. Neutralized (8,5). XP Soviet +1, US +1. Defenses destroyed at (6,0). US M10 Wolverine took (6,7).",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 18,
+            "hex": "6,0"
+          }
+        ],
+        "dice": ""
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: US Major (U23) captures (8,5).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "8,5"
+      }
+    },
+    {
+      "round": 5,
+      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 4 Munitions and scores 3 VP (now 18). Stockpile 4 Manpower, 2 Fuel, 4 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 1
@@ -2911,19 +2793,17 @@
     },
     {
       "round": 5,
-      "text": "Supply: VP Soviet 15 – US 18; the game ends at 21. On to purchases.",
+      "text": "Supply: US collects 4 Manpower, 4 Fuel and 3 Munitions and scores 2 VP (now 7). Stockpile 5 Manpower, 6 Fuel, 9 Munitions.",
       "action": {
-        "type": "checkVictory"
+        "type": "collectIncome",
+        "team": 2
       }
     },
     {
       "round": 5,
-      "text": "US M8 Greyhound: +1 Defense for 1 XP.",
+      "text": "Supply: VP Soviet 18 – US 7; the game ends at 21. On to purchases.",
       "action": {
-        "type": "buyUpgrade",
-        "unit": 24,
-        "slot": 0,
-        "option": 0
+        "type": "checkVictory"
       }
     },
     {
@@ -2931,83 +2811,59 @@
       "text": "Soviet Sniper Squad: +1 AP for 4 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 13,
+        "unit": 14,
         "slot": 1,
         "option": 1
       }
     },
     {
       "round": 5,
-      "text": "US Riflemen healed +1 for 2 Munitions (now 3/4).",
+      "text": "US Major: Spawn point (spawns get Slow) for 2 XP.",
       "action": {
-        "type": "commanderHeal",
-        "unit": 20
+        "type": "buyUpgrade",
+        "unit": 23,
+        "slot": 0,
+        "option": 0
       }
     },
     {
       "round": 5,
-      "text": "Soviet bought Sniper Squad at (0,5) for 3 Manpower.",
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 18,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "US Willys Jeep: +1 AI for 1 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 21,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 5,
+      "text": "Soviet bought Sniper Squad at (0,9) for 3 Manpower.",
       "action": {
         "type": "buyUnit",
         "team": 1,
         "unit": "Sniper Squad",
-        "hex": "0,5"
+        "hex": "0,9"
       }
     },
     {
       "round": 5,
-      "text": "US Riflemen healed +1 for 2 Munitions (now 4/4).",
-      "action": {
-        "type": "commanderHeal",
-        "unit": 20
-      }
-    },
-    {
-      "round": 5,
-      "text": "Soviet bought SU-76 Assault Gun at (0,3) for 1 Manpower, 4 Fuel.",
-      "action": {
-        "type": "buyUnit",
-        "team": 1,
-        "unit": "SU-76 Assault Gun",
-        "hex": "0,3",
-        "facing": "East"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US traded 2 XP for 1 Munitions.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 2,
-        "resource": "Munitions"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US traded 2 XP for 1 Munitions.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 2,
-        "resource": "Munitions"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US traded 2 XP for 1 Munitions.",
-      "action": {
-        "type": "tradeExperience",
-        "team": 2,
-        "resource": "Munitions"
-      }
-    },
-    {
-      "round": 5,
-      "text": "US M4A3 Sherman: +1 AP for 3 Munitions.",
+      "text": "US Riflemen: +1 AI for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 7,
+        "unit": 3,
         "slot": 1,
-        "option": 0
+        "option": 1
       }
     },
     {
@@ -3020,31 +2876,31 @@
     },
     {
       "round": 5,
-      "text": "US Willys Jeep: +1 AI for 2 Munitions.",
+      "text": "US M4A3 Sherman: +1 AP for 3 Munitions.",
       "action": {
         "type": "buyUpgrade",
-        "unit": 16,
+        "unit": 8,
         "slot": 1,
         "option": 0
       }
     },
     {
       "round": 5,
-      "text": "US bought Willys Jeep at (12,9) for 2 Manpower, 1 Fuel.",
+      "text": "US bought M8 Greyhound at (12,3) for 2 Manpower, 3 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Willys Jeep",
-        "hex": "12,9"
+        "unit": "M8 Greyhound",
+        "hex": "12,3"
       }
     },
     {
       "round": 5,
-      "text": "US bought Major at (12,9) in the Willys Jeep for 3 Manpower.",
+      "text": "US bought M8 Greyhound at (12,9) for 2 Manpower, 3 Fuel.",
       "action": {
         "type": "buyUnit",
         "team": 2,
-        "unit": "Major",
+        "unit": "M8 Greyhound",
         "hex": "12,9"
       }
     },
@@ -3060,64 +2916,29 @@
       "round": 5,
       "text": "Round 5 ends: pins and retreats cleared, CP restored. Healed: US Riflemen +1.",
       "action": {
-        "type": "finishRound"
+        "type": "finishRound",
+        "repairs": []
       }
     },
     {
       "round": 6,
-      "text": "— Round 6: Soviet draws an Operations card —",
+      "text": "— Round 6: US draws an Operations card —",
       "action": {
         "type": "drawOperation",
-        "team": 1,
+        "team": 2,
         "card": {
           "top": 3,
-          "bottom": 4
+          "bottom": 5
         }
       }
     },
     {
       "round": 6,
-      "text": "Soviet picks the long Operation (3–5 turns).",
+      "text": "US picks the long Operation (3–5 turns).",
       "action": {
         "type": "pickOperation",
-        "team": 1,
+        "team": 2,
         "side": "Bottom"
-      }
-    },
-    {
-      "round": 6,
-      "text": "— Round 6, Soviet turn 1 —",
-      "action": {
-        "type": "beginTurn",
-        "team": 1,
-        "turn": 1
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet Conscripts moved (9,9) → (8,6) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 3,
-        "to": "8,6"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet Sniper Squad moved (0,5) → (1,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 25,
-        "to": "1,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet ends turn 1.",
-      "action": {
-        "type": "endTurn",
-        "team": 1,
-        "turn": 1
       }
     },
     {
@@ -3131,56 +2952,57 @@
     },
     {
       "round": 6,
-      "text": "US Riflemen moved (9,8) → (8,5) (3 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 20,
-        "to": "8,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M10 Wolverine moved (7,8) → (6,7) (2 CP).",
+      "text": "US M10 Wolverine moved (7,4) → (5,3), facing SouthEast (3 CP).",
       "action": {
         "type": "moveUnit",
         "unit": 15,
-        "to": "6,7"
+        "to": "5,3",
+        "facing": "SouthEast"
       }
     },
     {
       "round": 6,
-      "text": "US Willys Jeep moved (12,9) → (11,9) (1 CP).",
+      "text": "US M10 Wolverine moved (6,7) → (3,6) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 27,
-        "to": "11,9"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US Willys Jeep moved (11,10) → (12,9) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 16,
-        "to": "12,9"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M4A3 Sherman turned right to face West.",
-      "action": {
-        "type": "rotate",
-        "unit": 7,
-        "ticks": -1
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M10 Wolverine turned left to face SouthEast.",
-      "action": {
-        "type": "rotate",
         "unit": 12,
-        "ticks": 1
+        "to": "3,6"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M4A3 Sherman moved (8,8) → (8,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (11,4) → (12,5) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "12,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (9,7) → (9,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "9,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (12,9) → (11,8) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 26,
+        "to": "11,8"
       }
     },
     {
@@ -3194,39 +3016,79 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, Soviet turn 2 —",
+      "text": "— Round 6, Soviet turn 1 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
       "round": 6,
-      "text": "Soviet SU-76 Assault Gun moved (0,1) → (2,3), facing East (3 CP).",
+      "text": "Soviet Sniper Squad moved (4,1) → (6,0) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 22,
-        "to": "2,3",
-        "facing": "East"
+        "unit": 18,
+        "to": "6,0"
       }
     },
     {
       "round": 6,
-      "text": "Soviet Conscripts retreats (8,6) → (4,8).",
+      "text": "Soviet Conscripts got out at (3,4) (1 CP).",
       "action": {
-        "type": "retreat",
-        "unit": 3,
-        "to": "4,8"
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "3,4"
       }
     },
     {
       "round": 6,
-      "text": "Soviet ends turn 2.",
+      "text": "Soviet M3A1 Scout Car moved (3,3) → (2,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "2,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (2,4) → (3,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts moved (1,7) → (2,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "2,7"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts built sandbags facing SouthEast at (1,1).",
+      "action": {
+        "type": "buildDefenses",
+        "unit": 6,
+        "pieces": [
+          {
+            "kind": "Sandbags",
+            "facing": "SouthEast"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 1.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 2
+        "turn": 1
       }
     },
     {
@@ -3240,20 +3102,11 @@
     },
     {
       "round": 6,
-      "text": "US Willys Jeep moved (11,9) → (8,8) (3 CP).",
+      "text": "US Major moved (8,5) → (6,3) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 27,
-        "to": "8,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M10 Wolverine turned right to face SouthWest.",
-      "action": {
-        "type": "rotate",
-        "unit": 12,
-        "ticks": -1
+        "unit": 23,
+        "to": "6,3"
       }
     },
     {
@@ -3267,39 +3120,29 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, Soviet turn 3 —",
+      "text": "— Round 6, Soviet turn 2 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
       "round": 6,
-      "text": "Soviet Sniper Squad moved (7,7) → (6,9) (2 CP).",
+      "text": "Soviet Sniper Squad moved (5,4) → (8,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 13,
-        "to": "6,9"
+        "unit": 14,
+        "to": "8,5"
       }
     },
     {
       "round": 6,
-      "text": "Soviet SU-76 Assault Gun moved (0,3) → (1,3), facing SouthEast (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 26,
-        "to": "1,3",
-        "facing": "SouthEast"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Soviet ends turn 3.",
+      "text": "Soviet ends turn 2.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 3
+        "turn": 2
       }
     },
     {
@@ -3313,38 +3156,29 @@
     },
     {
       "round": 6,
-      "text": "US Major got out at (7,7) (2 CP).",
+      "text": "US Willys Jeep moved (9,8) → (9,5) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 28,
+        "unit": 21,
+        "to": "9,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep moved (6,8) → (7,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
         "to": "7,7"
       }
     },
     {
       "round": 6,
-      "text": "US M10 Wolverine moved (6,7) → (5,8) (1 CP).",
+      "text": "US M8 Greyhound moved (12,3) → (11,4) (1 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 15,
-        "to": "5,8"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US Willys Jeep moved (11,6) → (12,5) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 23,
-        "to": "12,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US M8 Greyhound moved (11,2) → (11,3) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 24,
-        "to": "11,3"
+        "unit": 25,
+        "to": "11,4"
       }
     },
     {
@@ -3358,29 +3192,49 @@
     },
     {
       "round": 6,
-      "text": "— Round 6, Soviet turn 4 —",
+      "text": "— Round 6, Soviet turn 3 —",
       "action": {
         "type": "beginTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
       "round": 6,
-      "text": "Soviet Sniper Squad moved (5,9) → (5,6) (3 CP).",
+      "text": "Soviet SU-85 Tank Destroyer moved (3,9) → (4,7), facing East (2 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 18,
-        "to": "5,6"
+        "unit": 17,
+        "to": "4,7",
+        "facing": "East"
       }
     },
     {
       "round": 6,
-      "text": "Soviet ends turn 4.",
+      "text": "Soviet SU-76 Assault Gun moved (2,8) → (3,8), facing NorthEast (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "3,8",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts retreats (3,4) → (0,1).",
+      "action": {
+        "type": "retreat",
+        "unit": 4,
+        "to": "0,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 3.",
       "action": {
         "type": "endTurn",
         "team": 1,
-        "turn": 4
+        "turn": 3
       }
     },
     {
@@ -3394,25 +3248,16 @@
     },
     {
       "round": 6,
-      "text": "US Riflemen moved (3,4) → (5,5) (2 CP).",
+      "text": "US Willys Jeep moved (7,7) → (5,10) (3 CP).",
       "action": {
         "type": "moveUnit",
-        "unit": 4,
-        "to": "5,5"
+        "unit": 16,
+        "to": "5,10"
       }
     },
     {
       "round": 6,
-      "text": "US Riflemen moved (4,5) → (3,6) (1 CP).",
-      "action": {
-        "type": "moveUnit",
-        "unit": 6,
-        "to": "3,6"
-      }
-    },
-    {
-      "round": 6,
-      "text": "US ends turn 4. That was the last turn: the Operations card shows 3 turns (top) and 4 (bottom).",
+      "text": "US ends turn 4.",
       "action": {
         "type": "endTurn",
         "team": 2,
@@ -3421,19 +3266,111 @@
     },
     {
       "round": 6,
-      "text": "Soviet Sniper Squad retreats (5,6) → (0,5).",
+      "text": "— Round 6, Soviet turn 4 —",
       "action": {
-        "type": "retreat",
-        "unit": 18,
-        "to": "0,5"
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
       }
     },
     {
       "round": 6,
-      "text": "Soviet is done retreating.",
+      "text": "Soviet Sniper Squad moved (1,5) → (4,5) (3 CP).",
       "action": {
-        "type": "endRetreats",
-        "team": 1
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "4,5"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M10 Wolverine moved (3,6) → (4,8) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "4,8"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US M8 Greyhound moved (11,4) → (10,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "10,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "— Round 6, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet SU-76 Assault Gun moved (3,8) → (2,10), facing East (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "2,10",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car moved (2,3) → (2,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "2,4"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Major retreats (6,3) → (12,3).",
+      "action": {
+        "type": "retreat",
+        "unit": 23,
+        "to": "12,3"
       }
     },
     {
@@ -3446,61 +3383,85 @@
     },
     {
       "round": 6,
-      "text": "Damage phase: Soviet Conscripts at (4,8) −3 from Major, Riflemen (incl. HE Splash), HE rolled 1, 0 of 1 defense blocked, DESTROYED; US Riflemen at (3,6) −2 from Sniper Squad; Soviet Sniper Squad at (6,9) −1 from Major, M10 Wolverine (incl. HE Splash), HE rolled 1, 2 of 3 defense blocked; US M10 Wolverine at (5,8) −0 from Major (incl. HE Splash), HE rolled 1, 1 of 1 defense blocked; US Willys Jeep at (8,8) −3 from Sniper Squad, 0 of 2 defense blocked, DESTROYED. Neutralized (8,5), (7,7). XP Soviet +4, US +4. VP Soviet +1, US +1.",
+      "text": "Soviet is done retreating.",
       "action": {
-        "type": "damagePhase",
-        "attacks": [
-          {
-            "attacker": 13,
-            "target": 27
-          },
-          {
-            "attacker": 25,
-            "target": 6
-          },
-          {
-            "attacker": 28,
-            "hex": "5,8"
-          },
-          {
-            "attacker": 6,
-            "target": 3
-          },
-          {
-            "attacker": 15,
-            "target": 13
-          }
-        ],
-        "dice": "PSFHPSHSF"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: US Riflemen (U20) captures (8,5).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "8,5"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: US Major (U28) captures (7,7).",
-      "action": {
-        "type": "captureFlag",
-        "hex": "7,7"
-      }
-    },
-    {
-      "round": 6,
-      "text": "Supply: Soviet collects 4 Manpower, 3 Fuel and 3 Munitions and scores 1 VP (now 17). Stockpile 4 Manpower, 6 Fuel, 3 Munitions.",
-      "action": {
-        "type": "collectIncome",
+        "type": "endRetreats",
         "team": 1
       }
     },
     {
       "round": 6,
-      "text": "Supply: US collects 4 Manpower, 5 Fuel and 3 Munitions and scores 5 VP (now 24). Stockpile 5 Manpower, 8 Fuel, 3 Munitions.",
+      "text": "US Defensive Smoke (2 Munitions): the M10 Wolverine smokes (4,8) until the round ends.",
+      "action": {
+        "type": "commanderAbility",
+        "team": 2,
+        "tier": 3,
+        "unit": 12,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "US is done with smoke.",
+      "action": {
+        "type": "endSmoke",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Damage phase: Soviet M3A1 Scout Car at (3,3) −1 from M10 Wolverine, 1 of 1 defense blocked; Soviet Sniper Squad at (8,5) −5 from M4A3 Sherman, Willys Jeep, M8 Greyhound, 1 of 3 defense blocked, DESTROYED; Soviet SU-85 Tank Destroyer at (4,7) −3 from M10 Wolverine; US M8 Greyhound at (10,4) −1 from Sniper Squad, 2 of 3 defense blocked. Neutralized (6,0), (5,3), (8,5), (5,10). XP Soviet +3, US +4. VP US +1.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 14,
+            "target": 25
+          },
+          {
+            "attacker": 15,
+            "target": 7
+          },
+          {
+            "attacker": 8,
+            "target": 14,
+            "only": "AntiInfantry"
+          },
+          {
+            "attacker": 21,
+            "target": 14
+          },
+          {
+            "attacker": 25,
+            "target": 14
+          },
+          {
+            "attacker": 12,
+            "target": 17
+          }
+        ],
+        "dice": "AFFPPFP"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: Soviet Sniper Squad (U18) captures (6,0).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "6,0"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: US Willys Jeep (U16) captures (5,10).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,10"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: US collects 4 Manpower, 3 Fuel and 3 Munitions and scores 1 VP (now 9). Stockpile 5 Manpower, 3 Fuel, 3 Munitions.",
       "action": {
         "type": "collectIncome",
         "team": 2
@@ -3508,7 +3469,715 @@
     },
     {
       "round": 6,
-      "text": "Supply: VP Soviet 17 – US 27 (+3 VP to US for the most Victory flags). GAME OVER: US wins.",
+      "text": "Supply: Soviet collects 4 Manpower, 2 Fuel and 3 Munitions and scores 2 VP (now 20). Stockpile 5 Manpower, 4 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Supply: VP Soviet 20 – US 9; the game ends at 21. On to purchases.",
+      "action": {
+        "type": "checkVictory"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US unlocked Mechanized Company tier 4 (Veteran Wolverines) for 4 XP. Its free unit is ready to place.",
+      "action": {
+        "type": "unlockCommanderTier",
+        "team": 2,
+        "tier": 4
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Conscripts: +1 Flame for 2 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 4,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "US bought Willys Jeep at (12,1) for 2 Manpower, 1 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": "Willys Jeep",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet M3A1 Scout Car: +1 Defense for 3 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 11,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "US Willys Jeep: +1 AI for 1 Munitions.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 27,
+        "slot": 1,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet Sniper Squad: +1 Health for 1 XP.",
+      "action": {
+        "type": "buyUpgrade",
+        "unit": 24,
+        "slot": 0,
+        "option": 0
+      }
+    },
+    {
+      "round": 6,
+      "text": "US bought .50 Cal MG Team at (12,1) in the Willys Jeep for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 2,
+        "unit": ".50 Cal MG Team",
+        "hex": "12,1"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought SU-85 Tank Destroyer at (0,5) for 2 Manpower, 4 Fuel.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "SU-85 Tank Destroyer",
+        "hex": "0,5",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 6,
+      "text": "US is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 2
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet bought Sniper Squad at (0,3) for 3 Manpower.",
+      "action": {
+        "type": "buyUnit",
+        "team": 1,
+        "unit": "Sniper Squad",
+        "hex": "0,3"
+      }
+    },
+    {
+      "round": 6,
+      "text": "Soviet is done buying.",
+      "action": {
+        "type": "endPurchases",
+        "team": 1
+      }
+    },
+    {
+      "round": 6,
+      "text": "Round 6 ends: pins and retreats cleared, CP restored. Healed: Soviet Conscripts +1.",
+      "action": {
+        "type": "finishRound",
+        "repairs": []
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7: Soviet draws an Operations card —",
+      "action": {
+        "type": "drawOperation",
+        "team": 1,
+        "card": {
+          "top": 3,
+          "bottom": 5
+        }
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet picks the long Operation (3–5 turns).",
+      "action": {
+        "type": "pickOperation",
+        "team": 1,
+        "side": "Bottom"
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-85 Tank Destroyer moved (4,7) → (3,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 17,
+        "to": "3,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (3,3) → (2,5) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "2,5"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (2,7) → (3,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 5,
+        "to": "3,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (0,1) → (0,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 4,
+        "to": "0,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (1,1) → (1,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "1,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, US turn 1 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M10 Wolverine moved (4,8) → (3,3), facing SouthWest (5 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 12,
+        "to": "3,3",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M10 Wolverine moved (5,3) → (4,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "4,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (12,1) → (11,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 27,
+        "to": "11,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (5,10) → (6,9) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "6,9"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M8 Greyhound moved (10,4) → (11,4) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 25,
+        "to": "11,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (9,5) → (9,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 21,
+        "to": "9,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M8 Greyhound moved (12,5) → (11,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 19,
+        "to": "11,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M8 Greyhound moved (11,8) → (11,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 26,
+        "to": "11,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M10 Wolverine turned right to face SouthWest.",
+      "action": {
+        "type": "rotate",
+        "unit": 15,
+        "ticks": -1
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M4A3 Sherman turned left to face West.",
+      "action": {
+        "type": "rotate",
+        "unit": 8,
+        "ticks": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "US ends turn 1.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-85 Tank Destroyer moved (0,5) → (1,3), facing East (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 29,
+        "to": "1,3",
+        "facing": "East"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car assaults (3,3) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 11,
+        "to": "3,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Conscripts moved (1,2) → (1,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 6,
+        "to": "1,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, US turn 2 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (6,9) → (7,7) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "7,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M10 Wolverine moved (4,2) → (3,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "3,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US ends turn 2.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet SU-76 Assault Gun moved (2,10) → (5,10), facing NorthEast (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 22,
+        "to": "5,10",
+        "facing": "NorthEast"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, US turn 3 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M4A3 Sherman moved (8,7) → (7,10), facing NorthWest (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 8,
+        "to": "7,10",
+        "facing": "NorthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US ends turn 3.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 3
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (4,5) → (5,4) (2 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 9,
+        "to": "5,4"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet M3A1 Scout Car moved (2,5) → (1,6) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 7,
+        "to": "1,6"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, US turn 4 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (7,7) → (8,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 16,
+        "to": "8,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M10 Wolverine moved (3,2) → (2,2), facing SouthWest (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 15,
+        "to": "2,2",
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Willys Jeep moved (11,1) → (10,1) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 27,
+        "to": "10,1"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US ends turn 4.",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 4
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, Soviet turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet Sniper Squad moved (6,0) → (5,3) (3 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 18,
+        "to": "5,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet ends turn 5.",
+      "action": {
+        "type": "endTurn",
+        "team": 1,
+        "turn": 5
+      }
+    },
+    {
+      "round": 7,
+      "text": "— Round 7, US turn 5 —",
+      "action": {
+        "type": "beginTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 7,
+      "text": "US .50 Cal MG Team got out at (9,2) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 28,
+        "to": "9,2"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US .50 Cal MG Team set up facing SouthWest.",
+      "action": {
+        "type": "setUp",
+        "unit": 28,
+        "facing": "SouthWest"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US M8 Greyhound moved (11,7) → (10,7) (1 CP).",
+      "action": {
+        "type": "moveUnit",
+        "unit": 26,
+        "to": "10,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "US ends turn 5. That was the last turn: the Operations card shows 3 turns (top) and 5 (bottom).",
+      "action": {
+        "type": "endTurn",
+        "team": 2,
+        "turn": 5
+      }
+    },
+    {
+      "round": 7,
+      "text": "Soviet is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "US is done retreating.",
+      "action": {
+        "type": "endRetreats",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "US Defensive Smoke (2 Munitions): the M10 Wolverine smokes (3,3) until the round ends.",
+      "action": {
+        "type": "commanderAbility",
+        "team": 2,
+        "tier": 3,
+        "unit": 12,
+        "option": 0
+      }
+    },
+    {
+      "round": 7,
+      "text": "US is done with smoke.",
+      "action": {
+        "type": "endSmoke",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Damage phase: Soviet Conscripts at (0,2) −1 from M10 Wolverine, 2 of 3 defense blocked; Soviet M3A1 Scout Car at (3,3) −2 from M10 Wolverine, 1 of 1 defense blocked, DESTROYED; US M10 Wolverine at (2,2) −2 from SU-85 Tank Destroyer, 1 of 2 defense blocked; Soviet SU-76 Assault Gun at (5,10) −2 from M4A3 Sherman, DESTROYED. Neutralized (5,10). XP Soviet +4, US +4. VP US +2.",
+      "action": {
+        "type": "damagePhase",
+        "attacks": [
+          {
+            "attacker": 29,
+            "target": 15
+          },
+          {
+            "attacker": 8,
+            "target": 22,
+            "only": "ArmorPiercing"
+          },
+          {
+            "attacker": 12,
+            "target": 11
+          },
+          {
+            "attacker": 15,
+            "target": 4
+          }
+        ],
+        "dice": "IIFHSH"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet Sniper Squad (U18) captures (5,3).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "5,3"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet Conscripts (U5) captures (3,7).",
+      "action": {
+        "type": "captureFlag",
+        "hex": "3,7"
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: Soviet collects 4 Manpower, 4 Fuel and 4 Munitions and scores 3 VP (now 23). Stockpile 4 Manpower, 4 Fuel, 4 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 1
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: US collects 3 Manpower, 3 Fuel and 3 Munitions. Stockpile 3 Manpower, 5 Fuel, 3 Munitions.",
+      "action": {
+        "type": "collectIncome",
+        "team": 2
+      }
+    },
+    {
+      "round": 7,
+      "text": "Supply: VP Soviet 26 – US 11 (+3 VP to Soviet for the most Victory flags). GAME OVER: Soviet wins.",
       "action": {
         "type": "checkVictory"
       }
