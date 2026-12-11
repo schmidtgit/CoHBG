@@ -24,6 +24,9 @@ public sealed record MapFile(
     public const string FormatName = "coh-board-game-map";
     public const int CurrentVersion = 1;
 
+    /// <summary>The map's look: forest, winter or desert (not used in play yet). Forest when the file has none.</summary>
+    public MapTheme Theme { get; init; } = MapTheme.Forest;
+
     /// <summary>The id a map of this name gets: lower case, words joined by "-" ("Across the Don" → "across-the-don").</summary>
     public static string IdFor(string name)
     {
@@ -134,11 +137,12 @@ public sealed record MapFile(
         return new MapEntry(Id, Name, () => map, new ResourceAmounts(StartingResources.Manpower, StartingResources.Fuel, StartingResources.Munitions))
         {
             Description = string.IsNullOrWhiteSpace(Description) ? null : Description.Trim(),
+            Theme = Theme,
         };
     }
 
     /// <summary>A map as a file, e.g. a printed map to start a new one from.</summary>
-    public static MapFile From(GameMap map, string name, string? description, ResourceAmounts startingResources)
+    public static MapFile From(GameMap map, string name, string? description, ResourceAmounts startingResources, MapTheme theme = MapTheme.Forest)
     {
         // Building numbers: one per multi-hex building, in board order.
         var numbers = new Dictionary<int, int>();
@@ -169,7 +173,7 @@ public sealed record MapFile(
             });
         }
         return new MapFile(FormatName, CurrentVersion, IdFor(name), name, description,
-            new MapResources(startingResources.Manpower, startingResources.Fuel, startingResources.Munitions), hexes);
+            new MapResources(startingResources.Manpower, startingResources.Fuel, startingResources.Munitions), hexes) { Theme = theme };
     }
 
     /// <summary>A flag's resource icons, one per point of income.</summary>
@@ -234,6 +238,14 @@ public sealed record MapFile(
 
 /// <summary>The stockpile each player starts with.</summary>
 public sealed record MapResources(int Manpower, int Fuel, int Munitions);
+
+/// <summary>What a map looks like (not used in play yet).</summary>
+public enum MapTheme
+{
+    Forest = 0,
+    Winter = 1,
+    Desert = 2,
+}
 
 /// <summary>
 /// One hex of a <see cref="MapFile"/>: only what is on it is written. Hexes with the same <see cref="Building"/> number

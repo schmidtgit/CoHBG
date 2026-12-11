@@ -29,6 +29,7 @@ public class MapEditorTests : BunitContext
 
         cut.Find("input[placeholder='e.g. Hill 192']").Input("Hill 192");
         cut.Find("textarea").Input("A ridge to hold.");
+        cut.Find("select.map-theme").Change("Winter");
         Tool(cut, "Spawn 1");
         Tap(cut, "0,1");
         Tool(cut, "Spawn 2");
@@ -55,7 +56,7 @@ public class MapEditorTests : BunitContext
         var call = Assert.Single(download.Invocations);
         Assert.Equal("hill-192.json", call.Arguments[0]); // the id from the name
         var entry = MapFile.FromJson((string)call.Arguments[1]!).ToEntry();
-        Assert.Equal(("hill-192", "Hill 192", "A ridge to hold.", new ResourceAmounts(6, 6, 6)), (entry.Id, entry.Name, entry.Description, entry.StartingStockpile));
+        Assert.Equal(("hill-192", "Hill 192", "A ridge to hold.", new ResourceAmounts(6, 6, 6), MapTheme.Winter), (entry.Id, entry.Name, entry.Description, entry.StartingStockpile, entry.Theme));
         var map = entry.Create();
         Assert.Equal(136, map.Tiles.Count);
         Assert.False(map.Contains(MapLibrary.At(0, 0)));
@@ -131,6 +132,26 @@ public class MapEditorTests : BunitContext
         again.FindComponent<Microsoft.AspNetCore.Components.Forms.InputFile>().UploadFiles(InputFileContent.CreateFromText(file.ToJson(), "bunker-hill.json"));
         Assert.True(again.Find(".offset input").HasAttribute("checked"));
         Assert.Equal(143, again.FindAll("polygon.hex").Count);
+    }
+
+    [Fact]
+    public void Offsetting_rows_of_12_and_13_swaps_the_short_and_long_rows_and_back()
+    {
+        var cut = Render<MapEditor>(); // a blank board with a short first row, as Across the Don
+        List<string> Board() => [.. cut.FindAll("polygon.hit").Select(p => p.GetAttribute("data-hex")!).Order()];
+        var before = Board();
+        Assert.Equal(137, before.Count);
+
+        cut.Find(".offset input").Change(true);
+
+        // A long first row from the left edge, as Trois Ponts: 13 hexes on rows 1, 3, ..., 12 on rows 2, 4, ...
+        var rows = Board().GroupBy(h => int.Parse(h.Split(',')[1])).ToDictionary(g => g.Key, g => g.Select(h => int.Parse(h.Split(',')[0])).Order().ToList());
+        Assert.Equal(Enumerable.Range(1, 11), rows.Keys.Order());
+        Assert.All(rows.Where(r => r.Key % 2 == 1), r => Assert.Equal(Enumerable.Range(0, 13), r.Value));
+        Assert.All(rows.Where(r => r.Key % 2 == 0), r => Assert.Equal(Enumerable.Range(0, 12), r.Value));
+
+        cut.Find(".offset input").Change(false);
+        Assert.Equal(before, Board());
     }
 
     [Fact]

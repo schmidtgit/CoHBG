@@ -524,10 +524,11 @@ and SW) are guesses. The arena plays it in its map rotation; `--map trois-ponts`
 The viewer has a map editor: *Map editor* under **Play** in a debug build (`dotnet run`), at `/map-editor`, and at
 `/?map-editor` anywhere (the published site on the Bunny CDN has no fallback to `index.html`, so only the second works
 there). It sets the map's name, its id (which names the file and saved games use; from the name unless set by hand), an
-optional description for the setup screen, and the starting
+optional description for the setup screen, a theme (forest, winter or desert; not used in play yet), and the starting
 Manpower, Fuel and Munitions, and draws the board as the game does: start from a blank board (a short or long first
 row, or rows of equal length) or a printed map, pick which way the rows' stagger goes (*First row offset*: the first
-row starts half a hex further left, and is the board's row 1), then add or remove hexes and set water, buildings,
+row starts half a hex further left, and is the board's row 1; rows of 12 and 13 swap, so a short first row half a hex
+in becomes a long one from the edge, each row gaining or losing its end hex), then add or remove hexes and set water, buildings,
 bunkers (for now a bunker plays as a building) and destroyed buildings, joined into multi-hex buildings, flags (one icon per point of income),
 each team's Spawn Area, printed tank traps, ice, light and heavy cover (inside a hex, per side) and red lines (on an
 edge, for both hexes). It lists what keeps the map from being playable (a name, both Spawn Areas, at least one flag)

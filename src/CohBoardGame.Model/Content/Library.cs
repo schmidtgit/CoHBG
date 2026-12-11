@@ -23,6 +23,9 @@ public sealed record MapEntry(string Id, string Name, Func<GameMap> Create, Reso
     /// <summary>A line or two about the map, for the setup screen (null: none).</summary>
     public string? Description { get; init; }
 
+    /// <summary>The map's look: forest, winter or desert (not used in play yet).</summary>
+    public MapTheme Theme { get; init; } = MapTheme.Forest;
+
     public override string ToString() => Name;
 }
 

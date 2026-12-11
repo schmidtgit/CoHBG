@@ -33,6 +33,14 @@
                 <label class="field">Description <small>(optional)</small>
                     <textarea rows="3" @bind="description" @bind:event="oninput" placeholder="A line or two for the setup screen"></textarea>
                 </label>
+                <label class="field" title="Not used in play yet">Theme <small>(not used in play yet)</small>
+                    <select @bind="theme" class="map-theme">
+                        @foreach (var option in Enum.GetValues<MapTheme>())
+                        {
+                            <option value="@option">@option</option>
+                        }
+                    </select>
+                </label>
                 <div class="field">Starting resources
                     <div class="resources-in">
                         <label title="Manpower"><span class="res-dot res-manpower"></span><input type="number" min="0" @bind="manpower" /></label>
@@ -190,6 +198,7 @@
     private string id = "";
     private string description = "";
     private int manpower = 6, fuel = 6, munitions = 6;
+    private MapTheme theme = MapTheme.Forest;
     private int columns = 13, rows = 11;
     private string template = "blank-short";
 
@@ -241,7 +250,10 @@
 
     /// <summary>
     /// Offsets the first row (or puts it back): every hex moves one board row down (or up), keeping its column and what
-    /// is on it, so the stagger goes the other way. Red lines are set again on both hexes of each edge.
+    /// is on it, so the stagger goes the other way. Rows of equal length then stick out on the other side. Rows that
+    /// alternate short and long swap (owner): a short first row half a hex in becomes a long one from the edge, and
+    /// back, each row gaining or losing its end hex (<see cref="StraightenEnds"/>). Red lines are set again on both
+    /// hexes of each edge.
     /// </summary>
     private void SetOffset(bool on)
     {
@@ -250,10 +262,48 @@
         offset = on;
         var by = on ? 1 : -1;
         hexes = hexes.ToDictionary(p => MapLibrary.BoardPosition(p.Key) is var (column, row) ? MapLibrary.At(column, row + by) : p.Key, p => p.Value);
+        StraightenEnds();
         foreach (var (hex, h) in hexes.ToList())
             foreach (var side in HexDirections.All.Where(d => h.Red[(int)d]))
                 SetRed(hex, side, true);
         picked = null;
+    }
+
+    /// <summary>
+    /// After the stagger flips, a row end that sticks out a whole hex past both neighbouring rows loses its end hex, and
+    /// one a whole hex short of both gains one, so the board's edges are straight again (a hex's x on the board is its
+    /// column, half a hex less on an odd row). Decided on the board as it is, then done.
+    /// </summary>
+    private void StraightenEnds()
+    {
+        var byRow = hexes.Keys.GroupBy(h => h.R).ToDictionary(g => g.Key, g => g.Select(h => MapLibrary.BoardPosition(h).Column).ToList());
+        double X(int row, int column) => column - (row & 1) / 2.0;
+        var (add, remove) = (new List<HexCoord>(), new List<HexCoord>());
+        foreach (var (row, inRow) in byRow)
+        {
+            var neighbours = new[] { row - 1, row + 1 }.Where(byRow.ContainsKey).ToList();
+            if (neighbours.Count == 0)
+                continue;
+            foreach (var right in new[] { true, false })
+            {
+                var end = right ? inRow.Max() : inRow.Min();
+                var x = X(row, end);
+                var around = neighbours.Select(n => X(n, right ? byRow[n].Max() : byRow[n].Min())).ToList();
+                var past = right ? around.Min(a => x - a) : around.Min(a => a - x); // past both neighbours' ends by
+                var shortBy = right ? around.Min(a => a - x) : around.Min(a => x - a); // short of both by
+                if (past >= 1)
+                    remove.Add(MapLibrary.At(end, row));
+                else if (shortBy >= 1 && (right || end >= 1))
+                    add.Add(MapLibrary.At(right ? end + 1 : end - 1, row));
+            }
+        }
+        foreach (var hex in remove)
+            RemoveHex(hex);
+        foreach (var hex in add)
+        {
+            hexes.TryAdd(hex, new EditHex());
+            columns = Math.Max(columns, MapLibrary.BoardPosition(hex).Column + 1);
+        }
     }
 
     private void StartFrom()
@@ -265,7 +315,7 @@
             return;
         }
         var entry = Maps.Named(template["map:".Length..]);
-        Load(MapFile.From(entry.Create(), entry.Name, entry.Description, entry.StartingStockpile), keepName: true);
+        Load(MapFile.From(entry.Create(), entry.Name, entry.Description, entry.StartingStockpile, entry.Theme), keepName: true);
     }
 
     private async Task OpenFile(InputFileChangeEventArgs e)
@@ -293,6 +343,7 @@
         if (!keepName || string.IsNullOrWhiteSpace(description))
             description = file.Description ?? "";
         (manpower, fuel, munitions) = (file.StartingResources.Manpower, file.StartingResources.Fuel, file.StartingResources.Munitions);
+        theme = file.Theme;
         hexes = [];
         foreach (var h in file.Hexes)
         {
@@ -476,7 +527,7 @@
             })
             .ToList();
         return new MapFile(MapFile.FormatName, MapFile.CurrentVersion, string.IsNullOrWhiteSpace(id) ? MapFile.IdFor(name) : id.Trim(), name.Trim(),
-            string.IsNullOrWhiteSpace(description) ? null : description.Trim(), new MapResources(manpower, fuel, munitions), list);
+            string.IsNullOrWhiteSpace(description) ? null : description.Trim(), new MapResources(manpower, fuel, munitions), list) { Theme = theme };
     }
 
     private static GameMap Draft(MapFile file)

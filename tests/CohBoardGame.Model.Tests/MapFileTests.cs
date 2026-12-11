@@ -84,6 +84,18 @@ public class MapFileTests
     public void Every_map_file_in_the_project_is_playable() => Assert.Empty(Maps.FileProblems);
 
     [Fact]
+    public void The_theme_is_kept_and_a_file_without_one_is_forest()
+    {
+        var map = Maps.AcrossTheDon;
+        var json = MapFile.From(map.Create(), "Snowy Don", null, map.StartingStockpile, MapTheme.Winter).ToJson();
+        Assert.Contains("\"theme\": \"Winter\"", json);
+        Assert.Equal(MapTheme.Winter, MapFile.FromJson(json).ToEntry().Theme);
+        var without = System.Text.Json.Nodes.JsonNode.Parse(json)!.AsObject();
+        Assert.True(without.Remove("theme"));
+        Assert.Equal(MapTheme.Forest, MapFile.FromJson(without.ToJsonString()).Theme);
+    }
+
+    [Fact]
     public void A_bunker_plays_as_a_building_for_now()
     {
         Assert.Equal(StructureKind.Building.DefaultHealth(), StructureKind.Bunker.DefaultHealth());
