@@ -853,3 +853,8 @@ html, body {
 .editor-side .check { display: flex; align-items: baseline; gap: .5rem; margin: .2rem 0 .7rem; font-size: .85rem; cursor: pointer; }
 .editor-side .check input { accent-color: var(--action); translate: 0 .15rem; }
 .editor-side .check small { color: var(--muted); margin-left: .3rem; }
+
+/* A building's health (BLD-4): a pip per point, lost ones hollow. */
+.building-health { pointer-events: none; }
+.building-health .pip { fill: #f1ead9; stroke: #222; stroke-width: 1; }
+.building-health .pip.lost { fill: rgba(200, 40, 40, .25); stroke: #8b1a1a; }

@@ -327,6 +327,18 @@ public sealed record AiWeights
     /// <summary>Value of pinning an enemy, per attack die it then cannot use.</summary>
     public double Pin { get; init; } = 1.2;
 
+    /// <summary>
+    /// Value per point of expected HE or Flame damage to a building an enemy stands in (BLD-5): its cover goes sooner.
+    /// Against our own building (HE Splash), times <see cref="FriendlyFire"/>.
+    /// </summary>
+    public double BuildingDamage { get; init; } = 0.5;
+
+    /// <summary>
+    /// Value of bringing down a building an enemy stands in (BLD-6), scaled by how sure the damage is to reach its health:
+    /// the unit retreats out of it (it cannot capture this round) and loses the building's cover.
+    /// </summary>
+    public double BuildingFall { get; init; } = 3;
+
     /// <summary>Value of clearing enemy wire or tank traps from a flag we want (per point of its income value), or from a hex we assault.</summary>
     public double DefenseRemoval { get; init; } = 0.4;
 

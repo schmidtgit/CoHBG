@@ -117,6 +117,25 @@ public class TargetingTests
     private static readonly TeamId Ger = MapLibrary.Team2;
 
     [Fact]
+    public void He_and_flame_on_an_enemy_in_a_building_count_the_building_they_bring_down()
+    {
+        double Value(bool buildingDamage)
+        {
+            var game = new Game(GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht) with { BuildingDamage = buildingDamage });
+            var state = game.State;
+            var barn = MapLibrary.At(3, 4);
+            var sappers = state.AddUnit(UsForces.Riflemen, new PlayerId(1), Us, MapLibrary.At(2, 4));
+            state.Put(sappers with { Stats = sappers.Stats with { Attacks = [new(DamageType.Flame), new(DamageType.Flame)] } });
+            state.AddUnit(Wehrmacht.Grenadiers, new PlayerId(2), Ger, barn);
+            state.UpdateHex(barn, h => h with { StructureDamage = 1 }); // 1 health left: the Flame brings it down
+            return Targeting.Plan(state, Us, AiWeights.Default, Visibility.SeenByTeam(state, Us)).ExpectedValue;
+        }
+
+        var w = AiWeights.Default;
+        Assert.Equal(w.BuildingDamage + w.BuildingFall, Value(buildingDamage: true) - Value(buildingDamage: false), 6);
+    }
+
+    [Fact]
     public void Attackers_focus_on_the_target_they_can_destroy()
     {
         var game = new Game(GameSetup.Create(Maps.AcrossTheDon, Factions.Us, Factions.Wehrmacht));

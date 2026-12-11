@@ -32,6 +32,12 @@ public enum MatchStep
     /// <summary>Both teams commit their targets, machine guns first; then the dice are rolled.</summary>
     Damage,
 
+    /// <summary>
+    /// A building fell in the Damage Phase (BLD-6): the owner of <see cref="MatchPosition.Unit"/>, which stood in it, picks
+    /// where it retreats out of it (<see cref="LeaveBuilding"/>). Before failed Assaults: one on that hex may then be won.
+    /// </summary>
+    LeaveBuilding,
+
     /// <summary>An Assault failed: its owner picks where <see cref="MatchPosition.Unit"/> retreats.</summary>
     FailedAssault,
 
@@ -227,6 +233,9 @@ public sealed class MatchFlow
             var supply = round.FindIndex(a => a is CheckVictory or CollectSupply);
             if (supply < 0)
             {
+                var leaving = game.State.Units.FirstOrDefault(u => u.Has(UnitStatus.MustLeaveBuilding));
+                if (leaving is not null)
+                    return new(MatchStep.LeaveBuilding, leaving.Team, Unit: leaving.Id);
                 var assaulter = game.State.Units.FirstOrDefault(u => u.Has(UnitStatus.Assaulting) && !_cannotRetreat.Contains(u.Id));
                 return assaulter is not null
                     ? new(MatchStep.FailedAssault, assaulter.Team, Unit: assaulter.Id)
@@ -321,7 +330,7 @@ public sealed class MatchFlow
             {
                 MatchStep.Start or MatchStep.Supply or MatchStep.EndOfRound => true,
                 MatchStep.Maneuver or MatchStep.Operation => !p.Begun || IsAi(p.Team!.Value),
-                MatchStep.Setup or MatchStep.FinalRetreats or MatchStep.Smoke or MatchStep.FailedAssault or MatchStep.Purchases => IsAi(p.Team!.Value),
+                MatchStep.Setup or MatchStep.FinalRetreats or MatchStep.Smoke or MatchStep.LeaveBuilding or MatchStep.FailedAssault or MatchStep.Purchases => IsAi(p.Team!.Value),
                 MatchStep.Damage => History.Setup.Teams.All(t => IsAi(t.Team)),
                 _ => false,
             };
@@ -454,6 +463,16 @@ public sealed class MatchFlow
             case MatchStep.Damage when CanAdvance:
                 RollDamage([]);
                 return true;
+
+            case MatchStep.LeaveBuilding when IsAi(p.Team!.Value):
+            {
+                var unit = Game.State[p.Unit!.Value];
+                var options = Retreat.OutOfBuilding(Game.State, unit);
+                HexCoord? to = options.Count == 0 ? null : _ais[unit.Team].RetreatFromBuilding(View, unit.Team, unit.Id, options);
+                if (!Try(unit.Team, new LeaveBuilding(unit.Id, to)))
+                    Log(new LeaveBuilding(unit.Id, options.Count == 0 ? null : options.OrderBy(h => h.R).ThenBy(h => h.Q).First()));
+                return true;
+            }
 
             case MatchStep.FailedAssault when IsAi(p.Team!.Value):
             {
@@ -628,6 +647,8 @@ public sealed class MatchFlow
                 return mine ? Unit(retreat.Unit) : $"It is {whose}'s turn.";
             case ResolveAssault resolve:
                 return p.Step == MatchStep.FailedAssault && mine && p.Unit == resolve.Unit ? null : "Assaults are resolved after the Damage Phase.";
+            case LeaveBuilding leave:
+                return p.Step == MatchStep.LeaveBuilding && mine && p.Unit == leave.Unit ? null : "Units leave a fallen building after the Damage Phase.";
             case PickOperation pick:
                 return p.Step == MatchStep.Operation && p.Begun && mine && pick.Team == team
                     ? null
@@ -704,7 +725,7 @@ public sealed class MatchFlow
         MatchStep.Maneuver => $"{Name(p.Team!.Value)}'s turn {p.Turn}",
         MatchStep.FinalRetreats => "the final retreats",
         MatchStep.Smoke => $"{Name(p.Team!.Value)}'s smoke, at the beginning of the Damage Phase",
-        MatchStep.Damage or MatchStep.FailedAssault => "the Damage Phase",
+        MatchStep.Damage or MatchStep.LeaveBuilding or MatchStep.FailedAssault => "the Damage Phase",
         MatchStep.Supply => "the Supply Phase",
         MatchStep.Purchases => $"{Name(p.Team!.Value)}'s purchase",
         MatchStep.Repairs => "the repairs",

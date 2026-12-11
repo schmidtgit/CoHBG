@@ -358,7 +358,34 @@ public sealed partial class BoardSession
     /// to mark on the board; null otherwise.
     /// </summary>
     public Unit? RetreatingFromAssault =>
-        History.AtEnd && Flow?.Position is { Step: MatchStep.FailedAssault, Unit: { } id } && State.TryGetUnit(id, out var unit) ? unit : null;
+        History.AtEnd && Flow?.Position is { Step: MatchStep.FailedAssault or MatchStep.LeaveBuilding, Unit: { } id } && State.TryGetUnit(id, out var unit) ? unit : null;
+
+    /// <summary>The person's unit must leave its fallen building: tap where it retreats to.</summary>
+    public void RetreatFromBuilding()
+    {
+        if (Flow?.Position is { Step: MatchStep.LeaveBuilding, Unit: { } id } && State.TryGetUnit(id, out var unit))
+        {
+            Selected = unit;
+            var hexes = Retreat.OutOfBuilding(State, unit);
+            if (hexes.Count == 0)
+            {
+                Do(new LeaveBuilding(unit.Id));
+                return;
+            }
+            Unloading = new PendingPick(unit, hexes, hex => Do(new LeaveBuilding(unit.Id, hex)));
+            Message = $"The building at {LogText.Hex(unit.Hex!.Value)} fell: tap where the {unit.Profile.Name} retreats to (one hex, out of the building).";
+        }
+    }
+
+    /// <summary>The person's unit has nowhere to go from its fallen building: it stays, to be moved by hand.</summary>
+    public void StayInFallenBuilding()
+    {
+        if (Flow?.Position is { Step: MatchStep.LeaveBuilding, Unit: { } id })
+        {
+            Unloading = null;
+            Do(new LeaveBuilding(id));
+        }
+    }
 
     /// <summary>The person's assault failed: tap where the assaulter retreats to.</summary>
     public void RetreatFailedAssault()
@@ -415,6 +442,15 @@ public sealed partial class BoardSession
                 Tool = Tool.Select;
                 Plan.Clear();
                 Aiming = null;
+                break;
+            case MatchStep.LeaveBuilding when position.Unit is { } inside && State.TryGetUnit(inside, out var leaving):
+                Selected = leaving;
+                var exits = Retreat.OutOfBuilding(State, leaving);
+                if (exits.Count > 0)
+                {
+                    Unloading = new PendingPick(leaving, exits, hex => Do(new LeaveBuilding(leaving.Id, hex)));
+                    Message = $"The building at {LogText.Hex(leaving.Hex!.Value)} fell: tap one of the highlighted hexes for the {leaving.Profile.Name} to retreat to (out of the building).";
+                }
                 break;
             case MatchStep.FailedAssault when position.Unit is { } id && State.TryGetUnit(id, out var unit):
                 Selected = unit;
@@ -648,7 +684,8 @@ public sealed partial class BoardSession
     /// (DEF-5; an Assault on wire or tank traps is won by destroying them, ASL-5).
     /// </summary>
     private bool DefensesTargetable(Unit unit, HexCoord hex, DamageType? only, IReadOnlySet<HexCoord> seen) =>
-        State.HexAt(hex).HasBattlefieldDefenses && seen.Contains(hex) && Combat.DiceAt(State, unit, hex, only).Count > 0;
+        State.HexAt(hex).HasBattlefieldDefenses ? seen.Contains(hex) && Combat.DiceAt(State, unit, hex, only).Count > 0
+        : Buildings.DiceAt(State, unit, hex, seen, only).Count > 0; // or the building itself (BLD-5)
 
     /// <summary>
     /// While a gun is aimed in the person's Damage Phase, the hexes a tap can do nothing with: nothing there the gun can
@@ -753,7 +790,8 @@ public sealed partial class BoardSession
     /// <summary>What a shot is at: the target unit and hex, an HE Splash centre, or a hex's defenses.</summary>
     public string ShotText(Assignment shot) =>
         shot.Target is { } id && State.TryGetUnit(id, out var target) ? $"{target.Profile.Name} at {HexText(target.Hex!.Value)}"
-        : shot.Hex is { } hex ? (State.TryGetUnit(shot.Attacker, out var a) && DamagePhase.Shells(a, shot) ? $"HE Splash on {HexText(hex)}" : $"defenses at {HexText(hex)}")
+        : shot.Hex is { } hex ? (State.TryGetUnit(shot.Attacker, out var a) && DamagePhase.Shells(a, shot) ? $"HE Splash on {HexText(hex)}"
+            : State.HexAt(hex).HasBattlefieldDefenses ? $"defenses at {HexText(hex)}" : $"the building at {HexText(hex)}")
         : "nothing";
 
     private HexCoord? TargetHex(Assignment shot) =>

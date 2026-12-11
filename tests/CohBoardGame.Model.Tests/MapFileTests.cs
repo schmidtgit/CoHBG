@@ -96,11 +96,13 @@ public class MapFileTests
     }
 
     [Fact]
-    public void A_bunker_plays_as_a_building_for_now()
+    public void A_bunker_from_a_file_is_a_bunker()
     {
-        Assert.Equal(StructureKind.Building.DefaultHealth(), StructureKind.Bunker.DefaultHealth());
+        var b = new MapBuilder("Bunker");
+        b.AddHex(MapLibrary.At(0, 0)).AddBuilding(StructureKind.Bunker, MapLibrary.At(0, 0));
+        var read = MapFile.FromJson(MapFile.From(b.Build(), "Bunker", null, default).ToJson()).Draft();
+        Assert.Equal(StructureKind.Bunker, read[MapLibrary.At(0, 0)].Structure);
+        Assert.Equal(4, StructureKind.Bunker.DefaultHealth());
         Assert.Equal(StructureKind.Building.CoverDice(), StructureKind.Bunker.CoverDice());
-        Assert.True(Units.UnitType.Infantry.CanEnterStructures());
-        Assert.False(Units.UnitType.LightVehicle.CanEnterStructures());
     }
 }

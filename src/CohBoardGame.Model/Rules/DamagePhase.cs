@@ -10,6 +10,12 @@ namespace CohBoardGame.Model.Rules;
 public sealed record TargetResult(Unit Target, IReadOnlyList<Unit> Attackers, DefensePool Pool, DamageRoll Roll, bool Pinned, bool Destroyed, bool Splashed = false,
     bool Struck = false);
 
+/// <summary>
+/// Damage to one building hex (BLD-5): how much it took, its health left, and whether it fell; then
+/// <see cref="MustLeave"/> is the unit standing in it, which retreats out of it once the phase is over.
+/// </summary>
+public sealed record BuildingHit(HexCoord Hex, int Damage, int HealthLeft, bool Destroyed, Unit? MustLeave);
+
 /// <summary>Everything a Damage Phase did.</summary>
 public sealed record DamageReport(
     IReadOnlyList<TargetResult> Targets,
@@ -19,7 +25,11 @@ public sealed record DamageReport(
     IReadOnlyDictionary<TeamId, int> Experience,
     IReadOnlyDictionary<TeamId, int> VictoryPoints,
     IReadOnlyList<Unit> AssaultsWon,
-    IReadOnlyList<HexCoord> DefensesDestroyed);
+    IReadOnlyList<HexCoord> DefensesDestroyed,
+    IReadOnlyList<BuildingHit>? Buildings = null)
+{
+    public IReadOnlyList<BuildingHit> BuildingsHit => Buildings ?? [];
+}
 
 /// <summary>
 /// The dice a set of assignments places in the Damage Phase, before anything is rolled: on each unit, and on each hex
@@ -91,13 +101,13 @@ public static class DamagePhase
             var victims = state.UnitsOn(strike.Hex).ToList();
             foreach (var victim in victims)
                 placed.Add(new Placed(striker, victim, strike.Dice, OffMap: true));
-            if (victims.Count == 0 && state.HexAt(strike.Hex).HasBattlefieldDefenses)
+            if (victims.Count == 0 && (state.HexAt(strike.Hex).HasBattlefieldDefenses || Buildings.TakesDamage(state, strike.Hex)))
                 onDefenses.Add(new DefenseShot(striker, strike.Hex, strike.Dice));
         }
         state.ClearStrikes();
     }
 
-    /// <summary>Dice placed on a hex's battlefield defenses (no unit hit, no XP).</summary>
+    /// <summary>Dice placed on a hex's battlefield defenses, or its building (no unit hit, no XP).</summary>
     private sealed record DefenseShot(Unit Attacker, HexCoord Hex, IReadOnlyList<AttackDie> Dice);
 
     /// <summary>One HE Splash shot: its HE dice are rolled once and hit everything in the area.</summary>
@@ -154,6 +164,14 @@ public static class DamagePhase
         // Steps 3-4: each target rolls once for everything placed on it; all damage lands together.
         var results = new List<TargetResult>();
         var hitByEnemy = new HashSet<UnitId>();
+        // Building damage (BLD-5): the HE and Flame that hit a unit standing in a building hit the building too, whatever
+        // the unit's defense rolls; HE Splash once per hex it covers; shots at the building itself.
+        var onBuildings = new Dictionary<HexCoord, int>();
+        void HitBuilding(HexCoord hex, int damage)
+        {
+            if (damage > 0 && Buildings.TakesDamage(state, hex))
+                onBuildings[hex] = onBuildings.GetValueOrDefault(hex) + damage;
+        }
         foreach (var group in placed.GroupBy(p => p.Target.Id).OrderBy(g => g.Key.Value))
         {
             var target = state[group.Key];
@@ -161,12 +179,27 @@ public static class DamagePhase
             var pool = Combat.PoolAgainst(state, target, hits.Select(p => new Hit(p.Attacker, p.Dice, p.Splash >= 0, p.OffMap)));
             var splash = hits.Where(p => p.Splash >= 0).SelectMany(p => shots[p.Splash].Results).ToList();
             var roll = Combat.Roll(pool, dice, splash);
+            if (!target.Has(UnitStatus.Assaulting))
+                HitBuilding(target.Hex!.Value, roll.HeDamage - splash.Take(pool.HeDice).Sum() + pool.Flame);
             var hit = target with { Health = Math.Max(0, target.Health - roll.Damage) };
             state.Put(hit);
             if (group.Any(p => p.Attacker.Team != target.Team))
                 hitByEnemy.Add(target.Id);
             results.Add(new TargetResult(hit, group.Where(p => !p.OffMap).Select(p => p.Attacker).DistinctBy(a => a.Id).ToList(), pool, roll,
                 pinned.Any(p => p.Id == hit.Id), hit.IsDestroyed, group.Any(p => p.Splash >= 0), group.Any(p => p.OffMap)));
+        }
+
+        foreach (var shot in shots)
+        {
+            foreach (var hex in Combat.SplashArea(state, shot.Center))
+                HitBuilding(hex, shot.Results.Sum());
+        }
+        foreach (var shot in onDefenses.Where(s => Buildings.TakesDamage(state, s.Hex)))
+        {
+            var damage = 0;
+            foreach (var die in shot.Dice.Where(Buildings.Damages))
+                damage += die.Type == DamageType.Flame ? 1 : DamageDie.HighExplosiveDamage(dice.Roll());
+            HitBuilding(shot.Hex, damage);
         }
 
         var assigned = DiceOnHexes(state, placed, shots, onDefenses);
@@ -194,6 +227,22 @@ public static class DamagePhase
                     victory[game.Other(unit.Team)]++;
             }
         }
+        // Fallen buildings: the hex is a Destroyed Building now, and the unit standing in it (if it lives) retreats out of
+        // it once the phase is over (BLD-6). It still fought this phase from the building (damage is simultaneous).
+        var buildings = new List<BuildingHit>();
+        foreach (var (hex, damage) in onBuildings.OrderBy(p => p.Key.R).ThenBy(p => p.Key.Q))
+        {
+            var fell = Buildings.TakeDamage(state, hex, damage);
+            Unit? leaving = null;
+            if (fell && state.HolderAt(hex) is { } holder)
+            {
+                leaving = holder.With(UnitStatus.MustLeaveBuilding, true);
+                state.Put(leaving);
+            }
+            var left = fell ? 0 : Buildings.HealthLeft(state, hex) ?? 0;
+            buildings.Add(new BuildingHit(hex, damage, left, fell, leaving));
+        }
+
         var won = new List<Unit>();
         foreach (var assaulter in state.Units.Where(u => Movement.AssaultWon(state, u)).ToList())
             won.Add(Movement.ResolveAssault(state, assaulter.Id));
@@ -208,7 +257,7 @@ public static class DamagePhase
                 Stockpile = e.Stockpile + ResourceAmounts.Of(ResourceType.Victory, vp),
             });
         }
-        return new DamageReport(results, destroyed, pinned, neutralized, experience, victory, won, defensesDestroyed);
+        return new DamageReport(results, destroyed, pinned, neutralized, experience, victory, won, defensesDestroyed, buildings);
     }
 
     /// <summary>
@@ -226,8 +275,8 @@ public static class DamagePhase
             {
                 if ((a.Target is null) == (a.Hex is null))
                     throw new InvalidOperationException($"The {attacker.Profile.Name} needs one target: a unit, or a hex to shell with HE Splash.");
-                if (a.Hex is { } hex && !Shells(attacker, a) && !state.HexAt(hex).HasBattlefieldDefenses)
-                    throw new InvalidOperationException($"Only HE Splash, or an attack on battlefield defenses, can target a hex (not the {attacker.Profile.Name}).");
+                if (a.Hex is { } hex && !Shells(attacker, a) && !state.HexAt(hex).HasBattlefieldDefenses && !Buildings.TakesDamage(state, hex))
+                    throw new InvalidOperationException($"Only HE Splash, or an attack on battlefield defenses or a building, can target a hex (not the {attacker.Profile.Name}).");
             }
             if (list.Count == 1 && list[0].Only is null)
                 continue;
@@ -309,9 +358,11 @@ public static class DamagePhase
         HexCoord center;
         if (a.Hex is { } defended && !Shells(attacker, a))
         {
-            dice = sight.Contains(defended) ? Combat.DiceAt(state, attacker, defended, a.Only) : [];
+            dice = !sight.Contains(defended) ? []
+                : state.HexAt(defended).HasBattlefieldDefenses ? Combat.DiceAt(state, attacker, defended, a.Only)
+                : Buildings.DiceAt(state, attacker, defended, sight, a.Only);
             if (dice.Count == 0)
-                return $"The {attacker.Profile.Name} ({attacker.Id}) cannot shoot the defenses at {defended}.";
+                return $"The {attacker.Profile.Name} ({attacker.Id}) cannot shoot the defenses or building at {defended}.";
             onDefenses.Add(new DefenseShot(attacker, defended, dice));
             return null;
         }

@@ -549,6 +549,61 @@ public class VersusComputerTests : BunitContext
     }
 
     [Fact]
+    public void The_person_shoots_an_empty_building_down()
+    {
+        UnitId rifles = default;
+        var (history, _, ger) = ToDamage((h, us, ger) =>
+        {
+            rifles = h.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(2, 4))).Unit!.Value;
+            h.Do(new AddAttack(rifles, DamageType.Flame));
+            h.Do(new AddAttack(rifles, DamageType.Flame));
+            h.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(10, 3)));
+        }, _ => { });
+        var session = new BoardSession(history, aiTeams: [ger]);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        // The barn at (3,4)+(4,5): a pip per point of health on each hex.
+        Assert.Equal(2, cut.FindAll("g.building-health")[0].QuerySelectorAll("rect.pip:not(.lost)").Length);
+
+        TapHex(cut, 2, 4);
+        TapHex(cut, 3, 4);
+        Assert.Contains("→ the building at (3,4)", cut.Find(".card.damage").TextContent);
+        Button(cut, "Next");
+        Button(cut, "Next");
+
+        Assert.Contains("The building at (3,4) took 2 damage and fell.", history.Log.Single(l => l.Action is ResolveDamage).Text);
+        Assert.Equal(Model.Map.StructureKind.DestroyedBuilding, history.Game.State.StructureAt(MapLibrary.At(3, 4)));
+    }
+
+    [Fact]
+    public void The_persons_unit_retreats_out_of_the_building_the_computer_brings_down()
+    {
+        UnitId rifles = default;
+        var (history, _, ger) = ToDamage((h, us, ger) =>
+        {
+            rifles = h.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(3, 4))).Unit!.Value;
+            var grens = h.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(2, 4))).Unit!.Value;
+            h.Do(new AddAttack(grens, DamageType.Flame));
+            h.Do(new AddAttack(grens, DamageType.Flame));
+        }, _ => { });
+        var session = new BoardSession(history, aiTeams: [ger]);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        Button(cut, "Next");
+        Button(cut, "Next");
+
+        // The Grenadiers' Flame brought the barn hex down: the Riflemen must leave it, and the person picks where.
+        Assert.Equal(Ai.MatchStep.LeaveBuilding, session.Flow!.Position.Step);
+        Assert.Contains("retreats out of it", Step(cut));
+        var exits = Model.Rules.Retreat.OutOfBuilding(history.Game.State, history.Game.State[rifles]);
+        var (column, row) = MapLibrary.BoardPosition(exits.OrderBy(h => h.R).ThenBy(h => h.Q).First());
+        TapHex(cut, column, row);
+
+        var left = history.Game.State[rifles];
+        Assert.Equal(MapLibrary.At(column, row), left.Hex);
+        Assert.True(left.Has(UnitStatus.Retreating));
+        Assert.Contains(history.Log, l => l.Action is LeaveBuilding);
+    }
+
+    [Fact]
     public void The_person_shoots_the_wire_of_the_hex_their_unit_assaults()
     {
         UnitId rifles = default;

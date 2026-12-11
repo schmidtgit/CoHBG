@@ -65,22 +65,33 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   two hexes. `[R 10.2, Owner · done · Tile.BuildingId]`
 - **BLD-3** Each hex of a multi-hex building has its own health and is destroyed on its own. A destroyed hex becomes
   a separate, single-hex destroyed building. `[R 10.2, Owner · done · GameState.BuildingAt]`
-- **BLD-4** Standard building health is 2, bunkers have 4 (variant: 3 and 6). The Cathedral is indestructible except
-  its tower. Destroyed buildings are indestructible. Owner: for now a bunker plays as a standard building (2 health,
-  3 cover dice, no +1 AP); maps from the map editor can have bunker hexes, drawn as bunkers.
-  `[R 5.6.1, 10.1, Owner · partial (data only) · StructureKindExtensions]`
-- **BLD-5** Only HE and Flame damage buildings. When a unit inside is attacked, all HE and Flame assigned to it also
-  hits the building, whatever the unit's defense rolls. A visible building can be targeted directly. Buildings never
-  roll defense. `[R 5.6.1 · todo]`
+- **BLD-4** Standard building health is 2, bunkers have 4 (variant: 3 and 6). Each hex has its own health (BLD-3);
+  the board shows a pip per point. The Cathedral is indestructible except its tower (not modelled: indestructible).
+  Destroyed buildings are indestructible and count as Standard Buildings for every other rule (1 cover die).
+  `[R 5.6.1, 10.1 · done · StructureKindExtensions, Buildings.HealthLeft]`
+- **BLD-5** Only HE and Flame damage buildings (HE as rolled, Flame 1 a die). When a unit standing in a building is
+  attacked, all HE and Flame placed on it also hits the building, whatever the unit's defense rolls; an assaulter on
+  the hex is not inside. HE Splash hits each building in its area once, with the HE it rolled. A visible building can
+  be targeted directly when no enemy the team could target stands in it (an unspotted Camouflaged one may: it takes no
+  damage); the shot places all the unit's dice that reach it (they also count against battlefield defenses on the hex),
+  and only its HE and Flame damage the building. A commander strike on an empty building hex hits the building.
+  Buildings never roll defense. Games saved before building damage was modelled (log format 1) replay without it.
+  `[R 5.6.1 · done · DamagePhase.Resolve, Buildings.DiceAt, GameSetup.BuildingDamage]`
 - **BLD-6** When a building hex is destroyed, the unit standing in it retreats one hex, out of the building (not into
-  another hex of the same building), and is Retreating for the rest of the round. It still fights that phase. The
-  player picks the hex; only if no neighbour is free, the nearest free hexes out of the building. With nowhere to go
-  it stays, for the player to move by hand. An assaulter on the hex is not standing in it: its Assault resolves as
-  usual (the defender has left, so it is won). Building damage is not modelled (BLD-5), so the player destroys the hex
-  by hand (Hex card: Destroy building). `[R 5.6.1, Owner · user (player picks the hex) · Buildings.Destroy,
-  Retreat.OutOfBuilding, DestroyBuilding]`
+  another hex of the same building), towards an allied Retreat Point, and is Retreating for the rest of the round (it
+  cannot capture). It still fights that phase from the building (damage is simultaneous). In the Damage Phase this
+  happens once the phase is over, before failed Assaults retreat (match step Leave building); the player picks the
+  hex, only if no neighbour is free the nearest free hexes out of the building, and the computer the safest one towards
+  home. With nowhere to go it stays, for the player to move by hand. An assaulter on the hex is not standing in it:
+  its Assault resolves as usual, and is won once the defender has left. The player can also destroy a hex by hand
+  (Hex card: Destroy building). `[R 5.6.1, Owner · user (player picks the hex) · Buildings.Leave, LeaveBuilding,
+  Buildings.Destroy, Retreat.OutOfBuilding, DestroyBuilding]`
 - **BLD-7** A control point in a building that is destroyed is neutralized that round and cannot be captured that
   round. `[R 7.2 · todo]`
+- **BLD-8** Bunkers are special buildings (4 health, BLD-4). Infantry stationed in a bunker (not assaulting) add one AP
+  die when attacking a unit outside the bunker, with their usual range and line of sight. A destroyed bunker gives no
+  bonus and the cover of a destroyed building. The board marks Infantry in a bunker with an AP badge.
+  `[R 10.1 · done · Combat.BunkerBonus, Combat.BunkerDie]`
 
 ---
 
@@ -398,7 +409,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **DFN-4** A cover line triggers if at least one attack line touches it, even barely, on the target hex's own sides.
   `[R 5.6.2 · done · LineOfSight.LineCover]`
 - **DFN-5** Building cover does not apply against an attacker in the same building, or from the same hex in an
-  Assault. Bunkers and the Cathedral give 3 dice like a standard building. `[R 10.2, Owner · done · BuildingCoverDice]`
+  Assault. Bunkers and the Cathedral give 3 dice like a standard building; a destroyed one gives 1. `[R 10.2, Owner · done · BuildingCoverDice]`
 - **DFN-6** Frontal Armor: a heavy vehicle hit by AP from inside its frontal arc rolls 2 static dice (not more, however
   much AP). It does not trigger from its own hex (Assault). `[R 5.7 · done · FiringArc.FrontalArmorApplies]`
 - **DFN-7** Defense upgrades and black-shield bonuses add 1 static die each Damage Phase. They stack with cover and
@@ -409,7 +420,7 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   sees in range and arc. VP only when the enemy kills: a unit destroyed only by its own side's splash scores no VP.
   Owner: enemy units in the blast are hit only where the attacking side could target them (DMG-3, DMG-4: in its
   sight, and camouflaged ones only when spotted); its own units always.
-  `[R 5.3.1, Owner · done (units; damage to buildings and battlefield defenses is todo) · Combat.SplashVictims, DamagePhase]`
+  `[R 5.3.1, Owner · done (units and buildings; damage to battlefield defenses is todo) · Combat.SplashVictims, DamagePhase]`
 - **DFN-9** Ice tiles: when damage is assigned to a unit on ice, it rolls the Ice Matrix dice for the highest-rated
   type assigned. Any red result destroys it (the attacker gets VP, the owner gets XP). If HE Splash covers several ice
   hexes, each unit rolls on its own. `[R 10.4 · partial (matrix only) · DefenseMatrix.IceCheckDice]`
@@ -739,7 +750,7 @@ These settle questions the rulebook leaves open. They are folded into the rules 
 1. Cover belongs to one hex side. Red lines affect both hexes.
 2. Only Infantry enter buildings, including destroyed ones.
 3. Sight is blocked by two building lines; touching a building does not block.
-4. Bunkers and the Cathedral give 3 cover dice. For now a bunker plays as a standard building.
+4. Bunkers and the Cathedral give 3 cover dice.
 5. Multi-hex building: one building for sight and cover (no cover against an attacker inside it), separate health per hex.
 6. Footbridges are hexes with a permanent tank trap.
 7. Sandbags always cover two adjacent sides.

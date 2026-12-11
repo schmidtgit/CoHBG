@@ -85,7 +85,7 @@ public enum SpeedGrant : byte
 
 /// <summary>Status dice on a unit.</summary>
 [Flags]
-public enum UnitStatus : byte
+public enum UnitStatus : ushort
 {
     None = 0,
     /// <summary>Packed up / No Fire: cannot fire. A Weapon Team can only move while it has this.</summary>
@@ -104,6 +104,11 @@ public enum UnitStatus : byte
     Prone = 1 << 6,
     /// <summary>Smoked its hex with a smoke that also repairs it at the end of the round (Vehicle Crew Repairs).</summary>
     SmokeRepair = 1 << 7,
+    /// <summary>
+    /// Its building was destroyed in the Damage Phase: it retreats out of it before the Supply Phase (BLD-6,
+    /// <see cref="Log.LeaveBuilding"/>).
+    /// </summary>
+    MustLeaveBuilding = 1 << 8,
 }
 
 /// <summary>

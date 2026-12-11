@@ -20,16 +20,18 @@ public sealed record GameRecord(string Format, int Version, string Map, string T
     IReadOnlyList<TeamId>? AiTeams = null)
 {
     public const string FormatName = "coh-board-game-log";
-    public const int CurrentVersion = 1;
+
+    /// <summary>Format 2: buildings take damage (<see cref="GameSetup.BuildingDamage"/>). Format 1 logs replay without it.</summary>
+    public const int CurrentVersion = 2;
 
     public static GameRecord For(GameSetup setup, IReadOnlyList<LoggedAction> actions) =>
-        new(FormatName, CurrentVersion, setup.Map.Id, setup.Team1.Faction.Name, setup.Team2.Faction.Name, actions);
+        new(FormatName, setup.BuildingDamage ? CurrentVersion : 1, setup.Map.Id, setup.Team1.Faction.Name, setup.Team2.Faction.Name, actions);
 
     /// <summary>The setup this game was played with, from the map and faction libraries.</summary>
     public GameSetup ToSetup()
     {
         var map = Maps.All.FirstOrDefault(m => m.Id == Map) ?? throw new InvalidDataException($"Unknown map \"{Map}\".");
-        return GameSetup.Create(map, FactionNamed(Team1), FactionNamed(Team2));
+        return GameSetup.Create(map, FactionNamed(Team1), FactionNamed(Team2)) with { BuildingDamage = Version >= 2 };
     }
 
     private static Faction FactionNamed(string name) =>

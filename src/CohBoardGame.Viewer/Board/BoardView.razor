@@ -281,6 +281,18 @@
                 if (tile.Structure != StructureKind.None)
                 {
                     <polygon class="structure @StructureClass(tile.Coord)" points="@L.Polygon(tile.Coord, 2.5)" />
+                    @* Health left (BLD-4): a pip per point, lost ones hollow; a destroyed building has none. *@
+                    @if (Buildings.HealthLeft(S.State, tile.Coord) is { } left && S.State.StructureAt(tile.Coord).DefaultHealth() is { } full)
+                    {
+                        var (bx, by) = L.Center(tile.Coord);
+                        var start = bx - (full * 7.5 - 1.5) / 2.0;
+                        <g class="building-health"><title>Building: @left of @full health left (HE and Flame damage it)</title>
+                            @for (var i = 0; i < full; i++)
+                            {
+                                <rect class="pip @(i < left ? "" : "lost")" x="@F(start + i * 7.5)" y="@F(by + L.CornerRadius - 10)" width="6" height="6" rx="1" />
+                            }
+                        </g>
+                    }
                 }
             }
 
@@ -655,6 +667,11 @@
                 @if (S.History.AtEnd)
                 {
                     <div class="buttons">
+                        @if (S.IsHumanStep(MatchStep.LeaveBuilding) && S.Unloading is null)
+                        {
+                            <button class="primary" @onclick="S.RetreatFromBuilding">Pick where it retreats</button>
+                            <button title="No hex to retreat to: it stays, and you can sort it out by hand" @onclick="S.StayInFallenBuilding">It cannot retreat</button>
+                        }
                         @if (S.IsHumanStep(MatchStep.FailedAssault) && S.Unloading is null)
                         {
                             <button class="primary" @onclick="S.RetreatFailedAssault">Pick where it retreats</button>
@@ -1941,12 +1958,14 @@
     };
 
     /// <summary>The status icons drawn on a unit, most important first.</summary>
-    private static IEnumerable<(string Icon, string Title)> Badges(Unit unit, bool pinnedNow)
+    private IEnumerable<(string Icon, string Title)> Badges(Unit unit, bool pinnedNow)
     {
         if (unit.RequiresSetUp)
             yield return unit.IsSetUp ? ("icons/ready.webp", "Set up: can fire") : ("icons/not-ready.webp", "Not set up: it must set up (1 action) to fire");
         if (unit.Has(UnitStatus.Assaulting))
             yield return ("icons/damage-assault.webp", "Assaulting");
+        else if (unit.Type == UnitType.Infantry && unit.Hex is { } at && S.State.StructureAt(at) == StructureKind.Bunker)
+            yield return ("icons/damage-armor.webp", "In a bunker: +1 AP die against units outside it");
         if (unit.Has(UnitStatus.Pinned) || pinnedNow)
             yield return ("icons/pinned.webp", "Pinned");
         if (unit.Has(UnitStatus.Retreating))
@@ -2010,7 +2029,7 @@
         if (p.Step is MatchStep.Start or MatchStep.Setup)
             yield return (true, "Setup");
         yield return (p.Step is MatchStep.Operation or MatchStep.Maneuver or MatchStep.FinalRetreats, "Maneuver");
-        yield return (p.Step is MatchStep.Smoke or MatchStep.Damage or MatchStep.FailedAssault, "Damage");
+        yield return (p.Step is MatchStep.Smoke or MatchStep.Damage or MatchStep.LeaveBuilding or MatchStep.FailedAssault, "Damage");
         yield return (p.Step is MatchStep.Supply or MatchStep.Purchases or MatchStep.Repairs or MatchStep.EndOfRound, "Supply");
     }
 
@@ -2027,6 +2046,9 @@
             MatchStep.Maneuver => (team, $"turn {p.Turn} of {S.TurnsText(p.Turn)}", p.Begun ? S.CpLeftThisTurn : null, yours),
             MatchStep.FinalRetreats => (team, "final retreats", null, yours),
             MatchStep.Smoke => (team, "smoke", null, yours),
+            MatchStep.LeaveBuilding => (team, S.RetreatingFromAssault is { } inside
+                ? $"the building at {LogText.Hex(inside.Hex!.Value)} fell: {inside.Profile.Name} retreats out"
+                : "a fallen building: retreat", null, yours),
             MatchStep.FailedAssault => (team, S.RetreatingFromAssault is { } falling
                 ? $"{falling.Profile.Name}'s assault on {LogText.Hex(falling.Hex!.Value)} failed: falls back"
                 : "failed assault: retreat", null, yours),
@@ -2188,6 +2210,10 @@
                 : S.TargetsRevealed ? "Damage Phase, step 2: the computer's targets are on the board. Next rolls the dice."
                 : "Damage Phase, step 2: pick your units' targets, then Next shows the computer's.",
             MatchStep.Damage => "Damage Phase…",
+            MatchStep.LeaveBuilding when mine => p.Unit is { } inside && S.State.TryGetUnit(inside, out var leaving)
+                ? $"The building at {LogText.Hex(leaving.Hex!.Value)} fell: your {leaving.Profile.Name} retreats out of it (marked Retreats on the board). Tap one of the highlighted hexes."
+                : "Your building fell: pick where the unit retreats to.",
+            MatchStep.LeaveBuilding => $"{who}: a unit retreats out of a fallen building…",
             MatchStep.FailedAssault when mine => p.Unit is { } id && S.State.TryGetUnit(id, out var unit)
                 ? $"Your {unit.Profile.Name}'s assault on {LogText.Hex(unit.Hex!.Value)} failed (marked Retreats on the board): tap one of the highlighted hexes next to it to fall back to."
                 : "Your assault failed: pick where the unit retreats to.",
@@ -2220,6 +2246,9 @@
             MatchStep.Damage => S.MachineGunStep
                 ? "Damage Phase, step 1: assign the set-up machine guns' targets (both teams), then Next fires them."
                 : "Damage Phase, step 2: assign every other unit's target (both teams), then Next rolls the dice.",
+            MatchStep.LeaveBuilding => p.Unit is { } inside && S.State.TryGetUnit(inside, out var leaving)
+                ? $"The building at {LogText.Hex(leaving.Hex!.Value)} fell: {team}'s {leaving.Profile.Name} retreats out of it. Tap where (one hex, towards a Retreat Point)."
+                : $"{team}'s building fell: pick where the unit retreats to.",
             MatchStep.FailedAssault => p.Unit is { } id && S.State.TryGetUnit(id, out var unit)
                 ? $"{team}'s {unit.Profile.Name} failed its assault: tap where it retreats to (towards a Retreat Point)."
                 : $"{team}'s assault failed: pick where the unit retreats to.",
@@ -2534,9 +2563,11 @@
         if (structure != StructureKind.None) parts.Add(structure switch
         {
             StructureKind.DestroyedBuilding => "Destroyed building",
-            StructureKind.Bunker => "Bunker (plays as a building)",
+            StructureKind.Bunker => "Bunker (Infantry inside: +1 AP die against units outside)",
             _ => structure.ToString(),
         });
+        if (Buildings.HealthLeft(S.State, tile.Coord) is { } left && structure.DefaultHealth() is { } full)
+            parts.Add($"{left} of {full} health left");
         if (tile.PermanentTankTrap) parts.Add("Tank trap (printed)");
         if (tile.ControlPoint is { } cp) parts.Add($"Flag: {cp.Income}" + (S.State.FlagAt(tile.Coord) is { } owner ? $" — held by {owner}" : ""));
         if (tile.SpawnArea is { } team) parts.Add($"Spawn {team}");

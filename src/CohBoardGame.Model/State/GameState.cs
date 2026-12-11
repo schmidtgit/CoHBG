@@ -62,7 +62,10 @@ public sealed class GameState
 
     public GameState Clone()
     {
-        var copy = new GameState(Map, new(_units), new(_hexes), new(_holders), new(_assaulters), _nextUnitId) { _destroyedStructures = _destroyedStructures, _smoked = _smoked };
+        var copy = new GameState(Map, new(_units), new(_hexes), new(_holders), new(_assaulters), _nextUnitId)
+        {
+            _destroyedStructures = _destroyedStructures, _smoked = _smoked, BuildingsTakeDamage = BuildingsTakeDamage,
+        };
         foreach (var (team, commander) in _commanders)
             copy._commanders[team] = commander;
         foreach (var (team, hand) in _hands)
@@ -77,6 +80,9 @@ public sealed class GameState
     /// can be cached per map.
     /// </summary>
     public bool HasDestroyedStructures => _destroyedStructures > 0;
+
+    /// <summary>Buildings take damage in the Damage Phase (<see cref="GameSetup.BuildingDamage"/>).</summary>
+    public bool BuildingsTakeDamage { get; init; }
 
     // ------------------------------------------------------------------ units
 

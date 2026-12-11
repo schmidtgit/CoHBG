@@ -260,7 +260,8 @@ public sealed class Game
         var retreated = State.Units.Where(u => u.Has(UnitStatus.Retreating)).Select(u => u.Id).ToHashSet();
         foreach (var unit in State.Units.ToList())
         {
-            var refreshed = CommandPoints.Refresh(unit).With(UnitStatus.Pinned, false).With(UnitStatus.Retreating, false);
+            var refreshed = CommandPoints.Refresh(unit).With(UnitStatus.Pinned, false).With(UnitStatus.Retreating, false)
+                .With(UnitStatus.MustLeaveBuilding, false);
             if (unit.Has(UnitStatus.Slowed) && unit.SpawnedInRound < Round)
                 refreshed = refreshed.With(UnitStatus.Slowed, false);
             if (unit.Has(UnitStatus.DoubleSlowed) && unit.SpawnedInRound < Round)

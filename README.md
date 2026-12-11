@@ -46,7 +46,10 @@ Pick the map, each team's faction and who plays them:
   while the pointer is on an arrow or a turn button. Both teams assign their damage (machine guns first), then **Next** rolls; a step where no unit has anything
   to shoot at rolls by itself. The dice sit next to the units, as on the table: the attack dice placed on a unit and
   the defense dice it rolls, then (for the rest of the round, with *Round history*) the damage it took and the
-  defense dice that blocked. The Supply Phase runs by itself, one log line per step (flags captured, each team's
+  defense dice that blocked. Buildings take HE and Flame damage: a pip per point of health on each building hex, and
+  a building no enemy you can target stands in can be shot directly (tap it with a gun aimed). When a building falls,
+  the unit inside retreats out of it once the phase is over (*Pick where it retreats*, one hex out of the building),
+  before failed assaults. The Supply Phase runs by itself, one log line per step (flags captured, each team's
   income, the VP check), then the teams buy one pick at a time: **Buy unit** lists the units by tier under their
   Tier Building (with its **Build** button), and a yellow die with a question mark marks each unit with an upgrade
   left to buy. A team spends only what it has: units, upgrades, buildings and paid abilities it cannot pay for are
@@ -308,6 +311,10 @@ hex, every turn, dice) is too big to search, so it is cut down:
   counting against; a heavy one (Sturmtiger, StuG III D) shells with its HE and aims its other dice elsewhere. Spare dice clear enemy wire or tank
   traps from a flag it wants or a hex it assaults (2 damage removes them), and any that lengthen its units' way to
   the flags it wants more than they slow the enemy (`AiWeights.RouteClearing`), such as a tank trap sealing a road.
+  HE and Flame on an enemy in a building also count what they do to the building (BLD-5): progress towards its fall
+  (`AiWeights.BuildingDamage`) and the chance it falls and the unit has to retreat out of it (`AiWeights.BuildingFall`);
+  against a building its own units stand in, they count against. Infantry in a bunker get its AP die (BLD-8) in every
+  forecast, so the evaluator values holding one. A unit whose building fell retreats to the safest hex towards home.
 - **Purchases against the board.** One purchase at a time, alternating with the enemy, in the guide's order:
   upgrades and tiers first, units last (they reveal intent), a transport before the Infantry that can spawn into it.
   Units score by how much more of the enemy's current army they help deal with (diminishing once a target is covered;
@@ -485,7 +492,8 @@ and `Dak`, registered in `Factions`, each with 3 Tier Buildings (Tier 2 costs 1 
   Touching a building (at a corner, or along its outer edge) crosses nothing. Running along the inner edge of
   a multi-hex building counts as inside it, and so does a line that enters a building through a corner and
   leaves through the far side.
-- Bunkers and the Cathedral give Infantry 3 static Defense Dice, like a standard Building.
+- Bunkers and the Cathedral give Infantry 3 static Defense Dice, like a standard Building. Infantry in a bunker add an
+  AP die against units outside it; a destroyed bunker is a destroyed building.
 - A multi-hex building is one building for sight and cover (no building cover against an attacker inside it), but each
   hex has its own health and is destroyed on its own (then it becomes a separate destroyed building).
 - Footbridges are open hexes with a permanent tank trap. Sandbags always cover two adjacent sides.
@@ -529,7 +537,7 @@ Manpower, Fuel and Munitions, and draws the board as the game does: start from a
 row, or rows of equal length) or a printed map, pick which way the rows' stagger goes (*First row offset*: the first
 row starts half a hex further left, and is the board's row 1; rows of 12 and 13 swap, so a short first row half a hex
 in becomes a long one from the edge, each row gaining or losing its end hex), then add or remove hexes and set water, buildings,
-bunkers (for now a bunker plays as a building) and destroyed buildings, joined into multi-hex buildings, flags (one icon per point of income),
+bunkers (4 health; Infantry inside add an AP die against units outside) and destroyed buildings, joined into multi-hex buildings, flags (one icon per point of income),
 each team's Spawn Area, printed tank traps, ice, light and heavy cover (inside a hex, per side) and red lines (on an
 edge, for both hexes). It lists what keeps the map from being playable (a name, both Spawn Areas, at least one flag)
 and **Download** writes `<id>.json`; *Open a map file* goes on with one.

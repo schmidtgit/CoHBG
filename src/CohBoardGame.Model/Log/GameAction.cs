@@ -39,6 +39,7 @@ public readonly record struct ActionOutcome(string Text, UnitId? Unit = null);
 [JsonDerivedType(typeof(SetSandbags), "sandbags")]
 [JsonDerivedType(typeof(ClearDefenses), "clearDefenses")]
 [JsonDerivedType(typeof(DestroyBuilding), "destroyBuilding")]
+[JsonDerivedType(typeof(LeaveBuilding), "leaveBuilding")]
 [JsonDerivedType(typeof(SetFlag), "flag")]
 [JsonDerivedType(typeof(AdjustHealth), "adjustHealth")]
 [JsonDerivedType(typeof(AdjustActions), "adjustActions")]
@@ -424,7 +425,8 @@ public sealed record ResolveDamage(IReadOnlyList<Assignment> Attacks, string Dic
             parts.Add($"{LogText.Unit(game, r.Target)} at {LogText.Hex(r.Target.Hex!.Value)} −{r.Roll.Damage} from {by}{he}{defense}" +
                 $"{(r.Pinned ? ", pinned" : "")}{(r.Destroyed ? ", DESTROYED" : "")}");
         }
-        var text = parts.Count == 0 ? "Damage phase: no attacks." : $"Damage phase: {string.Join("; ", parts)}.";
+        var text = parts.Count > 0 ? $"Damage phase: {string.Join("; ", parts)}."
+            : report.BuildingsHit.Count > 0 ? "Damage phase: no unit hit." : "Damage phase: no attacks.";
         if (report.Neutralized.Count > 0)
             text += $" Neutralized {string.Join(", ", report.Neutralized.Select(LogText.Hex))}.";
         text += $" XP {string.Join(", ", report.Experience.Select(p => $"{LogText.Team(game, p.Key)} +{p.Value}"))}.";
@@ -433,6 +435,13 @@ public sealed record ResolveDamage(IReadOnlyList<Assignment> Attacks, string Dic
             text += $" VP {string.Join(", ", vp)}.";
         if (report.DefensesDestroyed.Count > 0)
             text += $" Defenses destroyed at {string.Join(", ", report.DefensesDestroyed.Select(LogText.Hex))}.";
+        foreach (var building in report.BuildingsHit)
+        {
+            text += building.Destroyed
+                ? $" The building at {LogText.Hex(building.Hex)} took {building.Damage} damage and fell"
+                  + (building.MustLeave is { } leaving ? $": {LogText.Unit(game, leaving)} must retreat out of it." : ".")
+                : $" The building at {LogText.Hex(building.Hex)} took {building.Damage} damage ({building.HealthLeft} health left).";
+        }
         foreach (var won in report.AssaultsWon)
             text += $" {LogText.Unit(game, won)} took {LogText.Hex(won.Hex!.Value)}.";
         return new(text);
@@ -801,6 +810,23 @@ public sealed record DestroyBuilding(HexCoord Hex, HexCoord? RetreatTo = null) :
         else if (holder is not null)
             text += $" {LogText.Unit(game, holder)} has nowhere to retreat to: move it by hand.";
         return new(text, retreated?.Id ?? holder?.Id);
+    }
+}
+
+/// <summary>
+/// A unit whose building fell in the Damage Phase leaves it (BLD-6): one hex out of the building, to <see cref="To"/>,
+/// Retreating for the rest of the round; null when it has nowhere to go (it stays, to be moved by hand).
+/// </summary>
+public sealed record LeaveBuilding(UnitId Unit, HexCoord? To = null) : GameAction
+{
+    public override ActionOutcome Apply(Game game)
+    {
+        var before = game.State[Unit];
+        var left = Buildings.Leave(game.State, Unit, To);
+        var text = To is { } hex
+            ? $"{LogText.Unit(game, before)} retreats out of the fallen building at {LogText.Hex(before.Hex!.Value)} to {LogText.Hex(hex)}."
+            : $"{LogText.Unit(game, before)} has nowhere to retreat to from the fallen building at {LogText.Hex(before.Hex!.Value)}: move it by hand.";
+        return new(text, left.Id);
     }
 }
 

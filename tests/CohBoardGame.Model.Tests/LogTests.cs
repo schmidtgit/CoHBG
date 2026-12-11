@@ -137,7 +137,7 @@ public class LogTests
             new BuyUpgrade(new UnitId(1), 1, 2, hex), new BuildTier(Ger, 3, new UnitId(7), hex), new RepositionUnit(new UnitId(1), hex),
             new RemoveUnit(new UnitId(1)), new SetBarbedWire(hex, true), new SetTankTrap(hex, false), new SetSandbags(hex, HexDirection.NorthEast),
             new SetSandbags(hex, null), new ClearDefenses(hex), new SetFlag(hex, Ger), new SetFlag(hex, null),
-            new DestroyBuilding(hex, MapLibrary.At(4, 4)), new DestroyBuilding(hex),
+            new DestroyBuilding(hex, MapLibrary.At(4, 4)), new DestroyBuilding(hex), new LeaveBuilding(new UnitId(3), MapLibrary.At(4, 4)), new LeaveBuilding(new UnitId(3)),
             new AdjustHealth(new UnitId(1), -2), new AdjustActions(new UnitId(1), 1), new AdjustSight(new UnitId(1), 1),
             new AdjustRange(new UnitId(1), -1), new AddAttack(new UnitId(1), DamageType.ArmorPiercing), new RemoveAttack(new UnitId(1)),
             new SetStatus(new UnitId(1), UnitStatus.Retreating, false), new ResetStats(new UnitId(1)),

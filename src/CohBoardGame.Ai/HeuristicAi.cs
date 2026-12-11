@@ -50,6 +50,13 @@ public interface IGameAi
     HexCoord RetreatAfterFailedAssault(Game game, TeamId team, UnitId unit, IReadOnlySet<HexCoord> options);
 
     /// <summary>
+    /// Where a unit whose building fell retreats: one of <paramref name="options"/> (one hex out of the building, the
+    /// player's choice which; see <see cref="Retreat.OutOfBuilding"/>). By default as after a failed Assault.
+    /// </summary>
+    HexCoord RetreatFromBuilding(Game game, TeamId team, UnitId unit, IReadOnlySet<HexCoord> options) =>
+        RetreatAfterFailedAssault(game, team, unit, options);
+
+    /// <summary>
     /// Supply Phase step 5: the team's repairs, one order per Wrench used (SUP-12). By default each Wrench goes to the most
     /// damaged target it can reach.
     /// </summary>

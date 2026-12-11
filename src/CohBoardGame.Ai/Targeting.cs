@@ -21,7 +21,31 @@ public static class Targeting
     private readonly record struct Shooter(Unit Unit, DamageType? Only);
 
     /// <summary>One way to place a shooter's dice: the units it hits, and the dice it puts on each hex (for defenses).</summary>
-    private sealed record Option(Assignment Assignment, IReadOnlyList<(Unit Victim, Hit Hit)> Hits, IReadOnlyList<(HexCoord Hex, int Dice)> OnHexes);
+    private sealed record Option(Assignment Assignment, IReadOnlyList<(Unit Victim, Hit Hit)> Hits, IReadOnlyList<(HexCoord Hex, int Dice)> OnHexes,
+        IReadOnlyList<(HexCoord Hex, double Damage)>? OnBuildings = null)
+    {
+        /// <summary>Expected HE and Flame damage to the buildings it hits (BLD-5).</summary>
+        public IReadOnlyList<(HexCoord Hex, double Damage)> Buildings => OnBuildings ?? [];
+    }
+
+    /// <summary>Expected damage dice do to a building: an HE die 5/6 (0, 1 or 2), a Flame die 1; AI and AP nothing.</summary>
+    private static double BuildingDamageOf(IEnumerable<AttackDie> dice) =>
+        dice.Sum(d => d.Type switch { DamageType.HighExplosive => 5.0 / 6, DamageType.Flame => 1.0, _ => 0.0 });
+
+    /// <summary>
+    /// What <paramref name="expected"/> damage to the building on a hex is worth to <paramref name="team"/> (BLD-5, BLD-6):
+    /// progress towards its fall and the chance it falls, for the unit standing in it (enemy: for us; ours: against us).
+    /// An empty building is worth nothing to shoot.
+    /// </summary>
+    private static double BuildingWorth(GameState state, TeamId team, AiWeights w, HexCoord hex, double expected)
+    {
+        if (expected <= 0 || state.HolderAt(hex) is not { } holder || Buildings.HealthLeft(state, hex) is not { } health || health <= 0)
+            return 0;
+        var progress = Math.Min(expected, health);
+        var falls = Math.Min(1, expected / health);
+        var worth = w.BuildingDamage * progress + w.BuildingFall * falls * falls;
+        return holder.Team == team ? -w.FriendlyFire * worth : worth;
+    }
 
     /// <param name="attackers">Which of the team's units may place damage (null: all that can).</param>
     /// <param name="machineGunsPin">Count the value of pinning (Damage step 1).</param>
@@ -78,6 +102,7 @@ public static class Targeting
         }
 
         var onHex = new Dictionary<HexCoord, int>(alreadyPlaced.OnHexes);
+        var onBuilding = new Dictionary<HexCoord, double>();
         var placed = new Dictionary<UnitId, List<Hit>>();
         var current = new Dictionary<UnitId, double>();
         var assignments = new List<Assignment>();
@@ -127,6 +152,12 @@ public static class Targeting
                     var before = onHex.GetValueOrDefault(hex);
                     gain += worth * (Math.Min(Defenses.FlatHealth, before + dice) - Math.Min(Defenses.FlatHealth, before)) / Defenses.FlatHealth;
                 }
+            }
+            // Buildings an enemy stands in: HE and Flame bring them down (BLD-5, BLD-6).
+            foreach (var (hex, damage) in option.Buildings)
+            {
+                var before = onBuilding.GetValueOrDefault(hex);
+                gain += BuildingWorth(state, team, w, hex, before + damage) - BuildingWorth(state, team, w, hex, before);
             }
             if (PinTarget(shooter, option) is { } target && !pinnedByPlan.Contains(target.Id))
                 gain += w.Pin * target.Stats.Attacks.Length;
@@ -184,6 +215,8 @@ public static class Targeting
             }
             foreach (var (hex, dice) in best.OnHexes)
                 onHex[hex] = onHex.GetValueOrDefault(hex) + dice;
+            foreach (var (hex, damage) in best.Buildings)
+                onBuilding[hex] = onBuilding.GetValueOrDefault(hex) + damage;
             assignments.Add(best.Assignment);
             total += bestGain;
 
@@ -294,6 +327,16 @@ public static class Targeting
                 if (defenses.TryGetValue(hex, out var worth))
                     score += worth * Math.Min(Defenses.FlatHealth, dice) / Defenses.FlatHealth;
             }
+            var onBuilding = new Dictionary<HexCoord, double>();
+            for (var i = 0; i < pick.Length; i++)
+            {
+                if (pick[i] < 0)
+                    continue;
+                foreach (var (hex, damage) in all[i].Options[pick[i]].Buildings)
+                    onBuilding[hex] = onBuilding.GetValueOrDefault(hex) + damage;
+            }
+            foreach (var (hex, damage) in onBuilding)
+                score += BuildingWorth(state, team, w, hex, damage);
             return score;
         }
 
@@ -462,8 +505,12 @@ public static class Targeting
         {
             var dice = Combat.DiceAgainst(state, shooter.Unit, enemy, seen, shooter.Only);
             var relevant = dice.Count(d => Combat.IsRelevant(enemy, d));
-            if (relevant > 0)
-                list.Add(new Option(new Assignment(shooter.Unit.Id, enemy.Id, shooter.Only), [(enemy, new Hit(shooter.Unit, dice))], [(enemy.Hex!.Value, relevant)]));
+            if (relevant == 0)
+                continue;
+            var hex = enemy.Hex!.Value;
+            var building = !enemy.Has(UnitStatus.Assaulting) && Buildings.TakesDamage(state, hex) ? BuildingDamageOf(dice) : 0;
+            list.Add(new Option(new Assignment(shooter.Unit.Id, enemy.Id, shooter.Only), [(enemy, new Hit(shooter.Unit, dice))], [(hex, relevant)],
+                building > 0 ? [(hex, building)] : null));
         }
         return list;
     }
@@ -494,7 +541,11 @@ public static class Targeting
             if (direct.Count > 0)
                 hits.Add((onCenter!, new Hit(unit, direct)));
             var assignment = dice.Count > 0 ? new Assignment(unit.Id, onCenter!.Id, shooter.Only) : new Assignment(unit.Id, Only: shooter.Only, Hex: center);
-            list.Add(new Option(assignment, hits, Combat.SplashArea(state, center).Select(h => (h, he.Count)).ToList()));
+            // Splash hits every building in the area once; Flame among the other dice hits the centre's building.
+            var buildings = Combat.SplashArea(state, center).Where(h => Buildings.TakesDamage(state, h))
+                .Select(h => (h, BuildingDamageOf(he) + (h == center && onCenter is { } c && !c.Has(UnitStatus.Assaulting) ? BuildingDamageOf(direct) : 0)))
+                .Where(b => b.Item2 > 0).ToList();
+            list.Add(new Option(assignment, hits, Combat.SplashArea(state, center).Select(h => (h, he.Count)).ToList(), buildings.Count > 0 ? buildings : null));
         }
         return list;
     }

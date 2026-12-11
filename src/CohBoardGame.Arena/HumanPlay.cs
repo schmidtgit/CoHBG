@@ -19,7 +19,7 @@ using CohBoardGame.Model.Units;
 /// </code>
 /// Commands: place NAME C,R [DIR] | buy NAME C,R [DIR] | move ID C,R | setup ID DIR | pack ID | rotate ID +1/-1 |
 /// wire ID | trap ID | sandbags ID DIR | toggle ID | retreat ID C,R | upgrade ID SLOT [OPTION] | tier | end |
-/// mg A>T ... | fire A>T ... (T: a unit id, or @C,R for a hex; A:AP to fire one damage type) | resolve C,R |
+/// mg A>T ... | fire A>T ... (T: a unit id, or @C,R for a hex or building; A:AP to fire one damage type) | resolve C,R | leave [C,R] |
 /// suggest | range ID | targets ID | op top|bottom (pick the Operation when you go first). Directions: E NE NW W SW SE.
 /// Hexes are printed board positions "column,row".
 /// </summary>
@@ -100,7 +100,7 @@ internal static class HumanPlay
             human do   --file FILE "command; command"       one or more commands
             Commands: place NAME C,R [DIR] | buy NAME C,R [DIR] | move ID C,R | setup ID DIR | pack ID | rotate ID +1/-1 |
             wire ID | trap ID | sandbags ID DIR | toggle ID | retreat ID C,R | upgrade ID SLOT [OPTION] | tier | end |
-            mg A>T ... | fire A>T ... (T: a unit id, or @C,R for a hex; A:AP to fire one damage type) | resolve C,R |
+            mg A>T ... | fire A>T ... (T: a unit id, or @C,R for a hex or building; A:AP to fire one damage type) | resolve C,R | leave [C,R] |
             suggest | range ID | targets ID | op top|bottom (pick the Operation when you go first) |
             repair M>T ... (each Wrench of mechanic M on target T, ends the round; end: each on the most damaged).
             Commanders: hand NAME, NAME, NAME (the cards you drew) | deal (draw 3 for you) | commander NAME (pick) |
@@ -250,6 +250,10 @@ internal static class HumanPlay
                         return Purchasing.NextBuilding(Game, _me) is { } next ? Do(new BuildTier(_me, next.Tier)) : "No tier left to build.";
                     case "resolve":
                         return p.Step == MatchStep.FailedAssault && p.Unit is { } unit ? Do(new ResolveAssault(unit, Hex(words[1]))) : "No failed assault of yours.";
+                    case "leave":
+                        return p.Step == MatchStep.LeaveBuilding && p.Unit is { } inside
+                            ? Do(new LeaveBuilding(inside, words.Length > 1 ? Hex(words[1]) : null))
+                            : "No fallen building of yours to leave.";
                     case "end":
                         switch (p.Step)
                         {

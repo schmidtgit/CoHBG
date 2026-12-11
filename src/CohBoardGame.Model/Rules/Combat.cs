@@ -126,7 +126,29 @@ public static class Combat
                 continue;
             dice.Add(die);
         }
+        // Infantry in a bunker add an AP die against anything outside it (BLD-8), within their usual reach.
+        if (BunkerBonus(state, attacker, to) && only is null or DamageType.ArmorPiercing && inRange
+            && (distance <= 1 || !(blocked ??= LineOfSight.IsBlockedByBuildings(state, from, to) || Smoke.InTheWay(state, from, to)))
+            && (!ArcLimited(attacker, BunkerDie) || (attacker.Facing is { } arc && FiringArc.Contains(from, arc, to))))
+        {
+            dice.Add(BunkerDie);
+        }
         return dice;
+    }
+
+    /// <summary>The AP die Infantry in a bunker add (BLD-8).</summary>
+    public static readonly AttackDie BunkerDie = new(DamageType.ArmorPiercing);
+
+    /// <summary>
+    /// Whether the attacker is Infantry stationed in an intact bunker (not assaulting) and <paramref name="to"/> is outside
+    /// that bunker: it adds <see cref="BunkerDie"/> (BLD-8). A destroyed bunker gives no bonus.
+    /// </summary>
+    public static bool BunkerBonus(GameState state, Unit attacker, HexCoord to)
+    {
+        if (attacker.Type != UnitType.Infantry || attacker.Hex is not { } from || attacker.Has(UnitStatus.Assaulting)
+            || !state.Map.Contains(from) || state.StructureAt(from) != StructureKind.Bunker)
+            return false;
+        return !Buildings.SameBuilding(state, from, to);
     }
 
     /// <summary>The facing that limits a unit's fire (set-up units, heavy vehicles), or null if it fires all round.</summary>
