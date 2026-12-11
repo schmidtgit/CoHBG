@@ -165,6 +165,7 @@ public sealed record AiWeights
     /// <see cref="Cover"/> for Infantry in an intact bunker (BLD-8), per cover die: it starts as a house's, and the bunker's
     /// +1 AP die counts in the expected fire. Training may find a bunker worth more.
     /// </summary>
+    [NeedsMap(MapFeature.Bunkers)]
     public double BunkerCover { get; init; } = 0.6;
 
     /// <summary>A passenger near the enemy counts as standing in this many cover dice (it cannot be targeted at all).</summary>
@@ -388,12 +389,14 @@ public sealed record AiWeights
     /// Value per point of expected HE or Flame damage to a building an enemy stands in (BLD-5): its cover goes sooner.
     /// Against our own building (HE Splash), times <see cref="FriendlyFire"/>.
     /// </summary>
+    [NeedsMap(MapFeature.Buildings)]
     public double BuildingDamage { get; init; } = 0.5;
 
     /// <summary>
     /// Value of bringing down a building an enemy stands in (BLD-6), scaled by how sure the damage is to reach its health:
     /// the unit retreats out of it (it cannot capture this round) and loses the building's cover.
     /// </summary>
+    [NeedsMap(MapFeature.Buildings)]
     public double BuildingFall { get; init; } = 3;
 
     /// <summary>
@@ -403,6 +406,7 @@ public sealed record AiWeights
     /// enemy's Infantry are to it than ours (0 to 1), credited per point of its health the shots take. Destroyed buildings
     /// still block sight (LOS-1), so it opens no lines.
     /// </summary>
+    [NeedsMap(MapFeature.Buildings)]
     public double BuildingDenial { get; init; } = 1;
 
     /// <summary>Value of clearing enemy wire or tank traps from a flag we want (per point of its income value), or from a hex we assault.</summary>
@@ -899,13 +903,16 @@ public sealed record AiWeights
     /// <summary>
     /// A copy with some knobs (each with chance <paramref name="share"/>, at least one) multiplied by e^(spread·N(0,1)):
     /// a log-normal step, so weights stay positive and small and large values move alike; then held within their
-    /// <see cref="Bounds"/>.
+    /// <see cref="Bounds"/>. A knob that only matters on some maps (<see cref="NeedsMapAttribute"/>) is left alone
+    /// unless <paramref name="features"/> (what the maps it will be tried on have; null: everything) has what it needs:
+    /// games on maps without bunkers cannot tell a better bunker weight from a worse one.
     /// </summary>
-    public AiWeights Mutate(Random random, double spread, double share = 1)
+    public AiWeights Mutate(Random random, double spread, double share = 1, IReadOnlySet<MapFeature>? features = null)
     {
         var copy = this with { };
         var changed = false;
-        foreach (var knob in Knobs)
+        var knobs = features is null ? Knobs : Knobs.Where(k => NeedsMapAttribute.Of(k) is not { } need || features.Contains(need)).ToList();
+        foreach (var knob in knobs)
         {
             if (random.NextDouble() >= share)
                 continue;
@@ -914,14 +921,63 @@ public sealed record AiWeights
         }
         if (!changed)
         {
-            var knob = Knobs[random.Next(Knobs.Count)];
+            var knob = knobs[random.Next(knobs.Count)];
             knob.SetValue(copy, (double)knob.GetValue(this)! * Math.Exp(spread * Gaussian(random)));
         }
         return copy.Bounded();
     }
 
+    /// <summary>A copy with the knobs that need <paramref name="feature"/> taken from <paramref name="other"/>.</summary>
+    public AiWeights WithKnobsFor(MapFeature feature, AiWeights other)
+    {
+        var copy = this with { };
+        foreach (var knob in Knobs.Where(k => NeedsMapAttribute.Of(k) == feature))
+            knob.SetValue(copy, knob.GetValue(other));
+        return copy;
+    }
+
     private static double Gaussian(Random random) =>
         Math.Sqrt(-2 * Math.Log(1 - random.NextDouble())) * Math.Cos(2 * Math.PI * random.NextDouble());
+}
+
+/// <summary>What a map has that some knobs only matter with (<see cref="NeedsMapAttribute"/>).</summary>
+public enum MapFeature
+{
+    /// <summary>A building that takes damage: a house or a bunker (BLD-4).</summary>
+    Buildings,
+
+    /// <summary>A bunker (BLD-8).</summary>
+    Bunkers,
+}
+
+/// <summary>The <see cref="MapFeature"/>s of a map.</summary>
+public static class MapFeatures
+{
+    public static IReadOnlySet<MapFeature> Of(GameMap map)
+    {
+        var features = new HashSet<MapFeature>();
+        foreach (var tile in map.Tiles)
+        {
+            if (tile.Structure.DefaultHealth() is not null)
+                features.Add(MapFeature.Buildings);
+            if (tile.Structure == StructureKind.Bunker)
+                features.Add(MapFeature.Bunkers);
+        }
+        return features;
+    }
+}
+
+/// <summary>
+/// Marks a knob that only matters on maps with <see cref="Feature"/>: training mutates it only when it plays such maps,
+/// and keeps a change only if the games on them bear it out (games elsewhere would move it at random).
+/// </summary>
+[AttributeUsage(AttributeTargets.Property)]
+public sealed class NeedsMapAttribute(MapFeature feature) : Attribute
+{
+    public MapFeature Feature { get; } = feature;
+
+    /// <summary>The feature the knob needs, or null if it matters on every map.</summary>
+    public static MapFeature? Of(PropertyInfo knob) => knob.GetCustomAttribute<NeedsMapAttribute>()?.Feature;
 }
 
 /// <summary>

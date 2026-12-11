@@ -433,7 +433,11 @@ to one board. Both sides of a pairing play the same map, and in training the can
 the same map, seed and dice. Each training rep of a pairing is on the next map and the rotation moves on every
 generation, so `--reps` at least the number of maps plays every map each generation. `--map moro-river` (or a
 comma-separated list) restricts the pool. The game lines, logs (`game-001-us-vs-wehrmacht-moro-river-seed1000.json`)
-and headers name the map.
+and headers name the map. Knobs that only matter on some maps (`[NeedsMap]`: `BunkerCover` on maps with bunkers;
+`BuildingDamage`, `BuildingFall`, `BuildingDenial` on maps with buildings that take damage) are mutated only in a
+generation that plays such a map, and an accepted candidate keeps its change to them only if its games on those maps
+(both batches) are no worse than the champion's; otherwise they go back ("Bunkers knobs kept back" in the log). Games
+on other maps cannot tell a better bunker weight from a worse one, so they no longer move it at random.
 
 ```bash
 # Every faction pairing, 4 games each (sides alternate); logs and summary.txt (with a win table) in games/
@@ -518,15 +522,16 @@ and `Dak`, registered in `Factions`, each with 3 Tier Buildings (Tier 2 costs 1 
 
 ## Across the Don transcription
 
-`MapLibrary.AcrossTheDon()` was read from a photo of the board. `MapLibrary.At(column, row)` addresses it the way it
+`across-the-don.json` (in `Content/Maps`, like every map; it began as code, `MapLibrary.AcrossTheDon()`) was read from a
+photo of the board. `MapLibrary.At(column, row)` addresses it the way it
 looks: rows from the top (0–10), columns from the left of each row; even rows have 12 hexes and start half a hex in,
 odd rows have 13. Half hexes cut by the board edge are not part of the map. The two barns, (3,4)+(4,5) and (8,5)+(8,6), are each one 2-hex building. The footbridges at (5,4) and (6,6) carry
 permanent tank traps. The rest is a best-effort reading of the photo.
 
 ## Moro River transcription
 
-`MapLibrary.MoroRiver()` is the same printed panels as Across the Don (its image matches pixel for pixel apart from the
-flags and spawn labels), so both maps share `MoroRiverPanels` and the same `At(column, row)` positions. Team 1 spawns in
+`moro-river.json` is the same printed panels as Across the Don (its image matches pixel for pixel apart from the
+flags and spawn labels), so both maps use the same `At(column, row)` positions. Team 1 spawns in
 (4,0)–(11,0) under the "TEAM 1 SPAWN" banner, Team 2 in (0,10)–(7,10). Its 12 flags total 6 of each resource and are
 point-symmetric except Team 2's Fuel + Munitions flag at (4,7) (the mirror of Team 1's (7,2) would be (4,8)). It also
 has light cover in (0,3), (0,7), (12,5) and (12,7), which Across the Don's spawn labels hide. The arena plays it in its
@@ -534,7 +539,7 @@ map rotation; `--map moro-river` plays only it.
 
 ## Trois Ponts transcription
 
-`MapLibrary.TroisPonts()` was read from a picture of the board (its layout, `BoardLayout.TroisPonts`, fitted to the
+`trois-ponts.json` was read from a picture of the board (its layout, `BoardLayout.TroisPonts`, fitted to the
 printed grid lines). Its rows are the other way round from the Moro River panels: even rows have 13 hexes
 from the left edge, odd rows 12 starting half a hex in. It keeps the shared `At(column, row)` positions (saved games
 use them), so even rows are columns 0–12 and odd rows columns 1–12 (138 hexes). Team 1 spawns in (0,0)–(9,0) under the
@@ -562,6 +567,7 @@ and **Download** writes `<id>.json`; *Open a map file* goes on with one.
 
 A map file (`MapFile`, format `coh-board-game-map`) lists only what is on each hex, by its position on the board
 ("column,row", as saved games). Put it in `src/CohBoardGame.Model/Content/Maps/` and rebuild: it is built into the
-model and joins `Maps.All` after the printed maps, so it shows on the setup screen, saved games on it load, and the
-arena plays it (with `--map all`). A board for it is fitted to its hexes (`BoardLayout.Fit`). A file that is not a
+model and joins `Maps.All` (every file in that folder, by file name: the printed maps are files too), so it shows on
+the setup screen, saved games on it load, and the arena plays it (with `--map all`). `Maps.AcrossTheDon`, `MoroRiver`
+and `TroisPonts` name the printed ones. A board for it is fitted to its hexes (`BoardLayout.Fit`). A file that is not a
 playable map, or whose id is taken, is left out (`Maps.FileProblems`), and a test fails on it.

@@ -1,0 +1,652 @@
+{
+  "format": "coh-board-game-map",
+  "version": 1,
+  "id": "no-man-s-land",
+  "name": "No Man's Land",
+  "description": "A desolate stretch of contested territory, caught between opposing forces. Cratered ground, abandoned positions and scattered debris tell the story of relentless fighting.",
+  "startingResources": {
+    "manpower": 6,
+    "fuel": 6,
+    "munitions": 6
+  },
+  "hexes": [
+    {
+      "hex": "0,1",
+      "spawn": 1
+    },
+    {
+      "hex": "1,1",
+      "spawn": 1
+    },
+    {
+      "hex": "2,1",
+      "spawn": 1
+    },
+    {
+      "hex": "3,1",
+      "spawn": 1
+    },
+    {
+      "hex": "4,1",
+      "spawn": 1
+    },
+    {
+      "hex": "5,1",
+      "spawn": 1
+    },
+    {
+      "hex": "6,1",
+      "spawn": 1
+    },
+    {
+      "hex": "7,1",
+      "spawn": 1
+    },
+    {
+      "hex": "8,1",
+      "spawn": 1
+    },
+    {
+      "hex": "9,1",
+      "spawn": 1
+    },
+    {
+      "hex": "10,1",
+      "spawn": 1
+    },
+    {
+      "hex": "11,1",
+      "spawn": 1
+    },
+    {
+      "hex": "12,1",
+      "spawn": 1
+    },
+    {
+      "hex": "0,2"
+    },
+    {
+      "hex": "1,2",
+      "heavyCover": [
+        "West"
+      ]
+    },
+    {
+      "hex": "2,2",
+      "structure": "Building",
+      "building": 8
+    },
+    {
+      "hex": "3,2"
+    },
+    {
+      "hex": "4,2"
+    },
+    {
+      "hex": "5,2"
+    },
+    {
+      "hex": "6,2"
+    },
+    {
+      "hex": "7,2"
+    },
+    {
+      "hex": "8,2"
+    },
+    {
+      "hex": "9,2"
+    },
+    {
+      "hex": "10,2"
+    },
+    {
+      "hex": "11,2"
+    },
+    {
+      "hex": "0,3",
+      "lightCover": [
+        "East",
+        "NorthEast",
+        "NorthWest"
+      ]
+    },
+    {
+      "hex": "1,3",
+      "redLines": [
+        "SouthWest",
+        "SouthEast"
+      ]
+    },
+    {
+      "hex": "2,3",
+      "redLines": [
+        "SouthWest"
+      ]
+    },
+    {
+      "hex": "3,3"
+    },
+    {
+      "hex": "4,3"
+    },
+    {
+      "hex": "5,3"
+    },
+    {
+      "hex": "6,3"
+    },
+    {
+      "hex": "7,3"
+    },
+    {
+      "hex": "8,3",
+      "lightCover": [
+        "West",
+        "SouthWest",
+        "SouthEast"
+      ]
+    },
+    {
+      "hex": "9,3"
+    },
+    {
+      "hex": "10,3"
+    },
+    {
+      "hex": "11,3"
+    },
+    {
+      "hex": "12,3",
+      "structure": "DestroyedBuilding"
+    },
+    {
+      "hex": "0,4",
+      "lightCover": [
+        "NorthEast",
+        "NorthWest"
+      ],
+      "redLines": [
+        "NorthEast"
+      ]
+    },
+    {
+      "hex": "1,4",
+      "lightCover": [
+        "East",
+        "NorthEast",
+        "NorthWest"
+      ],
+      "redLines": [
+        "East",
+        "NorthEast",
+        "NorthWest"
+      ]
+    },
+    {
+      "hex": "2,4",
+      "flag": [
+        "Manpower",
+        "Fuel"
+      ],
+      "redLines": [
+        "West"
+      ]
+    },
+    {
+      "hex": "3,4"
+    },
+    {
+      "hex": "4,4"
+    },
+    {
+      "hex": "5,4"
+    },
+    {
+      "hex": "6,4",
+      "flag": [
+        "Fuel",
+        "Munitions"
+      ]
+    },
+    {
+      "hex": "7,4"
+    },
+    {
+      "hex": "8,4",
+      "flag": [
+        "Manpower",
+        "Victory"
+      ]
+    },
+    {
+      "hex": "9,4"
+    },
+    {
+      "hex": "10,4"
+    },
+    {
+      "hex": "11,4",
+      "flag": [
+        "Munitions",
+        "Manpower"
+      ]
+    },
+    {
+      "hex": "0,5",
+      "lightCover": [
+        "East",
+        "NorthEast"
+      ]
+    },
+    {
+      "hex": "1,5",
+      "flag": [
+        "Fuel",
+        "Victory"
+      ]
+    },
+    {
+      "hex": "2,5",
+      "redLines": [
+        "SouthWest"
+      ]
+    },
+    {
+      "hex": "3,5"
+    },
+    {
+      "hex": "4,5",
+      "heavyCover": [
+        "NorthWest",
+        "West",
+        "SouthWest"
+      ]
+    },
+    {
+      "hex": "5,5",
+      "flag": [
+        "Victory",
+        "Munitions"
+      ]
+    },
+    {
+      "hex": "6,5"
+    },
+    {
+      "hex": "7,5"
+    },
+    {
+      "hex": "8,5"
+    },
+    {
+      "hex": "9,5"
+    },
+    {
+      "hex": "10,5"
+    },
+    {
+      "hex": "11,5"
+    },
+    {
+      "hex": "12,5"
+    },
+    {
+      "hex": "0,6",
+      "lightCover": [
+        "East",
+        "SouthEast"
+      ]
+    },
+    {
+      "hex": "1,6",
+      "lightCover": [
+        "East",
+        "NorthEast"
+      ],
+      "redLines": [
+        "East",
+        "NorthEast"
+      ]
+    },
+    {
+      "hex": "2,6",
+      "structure": "Bunker",
+      "building": 1,
+      "redLines": [
+        "West"
+      ]
+    },
+    {
+      "hex": "3,6",
+      "structure": "Bunker",
+      "building": 2
+    },
+    {
+      "hex": "4,6",
+      "lightCover": [
+        "SouthEast"
+      ],
+      "redLines": [
+        "SouthEast"
+      ]
+    },
+    {
+      "hex": "5,6"
+    },
+    {
+      "hex": "6,6"
+    },
+    {
+      "hex": "7,6"
+    },
+    {
+      "hex": "8,6",
+      "structure": "Bunker",
+      "building": 3
+    },
+    {
+      "hex": "9,6",
+      "structure": "Bunker",
+      "building": 4
+    },
+    {
+      "hex": "10,6"
+    },
+    {
+      "hex": "11,6"
+    },
+    {
+      "hex": "0,7",
+      "lightCover": [
+        "East",
+        "SouthWest"
+      ]
+    },
+    {
+      "hex": "1,7"
+    },
+    {
+      "hex": "2,7",
+      "lightCover": [
+        "East",
+        "SouthEast"
+      ]
+    },
+    {
+      "hex": "3,7"
+    },
+    {
+      "hex": "4,7",
+      "lightCover": [
+        "East",
+        "SouthEast"
+      ],
+      "redLines": [
+        "East",
+        "SouthEast"
+      ]
+    },
+    {
+      "hex": "5,7",
+      "redLines": [
+        "NorthWest",
+        "West"
+      ]
+    },
+    {
+      "hex": "6,7"
+    },
+    {
+      "hex": "7,7",
+      "flag": [
+        "Victory",
+        "Munitions"
+      ]
+    },
+    {
+      "hex": "8,7"
+    },
+    {
+      "hex": "9,7"
+    },
+    {
+      "hex": "10,7"
+    },
+    {
+      "hex": "11,7",
+      "flag": [
+        "Fuel",
+        "Victory"
+      ]
+    },
+    {
+      "hex": "12,7"
+    },
+    {
+      "hex": "0,8",
+      "flag": [
+        "Munitions",
+        "Manpower"
+      ],
+      "lightCover": [
+        "SouthWest",
+        "SouthEast"
+      ],
+      "redLines": [
+        "SouthWest"
+      ]
+    },
+    {
+      "hex": "1,8"
+    },
+    {
+      "hex": "2,8"
+    },
+    {
+      "hex": "3,8",
+      "flag": [
+        "Manpower",
+        "Victory"
+      ],
+      "lightCover": [
+        "East"
+      ],
+      "redLines": [
+        "East"
+      ]
+    },
+    {
+      "hex": "4,8",
+      "redLines": [
+        "NorthWest",
+        "West"
+      ]
+    },
+    {
+      "hex": "5,8",
+      "flag": [
+        "Fuel",
+        "Munitions"
+      ]
+    },
+    {
+      "hex": "6,8"
+    },
+    {
+      "hex": "7,8"
+    },
+    {
+      "hex": "8,8"
+    },
+    {
+      "hex": "9,8",
+      "flag": [
+        "Manpower",
+        "Fuel"
+      ]
+    },
+    {
+      "hex": "10,8"
+    },
+    {
+      "hex": "11,8"
+    },
+    {
+      "hex": "0,9",
+      "redLines": [
+        "NorthEast",
+        "NorthWest"
+      ]
+    },
+    {
+      "hex": "1,9"
+    },
+    {
+      "hex": "2,9",
+      "structure": "DestroyedBuilding"
+    },
+    {
+      "hex": "3,9",
+      "lightCover": [
+        "East",
+        "SouthEast"
+      ],
+      "redLines": [
+        "East",
+        "SouthEast"
+      ]
+    },
+    {
+      "hex": "4,9",
+      "redLines": [
+        "West"
+      ]
+    },
+    {
+      "hex": "5,9"
+    },
+    {
+      "hex": "6,9"
+    },
+    {
+      "hex": "7,9"
+    },
+    {
+      "hex": "8,9",
+      "lightCover": [
+        "NorthEast",
+        "NorthWest",
+        "West"
+      ]
+    },
+    {
+      "hex": "9,9"
+    },
+    {
+      "hex": "10,9"
+    },
+    {
+      "hex": "11,9"
+    },
+    {
+      "hex": "12,9",
+      "structure": "DestroyedBuilding"
+    },
+    {
+      "hex": "0,10"
+    },
+    {
+      "hex": "1,10"
+    },
+    {
+      "hex": "2,10",
+      "lightCover": [
+        "East"
+      ]
+    },
+    {
+      "hex": "3,10",
+      "redLines": [
+        "NorthWest"
+      ]
+    },
+    {
+      "hex": "4,10"
+    },
+    {
+      "hex": "5,10"
+    },
+    {
+      "hex": "6,10"
+    },
+    {
+      "hex": "7,10"
+    },
+    {
+      "hex": "8,10"
+    },
+    {
+      "hex": "9,10"
+    },
+    {
+      "hex": "10,10"
+    },
+    {
+      "hex": "11,10"
+    },
+    {
+      "hex": "0,11",
+      "spawn": 2
+    },
+    {
+      "hex": "1,11",
+      "spawn": 2
+    },
+    {
+      "hex": "2,11",
+      "spawn": 2
+    },
+    {
+      "hex": "3,11",
+      "spawn": 2
+    },
+    {
+      "hex": "4,11",
+      "spawn": 2
+    },
+    {
+      "hex": "5,11",
+      "spawn": 2
+    },
+    {
+      "hex": "6,11",
+      "spawn": 2
+    },
+    {
+      "hex": "7,11",
+      "spawn": 2
+    },
+    {
+      "hex": "8,11",
+      "spawn": 2
+    },
+    {
+      "hex": "9,11",
+      "spawn": 2
+    },
+    {
+      "hex": "10,11",
+      "spawn": 2
+    },
+    {
+      "hex": "11,11",
+      "spawn": 2
+    },
+    {
+      "hex": "12,11",
+      "spawn": 2
+    }
+  ],
+  "theme": "Desert"
+}

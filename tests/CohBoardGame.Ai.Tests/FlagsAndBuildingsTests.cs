@@ -241,3 +241,43 @@ public class PlannedRetreatTests
         Assert.Equal(H(-3, 0), game.State[fresh.Id].Hex);
     }
 }
+
+/// <summary>Training leaves knobs alone that the maps it plays cannot tell apart (bunkers, buildings).</summary>
+public class MapFeatureKnobTests
+{
+    [Fact]
+    public void Maps_know_whether_they_have_bunkers_and_buildings()
+    {
+        Assert.Equal([MapFeature.Buildings], MapFeatures.Of(Maps.AcrossTheDon.Create()));
+        Assert.Equal([MapFeature.Buildings, MapFeature.Bunkers], MapFeatures.Of(Maps.Named("no-man-s-land").Create()).Order());
+        Assert.Empty(MapFeatures.Of(New().State.Map));
+    }
+
+    [Fact]
+    public void A_bunker_knob_is_mutated_only_when_bunker_maps_are_played()
+    {
+        var w = AiWeights.Default;
+        var random = new Random(3);
+        var withoutBunkers = Enumerable.Range(0, 200).Select(_ => w.Mutate(random, 0.3, share: 1, features: new HashSet<MapFeature> { MapFeature.Buildings })).ToList();
+        var withBunkers = Enumerable.Range(0, 200).Select(_ => w.Mutate(random, 0.3, share: 1, features: new HashSet<MapFeature> { MapFeature.Buildings, MapFeature.Bunkers })).ToList();
+
+        Assert.All(withoutBunkers, m => Assert.Equal(w.BunkerCover, m.BunkerCover));
+        Assert.Contains(withoutBunkers, m => m.BuildingFall != w.BuildingFall);
+        Assert.Contains(withBunkers, m => m.BunkerCover != w.BunkerCover);
+        Assert.All(Enumerable.Range(0, 50).Select(_ => w.Mutate(random, 0.3, share: 1, features: new HashSet<MapFeature>())),
+            m => Assert.Equal((w.BuildingDamage, w.BuildingFall, w.BuildingDenial, w.BunkerCover), (m.BuildingDamage, m.BuildingFall, m.BuildingDenial, m.BunkerCover)));
+    }
+
+    [Fact]
+    public void A_change_to_bunker_knobs_can_be_taken_back_alone()
+    {
+        var champion = AiWeights.Default;
+        var candidate = champion with { BunkerCover = 2, BuildingFall = 5, Cover = 1 };
+
+        var kept = candidate.WithKnobsFor(MapFeature.Bunkers, champion);
+
+        Assert.Equal(champion.BunkerCover, kept.BunkerCover);
+        Assert.Equal(5, kept.BuildingFall);
+        Assert.Equal(1, kept.Cover);
+    }
+}

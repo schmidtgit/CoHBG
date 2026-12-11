@@ -105,8 +105,8 @@ public class MapTests
 
 public class MoroRiverTests
 {
-    private static readonly GameMap Map = MapLibrary.MoroRiver();
-    private static readonly GameMap AcrossTheDon = MapLibrary.AcrossTheDon();
+    private static readonly GameMap Map = Maps.MoroRiver.Create();
+    private static readonly GameMap AcrossTheDon = Maps.AcrossTheDon.Create();
 
     /// <summary>180° rotation of the board.</summary>
     private static HexCoord Rotate(HexCoord hex)
@@ -203,7 +203,7 @@ public class MoroRiverTests
         Assert.Contains(Maps.MoroRiver, Maps.All);
         Assert.Same(Maps.MoroRiver, Maps.Named("Moro River"));
         Assert.Same(Maps.MoroRiver, Maps.Named("moro-river"));
-        Assert.Equal(new ResourceAmounts(Manpower: 6, Fuel: 6, Munitions: 6), Maps.MoroRiver.StartingStockpile);
+        Assert.Equal(new ResourceAmounts(Manpower: 4, Fuel: 2, Munitions: 3), Maps.MoroRiver.StartingStockpile); // owner's map file, 2026-12-12
 
         var game = new Game(GameSetup.Create(Maps.MoroRiver, Factions.Us, Factions.Wehrmacht));
         var sherman = Sandbox.Place(game, MapLibrary.Team1, UsForces.Sherman, MapLibrary.At(6, 0));
@@ -213,7 +213,7 @@ public class MoroRiverTests
 
 public class TroisPontsTests
 {
-    private static readonly GameMap Map = MapLibrary.TroisPonts();
+    private static readonly GameMap Map = Maps.TroisPonts.Create();
 
     /// <summary>180° rotation of the board: even rows are columns 0–12, odd rows 1–12.</summary>
     private static HexCoord Rotate(HexCoord hex)
@@ -309,7 +309,7 @@ public class TroisPontsTests
         Assert.Contains(Maps.TroisPonts, Maps.All);
         Assert.Same(Maps.TroisPonts, Maps.Named("Trois Ponts"));
         Assert.Same(Maps.TroisPonts, Maps.Named("trois-ponts"));
-        Assert.Equal(new ResourceAmounts(Manpower: 6, Fuel: 4, Munitions: 4), Maps.TroisPonts.StartingStockpile);
+        Assert.Equal(new ResourceAmounts(Manpower: 4, Fuel: 2, Munitions: 3), Maps.TroisPonts.StartingStockpile); // owner's map file, 2026-12-12
 
         var game = new Game(GameSetup.Create(Maps.TroisPonts, Factions.Us, Factions.Wehrmacht));
         var sherman = Sandbox.Place(game, MapLibrary.Team1, UsForces.Sherman, MapLibrary.At(6, 0));

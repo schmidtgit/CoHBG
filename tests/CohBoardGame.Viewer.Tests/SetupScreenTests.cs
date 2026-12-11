@@ -40,10 +40,12 @@ public class SetupScreenTests : BunitContext
         Assert.Empty(cut.FindAll("svg.map-preview image"));
         Assert.DoesNotContain("flags ·", cut.Find(".map-pick").TextContent); // the spawn sides are on the team cards
 
+        // The maps by file name: the next after Across the Don, and back past it to the last (Trois Ponts).
         cut.Find("button.map-step.next").Click();
-        Assert.Contains("on", cut.FindAll("button.choice.map").Single(b => b.TextContent == "Moro River").ClassName);
+        Assert.Contains("on", cut.FindAll("button.choice.map").Single(b => b.TextContent == Maps.All[1].Name).ClassName);
         cut.Find("button.map-step.prev").Click();
         cut.Find("button.map-step.prev").Click();
+        Assert.Equal("Trois Ponts", Maps.All[^1].Name);
         Assert.Contains("on", cut.FindAll("button.choice.map").Single(b => b.TextContent == "Trois Ponts").ClassName);
         Assert.Equal(138, cut.FindAll("svg.map-preview polygon.hex").Count);
         Assert.Contains("spawns top", Team(cut, 1).QuerySelector("h2")!.TextContent);

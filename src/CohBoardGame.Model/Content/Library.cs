@@ -85,32 +85,28 @@ public static class Factions
 
 public static class Maps
 {
-    public static readonly MapEntry AcrossTheDon = new("across-the-don", "Across the Don", Shared(MapLibrary.AcrossTheDon),
-        new ResourceAmounts(Manpower: 6, Fuel: 6, Munitions: 6));
+    private static readonly (IReadOnlyList<MapEntry> Maps, IReadOnlyList<string> Problems) Files = MapFile.Embedded([]);
 
-    public static readonly MapEntry MoroRiver = new("moro-river", "Moro River", Shared(MapLibrary.MoroRiver),
-        new ResourceAmounts(Manpower: 6, Fuel: 6, Munitions: 6));
-
-    public static readonly MapEntry TroisPonts = new("trois-ponts", "Trois Ponts", Shared(MapLibrary.TroisPonts),
-        new ResourceAmounts(Manpower: 6, Fuel: 4, Munitions: 4));
-
-    /// <summary>Maps never change, so every game can share one (and the sight-line caches built for it).</summary>
-    private static Func<GameMap> Shared(Func<GameMap> build)
-    {
-        var map = new Lazy<GameMap>(build);
-        return () => map.Value;
-    }
-
-    /// <summary>The printed maps transcribed in <see cref="MapLibrary"/>.</summary>
-    public static readonly IReadOnlyList<MapEntry> Printed = [AcrossTheDon, MoroRiver, TroisPonts];
-
-    private static readonly (IReadOnlyList<MapEntry> Maps, IReadOnlyList<string> Problems) Files = MapFile.Embedded(Printed.Select(m => m.Id));
-
-    /// <summary>Every map: the printed ones, then the map files in <c>Content/Maps</c> (see <see cref="MapFile"/>).</summary>
-    public static readonly IReadOnlyList<MapEntry> All = [.. Printed, .. Files.Maps];
+    /// <summary>
+    /// Every map: the map files in <c>Content/Maps</c> (see <see cref="MapFile"/>), by file name. Each board is built
+    /// once and shared by every game (and the sight-line caches built for it).
+    /// </summary>
+    public static readonly IReadOnlyList<MapEntry> All = Files.Maps;
 
     /// <summary>Map files in <c>Content/Maps</c> that were left out, and why.</summary>
     public static IReadOnlyList<string> FileProblems => Files.Problems;
+
+    /// <summary>The printed maps, by name (their files are <c>across-the-don.json</c> and so on).</summary>
+    public static readonly MapEntry AcrossTheDon = Named("across-the-don");
+
+    /// <inheritdoc cref="AcrossTheDon"/>
+    public static readonly MapEntry MoroRiver = Named("moro-river");
+
+    /// <inheritdoc cref="AcrossTheDon"/>
+    public static readonly MapEntry TroisPonts = Named("trois-ponts");
+
+    /// <summary>The printed maps (the Core Set's boards).</summary>
+    public static readonly IReadOnlyList<MapEntry> Printed = [AcrossTheDon, MoroRiver, TroisPonts];
 
     /// <summary>The map with this id or name, in any case: "moro-river" or "Moro River".</summary>
     public static MapEntry Named(string idOrName) =>

@@ -220,7 +220,8 @@ static void Train(Options options)
     // One batch of candidate-vs-champion games for the factions being tested: per faction the candidate's and the
     // champion's points in the cross games, and the candidate's points in the mirror. Null if stopped.
     Dictionary<string, (double Cand, double Inc, int Cross, double Mirror, int MirrorGames)>? Batch(
-        int generation, int batch, IReadOnlyList<Faction> testing, IReadOnlyDictionary<string, AiWeights> candidates)
+        int generation, int batch, IReadOnlyList<Faction> testing, IReadOnlyDictionary<string, AiWeights> candidates,
+        ConcurrentBag<(string Faction, string Who, double Points, string Map)>? record = null)
     {
         var jobs = new List<(Faction F, Faction Opponent, bool Left, int Seed, string Who, MapEntry Map, AiWeights Theirs)>();
         var slot = 0;
@@ -263,7 +264,9 @@ static void Train(Options options)
                 Note(fight.Trouble, job.Map, left, right, job.Seed);
                 var team = job.Left ? MapLibrary.Team1 : MapLibrary.Team2;
                 var winner = fight.Match.History.Game.Winner;
-                points.Add((job.F.Name, job.Who, winner is null ? 0.5 : winner == team ? 1 : 0));
+                var won = winner is null ? 0.5 : winner == team ? 1 : 0;
+                points.Add((job.F.Name, job.Who, won));
+                record?.Add((job.F.Name, job.Who, won, job.Map.Id));
             });
         }
         catch (OperationCanceledException)
@@ -282,6 +285,14 @@ static void Train(Options options)
     // The candidate's edge: cross points over the champion's, plus half its mirror margin (wins minus losses).
     static double Edge((double Cand, double Inc, int Cross, double Mirror, int MirrorGames) r) =>
         r.Cand - r.Inc + (r.Mirror - (r.MirrorGames - r.Mirror)) / 2;
+
+    // The same totals for some of a faction's games (those on some maps).
+    static (double Cand, double Inc, int Cross, double Mirror, int MirrorGames) Totals(IReadOnlyCollection<(string Faction, string Who, double Points, string Map)> games) =>
+        (games.Where(p => p.Who == "candidate").Sum(p => p.Points), games.Where(p => p.Who == "incumbent").Sum(p => p.Points),
+            games.Count(p => p.Who == "candidate"), games.Where(p => p.Who == "mirror").Sum(p => p.Points), games.Count(p => p.Who == "mirror"));
+
+    // What each map has that some knobs need (AiWeights' NeedsMap): bunkers, buildings that take damage.
+    var mapFeatures = options.MapPool.ToDictionary(m => m.Id, m => MapFeatures.Of(m.Create()));
 
     // The benchmark: each tested faction's weights against every faction's starting weights, both sides, --bench-games
     // per pairing; with the opponent styles, each pair of games (both sides) in turn against the starting weights or
@@ -410,15 +421,19 @@ static void Train(Options options)
     for (var generation = 1; generation <= options.Generations && !stop.IsCancellationRequested; generation++)
     {
         var clock = System.Diagnostics.Stopwatch.StartNew();
-        var candidates = factions.ToDictionary(f => f.Name, f => champions[f.Name].Mutate(random, spread[f.Name], options.Share));
-        if (Batch(generation, 0, factions, candidates) is not { } results)
+        // A knob that needs bunkers (or buildings) moves only in a generation that plays a map with them, in either batch.
+        var maps = Enumerable.Range(0, options.Reps).SelectMany(rep => new[] { options.MapFor(generation + rep), options.MapFor(generation + 1 + rep) });
+        var features = maps.SelectMany(m => mapFeatures[m.Id]).ToHashSet();
+        var candidates = factions.ToDictionary(f => f.Name, f => champions[f.Name].Mutate(random, spread[f.Name], options.Share, features));
+        var record = new ConcurrentBag<(string Faction, string Who, double Points, string Map)>();
+        if (Batch(generation, 0, factions, candidates, record) is not { } results)
         {
             Write($"gen {generation,3} stopped: not counted");
             break;
         }
         var passed = factions.Where(f => Edge(results[f.Name]) >= options.Margin).ToList();
         Dictionary<string, (double Cand, double Inc, int Cross, double Mirror, int MirrorGames)>? confirm = [];
-        if (passed.Count > 0 && (confirm = Batch(generation, 1, passed, candidates)) is null)
+        if (passed.Count > 0 && (confirm = Batch(generation, 1, passed, candidates, record)) is null)
         {
             Write($"gen {generation,3} stopped while confirming: not counted");
             break;
@@ -439,7 +454,22 @@ static void Train(Options options)
             }
             if (accepted)
             {
-                champions[f.Name] = candidates[f.Name];
+                // A change to knobs that need bunkers (or buildings) stays only if the games on maps with them, in both
+                // batches, bear it out (no worse than the champion): the rest of the games say nothing about them.
+                var kept = candidates[f.Name];
+                foreach (var feature in Enum.GetValues<MapFeature>())
+                {
+                    if (kept.WithKnobsFor(feature, champions[f.Name]) == kept)
+                        continue; // not changed
+                    var on = record.Where(p => p.Faction == f.Name && mapFeatures[p.Map].Contains(feature)).ToList();
+                    var featureEdge = Edge(Totals(on));
+                    if (on.Count == 0 || featureEdge < 0)
+                    {
+                        kept = kept.WithKnobsFor(feature, champions[f.Name]);
+                        line += $", {feature} knobs kept back ({featureEdge:+0.#;-0.#;0} on {on.Select(p => p.Map).Distinct().Count()} maps with them)";
+                    }
+                }
+                champions[f.Name] = kept;
                 Save(currentDir, champions, f);
                 spread[f.Name] = Math.Min(0.6, spread[f.Name] * 1.25);
             }

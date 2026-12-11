@@ -66,7 +66,7 @@ public class DefensesTests
     [Fact]
     public void Footbridges_carry_infantry_only_through_their_permanent_tank_trap()
     {
-        var s = new GameState(MapLibrary.AcrossTheDon());
+        var s = new GameState(Maps.AcrossTheDon.Create());
         foreach (var bridge in new[] { MapLibrary.At(5, 4), MapLibrary.At(6, 6) })
         {
             Assert.True(s.Map[bridge].PermanentTankTrap);
@@ -281,7 +281,7 @@ public class FlagTests
 
 public class AcrossTheDonTests
 {
-    private static readonly GameMap Map = MapLibrary.AcrossTheDon();
+    private static readonly GameMap Map = Maps.AcrossTheDon.Create();
 
     /// <summary>180° rotation of the board: the flags and spawns are laid out symmetrically.</summary>
     private static HexCoord Rotate(HexCoord hex)
