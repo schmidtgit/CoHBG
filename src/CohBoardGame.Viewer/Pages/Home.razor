@@ -7,6 +7,7 @@
 @using CohBoardGame.Ai
 @inject IJSRuntime JS
 @inject NavigationManager Nav
+@implements IDisposable
 
 @if (EditorRequested)
 {
@@ -103,6 +104,13 @@ else
 
     /// <summary>The map editor at /?map-editor: a static host that serves only index.html for "/" still reaches it.</summary>
     private bool EditorRequested => new Uri(Nav.Uri).Query.TrimStart('?').Split('&').Contains("map-editor");
+
+    // Going between "/?map-editor" and "/" keeps this page (only the query changes): draw it again for the new address.
+    protected override void OnInitialized() => Nav.LocationChanged += Redraw;
+
+    private void Redraw(object? sender, LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Nav.LocationChanged -= Redraw;
 
     private MapEntry selectedMap = Maps.All[0];
     private Faction team1 = Factions.Us;

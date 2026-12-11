@@ -104,13 +104,15 @@ public class MapEditorTests : BunitContext
     [Fact]
     public void The_editor_opens_at_question_mark_map_editor_and_debug_builds_link_to_it()
     {
-        Services.GetRequiredService<NavigationManager>().NavigateTo("/?map-editor");
-        var editor = Render<Home>();
-        Assert.NotNull(editor.Find(".map-editor"));
-
-        Services.GetRequiredService<NavigationManager>().NavigateTo("/");
+        var nav = Services.GetRequiredService<NavigationManager>();
+        nav.NavigateTo("/?map-editor");
         var setup = Render<Home>();
+        Assert.NotNull(setup.Find(".map-editor"));
+
+        // Back (the same page, without the query) shows the setup screen again.
+        nav.NavigateTo("/");
         Assert.Empty(setup.FindAll(".map-editor"));
+        Assert.NotNull(setup.Find(".setup"));
 #if DEBUG
         Assert.Equal("map-editor", setup.Find("a.editor-link").GetAttribute("href"));
 #else
