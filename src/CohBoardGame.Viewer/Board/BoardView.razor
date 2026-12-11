@@ -132,7 +132,7 @@
                 }
                 @if (S.Game.IsOver && S.History.AtEnd && !ShowWinScreen)
                 {
-                    <button class="primary" title="Who won, the board at the end and the match in numbers" @onclick="() => winScreenClosedAt = null">Statistics</button>
+                    <button class="primary" title="Who won, the board at the end and the match in numbers" @onclick="() => winScreenOpen = true">Statistics</button>
                 }
             </div>
         </div>
@@ -1503,7 +1503,7 @@
 
     @if (ShowWinScreen)
     {
-        <WinScreen S="S" OnClose="() => winScreenClosedAt = S.History.Version" OnSave="SaveFile" OnNewGame="OnNewGame" />
+        <WinScreen S="S" OnClose="() => winScreenOpen = false" OnSave="SaveFile" OnNewGame="OnNewGame" />
     }
 </div>
 
@@ -1515,10 +1515,10 @@
 
     private bool confirmNewGame;
 
-    /// <summary>The log's version when the end-of-game screen was closed (null: not closed); a change to the log shows it again.</summary>
-    private int? winScreenClosedAt;
+    /// <summary>The end-of-game screen is open (Statistics in the header, once the game is over).</summary>
+    private bool winScreenOpen;
 
-    private bool ShowWinScreen => S.Game.IsOver && S.History.AtEnd && winScreenClosedAt != S.History.Version;
+    private bool ShowWinScreen => winScreenOpen && S.Game.IsOver && S.History.AtEnd;
     private bool confirmRestart;
     private BoardLayout L => S.Layout;
     private bool showTrails = true;

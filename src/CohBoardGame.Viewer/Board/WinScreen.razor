@@ -1,6 +1,7 @@
 @using CohBoardGame.Model
 @using CohBoardGame.Model.Log
 @using CohBoardGame.Model.Map
+@using CohBoardGame.Model.Units
 
 @* The end of the game: who won and by how much, the board as it ended, and the match in numbers for both teams
    (worked out from the log, see MatchStatistics). *@
@@ -98,6 +99,10 @@
     [
         ("Victory", [
             ("Victory points", t => t.VictoryPoints, "VP at the end of the game"),
+            ("· from flags", t => t.VictoryFromFlags, "VP from the flags it held in the Supply Phases"),
+            ("· from kills", t => t.VictoryFromKills, "VP for enemy units it destroyed"),
+            ("· most Victory flags", t => t.VictoryBonus, "The bonus for holding the most Victory flags when the game ended"),
+            .. stats.Teams.Any(t => t.VictoryOther != 0) ? [("· other", (Func<TeamStatistics, int>)(t => t.VictoryOther), "VP from anything else, such as a commander ability")] : Array.Empty<(string, Func<TeamStatistics, int>, string)>(),
             ("Flags captured", t => t.FlagsCaptured, "Flags taken in the Supply Phases, from neutral or from the enemy"),
         ]),
         ("Resources", [
@@ -121,6 +126,10 @@
         ]),
         ("Army", [
             ("Units fielded", t => t.UnitsFielded, "Units bought, starting Infantry and commander units"),
+            ("· Infantry", t => t.FieldedByType[UnitType.Infantry], "Infantry fielded, Weapon Teams included"),
+            ("· light vehicles", t => t.FieldedByType[UnitType.LightVehicle], "Light vehicles fielded"),
+            ("· heavy vehicles", t => t.FieldedByType[UnitType.HeavyVehicle], "Heavy vehicles fielded"),
+            ("· emplacements", t => t.FieldedByType[UnitType.Emplacement], "Emplacements fielded"),
             ("Commander abilities", t => t.AbilitiesUsed, "Commander abilities used"),
         ]),
     ];

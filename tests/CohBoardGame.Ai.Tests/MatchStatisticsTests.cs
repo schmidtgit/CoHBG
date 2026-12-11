@@ -36,6 +36,12 @@ public class MatchStatisticsTests
             Assert.Equal(end.VictoryPoints(team), mine.VictoryByRound[^1]);
             Assert.Equal(end.VictoryPoints(team), mine.VictoryPoints);
             Assert.True(mine.UnitsFielded >= 3);
+            Assert.Equal(mine.UnitsFielded, mine.FieldedByType.Values.Sum());
+            Assert.True(mine.FieldedByType[UnitType.Infantry] >= 3);
+            // Every VP came from flags, kills or the end-of-game bonus.
+            Assert.Equal(mine.VictoryPoints, mine.VictoryFromFlags + mine.VictoryFromKills + mine.VictoryBonus + mine.VictoryOther);
+            Assert.Equal(0, mine.VictoryOther);
+            Assert.True(mine.VictoryFromKills <= theirs.UnitsLost); // a kill earns 1 VP (none for a Heroic Sacrifice)
             Assert.True(mine.Spent.Manpower > 0);
         }
         Assert.Contains(stats.Teams, t => t.DicePlaced > 0 && t.DamageDealt > 0 && t.FlagsCaptured > 0);
@@ -59,6 +65,7 @@ public class MatchStatisticsTests
         var (usStats, gerStats) = (stats[us], stats[ger]);
         Assert.Equal(UsForces.Riflemen.BaseStats.Attacks.Length, usStats.DicePlaced);
         Assert.Equal((1, 1), (usStats.DamageDealt, usStats.UnitsDestroyed));
+        Assert.Equal((1, 0, 0), (usStats.VictoryFromKills, usStats.VictoryFromFlags, usStats.VictoryBonus));
         Assert.Equal((1, 1), (gerStats.DamageTaken, gerStats.UnitsLost));
         // Placing units, setting health and adding Fuel by hand are not the match.
         Assert.Equal((0, 0), (usStats.UnitsFielded, gerStats.UnitsFielded));

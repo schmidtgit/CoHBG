@@ -439,8 +439,10 @@ public class ViewerTests : BunitContext
         Assert.Contains("VP 21–0 of 21", cut.Find(".matchup").TextContent.Replace("\n", "").Replace("  ", ""));
         Assert.Contains("Game over: US wins", cut.Find(".game-over").TextContent);
         Assert.Contains(LogEntries(cut), e => e.TextContent.Contains("Damage phase: Wehrmacht Grenadiers at (3,3) −1 from Riflemen"));
-        // On the board the Riflemen alone; the end-of-game screen is up.
+        // On the board the Riflemen alone; Statistics opens the end-of-game screen.
         Assert.Single(cut.FindAll(".board-wrap g.unit:not(.dead)"));
+        Assert.Empty(cut.FindAll(".win-screen"));
+        Button(cut, "Statistics");
         Assert.Contains("US wins", cut.Find(".win-screen h2").TextContent);
 
         Button(cut, "◀ Back");

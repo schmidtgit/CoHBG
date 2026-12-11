@@ -34,12 +34,17 @@ public class WinScreenTests : BunitContext
         session.Refresh();
         cut.Render();
 
+        // It does not open by itself: Statistics in the header opens it.
+        Assert.Empty(cut.FindAll(".win-screen"));
+        cut.FindAll(".hud button").First(b => b.TextContent == "Statistics").Click();
         var screen = cut.Find(".win-screen");
         Assert.Contains("team-1", screen.ClassName);
         Assert.Equal("US wins", screen.QuerySelector("h2")!.TextContent);
         // The board as it ended: the two units still on it, the destroyed one gone.
         Assert.Equal(2, screen.QuerySelectorAll(".win-map g.unit").Length);
         Assert.Equal(["1", "0"], Row(screen, "Damage dealt"));
+        Assert.Equal(["1", "0"], Row(screen, "· from kills"));
+        Assert.Equal(["0", "0"], Row(screen, "· Infantry")); // placed by hand: not fielded in the match
         Assert.Equal(["1", "0"], Row(screen, "Enemy units destroyed"));
         Assert.Equal(["0", "1"], Row(screen, "Units lost"));
 

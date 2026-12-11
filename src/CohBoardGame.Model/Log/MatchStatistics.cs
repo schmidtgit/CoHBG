@@ -36,6 +36,10 @@ public sealed class TeamStatistics(TeamId team)
     /// <summary>Units it put on the board: bought, starting Infantry, commander units.</summary>
     public int UnitsFielded { get; internal set; }
 
+    /// <summary><see cref="UnitsFielded"/> by type (Weapon Teams are Infantry).</summary>
+    public IReadOnlyDictionary<UnitType, int> FieldedByType => _fielded;
+    internal readonly Dictionary<UnitType, int> _fielded = Enum.GetValues<UnitType>().ToDictionary(t => t, _ => 0);
+
     /// <summary>Its units destroyed (removed by hand, or a truck turned into a building, does not count).</summary>
     public int UnitsLost { get; internal set; }
 
@@ -52,6 +56,18 @@ public sealed class TeamStatistics(TeamId team)
     public List<int> VictoryByRound { get; } = [];
 
     public int VictoryPoints { get; internal set; }
+
+    /// <summary>VP from flags it held in the Supply Phases.</summary>
+    public int VictoryFromFlags { get; internal set; }
+
+    /// <summary>VP for enemy units it destroyed (Damage Phase, Overwatch, strikes).</summary>
+    public int VictoryFromKills { get; internal set; }
+
+    /// <summary>The bonus for holding the most Victory flags when the game ended.</summary>
+    public int VictoryBonus { get; internal set; }
+
+    /// <summary>VP from anything else (a commander ability, say).</summary>
+    public int VictoryOther { get; internal set; }
 }
 
 /// <summary>The statistics of a whole match, both teams, from its log (see <see cref="Of"/>).</summary>
@@ -109,6 +125,22 @@ public sealed class MatchStatistics
                 stats.ExperienceSpent += Math.Max(0, was.Experience - now.Experience);
             }
 
+            // Where VP came from: flags (Supply), the end-of-game bonus, or destroyed enemy units.
+            foreach (var stats in teams)
+            {
+                var vp = after.VictoryPoints(stats.Team) - before.VictoryPoints(stats.Team);
+                if (vp == 0)
+                    continue;
+                if (action is CollectIncome)
+                    stats.VictoryFromFlags += vp;
+                else if (action is CheckVictory)
+                    stats.VictoryBonus += vp;
+                else if (before.State.Units.Any(u => u.Team != stats.Team && !after.State.TryGetUnit(u.Id, out _)))
+                    stats.VictoryFromKills += vp;
+                else
+                    stats.VictoryOther += vp;
+            }
+
             // Health lost, and units destroyed, by any action of the match: the Damage Phase, Overwatch, strikes.
             var removes = action is BuildTier; // an OKW truck becoming a building is not a loss
             foreach (var unit in before.State.Units)
@@ -131,7 +163,10 @@ public sealed class MatchStatistics
                 }
             }
             foreach (var unit in after.State.Units.Where(u => !before.State.TryGetUnit(u.Id, out _)))
+            {
                 Of(unit.Team).UnitsFielded++;
+                Of(unit.Team)._fielded[unit.Type]++;
+            }
 
             switch (action)
             {

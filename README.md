@@ -113,11 +113,12 @@ Pick the map, each team's faction and who plays them:
 - **Destroyed units** stay on the board until the round ends: their counter, faded, under a red cross, where they
   fell (smaller, above the counter of a unit that stands on the hex now).
 - **Sight** shades what each team sees (Off, either team, or Both); it starts Off.
-- **End of the game**: when a team wins, a screen shows the winner and the score, the board as it ended (flags in their
-  owners' colours, the units where they stand) and the match in numbers for both teams: VP and flags captured;
-  Manpower, Fuel, Munitions and XP earned and spent; attack dice placed, damage dealt, taken and blocked, units
-  destroyed and lost, assaults; units fielded and commander abilities used. *Back to the board* closes it and
-  **Statistics** in the header opens it again. The numbers are worked out from the log (`MatchStatistics`), so a
+- **End of the game**: once a team has won, **Statistics** in the header opens a screen with the winner and the score,
+  the board as it ended (flags in their owners' colours, the units where they stand) and the match in numbers for both
+  teams: VP (from flags, from kills, and the bonus for the most Victory flags) and flags captured; Manpower, Fuel,
+  Munitions and XP earned and spent; attack dice placed, damage dealt, taken and blocked, units destroyed and lost,
+  assaults; units fielded (Infantry, light and heavy vehicles, emplacements) and commander abilities used. *Back to the
+  board* closes it. The numbers are worked out from the log (`MatchStatistics`), so a
   loaded game file gets them too; changes made with the sandbox tools are left out.
 - **Buy unit** lists the faction's units with their price, board stats as icons (health, attack dice, range, sight,
   defense, Speed Dice, slow, traits) and what the team has; locked tiers, prices the team cannot pay and units at
