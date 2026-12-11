@@ -17,7 +17,10 @@ public enum StructureKind : byte
     Building = 1,
     /// <summary>Destroyed building (purple lines): 1 static Defense Die, indestructible, always single-hex.</summary>
     DestroyedBuilding = 2,
-    /// <summary>Special building: 4 health, Infantry inside gain +1 AP vs units outside.</summary>
+    /// <summary>
+    /// A printed bunker. Owner: for now it plays as a standard building (2 health, 3 cover dice); the rulebook's
+    /// special building (4 health, +1 AP for Infantry inside against units outside) is not used.
+    /// </summary>
     Bunker = 3,
     /// <summary>Special multi-hex building, indestructible (except the Terrain Pack 2 tower).</summary>
     Cathedral = 4,
@@ -33,11 +36,11 @@ public static class StructureKindExtensions
         _ => 3,
     };
 
-    /// <summary>Starting health in the full game, or null if indestructible.</summary>
+    /// <summary>Starting health in the full game, or null if indestructible. A bunker plays as a building for now (owner).</summary>
     public static int? DefaultHealth(this StructureKind kind) => kind switch
     {
         StructureKind.Building => 2,
-        StructureKind.Bunker => 4,
+        StructureKind.Bunker => 2,
         _ => null,
     };
 }

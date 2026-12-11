@@ -46,8 +46,9 @@
                 <h2>Board</h2>
                 <div class="start-from">
                     <select @bind="template" aria-label="Start from">
-                        <option value="blank-odd">Blank, long odd rows (as Across the Don)</option>
-                        <option value="blank-even">Blank, long even rows (as Trois Ponts)</option>
+                        <option value="blank-short">Blank, short first row (as Across the Don)</option>
+                        <option value="blank-long">Blank, long first row (as Trois Ponts)</option>
+                        <option value="blank-equal">Blank, rows of equal length</option>
                         @foreach (var map in Maps.All)
                         {
                             <option value="map:@map.Id">@map.Name</option>
@@ -59,6 +60,10 @@
                     <label>Columns <input type="number" min="1" max="30" @bind="columns" @bind:after="Resize" /></label>
                     <label>Rows <input type="number" min="1" max="30" @bind="rows" @bind:after="Resize" /></label>
                 </div>
+                <label class="check offset" title="Rows of hexes are staggered: every other row sits half a hex to the side. This picks which way the first row goes (on the board it then starts at row 1). Hexes, and what is on them, move with their rows.">
+                    <input type="checkbox" checked="@offset" @onchange="e => SetOffset(e.Value is true)" />
+                    <span>First row offset <small>@(offset ? "starts half a hex further left" : "starts half a hex further right")</small></span>
+                </label>
                 <label class="open" title="Go on with a map file saved from here">
                     Open a map file
                     <InputFile OnChange="OpenFile" accept=".json,application/json" />
@@ -77,17 +82,6 @@
                         <button class="tool @(this.tool == tool ? "on" : "")" role="radio" aria-checked="@(this.tool == tool ? "true" : "false")" @onclick="() => Pick(tool)">@label</button>
                     }
                 </div>
-                @if (tool == Tool.Building)
-                {
-                    <label class="field">Kind
-                        <select @bind="buildingKind">
-                            <option value="@StructureKind.Building">Building</option>
-                            <option value="@StructureKind.DestroyedBuilding">Destroyed building</option>
-                            <option value="@StructureKind.Bunker">Bunker</option>
-                            <option value="@StructureKind.Cathedral">Cathedral</option>
-                        </select>
-                    </label>
-                }
                 @if (tool == Tool.Flag)
                 {
                     <div class="flag-pick">
@@ -162,17 +156,18 @@
                     }
                 }
             </MapPreview>
-            <p class="board-note">@(hexes.Count) hexes · columns 0–@(columns - 1), rows 0–@(rows - 1) · a hex is "column,row" as on the board</p>
+            <p class="board-note">@(hexes.Count) hexes · columns 0–@(columns - 1), rows @FirstRow–@(FirstRow + rows - 1) · a hex is "column,row" as on the board</p>
         </div>
     </div>
 </main>
 
 @code {
-    private enum Tool { Hex, Water, Building, JoinBuilding, Flag, Spawn1, Spawn2, TankTrap, Ice, LightCover, HeavyCover, RedLine, Erase }
+    private enum Tool { Hex, Water, Building, Bunker, Destroyed, JoinBuilding, Flag, Spawn1, Spawn2, TankTrap, Ice, LightCover, HeavyCover, RedLine, Erase }
 
     private static readonly (Tool Tool, string Label)[] Tools =
     [
-        (Tool.Hex, "Hexes"), (Tool.Water, "Water"), (Tool.Building, "Building"), (Tool.JoinBuilding, "Join buildings"),
+        (Tool.Hex, "Hexes"), (Tool.Water, "Water"), (Tool.Building, "Building"), (Tool.Bunker, "Bunker"), (Tool.Destroyed, "Destroyed"),
+        (Tool.JoinBuilding, "Join buildings"),
         (Tool.Flag, "Flag"), (Tool.Spawn1, "Spawn 1"), (Tool.Spawn2, "Spawn 2"), (Tool.TankTrap, "Tank trap"), (Tool.Ice, "Ice"),
         (Tool.LightCover, "Light cover"), (Tool.HeavyCover, "Heavy cover"), (Tool.RedLine, "Red line"), (Tool.Erase, "Erase"),
     ];
@@ -196,46 +191,77 @@
     private string description = "";
     private int manpower = 6, fuel = 6, munitions = 6;
     private int columns = 13, rows = 11;
-    private string template = "blank-odd";
+    private string template = "blank-short";
+
+    /// <summary>The first row is the board's row 1, not 0: the rows' stagger goes the other way.</summary>
+    private bool offset;
+
+    private int FirstRow => offset ? 1 : 0;
     private Dictionary<HexCoord, EditHex> hexes = [];
     private Tool tool = Tool.Hex;
-    private StructureKind buildingKind = StructureKind.Building;
     private readonly List<ResourceType> flagIcons = [ResourceType.Manpower, ResourceType.Victory];
     private HexCoord? picked;
     private string? openProblem;
 
-    protected override void OnInitialized() => Blank(longOddRows: true);
+    protected override void OnInitialized() => Blank("blank-short");
 
     private bool SideTool => tool is Tool.LightCover or Tool.HeavyCover or Tool.RedLine;
 
     /// <summary>Every position of the board's frame, "column,row" from 0: hexes of the map and the empty ones around them.</summary>
     private IEnumerable<HexCoord> Positions()
     {
-        for (var row = 0; row < rows; row++)
+        for (var row = FirstRow; row < FirstRow + rows; row++)
             for (var column = 0; column < columns; column++)
                 yield return MapLibrary.At(column, row);
     }
 
-    private void Blank(bool longOddRows)
+    /// <summary>
+    /// A blank board of 11 rows: rows of 12 and 13 hexes in turn (the first short or long), or 13 hexes each. A short
+    /// row sits between its longer neighbours: columns 0–11 on a row shifted right (an even board row), 1–12 on one
+    /// shifted left.
+    /// </summary>
+    private void Blank(string shape)
     {
         hexes = [];
         (columns, rows) = (13, 11);
         foreach (var hex in Positions())
         {
             var (column, row) = MapLibrary.BoardPosition(hex);
-            var longRow = row % 2 == 1 == longOddRows;
-            if (longRow ? column <= 12 : longOddRows ? column <= 11 : column >= 1)
+            var shortRow = shape switch
+            {
+                "blank-short" => (row - FirstRow) % 2 == 0,
+                "blank-long" => (row - FirstRow) % 2 == 1,
+                _ => false,
+            };
+            if (!shortRow || (row % 2 == 0 ? column <= 11 : column >= 1))
                 hexes[hex] = new EditHex();
         }
+        picked = null;
+    }
+
+    /// <summary>
+    /// Offsets the first row (or puts it back): every hex moves one board row down (or up), keeping its column and what
+    /// is on it, so the stagger goes the other way. Red lines are set again on both hexes of each edge.
+    /// </summary>
+    private void SetOffset(bool on)
+    {
+        if (on == offset)
+            return;
+        offset = on;
+        var by = on ? 1 : -1;
+        hexes = hexes.ToDictionary(p => MapLibrary.BoardPosition(p.Key) is var (column, row) ? MapLibrary.At(column, row + by) : p.Key, p => p.Value);
+        foreach (var (hex, h) in hexes.ToList())
+            foreach (var side in HexDirections.All.Where(d => h.Red[(int)d]))
+                SetRed(hex, side, true);
         picked = null;
     }
 
     private void StartFrom()
     {
         openProblem = null;
-        if (template == "blank-odd" || template == "blank-even")
+        if (template.StartsWith("blank-"))
         {
-            Blank(template == "blank-odd");
+            Blank(template);
             return;
         }
         var entry = Maps.Named(template["map:".Length..]);
@@ -284,8 +310,9 @@
             hexes[h.Hex] = spec;
         }
         var positions = hexes.Keys.Select(MapLibrary.BoardPosition).ToList();
+        offset = positions.Count > 0 && positions.Min(p => p.Row) >= 1;
         columns = Math.Max(1, positions.Count == 0 ? 13 : positions.Max(p => p.Column) + 1);
-        rows = Math.Max(1, positions.Count == 0 ? 11 : positions.Max(p => p.Row) + 1);
+        rows = Math.Max(1, positions.Count == 0 ? 11 : positions.Max(p => p.Row) + 1 - FirstRow);
         picked = null;
     }
 
@@ -296,7 +323,7 @@
         foreach (var hex in hexes.Keys.ToList())
         {
             var (column, row) = MapLibrary.BoardPosition(hex);
-            if (column < 0 || row < 0 || column >= columns || row >= rows)
+            if (column < 0 || row < FirstRow || column >= columns || row >= FirstRow + rows)
                 RemoveHex(hex);
         }
     }
@@ -326,11 +353,12 @@
                 if (h.Water)
                     (h.Structure, h.Building) = (null, null);
                 break;
-            case Tool.Building:
-                if (h.Structure == buildingKind)
+            case Tool.Building or Tool.Bunker or Tool.Destroyed:
+                var kind = tool switch { Tool.Bunker => StructureKind.Bunker, Tool.Destroyed => StructureKind.DestroyedBuilding, _ => StructureKind.Building };
+                if (h.Structure == kind)
                     (h.Structure, h.Building) = (null, null);
                 else
-                    (h.Structure, h.Building, h.Water) = (buildingKind, NextBuildingNumber(), false);
+                    (h.Structure, h.Building, h.Water) = (kind, NextBuildingNumber(), false);
                 break;
             case Tool.JoinBuilding:
                 Join(hex, h);
@@ -413,7 +441,9 @@
     {
         Tool.Hex => "Tap an empty (dashed) position to add a hex, a hex to remove it.",
         Tool.Water => "Tap a hex to make it water (no building), again to make it land.",
-        Tool.Building => "Tap a hex to put a one-hex building of this kind on it, again to remove it.",
+        Tool.Building => "Tap a hex to put a one-hex building on it, again to remove it. Join buildings makes multi-hex ones.",
+        Tool.Bunker => "Tap a hex to put a bunker on it, again to remove it. For now a bunker plays as a building.",
+        Tool.Destroyed => "Tap a hex to put a destroyed building on it (always one hex), again to remove it.",
         Tool.JoinBuilding => "Tap a building, then the buildings to join to it: they become one multi-hex building (same B number).",
         Tool.Flag => "Pick the flag's icons (one per point of income), then tap a hex. Tapping a hex with the same flag removes it.",
         Tool.Spawn1 => "Tap the hexes of Team 1's Spawn Area.",

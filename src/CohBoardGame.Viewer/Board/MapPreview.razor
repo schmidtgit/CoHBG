@@ -32,8 +32,8 @@
         }
         if (tile.Structure != StructureKind.None)
         {
-            var destroyed = State?.StructureAt(tile.Coord) == StructureKind.DestroyedBuilding;
-            <polygon class="structure @(destroyed ? "destroyed" : "building")" points="@L.Polygon(tile.Coord, 2.5)" />
+            var kind = State?.StructureAt(tile.Coord) ?? tile.Structure;
+            <polygon class="structure @(kind switch { StructureKind.DestroyedBuilding => "destroyed", StructureKind.Bunker => "building bunker", _ => "building" })" points="@L.Polygon(tile.Coord, 2.5)" />
         }
     }
     @foreach (var tile in M.Tiles)

@@ -199,6 +199,8 @@ html, body {
 
 .structure { stroke-width: 3; fill: rgba(70, 70, 70, .55); stroke: #3b3b3b; }
 .structure.destroyed { fill: rgba(120, 80, 130, .45); stroke: #7d4d8a; }
+/* A bunker (plays as a building for now): concrete, with a heavier outline. */
+.structure.bunker { fill: rgba(95, 105, 90, .7); stroke: #22261f; stroke-width: 5; stroke-dasharray: 9 3; }
 
 .seen { stroke: none; }
 .seen-1 { fill: rgba(47, 111, 214, .28); }
@@ -848,3 +850,6 @@ html, body {
     .editor-grid { grid-template-columns: 1fr; }
     .editor-board { position: static; order: -1; }
 }
+.editor-side .check { display: flex; align-items: baseline; gap: .5rem; margin: .2rem 0 .7rem; font-size: .85rem; cursor: pointer; }
+.editor-side .check input { accent-color: var(--action); translate: 0 .15rem; }
+.editor-side .check small { color: var(--muted); margin-left: .3rem; }

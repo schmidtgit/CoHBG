@@ -66,7 +66,9 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **BLD-3** Each hex of a multi-hex building has its own health and is destroyed on its own. A destroyed hex becomes
   a separate, single-hex destroyed building. `[R 10.2, Owner · done · GameState.BuildingAt]`
 - **BLD-4** Standard building health is 2, bunkers have 4 (variant: 3 and 6). The Cathedral is indestructible except
-  its tower. Destroyed buildings are indestructible. `[R 5.6.1, 10.1 · partial (data only) · StructureKindExtensions]`
+  its tower. Destroyed buildings are indestructible. Owner: for now a bunker plays as a standard building (2 health,
+  3 cover dice, no +1 AP); maps from the map editor can have bunker hexes, drawn as bunkers.
+  `[R 5.6.1, 10.1, Owner · partial (data only) · StructureKindExtensions]`
 - **BLD-5** Only HE and Flame damage buildings. When a unit inside is attacked, all HE and Flame assigned to it also
   hits the building, whatever the unit's defense rolls. A visible building can be targeted directly. Buildings never
   roll defense. `[R 5.6.1 · todo]`
@@ -737,7 +739,7 @@ These settle questions the rulebook leaves open. They are folded into the rules 
 1. Cover belongs to one hex side. Red lines affect both hexes.
 2. Only Infantry enter buildings, including destroyed ones.
 3. Sight is blocked by two building lines; touching a building does not block.
-4. Bunkers and the Cathedral give 3 cover dice.
+4. Bunkers and the Cathedral give 3 cover dice. For now a bunker plays as a standard building.
 5. Multi-hex building: one building for sight and cover (no cover against an attacker inside it), separate health per hex.
 6. Footbridges are hexes with a permanent tank trap.
 7. Sandbags always cover two adjacent sides.

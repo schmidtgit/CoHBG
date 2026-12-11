@@ -82,4 +82,13 @@ public class MapFileTests
 
     [Fact]
     public void Every_map_file_in_the_project_is_playable() => Assert.Empty(Maps.FileProblems);
+
+    [Fact]
+    public void A_bunker_plays_as_a_building_for_now()
+    {
+        Assert.Equal(StructureKind.Building.DefaultHealth(), StructureKind.Bunker.DefaultHealth());
+        Assert.Equal(StructureKind.Building.CoverDice(), StructureKind.Bunker.CoverDice());
+        Assert.True(Units.UnitType.Infantry.CanEnterStructures());
+        Assert.False(Units.UnitType.LightVehicle.CanEnterStructures());
+    }
 }

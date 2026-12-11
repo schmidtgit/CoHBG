@@ -416,7 +416,7 @@
                     @* One icon per attack die along the bottom edge, sorted: AI, AP, HE, Flame. *@
                     @if (!unit.Stats.Attacks.IsEmpty)
                     {
-                        var dice = unit.Stats.Attacks.OrderBy(d => d.Type).ToList();
+                        var dice = unit.Stats.Attacks.OrderBy(d => d.Type).ThenBy(d => d.CloseRange).ToList();
                         var size = 12.0;
                         var left = x - (dice.Count * (size + 1) - 1) / 2;
                         var top = y + BodyHalfHeight(unit.Type) - 5;
@@ -427,7 +427,7 @@
                         <g class="dice"><title>Attack: @AttackText(unit.Stats, unit.Type)@FixedNote(unit)</title>
                             @for (var i = 0; i < dice.Count; i++)
                             {
-                                <image class="die @(dice[i].Indirect ? "indirect" : "") @(aimedType is { } aimedOnly && dice[i].Type != aimedOnly ? "idle" : "")" href="@DamageIcon(dice[i].Type)" x="@F(left + i * (size + 1))" y="@F(top)" width="@F(size)" height="@F(size)" />
+                                <image class="die @(dice[i].Indirect ? "indirect" : "") @(aimedType is { } aimedOnly && dice[i].Type != aimedOnly ? "idle" : "")" href="@DieIcon(dice[i])" x="@F(left + i * (size + 1))" y="@F(top)" width="@F(size)" height="@F(size)" />
                                 @if (heavy && dice[i].Fixed)
                                 {
                                     <rect class="die-fixed" x="@F(left + i * (size + 1) - .5)" y="@F(top - .5)" width="@F(size + 1)" height="@F(size + 1)" rx="2" />
@@ -1750,9 +1750,9 @@
             @if (!s.Attacks.IsEmpty)
             {
                 <span class="stat dice" title="Attack: @AttackText(s, type)">
-                    @foreach (var die in s.Attacks)
+                    @foreach (var die in s.Attacks.OrderBy(d => d.Type).ThenBy(d => d.CloseRange))
                     {
-                        <img class="@(die.Indirect ? "indirect" : "") @(type == UnitType.HeavyVehicle && die.Fixed ? "fixed" : "")" src="@DamageIcon(die.Type)" alt="@DamageName(die.Type)" />
+                        <img class="@(die.Indirect ? "indirect" : "") @(type == UnitType.HeavyVehicle && die.Fixed ? "fixed" : "")" src="@DieIcon(die)" alt="@DieName(die)" />
                     }
                 </span>
                 @if (RangeIcon(s.Range) is { } ranged)
@@ -1827,7 +1827,7 @@
         IsSpecial(e) ? "icons/veteran.webp"
         : e.AddTraits.HasFlag(UnitTraits.HeSplash) ? "icons/splash.webp"
         : e.AddRange > 0 ? "icons/range.webp"
-        : !e.AddAttacks.IsEmpty ? DamageIcon(e.AddAttacks[0].Type)
+        : !e.AddAttacks.IsEmpty ? DieIcon(e.AddAttacks[0])
         : e.AddHealth is 1 or 2 ? $"icons/health+{e.AddHealth}.webp"
         : e.AddSight > 0 ? "icons/sight.webp"
         : e.AddDefenseDice > 0 ? "icons/defence.webp"
@@ -1877,6 +1877,14 @@
     };
 
     /// <summary>The icon for one attack die's damage type.</summary>
+    /// <summary>
+    /// A unit's attack die as printed on its card: Close Range Firepower (AI at range 1, and in Assaults) shows the close
+    /// combat icon; once placed on a target in the Damage Phase it is an AI die like any other.
+    /// </summary>
+    private static string DieIcon(AttackDie die) => die.CloseRange ? "icons/damage-assault.webp" : DamageIcon(die.Type);
+
+    private static string DieName(AttackDie die) => die.CloseRange ? "Close range (AI)" : DamageName(die.Type);
+
     private static string DamageIcon(DamageType type) => type switch
     {
         DamageType.AntiInfantry => "icons/damage-infantry.webp",
@@ -2411,7 +2419,7 @@
 
     private static string AttackText(UnitStats s) => string.Join(", ", s.Attacks
         .GroupBy(a => a)
-        .Select(g => $"{(g.Count() > 1 ? $"{g.Count()}× " : "")}{(g.Key.Indirect ? "indirect " : g.Key.Fixed ? "fixed " : "")}{DamageName(g.Key.Type)}"));
+        .Select(g => $"{(g.Count() > 1 ? $"{g.Count()}× " : "")}{(g.Key.Indirect ? "indirect " : g.Key.Fixed ? "fixed " : "")}{(g.Key.CloseRange ? "close range (AI, range 1 and Assaults)" : DamageName(g.Key.Type))}"));
 
     /// <summary>
     /// The attack dice in words; a heavy vehicle's split into its turret (fires all round) and its fixed guns (only
@@ -2485,8 +2493,12 @@
         _ => tile.SpawnArea is { } team ? $"spawn-{team.Value}" : "open",
     };
 
-    private string StructureClass(HexCoord hex) =>
-        S.State.StructureAt(hex) == StructureKind.DestroyedBuilding ? "destroyed" : "building";
+    private string StructureClass(HexCoord hex) => S.State.StructureAt(hex) switch
+    {
+        StructureKind.DestroyedBuilding => "destroyed",
+        StructureKind.Bunker => "building bunker",
+        _ => "building",
+    };
 
     private static IEnumerable<ResourceType> Icons(ResourceAmounts income) =>
         Enum.GetValues<ResourceType>().SelectMany(t => Enumerable.Repeat(t, income[t]));
@@ -2519,7 +2531,12 @@
         var parts = new List<string> { $"{Position(tile.Coord)} · axial {tile.Coord}" };
         if (tile.Terrain != Terrain.Open) parts.Add(tile.Terrain.ToString());
         var structure = S.State.StructureAt(tile.Coord);
-        if (structure != StructureKind.None) parts.Add(structure.ToString());
+        if (structure != StructureKind.None) parts.Add(structure switch
+        {
+            StructureKind.DestroyedBuilding => "Destroyed building",
+            StructureKind.Bunker => "Bunker (plays as a building)",
+            _ => structure.ToString(),
+        });
         if (tile.PermanentTankTrap) parts.Add("Tank trap (printed)");
         if (tile.ControlPoint is { } cp) parts.Add($"Flag: {cp.Income}" + (S.State.FlagAt(tile.Coord) is { } owner ? $" — held by {owner}" : ""));
         if (tile.SpawnArea is { } team) parts.Add($"Spawn {team}");

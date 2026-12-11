@@ -100,7 +100,7 @@ public class RetreatViewerTests : BunitContext
 
         Assert.Contains("The building at (3,4) was destroyed", Info(cut));
         Assert.Contains($"retreated out of it to ({column},{row})", Info(cut));
-        Assert.Contains("DestroyedBuilding", Hex(cut, 3, 4).QuerySelector("title")!.TextContent);
+        Assert.Contains("Destroyed building", Hex(cut, 3, 4).QuerySelector("title")!.TextContent);
         Assert.Contains("Grenadiers (Wehrmacht)", Hex(cut, column, row).QuerySelector("title")!.TextContent);
     }
 }

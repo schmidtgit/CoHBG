@@ -88,6 +88,52 @@ public class MapEditorTests : BunitContext
     }
 
     [Fact]
+    public void The_first_row_can_be_offset_and_a_bunker_is_its_own_tile()
+    {
+        var cut = Render<MapEditor>();
+        cut.Find(".start-from select").Change("blank-equal");
+        cut.Find(".start-from button").Click();
+        Assert.Equal(143, cut.FindAll("polygon.hex").Count); // 11 rows of 13
+
+        // Offset: the hexes move down a board row (rows 1–11), so the first row now starts half a hex further left.
+        cut.Find(".offset input").Change(true);
+        Assert.Contains("rows 1–11", cut.Find(".board-note").TextContent);
+        Assert.Empty(cut.FindAll("polygon.hit[data-hex='0,0']"));
+        Assert.NotNull(cut.Find("polygon.hit[data-hex='0,1']"));
+
+        Tool(cut, "Bunker");
+        Tap(cut, "5,6");
+        Tool(cut, "Destroyed");
+        Tap(cut, "7,6");
+        Assert.Single(cut.FindAll("polygon.structure.bunker"));
+        Assert.Single(cut.FindAll("polygon.structure.destroyed"));
+
+        cut.Find("input[placeholder='e.g. Hill 192']").Input("Bunker Hill");
+        Tool(cut, "Spawn 1");
+        Tap(cut, "0,1");
+        Tool(cut, "Spawn 2");
+        Tap(cut, "12,11");
+        Tool(cut, "Flag");
+        Tap(cut, "6,5");
+        var download = JSInterop.SetupVoid("cohFiles.download", _ => true);
+        cut.Find("button.download").Click();
+        var file = MapFile.FromJson((string)Assert.Single(download.Invocations).Arguments[1]!);
+        Assert.Equal(1, file.Hexes.Min(h => MapLibrary.BoardPosition(h.Hex).Row));
+        var map = file.ToGameMap();
+        Assert.Equal(StructureKind.Bunker, map[MapLibrary.At(5, 6)].Structure);
+        Assert.Equal(StructureKind.DestroyedBuilding, map[MapLibrary.At(7, 6)].Structure);
+        // The offset first row sits half a hex left of the second: board row 1 is shifted left of row 2.
+        var layout = BoardLayout.Fit(map.Tiles.Select(t => t.Coord));
+        Assert.True(layout.Center(MapLibrary.At(0, 1)).X < layout.Center(MapLibrary.At(0, 2)).X);
+
+        // Opening the file again keeps the offset.
+        var again = Render<MapEditor>();
+        again.FindComponent<Microsoft.AspNetCore.Components.Forms.InputFile>().UploadFiles(InputFileContent.CreateFromText(file.ToJson(), "bunker-hill.json"));
+        Assert.True(again.Find(".offset input").HasAttribute("checked"));
+        Assert.Equal(143, again.FindAll("polygon.hex").Count);
+    }
+
+    [Fact]
     public void A_printed_map_is_a_starting_point_and_problems_are_listed()
     {
         var cut = Render<MapEditor>();

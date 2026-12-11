@@ -186,6 +186,20 @@ public class BoardAidsTests : BunitContext
     }
 
     [Fact]
+    public void Close_range_firepower_shows_the_close_combat_icon_under_the_unit()
+    {
+        var setup = GameSetup.Create(Maps.All[0], Factions.Okw, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        history.Do(new PlaceUnit(setup.Team1.Team, Okw.Sturmpioneers.Name, MapLibrary.At(2, 5)));
+        var cut = Render<BoardView>(p => p.Add(v => v.S, new BoardSession(history)));
+
+        // An AI die, then the Close Range Firepower die (AI at range 1): the close combat icon, not a second AI.
+        var dice = cut.FindAll("g.unit .dice image").Select(i => i.GetAttribute("href")).ToList();
+        Assert.Equal(["icons/damage-infantry.webp", "icons/damage-assault.webp"], dice);
+        Assert.Contains("close range (AI, range 1 and Assaults)", cut.Find("g.unit .dice title").TextContent);
+    }
+
+    [Fact]
     public void A_unit_destroyed_and_an_assault_that_failed_are_marked_like_the_moves_earlier_turns_faint()
     {
         var setup = GameSetup.Create(Maps.All[0], Factions.Us, Factions.Wehrmacht);
