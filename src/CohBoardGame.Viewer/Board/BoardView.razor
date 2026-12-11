@@ -490,12 +490,20 @@
                         </g>
                     }
                 </g>
+                var eyeAt = S.State.IsSmoked(unit.Hex!.Value) ? x + 12 : x - 11;
                 @if (spotted.Contains(unit.Id))
                 {
                     @* As smoke shows on its hex: an eye over a Camouflaged unit the enemy has spotted (it may be targeted). *@
-                    var ex = S.State.IsSmoked(unit.Hex!.Value) ? x + 12 : x - 11;
                     <g class="spotted"><title>Spotted: the enemy sees through its Camouflage and may target it</title>
-                        <image href="icons/sight.webp" x="@F(ex)" y="@F(y - 42)" width="22" height="22" />
+                        <image href="icons/sight.webp" x="@F(eyeAt)" y="@F(y - 42)" width="22" height="22" />
+                    </g>
+                }
+                @if (unit.Type == UnitType.Infantry && !unit.Has(UnitStatus.Assaulting) && S.State.StructureAt(unit.Hex!.Value) == StructureKind.Bunker)
+                {
+                    @* Over Infantry in a bunker, where the spotted eye goes (beside it if both): the AP die it adds (BLD-8). *@
+                    var dieAt = spotted.Contains(unit.Id) && eyeAt == x - 11 ? x + 12 : x - 11;
+                    <g class="bunker-die"><title>In a bunker: +1 AP die against units outside it</title>
+                        <image href="icons/damage-armor.webp" x="@F(dieAt)" y="@F(y - 42)" width="22" height="22" />
                     </g>
                 }
                 @if (repairing.TryGetValue(unit.Id, out var fixes))
@@ -1964,8 +1972,6 @@
             yield return unit.IsSetUp ? ("icons/ready.webp", "Set up: can fire") : ("icons/not-ready.webp", "Not set up: it must set up (1 action) to fire");
         if (unit.Has(UnitStatus.Assaulting))
             yield return ("icons/damage-assault.webp", "Assaulting");
-        else if (unit.Type == UnitType.Infantry && unit.Hex is { } at && S.State.StructureAt(at) == StructureKind.Bunker)
-            yield return ("icons/damage-armor.webp", "In a bunker: +1 AP die against units outside it");
         if (unit.Has(UnitStatus.Pinned) || pinnedNow)
             yield return ("icons/pinned.webp", "Pinned");
         if (unit.Has(UnitStatus.Retreating))

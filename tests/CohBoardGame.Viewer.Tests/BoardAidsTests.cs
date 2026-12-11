@@ -186,6 +186,23 @@ public class BoardAidsTests : BunitContext
     }
 
     [Fact]
+    public void Infantry_in_a_bunker_carry_its_ap_die_where_the_spotted_eye_goes()
+    {
+        var bunker = MapLibrary.At(2, 2);
+        var map = new Model.Map.MapBuilder("Bunker test").AddRectangle(5, 5).AddBuilding(Model.Map.StructureKind.Bunker, bunker).Build();
+        var setup = GameSetup.Create(new MapEntry("bunker-test", "Bunker test", () => map, default), Factions.Us, Factions.Wehrmacht);
+        var history = new GameHistory(setup);
+        history.Do(new PlaceUnit(setup.Team1.Team, UsForces.Riflemen.Name, bunker));
+        history.Do(new PlaceUnit(setup.Team2.Team, Wehrmacht.Grenadiers.Name, MapLibrary.At(4, 2)));
+        var cut = Render<BoardView>(p => p.Add(v => v.S, new BoardSession(history)));
+
+        var die = cut.Find("g.bunker-die");
+        Assert.Equal("icons/damage-armor.webp", die.QuerySelector("image")!.GetAttribute("href"));
+        Assert.Contains("+1 AP die against units outside it", die.QuerySelector("title")!.TextContent);
+        Assert.Single(cut.FindAll("g.bunker-die")); // only the Riflemen inside
+    }
+
+    [Fact]
     public void Close_range_firepower_shows_the_close_combat_icon_under_the_unit()
     {
         var setup = GameSetup.Create(Maps.All[0], Factions.Okw, Factions.Wehrmacht);

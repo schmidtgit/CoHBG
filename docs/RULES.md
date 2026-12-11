@@ -90,7 +90,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   round. `[R 7.2 · todo]`
 - **BLD-8** Bunkers are special buildings (4 health, BLD-4). Infantry stationed in a bunker (not assaulting) add one AP
   die when attacking a unit outside the bunker, with their usual range and line of sight. A destroyed bunker gives no
-  bonus and the cover of a destroyed building. The board marks Infantry in a bunker with an AP badge.
+  bonus and the cover of a destroyed building. The board shows the AP die over Infantry in a bunker (where the spotted
+  eye goes).
   `[R 10.1 · done · Combat.BunkerBonus, Combat.BunkerDie]`
 
 ---

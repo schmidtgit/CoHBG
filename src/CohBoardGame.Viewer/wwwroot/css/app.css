@@ -858,3 +858,7 @@ html, body {
 .building-health { pointer-events: none; }
 .building-health .pip { fill: #f1ead9; stroke: #222; stroke-width: 1; }
 .building-health .pip.lost { fill: rgba(200, 40, 40, .25); stroke: #8b1a1a; }
+
+/* The AP die over Infantry in a bunker (BLD-8), where the spotted eye goes. */
+.bunker-die { pointer-events: none; }
+.bunker-die image { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)); }
