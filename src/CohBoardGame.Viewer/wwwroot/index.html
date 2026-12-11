@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Company of Heroes · Board Game Tactical Assistant</title>
+    <title>Company of Heroes · Tactical Board Game Assistant</title>
     <base href="/" />
     <link rel="preload" id="webassembly" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,11 +18,14 @@
 
 <body>
     <div id="app">
-        <svg class="loading-progress">
-            <circle r="40%" cx="50%" cy="50%" />
-            <circle r="40%" cx="50%" cy="50%" />
-        </svg>
-        <div class="loading-progress-text"></div>
+        <main class="boot" aria-busy="true">
+            <header class="logo">
+                <div class="title"><span>Company</span> <span class="of">of</span> <span>Heroes</span></div>
+                <p class="tagline">Tactical Board Game Assistant</p>
+            </header>
+            <div class="boot-bar" role="progressbar" aria-label="Loading"><span></span></div>
+            <p class="boot-text"></p>
+        </main>
     </div>
 
     <div id="blazor-error-ui">

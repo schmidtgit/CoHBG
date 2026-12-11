@@ -41,40 +41,6 @@
         content: "An error has occurred."
     }
 
-.loading-progress {
-    position: absolute;
-    display: block;
-    width: 8rem;
-    height: 8rem;
-    inset: 20vh 0 auto 0;
-    margin: 0 auto 0 auto;
-}
-
-    .loading-progress circle {
-        fill: none;
-        stroke: #e0e0e0;
-        stroke-width: 0.6rem;
-        transform-origin: 50% 50%;
-        transform: rotate(-90deg);
-    }
-
-        .loading-progress circle:last-child {
-            stroke: #1b6ec2;
-            stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
-            transition: stroke-dasharray 0.05s ease-in-out;
-        }
-
-.loading-progress-text {
-    position: absolute;
-    text-align: center;
-    font-weight: bold;
-    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
-}
-
-    .loading-progress-text:after {
-        content: var(--blazor-load-percentage-text, "Loading");
-    }
-
 code {
     color: #c02d76;
 }
@@ -95,7 +61,12 @@ code {
     --ink: #1f2328;
     --muted: #5b6168;
     --paper: #f4f1ea;
+    --display: "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif-condensed, sans-serif;
+    --action: #3b4a26;
 }
+
+/* Blazor focuses each page's h1 after navigating (for screen readers): no focus ring on it. */
+h1:focus { outline: none; }
 
 html, body {
     margin: 0;
@@ -332,30 +303,39 @@ html, body {
 .legend .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; border: 1px solid #111; vertical-align: middle; }
 .legend .wire-key { font-weight: 800; }
 
+/* ---------------------------------------------------------------- loading screen */
+
+/* Shown until the app starts: the title, a bar Blazor fills (--blazor-load-percentage) and its percentage. */
+.boot { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 1.2rem; padding: 0 1rem; box-sizing: border-box; }
+.boot .logo { margin: 0; }
+.boot-bar { width: min(22rem, 80vw); height: 4px; border-radius: 2px; background: #ddd6c6; overflow: hidden; }
+.boot-bar span { display: block; height: 100%; width: var(--blazor-load-percentage, 0%); background: var(--action); transition: width .15s ease-out; }
+.boot-text { margin: 0; font-family: var(--display); text-transform: uppercase; letter-spacing: .3em; font-size: .8rem; color: var(--muted); }
+.boot-text::after { content: "Loading " var(--blazor-load-percentage-text, ""); }
+
 /* ---------------------------------------------------------------- setup screen */
 
 .setup {
-    --display: "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif-condensed, sans-serif;
     --line: #b9b3a5;
     --card: #fbf9f4;
-    --action: #3b4a26;
     max-width: 38rem; margin: 0 auto; padding: 2rem 1rem 3rem;
 }
 .setup h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 .5rem; font-weight: 600; }
 
-/* The title: tall condensed capitals with a small lowercase "of", over a letter-spaced line between rules. */
-.setup .logo { text-align: center; margin-bottom: 1.6rem; }
-.setup .logo h1 {
+/* The title (setup and loading screens): tall condensed capitals with a small lowercase "of", over a letter-spaced
+   line between rules. */
+.logo { text-align: center; margin-bottom: 1.6rem; }
+.logo .title {
     margin: 0; font-family: var(--display); font-weight: 700; text-transform: uppercase; line-height: .95;
     font-size: clamp(1.8rem, calc((100vw - 2.6rem) / 8.6), 4.2rem); letter-spacing: .015em; color: #1d1f1a; white-space: nowrap;
 }
-.setup .logo h1 .of { text-transform: none; font-weight: 400; font-size: .5em; letter-spacing: .04em; vertical-align: .55em; margin: 0 .05em; }
-.setup .logo .tagline {
+.logo .title .of { text-transform: none; font-weight: 400; font-size: .5em; letter-spacing: .04em; vertical-align: .55em; margin: 0 .05em; }
+.logo .tagline {
     display: flex; align-items: center; gap: .8rem; margin: .45rem auto 0; max-width: 30rem;
     font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .32em;
     font-size: clamp(.8rem, 3.4vw, 1.05rem); color: #3a3d33;
 }
-.setup .logo .tagline::before, .setup .logo .tagline::after { content: ""; flex: 1; height: 1px; background: #6d6a5d; }
+.logo .tagline::before, .logo .tagline::after { content: ""; flex: 1; height: 1px; background: #6d6a5d; }
 
 /* Map: the board drawn from its data, arrows on the sides, the maps as tabs underneath. */
 .setup .map-frame { position: relative; background: #e7e1d1; border: 1px solid var(--line); border-radius: 10px; padding: .5rem; }
