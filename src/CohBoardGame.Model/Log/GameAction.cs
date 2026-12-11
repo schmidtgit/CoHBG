@@ -546,7 +546,8 @@ public sealed record FinishRound(IReadOnlyList<RepairOrder>? Repairs = null) : G
 
 /// <summary>
 /// The team picks its commander: once, at any time, no switching; from its hand when it has one (CMD-1);
-/// <see cref="CommanderRules.Choose"/>. <see cref="Sandbox"/>: any commander of its deck, hand or not (P-1).
+/// <see cref="CommanderRules.Choose"/>. <see cref="Sandbox"/>: any commander of its deck, hand or not, and it may
+/// switch (the new one starts with no tier unlocked) (P-1).
 /// </summary>
 /// <param name="Commander">The commander's name (<see cref="Commanders.All"/>).</param>
 public sealed record ChooseCommander(TeamId Team, string Commander, bool Sandbox = false) : GameAction
@@ -554,8 +555,11 @@ public sealed record ChooseCommander(TeamId Team, string Commander, bool Sandbox
     public override ActionOutcome Apply(Game game)
     {
         var commander = Commanders.Named(Commander) ?? throw new InvalidOperationException($"There is no commander called \"{Commander}\".");
+        var before = game.State.CommanderOf(Team)?.Commander;
         CommanderRules.Choose(game, Team, commander, Sandbox);
-        return new($"{LogText.Team(game, Team)} chose {commander.Name}{(Sandbox ? " (sandbox)" : "")}.");
+        return new(before is null
+            ? $"{LogText.Team(game, Team)} chose {commander.Name}{(Sandbox ? " (sandbox)" : "")}."
+            : $"{LogText.Team(game, Team)} switched from {before.Name} to {commander.Name} (sandbox): no tier unlocked yet.");
     }
 }
 

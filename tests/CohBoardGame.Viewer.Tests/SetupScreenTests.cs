@@ -1,4 +1,5 @@
 using Bunit;
+using CohBoardGame.Model.Content;
 using CohBoardGame.Model.Log;
 using CohBoardGame.Viewer.Board;
 using CohBoardGame.Viewer.Pages;
@@ -37,6 +38,7 @@ public class SetupScreenTests : BunitContext
         Assert.Equal(137, cut.FindAll("svg.map-preview polygon.hex").Count);
         Assert.Equal(12, cut.FindAll("svg.map-preview rect.flag").Count);
         Assert.Empty(cut.FindAll("svg.map-preview image"));
+        Assert.DoesNotContain("flags ·", cut.Find(".map-pick").TextContent); // the spawn sides are on the team cards
 
         cut.Find("button.map-step.next").Click();
         Assert.Contains("on", cut.FindAll("button.choice.map").Single(b => b.TextContent == "Moro River").ClassName);
@@ -60,13 +62,14 @@ public class SetupScreenTests : BunitContext
         Assert.False(start.CoreCommanders);
         Assert.True(start.OperationsDeck);
         Assert.False(session.Game.CoreCommanders);
+        Assert.All(session.Setup.Teams, t => Assert.Contains(session.CommanderOf(t.Team)!.Commander, Commanders.Universal));
     }
 
     [Fact]
-    public void The_free_board_has_no_computer_player()
+    public void The_sandbox_has_no_computer_player()
     {
         var cut = Render<Home>();
-        Check(cut, "Free board", true);
+        Check(cut, "Sandbox", true);
         Assert.True(Team(cut, 2).QuerySelector("button.seg.computer")!.HasAttribute("disabled"));
         Assert.Contains("on", Team(cut, 2).QuerySelector("button.seg.human")!.ClassName);
         cut.Find("button.start").Click();

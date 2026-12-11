@@ -61,7 +61,7 @@ public class VersusComputerTests : BunitContext
     public void A_person_plays_a_whole_round_against_the_computer()
     {
         var cut = StartAgainstComputer();
-        Assert.Contains("Wehrmacht (computer)", cut.Find(".economy").TextContent);
+        Assert.Contains("Wehrmacht (computer)", cut.Find(".commanders").TextContent);
         Assert.Empty(cut.FindAll("button.end-round")); // the match ends rounds itself
 
         // Setup: three free Riflemen in the Spawn Area (the team going second places first).
@@ -762,7 +762,7 @@ public class VersusComputerTests : BunitContext
         var loaded = Render<Home>();
         loaded.FindComponent<InputFile>().UploadFiles(InputFileContent.CreateFromText(json, "vs-computer.json"));
 
-        Assert.Contains("Wehrmacht (computer)", loaded.Find(".economy").TextContent);
+        Assert.Contains("Wehrmacht (computer)", loaded.Find(".commanders").TextContent);
         loaded.WaitForAssertion(() => Assert.Contains("Place your free starting infantry", Step(loaded)), Patience);
     }
 }

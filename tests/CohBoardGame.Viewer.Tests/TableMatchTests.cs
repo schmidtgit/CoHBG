@@ -53,7 +53,11 @@ public class TableMatchTests : BunitContext
         Assert.Contains("Setup", cut.Find(".turn-banner .phase.on").TextContent);
         Assert.Contains("places starting infantry", Banner(cut));
         Assert.DoesNotContain(cut.FindAll("button"), b => b.TextContent.Trim() == "End round");
-        Assert.Contains("collected in the Supply Phase", cut.Find(".economy").TextContent);
+        // Each team starts with a commander picked for it, shown in the header with its Tier; the picks are not a move to undo.
+        Assert.Equal(2, cut.FindAll(".hud-team .hud-commander-name").Count);
+        Assert.All(cut.FindAll(".hud-team .hud-tier"), t => Assert.Equal("Tier 1", t.TextContent));
+        Assert.DoesNotContain(cut.FindAll("button"), b => b.TextContent.Contains("Undo"));
+        Assert.Empty(cut.FindAll(".card.stockpiles")); // stockpiles are adjusted by hand only with Sandbox tools
 
         // A saved match at the table loads as one.
         var json = cut.FindComponent<BoardView>().Instance.S.Record().ToJson();
@@ -62,7 +66,7 @@ public class TableMatchTests : BunitContext
         Assert.Contains("places starting infantry", Banner(loaded));
 
         var free = Render<Home>();
-        free.FindAll(".settings label.check").First(l => l.TextContent.Contains("Free board")).QuerySelector("input")!.Change(true);
+        free.FindAll(".settings label.check").First(l => l.TextContent.Contains("Sandbox")).QuerySelector("input")!.Change(true);
         free.Find("button.start").Click();
         Assert.Empty(free.FindAll(".turn-banner"));
         Assert.Contains(free.FindAll("button"), b => b.TextContent.Trim() == "End round");
@@ -144,9 +148,49 @@ public class TableMatchTests : BunitContext
         var marked = Assert.Single(cut.FindAll("g.upgrade-left"));
         Assert.Contains(buyer == us ? "unit team-1" : "unit team-2", marked.ParentElement!.ClassName);
         Assert.Contains("upgrade", marked.QuerySelector("title")!.TextContent);
+        Assert.Equal("$", marked.QuerySelector("text")!.TextContent);
 
         Button(cut, "Done buying"); // the other team's pick: its unit is marked instead
         Assert.Contains(buyer == us ? "unit team-2" : "unit team-1", Assert.Single(cut.FindAll("g.upgrade-left")).ParentElement!.ClassName);
+    }
+
+    [Fact]
+    public void The_purchases_open_the_buy_panel_and_a_bought_unit_is_not_selected()
+    {
+        var (history, us, ger) = NewMatch();
+        history.Do(new PlaceUnit(us, "Riflemen", MapLibrary.At(0, 1)));
+        history.Do(new PlaceUnit(ger, "Grenadiers", MapLibrary.At(12, 1)));
+        for (var turn = 1; turn <= 4; turn++)
+        {
+            foreach (var team in new[] { us, ger })
+            {
+                history.Do(new BeginTurn(team, turn));
+                history.Do(new EndTurn(team, turn));
+            }
+        }
+        history.Do(new EndRetreats(us));
+        history.Do(new EndRetreats(ger));
+
+        var session = new BoardSession(history, table: true);
+        var cut = Render<BoardView>(p => p.Add(v => v.S, session));
+        var buyer = session.Position!.Value.Team!.Value;
+        Assert.Equal(Tool.Add, session.Tool); // the buy panel is open
+        Assert.NotEmpty(cut.FindAll(".picker"));
+
+        // The first team is done: the other's first pick opens the panel for it, and its purchases leave nothing selected.
+        Button(cut, "Done buying");
+        var other = session.Game.Other(buyer);
+        Assert.Equal(other, session.AddTeam);
+        Assert.Equal(Tool.Add, session.Tool);
+        session.PlaceProfile = session.Setup[other].Faction.Units[0];
+        session.Refresh();
+        var units = session.State.Units.Count;
+        Hex(cut, session.SpawnTargets.First(h => !session.State.Units.Any(u => u.Hex == h))).Click();
+        Assert.Equal(units + 1, session.State.Units.Count);
+        Assert.Null(session.Selected);
+        Assert.Null(session.Range);
+        Assert.Empty(cut.FindAll("polygon.move"));
+        Assert.Equal(Tool.Add, session.Tool); // still buying
     }
 
     [Fact]

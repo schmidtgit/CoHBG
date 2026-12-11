@@ -202,9 +202,9 @@ public class CommanderViewerTests : BunitContext
         var session = new BoardSession(history);
         var cut = Render<BoardView>(p => p.Add(v => v.S, session));
 
-        // Pick, unlock everything (the free board allows it at any time), trade XP.
-        Button(CommanderOf(cut, 1), $"Choose {Commanders.InfantryDoctrine.Name}").Click();
-        Button(CommanderOf(cut, 2), $"Choose {Commanders.EliteVehicleDoctrine.Name}").Click();
+        // Pick (the free board's dropdown), unlock everything (the free board allows it at any time), trade XP.
+        CommanderOf(cut, 1).QuerySelector("select.commander-pick")!.Change(Commanders.InfantryDoctrine.Name);
+        CommanderOf(cut, 2).QuerySelector("select.commander-pick")!.Change(Commanders.EliteVehicleDoctrine.Name);
         history.Do(new AdjustExperience(us, 13));
         history.Do(new AdjustExperience(ger, 14));
         history.Do(new SetTier(ger, 3));

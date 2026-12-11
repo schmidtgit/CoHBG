@@ -29,7 +29,6 @@
                     <button class="choice map @(map == selectedMap ? "on" : "")" role="tab" aria-selected="@(map == selectedMap ? "true" : "false")" @onclick="() => selectedMap = map">@map.Name</button>
                 }
             </div>
-            <p class="map-meta">@MapSummary()</p>
         </section>
 
         <section class="teams" aria-label="Teams">
@@ -50,7 +49,7 @@
             </label>
             <label class="check" title="No turns or phases: place, move and adjust anything, and end the round by hand. Two people, no computer.">
                 <input type="checkbox" @bind="sandbox" @bind:after="KeepComputerFactions" />
-                <span>Free board <small>sandbox: no turns or phases, copy a table by hand</small></span>
+                <span>Sandbox <small>no turns or phases, copy a table by hand</small></span>
             </label>
         </section>
 
@@ -105,13 +104,6 @@ else
     /// <summary>"left", "top", ...: where the team spawns on the selected map.</summary>
     private string SpawnSide(int team) => selectedMap.Create().SpawnSide(new TeamId(team)).ToString().ToLowerInvariant();
 
-    private string MapSummary()
-    {
-        var map = selectedMap.Create();
-        var flags = map.Tiles.Count(t => t.ControlPoint is not null);
-        return $"{flags} flags · team 1 {SpawnSide(1)}, team 2 {SpawnSide(2)}";
-    }
-
     private void StepMap(int by)
     {
         var i = Maps.All.ToList().IndexOf(selectedMap);
@@ -141,7 +133,7 @@ else
             <div class="player" role="radiogroup" aria-label="Team @team player">
                 <button class="seg human @(ai ? "" : "on")" role="radio" aria-checked="@(ai ? "false" : "true")" @onclick="() => SetComputer(team, false)">Human</button>
                 <button class="seg computer @(ai ? "on" : "")" role="radio" aria-checked="@(ai ? "true" : "false")" disabled="@sandbox"
-                        title="@(sandbox ? "The free board has no computer player" : "")" @onclick="() => SetComputer(team, true)">Computer</button>
+                        title="@(sandbox ? "The sandbox has no computer player" : "")" @onclick="() => SetComputer(team, true)">Computer</button>
             </div>
         </div>
     };
@@ -189,14 +181,14 @@ else
             ais.Add(setup.Team1.Team);
         if (IsComputer(2))
             ais.Add(setup.Team2.Team);
-        session = new BoardSession(setup, ais, operationsDeck, table: !sandbox, coreCommanders: coreCommanders);
+        session = new BoardSession(setup, ais, operationsDeck, table: !sandbox, coreCommanders: coreCommanders, pickCommanders: true);
     }
 
     private static string Opponent(GameRecord record) => record.AiTeams switch
     {
         { Count: >= 2 } => " · computer vs computer",
         { Count: 1 } teams => $" · computer plays {(teams[0].Value == 1 ? record.Team1 : record.Team2)}",
-        _ => IsMatch(record) ? " · at the table" : " · free board",
+        _ => IsMatch(record) ? " · at the table" : " · sandbox",
     };
 
     /// <summary>A saved game with no computer is a match at the table if it started one (else a free board).</summary>

@@ -19,7 +19,7 @@ public class ViewerTests : BunitContext
     private IRenderedComponent<Home> StartGame(string team2 = "Wehrmacht", string team1 = "US")
     {
         var cut = Render<Home>();
-        cut.FindAll(".settings label.check").First(l => l.TextContent.Contains("Free board")).QuerySelector("input")!.Change(true);
+        cut.FindAll(".settings label.check").First(l => l.TextContent.Contains("Sandbox")).QuerySelector("input")!.Change(true);
         cut.FindAll(".teams > div")[0].QuerySelectorAll("button.choice").First(b => b.TextContent == team1).Click();
         cut.FindAll(".teams > div")[1].QuerySelectorAll("button.choice").First(b => b.TextContent == team2).Click();
         cut.Find("button.start").Click();
@@ -51,8 +51,9 @@ public class ViewerTests : BunitContext
         cut.FindAll(".picker .tier-head").Single(h => h.TextContent.Contains(building)).QuerySelector("button.build")!.Click();
     }
 
+    /// <summary>The team's side of the header: Tier, commander, stockpile, XP and VP.</summary>
     private static string Economy(IRenderedComponent<Home> cut, int team) =>
-        cut.FindAll(".team-economy")[team - 1].TextContent;
+        cut.FindAll(".hud-team")[team - 1].TextContent;
 
     [Fact]
     public void First_round_infantry_are_free_then_units_are_bought_and_tiers_unlocked()
@@ -77,7 +78,24 @@ public class ViewerTests : BunitContext
         Assert.Contains("Tier 2", Economy(cut, 1));
         Place(cut, "US", "M1 57mm AT Gun", 0, 7, buy: true);
         Assert.Contains("Stockpile is now negative", cut.Find(".info").TextContent);
-        Assert.NotEmpty(cut.FindAll(".team-economy")[0].QuerySelectorAll(".stock.negative"));
+        Assert.NotEmpty(cut.FindAll(".hud-team")[0].QuerySelectorAll(".stock.negative"));
+    }
+
+    [Fact]
+    public void Counters_are_shaped_by_type_and_an_eye_marks_a_spotted_camouflaged_unit()
+    {
+        var cut = StartGame(team1: "Soviet");
+        Place(cut, "Soviet", "Sniper Squad", 3, 4);
+        Place(cut, "Soviet", "T-34 Tank", 1, 7);
+        Place(cut, "Soviet", "M3A1 Scout Car", 4, 6);
+        Assert.Single(cut.FindAll(".unit.infantry circle.body"));
+        Assert.Null(Assert.Single(cut.FindAll(".unit.heavy-vehicle rect.body")).GetAttribute("rx")); // sharp corners
+        Assert.Equal("8", Assert.Single(cut.FindAll(".unit.light-vehicle rect.body")).GetAttribute("rx"));
+        Assert.Empty(cut.FindAll("g.spotted")); // no enemy next to the sniper, nor one that spots camouflage
+
+        Place(cut, "Wehrmacht", "Grenadiers", 4, 3); // next to it: the sniper is spotted
+        var eye = Assert.Single(cut.FindAll("g.spotted"));
+        Assert.Equal("icons/sight.webp", eye.QuerySelector("image")!.GetAttribute("href"));
     }
 
     [Fact]
@@ -200,12 +218,13 @@ public class ViewerTests : BunitContext
         Place(cut, "British", "Mortar Emplacement", 3, 3, buy: true);
         Assert.Contains("bought Mortar Emplacement", cut.Find(".info").TextContent);
         Assert.Single(cut.FindAll(".unit.emplacement"));
+        Assert.Equal(6, cut.Find(".unit.emplacement polygon.body").GetAttribute("points")!.Split(' ').Length); // a hexagon
 
         Place(cut, "OKW", "SWS Supply Truck", 10, 4);
         BuildTier(cut, "OKW", "OKW Battlegroup");
         Assert.Contains("built the OKW Battlegroup", cut.Find(".info").TextContent);
         Assert.Equal(2, cut.FindAll(".unit.emplacement").Count);
-        Assert.Contains("Tier 2", cut.FindAll(".team-economy")[1].TextContent);
+        Assert.Contains("Tier 2", Economy(cut, 2));
     }
 
     [Fact]
@@ -322,14 +341,15 @@ public class ViewerTests : BunitContext
         Place(cut, "US", "Riflemen", 0, 5);
         Button(cut, "Barbed wire");
         Hex(cut, 6, 8).Click();
-        Assert.Equal(4, LogEntries(cut).Count); // newest first, then "Game start"
+        Assert.Equal(6, LogEntries(cut).Count); // newest first, then the two commanders picked at the start, then "Game start"
         Assert.Contains("Barbed wire placed on (6,8)", LogEntries(cut)[0].TextContent);
         Assert.Contains("US placed Riflemen at (2,3)", LogEntries(cut)[2].TextContent);
+        Assert.Contains("US chose", LogEntries(cut)[4].TextContent);
 
         Button(cut, "◀ Back");
         Button(cut, "◀ Back");
         Assert.Single(cut.FindAll("g.unit"));
-        Assert.Contains("after action 1 of 3", cut.Find(".replay-banner").TextContent);
+        Assert.Contains("after action 3 of 5", cut.Find(".replay-banner").TextContent);
         Assert.Equal(2, cut.FindAll(".log .entries li.undone").Count);
 
         LogEntries(cut)[0].Click(); // jump to the latest again
@@ -339,7 +359,7 @@ public class ViewerTests : BunitContext
         Button(cut, "◀ Back");
         Place(cut, "Wehrmacht", "Grenadiers", 10, 6); // continues from here, dropping the barbed wire
         Assert.Empty(cut.FindAll(".replay-banner"));
-        Assert.Equal(4, LogEntries(cut).Count);
+        Assert.Equal(6, LogEntries(cut).Count);
         Assert.Contains("Wehrmacht placed Grenadiers", LogEntries(cut)[0].TextContent);
         Assert.Empty(cut.FindAll("polyline.wire"));
     }
@@ -359,8 +379,8 @@ public class ViewerTests : BunitContext
         reloaded.WaitForElement("button.continue").Click();
 
         Assert.Single(reloaded.FindAll("g.unit"));
-        Assert.Contains("Continued the last game. 1 action replayed.", reloaded.Find(".info").TextContent);
-        Assert.Equal(2, LogEntries(reloaded).Count);
+        Assert.Contains("Continued the last game. 3 actions replayed.", reloaded.Find(".info").TextContent); // the commanders, the unit
+        Assert.Equal(4, LogEntries(reloaded).Count);
     }
 
     [Fact]

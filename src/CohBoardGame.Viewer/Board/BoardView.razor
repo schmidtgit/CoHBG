@@ -33,7 +33,7 @@
                 }
                 else
                 {
-                    <span class="phase on">Free board</span>
+                    <span class="phase on">Sandbox</span>
                 }
             </div>
             <div class="whose-row">
@@ -357,11 +357,11 @@
                             }
                             else if (lost[k].Unit.Type == UnitType.Emplacement)
                             {
-                                <polygon class="wreck" points="@Octagon(wx, wy, 8.5)" />
+                                <polygon class="wreck" points="@Hexagon(wx, wy, 8.5)" />
                             }
                             else
                             {
-                                <rect class="wreck" x="@F(wx - 8.5)" y="@F(wy - 6.5)" width="17" height="13" rx="3" />
+                                <rect class="wreck" x="@F(wx - 8.5)" y="@F(wy - 6.5)" width="17" height="13" rx="@(lost[k].Unit.Type == UnitType.HeavyVehicle ? 0 : 4)" />
                             }
                             <path class="cross" d="M @F(wx - 4.5) @F(wy - 4.5) L @F(wx + 4.5) @F(wy + 4.5) M @F(wx + 4.5) @F(wy - 4.5) L @F(wx - 4.5) @F(wy + 4.5)" />
                         </g>
@@ -383,7 +383,7 @@
             @* Units *@
             @{ var pinned = S.Flow is null ? (IReadOnlySet<UnitId>)new HashSet<UnitId>() : S.Pinned; }
             @{ var fallingBack = S.RetreatingFromAssault?.Id; }
-            @{ var upgradable = UpgradesLeft(); var smokers = S.SmokeReady; }
+            @{ var upgradable = UpgradesLeft(); var smokers = S.SmokeReady; var spotted = S.SpottedCamo; }
             @{ var repairing = S.RepairStep ? S.PlannedRepairs() : new Dictionary<UnitId, int>(); }
             @foreach (var unit in S.State.Units.Where(u => u.Hex is not null).OrderBy(u => u.Id == fallingBack))
             {
@@ -410,18 +410,23 @@
                     {
                         <polygon class="facing" points="@FacingPointer(unit.Hex!.Value, facing, x, y)" />
                     }
+                    @* The counter's shape is its type: Infantry a circle, a light vehicle a rounded rectangle, a heavy
+                       vehicle a sharp-cornered one, an emplacement a hexagon. *@
                     @if (unit.Type == UnitType.Infantry)
                     {
                         <circle class="body" cx="@F(x)" cy="@F(y)" r="15" />
                     }
                     else if (unit.Type == UnitType.Emplacement)
                     {
-                        <polygon class="body" points="@Octagon(x, y, 17)" />
+                        <polygon class="body" points="@Hexagon(x, y, 17)" />
+                    }
+                    else if (unit.Type == UnitType.HeavyVehicle)
+                    {
+                        <rect class="body" x="@F(x - 18)" y="@F(y - 13)" width="36" height="26" />
                     }
                     else
                     {
-                        var (w, h) = unit.Type == UnitType.HeavyVehicle ? (36, 26) : (32, 22);
-                        <rect class="body" x="@F(x - w / 2.0)" y="@F(y - h / 2.0)" width="@w" height="@h" rx="5" />
+                        <rect class="body" x="@F(x - 16)" y="@F(y - 11)" width="32" height="22" rx="8" />
                     }
                     <text class="code" x="@F(x)" y="@F(y + 3.5)">@unit.Profile.ShortName</text>
                     @* Health inside a heart coloured by unit type: green Infantry, yellow light vehicle, red heavy vehicle, purple emplacement. *@
@@ -486,14 +491,22 @@
                     }
                     @if (upgradable.TryGetValue(unit.Id, out var payable))
                     {
-                        @* A die with a question mark: an upgrade still to buy (faded: not enough Munitions or XP for any yet). *@
+                        @* A dollar sign: an upgrade still to buy (faded: not enough Munitions or XP for any yet). *@
                         var (ux, uy) = (x + 17, y + (unit.Production is not null || unit.Has(CommanderBonus.EliteArmor) ? 11 : 0));
                         <g class="upgrade-left @(payable ? "" : "unpaid")"><title>@(payable ? "An upgrade to buy: tap the unit" : "An upgrade still to buy, once there is enough Munitions or XP")</title>
                             <rect x="@F(ux)" y="@F(uy)" width="12" height="12" rx="2.5" />
-                            <text x="@F(ux + 6)" y="@F(uy + 9.5)">?</text>
+                            <text x="@F(ux + 6)" y="@F(uy + 9.5)">$</text>
                         </g>
                     }
                 </g>
+                @if (spotted.Contains(unit.Id))
+                {
+                    @* As smoke shows on its hex: an eye over a Camouflaged unit the enemy has spotted (it may be targeted). *@
+                    var ex = S.State.IsSmoked(unit.Hex!.Value) ? x + 12 : x - 11;
+                    <g class="spotted"><title>Spotted: the enemy sees through its Camouflage and may target it</title>
+                        <image href="icons/sight.webp" x="@F(ex)" y="@F(y - 42)" width="22" height="22" />
+                    </g>
+                }
                 @if (repairing.TryGetValue(unit.Id, out var fixes))
                 {
                     <g class="repair-callout"><title>@S.Describe(unit): repaired by @fixes at the end of the round</title>
@@ -619,7 +632,7 @@
                    @onmouseover="() => S.PreviewArc(choice.Hex, facing)" @onmouseout="() => S.PreviewArc(null, null)">
                     <title>Face @facing (@price.Label CP)</title>
                     <polygon points="@ArrowPoints(fx, fy, ax, ay, L.HexWidth / 2)" />
-                    <text x="@F(fx + ax * L.HexWidth / 2 * .8)" y="@F(fy + ay * L.HexWidth / 2 * .8 + 3)">@price.Label</text>
+                    <text x="@F(fx + ax * L.HexWidth / 2 * 1.02)" y="@F(fy + ay * L.HexWidth / 2 * 1.02 + 3)">@price.Label</text>
                 </g>
             }
         }
@@ -1303,46 +1316,35 @@
             </div>
         }
 
-        <div class="card economy">
-            <h2>Economy</h2>
-            @foreach (var team in S.Setup.Teams)
-            {
-                var id = team.Team;
-                var e = S.EconomyOf(id);
-                var next = Purchasing.NextBuilding(S.Game, id);
-                <div class="team-economy">
-                    <div class="team-head">
-                        <b class="team-text-@id.Value">@team.Faction.Name@(S.AiTeams.Contains(id) ? " (computer)" : S.Human == id ? " (you)" : "")</b>
-                        <span>Tier @e.Tier · @team.Faction.Building(e.Tier).Name@(next is null ? "" : $" · next: {next.Name} ({Purchasing.BuildingPrice(S.Game, id, next)}), built from Buy unit")</span>
-                    </div>
-                    <div class="stockpile">
-                        @foreach (var type in Enum.GetValues<ResourceType>())
-                        {
-                            <span class="stock @(e.Stockpile[type] < 0 ? "negative" : "")">
-                                <span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@e.Stockpile[type]
-                                <small>+@S.Income(id)[type]</small>
-                                @if (FreeTools)
-                                {
-                                    <button @onclick="() => S.AdjustStockpile(id, type, -1)">−</button><button @onclick="() => S.AdjustStockpile(id, type, 1)">+</button>
-                                }
-                            </span>
-                        }
-                        <span class="stock @(e.Experience < 0 ? "negative" : "")">
-                            XP @e.Experience
-                            @if (FreeTools)
+        @if (FreeTools)
+        {
+            @* The stockpiles are in the header; the sandbox adjusts them here. *@
+            <div class="card stockpiles">
+                <h2>Stockpiles (sandbox)</h2>
+                @foreach (var team in S.Setup.Teams)
+                {
+                    var id = team.Team;
+                    var e = S.EconomyOf(id);
+                    <div class="team-stockpile">
+                        <b class="team-text-@id.Value">@team.Faction.Name</b>
+                        <div class="stockpile">
+                            @foreach (var type in Enum.GetValues<ResourceType>().Where(t => t != ResourceType.Victory))
                             {
-                                <button @onclick="() => S.AdjustExperience(id, -1)">−</button><button @onclick="() => S.AdjustExperience(id, 1)">+</button>
+                                <span class="stock @(e.Stockpile[type] < 0 ? "negative" : "")" title="@type">
+                                    <span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@e.Stockpile[type]
+                                    <button aria-label="@type −1" @onclick="() => S.AdjustStockpile(id, type, -1)">−</button><button aria-label="@type +1" @onclick="() => S.AdjustStockpile(id, type, 1)">+</button>
+                                </span>
                             }
-                        </span>
+                            <span class="stock @(e.Experience < 0 ? "negative" : "")">
+                                XP @e.Experience
+                                <button aria-label="XP −1" @onclick="() => S.AdjustExperience(id, -1)">−</button><button aria-label="XP +1" @onclick="() => S.AdjustExperience(id, 1)">+</button>
+                            </span>
+                        </div>
                     </div>
-                    @if (e.FreeSpawns > 0)
-                    {
-                        <p class="hint">@e.FreeSpawns free starting infantry (Tier 1) to place this round.</p>
-                    }
-                </div>
-            }
-            <p class="hint">Small numbers are income per round (base 1 + flags), collected @(S.Flow is not null ? "in the Supply Phase" : "at End round"). Stockpiles may go negative.</p>
-        </div>
+                }
+                <p class="hint">Income is collected @(S.Flow is not null ? "in the Supply Phase" : "at End round"). Stockpiles may go negative.</p>
+            </div>
+        }
 
         <div class="card commanders">
             <h2>Commanders</h2>
@@ -1355,27 +1357,32 @@
                 <div class="team-commander">
                     <div class="team-head">
                         <b class="team-text-@id.Value">@team.Faction.Name@(S.AiTeams.Contains(id) ? " (computer)" : S.Human == id ? " (you)" : "")</b>
-                        <span>@(c?.Commander.Name ?? "no commander yet") · XP @xp</span>
+                        @if (FreeTools)
+                        {
+                            @* Sandbox: set the team's commander to any card of its faction's deck (a switch starts with no tier unlocked). *@
+                            <select class="commander-pick" aria-label="@team.Faction.Name commander" title="Sandbox: set this team's commander (a new one starts with no tier unlocked)"
+                                    @onchange="e => SetCommander(id, e.Value?.ToString())">
+                                @if (c is null)
+                                {
+                                    <option value="" selected>no commander yet…</option>
+                                }
+                                @foreach (var card in S.DeckOf(id))
+                                {
+                                    <option value="@card.Name" selected="@(c?.Is(card) == true)">@card.Name@(card.IsModelled ? "" : " · partly table-only")</option>
+                                }
+                            </select>
+                            <span>XP @xp</span>
+                        }
+                        else
+                        {
+                            <span>@(c?.Commander.Name ?? "no commander yet") · XP @xp</span>
+                        }
                     </div>
                     @if (c is null)
                     {
                         var hand = S.HandOf(id);
-                        @if (hand is not null)
-                        {
-                            <p class="hand-line">Hand@(hand.Drawn ? " (drawn by the tool)" : ""): @string.Join(", ", hand.Cards.Select(h => h.Name))</p>
-                            @if (!mayAct)
-                            {
-                                @* Hands are open: the other side's cards can be read in full. *@
-                                @foreach (var card in hand.Cards)
-                                {
-                                    <details class="commander-option">
-                                        <summary>@card.Name@(card.IsModelled ? "" : " · partly table-only"): <small>@card.Summary</small></summary>
-                                        @Tiers(card, null)
-                                    </details>
-                                }
-                            }
-                        }
-                        @if (mayAct)
+                        @* A game saved before commanders were picked at the start: pick one of the hand, or a universal one. *@
+                        @if (mayAct && !FreeTools)
                         {
                             @foreach (var commander in hand?.Cards ?? Commanders.Universal)
                             {
@@ -1387,45 +1394,11 @@
                                 </details>
                                 <div class="buttons"><button disabled="@(why is not null)" title="@why" @onclick="() => S.ChooseCommander(id, pick)">Choose @pick.Name</button></div>
                             }
-                            @if (hand is null && S.DeckOf(id) is { Count: >= CommanderRules.HandSize } deck)
-                            {
-                                var picks = HandPicks(id);
-                                <div class="hand-entry">
-                                    <span class="label">Your hand: the @CommanderRules.HandSize cards you drew</span>
-                                    @for (var slot = 0; slot < CommanderRules.HandSize; slot++)
-                                    {
-                                        var i = slot;
-                                        <select aria-label="Commander card @(i + 1)" @onchange="e => picks[i] = e.Value?.ToString() ?? string.Empty">
-                                            <option value="" selected="@(picks[i].Length == 0)">card @(i + 1)…</option>
-                                            @foreach (var card in deck)
-                                            {
-                                                <option value="@card.Name" selected="@(picks[i] == card.Name)">@card.Name</option>
-                                            }
-                                        </select>
-                                    }
-                                    <div class="buttons">
-                                        <button disabled="@(picks.Any(n => n.Length == 0) || picks.Distinct().Count() < picks.Length)"
-                                                @onclick="() => S.SetHand(id, [.. picks.Select(n => deck.First(d => d.Name == n))])">Set hand</button>
-                                        <button title="Draw @CommanderRules.HandSize cards from the deck for this team" @onclick="() => S.DrawHand(id)">Draw for me</button>
-                                    </div>
-                                </div>
-                                <p class="hint">Enter the cards you drew, then pick one of them at any time; there is no switching later. Without a hand, pick a universal commander.</p>
-                            }
-                            else
-                            {
-                                <p class="hint">Pick one of your cards at any time; there is no switching later.</p>
-                            }
-                            @if (FreeTools)
-                            {
-                                <details class="commander-option sandbox-pick">
-                                    <summary>Any commander of the deck (sandbox)</summary>
-                                    @foreach (var card in Commanders.DeckFor(S.Setup[id].Faction))
-                                    {
-                                        var any = card;
-                                        <div class="buttons"><button @onclick="() => S.ChooseCommander(id, any, sandbox: true)">Take @any.Name</button></div>
-                                    }
-                                </details>
-                            }
+                            <p class="hint">Pick one at any time; there is no switching later.</p>
+                        }
+                        else if (hand is not null)
+                        {
+                            <p class="hand-line">Hand: @string.Join(", ", hand.Cards.Select(h => h.Name))</p>
                         }
                     }
                     else
@@ -1506,7 +1479,7 @@
                     }
                 </div>
             }
-            <p class="hint">Each player draws @CommanderRules.HandSize commanders (their faction's and the universal ones) and picks one. Tiers unlock left to right for XP (a purchase in the Supply Phase); free units are placed in the Supply Phase; "at the start of your Maneuver Phase" abilities take the team's very first CP; unit abilities are on the selected unit. Table-only tiers are shown but not enforced: apply them with Adjust (sandbox).</p>
+            <p class="hint">Each team's commander is picked at random from its faction's deck when the game starts; @(S.Flow is null ? "the dropdown sets any other" : "with Sandbox tools, a dropdown sets any other"). Tiers unlock left to right for XP (a purchase in the Supply Phase); free units are placed in the Supply Phase; "at the start of your Maneuver Phase" abilities take the team's very first CP; unit abilities are on the selected unit. Table-only tiers are shown but not enforced: apply them with Adjust (sandbox).</p>
         </div>
 
         <div class="card log">
@@ -1657,7 +1630,6 @@
 
     private bool DamageStep => S.IsHumanStep(MatchStep.Damage) && S.History.AtEnd;
 
-    private readonly Dictionary<TeamId, string[]> handPicks = [];
 
     /// <summary>Why a team ability cannot be used now (a strike or recon still to be aimed is fine: "Pick ..." is the next step).</summary>
     private string? WhyNotTeamAbility(TeamId team, int tier, bool aiming)
@@ -1666,17 +1638,20 @@
         return Unless(CommanderRules.WhyCannotUse(S.Game, team, tier), aiming) ?? Unless(S.WhyNotNow(new UseCommanderAbility(team, tier)), aiming);
     }
 
-    /// <summary>The cards picked so far in a team's hand entry (empty: not picked).</summary>
-    private string[] HandPicks(TeamId team) =>
-        handPicks.TryGetValue(team, out var picks) ? picks : handPicks[team] = [.. Enumerable.Repeat(string.Empty, CommanderRules.HandSize)];
+    /// <summary>Sandbox: sets the team's commander to the card picked in its dropdown.</summary>
+    private void SetCommander(TeamId team, string? name)
+    {
+        if (Commanders.Named(name ?? "") is { } commander && S.CommanderOf(team)?.Is(commander) != true)
+            S.ChooseCommander(team, commander, sandbox: true);
+    }
 
     /// <summary>Why a commander ability cannot be used now: the rules first, then the match's step (null: it can).</summary>
     private string? Why(GameAction action, string? rule) => rule ?? S.WhyNotNow(action);
 
     /// <summary>A commander's tiers: unlocked ones ticked (when <paramref name="state"/> is given), with what each does.</summary>
     /// <summary>
-    /// One team's side of the header: its crest, name, stockpile with each Supply Phase's income in small type, XP and
-    /// VP; once its commander is complete, the trade of 2 XP for 1 resource (for a team the person plays). Team 2's side
+    /// One team's side of the header: its crest, name, Tier, commander (and its unlocked tiers), stockpile with each Supply
+    /// Phase's income in small type, XP and VP; once its commander is complete, the trade of 2 XP for 1 resource (for a team the person plays). Team 2's side
     /// is mirrored by the stylesheet.
     /// </summary>
     private RenderFragment HudTeam(TeamId id, TeamId? acting) => __builder =>
@@ -1694,7 +1669,33 @@
             <div class="hud-team-body">
                 <div class="hud-name">
                     <b>@team.Faction.Name</b>
-                    <small>@(S.Human == id ? "you" : S.AiTeams.Contains(id) ? "computer" : $"team {id.Value}")@(commander is { } c ? $" · {c.Commander.Name}" : "")</small>
+                    <small>@(S.Human == id ? "you" : S.AiTeams.Contains(id) ? "computer" : $"team {id.Value}")</small>
+                </div>
+                @* The Tier Building it has built, and its commander with a pip per tier (filled: unlocked). *@
+                <div class="hud-info">
+                    @{
+                        var next = Purchasing.NextBuilding(S.Game, id);
+                        var tierTitle = team.Faction.Building(e.Tier).Name + (next is null ? "" : $" · next: {next.Name} ({Purchasing.BuildingPrice(S.Game, id, next)}), built from Buy unit");
+                    }
+                    <span class="hud-tier" title="@tierTitle">Tier @e.Tier</span>
+                    @if (commander is { } c)
+                    {
+                        var unlocked = c.Commander.Tiers.Where(t => c.Has(t.Number)).ToList();
+                        var commanderTitle = $"{c.Commander.Name}: " + (unlocked.Count == 0 ? "no tier unlocked yet" : $"unlocked {string.Join(", ", unlocked.Select(t => t.Name))}");
+                        <span class="hud-commander" title="@commanderTitle">
+                            <span class="hud-commander-name">@c.Commander.Name</span>
+                            <span class="tier-pips" aria-label="@($"{unlocked.Count} of {c.Commander.Tiers.Count()} tiers unlocked")">
+                                @foreach (var tier in c.Commander.Tiers)
+                                {
+                                    <span class="tier-pip @(c.Has(tier.Number) ? "on" : "")"></span>
+                                }
+                            </span>
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="hud-commander none">no commander</span>
+                    }
                 </div>
                 <div class="resources" title="Stockpile, with the income each Supply Phase in small type">
                     @foreach (var type in new[] { ResourceType.Manpower, ResourceType.Fuel, ResourceType.Munitions })
@@ -1943,7 +1944,7 @@
         UnitType.Infantry => 15,
         UnitType.HeavyVehicle => 13,
         UnitType.LightVehicle => 11,
-        _ => 16,
+        _ => 17,
     };
 
     /// <summary>The status icons drawn on a unit, most important first.</summary>
@@ -2199,7 +2200,7 @@
                 : "Your assault failed: pick where the unit retreats to.",
             MatchStep.FailedAssault => $"{who}: a failed assault retreats…",
             MatchStep.Supply => "Supply: flags are captured and income collected…",
-            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit or Tier Building (Buy unit), upgrade (units marked ? on the board: tap one) or commander tier (Commanders), then the computer picks. Done buying when you have finished.",
+            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit or Tier Building (Buy unit), upgrade (units marked $ on the board: tap one) or commander tier (Commanders), then the computer picks. Done buying when you have finished.",
             MatchStep.Purchases => $"{who} is buying…",
             MatchStep.Repairs => "Repairs: each Wrench repairs one adjacent vehicle or emplacement by 1. Pick where yours go in the list (filled in with a suggestion), then Next ends the round; the computer repairs its own.",
             MatchStep.EndOfRound => "The round ends…",
@@ -2231,7 +2232,7 @@
                 : $"{team}'s assault failed: pick where the unit retreats to.",
             MatchStep.Supply => "Supply Phase: flags are captured, income collected and VP scored…",
             MatchStep.Repairs => "Repairs, both teams: each Wrench repairs one adjacent vehicle or emplacement by 1. Pick where they go in the list (filled in with a suggestion), then Next ends the round.",
-            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit or Tier Building (Buy unit), upgrade (units marked ? on the board: tap one) or commander tier (Commanders){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
+            MatchStep.Purchases => $"Purchases, {team}'s pick: buy one unit or Tier Building (Buy unit), upgrade (units marked $ on the board: tap one) or commander tier (Commanders){(p.Team is { } buyer && S.DoneBuying(S.Game.Other(buyer)) ? $"; {other} is done buying" : $", then {other} picks")}. Done buying when {team} has finished.",
             MatchStep.EndOfRound => "The round ends…",
             _ => S.Game.Winner is { } winner ? $"{name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
         };
@@ -2324,12 +2325,13 @@
     }
 
     /// <summary>
-    /// A facing-pick arrow pointing along (dx, dy): from halfway out to just past the side (<paramref name="apothem"/>
-    /// is the centre's distance to a side), narrow enough that the six do not touch.
+    /// A facing-pick arrow pointing along (dx, dy), like the hex's side pushed out into the next hex: its base almost as
+    /// wide as the side, from just inside the side to well over it (<paramref name="apothem"/> is the centre's distance
+    /// to a side). The six do not touch.
     /// </summary>
     private static string ArrowPoints(double x, double y, double dx, double dy, double apothem)
     {
-        double tip = apothem * 1.2, baseDist = apothem * .5, half = apothem * .27;
+        double tip = apothem * 1.6, baseDist = apothem * .8, half = apothem * .4;
         return $"{F(x + dx * tip)},{F(y + dy * tip)} {F(x + dx * baseDist - dy * half)},{F(y + dy * baseDist + dx * half)} {F(x + dx * baseDist + dy * half)},{F(y + dy * baseDist - dx * half)}";
     }
 
@@ -2344,10 +2346,11 @@
         return $"{F(x + dx * tip)},{F(y + dy * tip)} {F(x + dx * baseDist - dy * half)},{F(y + dy * baseDist + dx * half)} {F(x + dx * baseDist + dy * half)},{F(y + dy * baseDist - dx * half)}";
     }
 
-    private static string Octagon(double x, double y, double r) =>
-        string.Join(" ", Enumerable.Range(0, 8).Select(i =>
+    /// <summary>A pointy-top hexagon (as the board's hexes) of corner radius <paramref name="r"/>: an emplacement's counter.</summary>
+    private static string Hexagon(double x, double y, double r) =>
+        string.Join(" ", Enumerable.Range(0, 6).Select(i =>
         {
-            var a = Math.PI / 8 + i * Math.PI / 4;
+            var a = -Math.PI / 2 + i * Math.PI / 3;
             return $"{F(x + r * Math.Cos(a))},{F(y + r * Math.Sin(a))}";
         }));
 

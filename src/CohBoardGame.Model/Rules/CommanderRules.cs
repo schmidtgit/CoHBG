@@ -87,8 +87,8 @@ public static class CommanderRules
 
     /// <summary>
     /// The team picks its commander. Once picked it cannot switch (CMD-1). With a hand it must be one of its cards; without
-    /// one (old saved games, a free board) any commander of its faction's deck. <paramref name="sandbox"/> overrides both
-    /// (P-1).
+    /// one (old saved games, a free board) any commander of its faction's deck. <paramref name="sandbox"/> overrides all
+    /// three (P-1): it may also switch, and the new commander starts with no tier unlocked.
     /// </summary>
     public static CommanderState Choose(Game game, TeamId team, Commander commander, bool sandbox = false)
     {
@@ -97,9 +97,10 @@ public static class CommanderRules
             throw new InvalidOperationException($"{commander.Name} is not a commander this tool knows.");
         if (game.State.CommanderOf(team) is { } current)
         {
-            throw new InvalidOperationException(current.Is(commander)
-                ? $"{faction.Name} already commands with {commander.Name}."
-                : $"{faction.Name} picked {current.Commander.Name} and cannot switch.");
+            if (current.Is(commander))
+                throw new InvalidOperationException($"{faction.Name} already commands with {commander.Name}.");
+            if (!sandbox)
+                throw new InvalidOperationException($"{faction.Name} picked {current.Commander.Name} and cannot switch.");
         }
         if (!sandbox)
         {

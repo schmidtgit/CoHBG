@@ -315,7 +315,8 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 - **DMG-3** A unit needs sight of its target, its own or an ally's (*spotting*). Default sight is 2. Sight and range
   are separate stats. `[R 5.1 · done · Visibility]`
 - **DMG-4** Camouflaged units can only be targeted if an enemy is adjacent, or if a Spots-Camo unit (up to 4 hexes)
-  or a Recon Plane sees them. `[R 5.1 · done (no planes) · Combat.IsSpotted]`
+  or a Recon Plane sees them. The viewer draws an eye over a camouflaged unit the enemy has spotted.
+  `[R 5.1 · done (no planes) · Combat.IsSpotted; Viewer BoardSession.SpottedCamo]`
 - **DMG-5** Smoke (commanders) blocks sight through and out of the smoked hex, except to adjacent hexes (SMK-1).
   `[R 5.1 · done · Smoke]`
 - **DMG-6** All damage is simultaneous: a destroyed unit still deals its damage that phase. `[R 5.0.3 · done · DamagePhase.Resolve]`
@@ -507,14 +508,19 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   hand is kept in the game: typed in from the physical deck (`SetCommanderHand`) or drawn by the tool
   (`DrawCommanderHand`, the cards in the action so a replay needs no random generator); hands are open (owner). With a
   hand the pick must be one of its cards; without one (old saved games, a free board) any card of the deck; the
-  sandbox may take any card of the deck (`ChooseCommander` with `Sandbox`). A hand is entered once (undo to enter
-  another). Computer players are dealt only fully Modelled commanders (CMD-3); if their deck has fewer than 3, the hand
-  is short. Tournament play (draw 4, ban 1 of the opponent's) is not modelled: the owner asked for
-  the 3-card draw first.
-  `[R 8.2, Owner · done (tournament ban: todo) · CommanderRules.SetHand, CommanderRules.Deal, CommanderRules.Choose, SetCommanderHand, DrawCommanderHand, ChooseCommander; Ai.MatchFlow deals the computer's hand; Viewer "Commanders" card]`
+  sandbox may take any card of the deck, and may switch: the new commander starts with no tier unlocked, and what the
+  old one gave units already on the board stays for the player to adjust by hand (`ChooseCommander` with `Sandbox`;
+  in a match it needs Sandbox tools, for either team). A hand is entered once (undo to enter another). Computer players are dealt only fully Modelled
+  commanders (CMD-3); if their deck has fewer than 3, the hand is short. Tournament play (draw 4, ban 1 of the
+  opponent's) is not modelled: the owner asked for the 3-card draw first.
+  Owner (2026-12-11): the viewer deals no hand. A new game (and a restarted one) picks each team's commander at
+  random from its deck, before the match's first step (a computer team's from its fully Modelled cards, so it is dealt
+  no hand); the sandbox (the free board, or Sandbox tools in a match) sets any card of the faction's deck from a
+  dropdown. A game saved before then, with no commander yet, still picks one of its hand (or a universal one).
+  `[R 8.2, Owner · done (tournament ban: todo) · CommanderRules.SetHand, CommanderRules.Deal, CommanderRules.Choose, SetCommanderHand, DrawCommanderHand, ChooseCommander; Ai.MatchFlow deals the computer's hand; Viewer BoardSession.PickCommanders, "Commanders" card]`
   Setup option "Core Commanders" (on by default, logged in `StartMatch.CoreCommanders`): off, each deck holds only the
-  universal commanders, so hands are dealt and picks made from those two (a hand drawn from them has 2 cards; the viewer
-  then offers no hand entry). The sandbox may still take any card of the faction's deck.
+  universal commanders, so hands are dealt and picks made from those two (a hand drawn from them has 2 cards). The
+  sandbox may still take any card of the faction's deck.
   `[user · done · Commanders.For, CommanderRules.Available, Game.CoreCommanders]`
 - **CMD-2** Commander tiers unlock left to right by spending XP; some need a Tier Building. After tier 4, 2 XP may be
   traded for 1 Manpower, Fuel or Munitions at any time.
@@ -543,9 +549,10 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
   weight per effect type, never per commander; places the free units; uses Supply Phase abilities as purchases, unit
   abilities as Maneuver steps the evaluator scores, and "start of the Maneuver Phase" abilities (strikes, recon, group
   moves, round buffs) at the start of its first turn when their gain beats their cost; and trades XP after tier 4. The
-  viewer's Commanders card enters the hand (or draws it), picks and unlocks, lists every tier's text (Table-only tiers
-  marked), places free units, uses team abilities (aiming strikes and recon on the board) and trades XP; the selected
-  unit shows its unit abilities, allowed in the team's step of a match and at any time on a free board.
+  viewer's header shows each team's commander with a pip per tier (filled: unlocked); its Commanders card sets the
+  commander in the sandbox (CMD-1), unlocks, lists every tier's text (Table-only tiers marked), places free units, uses
+  team abilities (aiming strikes and recon on the board) and trades XP; the selected unit shows its unit abilities,
+  allowed in the team's step of a match and at any time on a free board.
   `[Owner · done · Content/Commanders, State/CommanderState, CommanderRules, Ai.MatchFlow.WhyNot, Ai.PurchasePlanner.Commanders, Ai.ManeuverPlanner.CommanderSteps, Ai.Evaluator "production", Viewer BoardSession.Commanders, BoardView "Commanders"]`
 
 ### Universal commanders

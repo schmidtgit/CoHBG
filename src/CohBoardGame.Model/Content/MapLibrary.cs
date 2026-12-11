@@ -226,7 +226,6 @@ public static class MapLibrary
         var heavy = CoverLevel.Heavy;
         b.SetCover(At(1, 0), heavy, West, SouthWest, SouthEast, East, NorthEast);
         b.SetCover(At(5, 0), heavy, West, SouthWest);
-        b.SetCover(At(8, 0), heavy, NorthEast);
         b.SetCover(At(9, 0), heavy, West, SouthWest);
         b.SetCover(At(4, 1), heavy, NorthWest, NorthEast);
         b.SetCover(At(5, 1), heavy, West, SouthWest);

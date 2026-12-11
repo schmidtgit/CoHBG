@@ -53,8 +53,10 @@ public sealed partial class BoardSession
     /// <param name="operationsDeck">Each round's turns come from the Operations Deck (else 4).</param>
     /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
     /// <param name="coreCommanders">The factions' core commanders are dealt as well as the universal ones.</param>
-    public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true)
-        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table, coreCommanders: coreCommanders)
+    /// <param name="pickCommanders">Each team starts with a commander picked at random (<see cref="PickCommanders"/>).</param>
+    public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true,
+        bool pickCommanders = false)
+        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table, coreCommanders: coreCommanders, pickCommanders: pickCommanders)
     {
     }
 
@@ -63,7 +65,9 @@ public sealed partial class BoardSession
     /// <param name="operationsDeck">For a new match (a saved one already says).</param>
     /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
     /// <param name="coreCommanders">For a new match: the factions' core commanders are dealt (a saved one already says).</param>
-    public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true)
+    /// <param name="pickCommanders">For a new game (an empty log): each team starts with a commander picked at random.</param>
+    public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true,
+        bool pickCommanders = false)
     {
         History = history;
         Setup = history.Setup;
@@ -71,6 +75,9 @@ public sealed partial class BoardSession
         _addTeam = Setup.Team1.Team;
         PlaceProfile = Setup.Team1.Faction.Units[0];
         Message = message;
+        // Before the match starts, so the picks come ahead of its first step (and Undo never takes them back).
+        if (pickCommanders && history.Log.Count == 0)
+            PickCommanders(aiTeams ?? [], coreCommanders);
         StartFlow(aiTeams, operationsDeck, table, coreCommanders);
         Refresh();
     }
@@ -113,6 +120,9 @@ public sealed partial class BoardSession
     public IReadOnlySet<HexCoord> Threat { get; private set; } = new HashSet<HexCoord>();
     public IReadOnlySet<HexCoord> SeenByTeam1 { get; private set; } = new HashSet<HexCoord>();
     public IReadOnlySet<HexCoord> SeenByTeam2 { get; private set; } = new HashSet<HexCoord>();
+
+    /// <summary>Camouflaged units the other team has spotted (DMG-4), so it may target them.</summary>
+    public IReadOnlySet<UnitId> SpottedCamo { get; private set; } = new HashSet<UnitId>();
     public string? Message { get; private set; }
 
     /// <summary>A unit that must be moved before an action completes (forced out of a vehicle, failed Assault); the player taps a hex.</summary>
@@ -235,10 +245,12 @@ public sealed partial class BoardSession
 
     /// <summary>
     /// Why the match does not allow a person's action now (null: it does). At the table the action is checked for the
-    /// team it is for; wiping the board is always allowed (the match starts again).
+    /// team it is for; wiping the board is always allowed (the match starts again), and with Sandbox tools so is setting
+    /// either team's commander by hand.
     /// </summary>
     private string? WhyNot(MatchFlow flow, GameAction action) =>
         action is RestartGame ? null
+        : action is ChooseCommander { Sandbox: true } ? FreeTools ? null : "Setting a commander by hand needs Sandbox tools."
         : Humans.Count == 0 ? MatchFlow.IsSandbox(action) ? null : "The computer plays both sides; Sandbox tools change the board by hand."
         : flow.WhyNot(action, Human ?? MatchFlow.TeamOf(action, Game) ?? flow.Position.Team ?? Team1) ?? Overspends(action);
 
@@ -305,6 +317,8 @@ public sealed partial class BoardSession
             PersonActed();
             var outcome = History.Do(action);
             Message = outcome.Text;
+            if (action is RestartGame)
+                PickCommanders(AiTeams, Game.CoreCommanders); // the wiped board has none: the match starts again with new ones
             if (select && outcome.Unit is { } id && State.TryGetUnit(id, out var unit))
                 Selected = unit;
             RunMatchSteps();
@@ -438,7 +452,8 @@ public sealed partial class BoardSession
         var builder = PlaceProfile.Type == UnitType.Emplacement
             ? Purchasing.BuildersFor(Game, AddTeam, PlaceProfile, hex).OrderBy(b => b.Id == Selected?.Id ? 0 : 1).FirstOrDefault()
             : null;
-        Do(new BuyUnit(AddTeam, PlaceProfile.Name, hex, Sandbox.StartFacing(State.Map, AddTeam, PlaceProfile), builder?.Id));
+        // Not selected afterwards: the next purchase follows, and a new unit's movement range is no help there.
+        Do(new BuyUnit(AddTeam, PlaceProfile.Name, hex, Sandbox.StartFacing(State.Map, AddTeam, PlaceProfile), builder?.Id), select: false);
     }
 
     private void Try(Action action)
@@ -677,6 +692,9 @@ public sealed partial class BoardSession
         Threat = Range is not null ? Attacks.ThreatRange(State, Range) : new HashSet<HexCoord>();
         SeenByTeam1 = Visibility.SeenByTeam(State, Team1);
         SeenByTeam2 = Visibility.SeenByTeam(State, Team2);
+        SpottedCamo = State.Units.Where(u => u.Stats.Has(UnitTraits.Camouflage)
+                && Combat.IsSpotted(State, u, Game.Other(u.Team), u.Team == Team1 ? SeenByTeam2 : SeenByTeam1))
+            .Select(u => u.Id).ToHashSet();
         RefreshTrails();
         // A free commander unit waits to be placed only while its tier still has one (not after an undo, say).
         if (PlacingFree is { } placing && (!History.AtEnd || !CommanderRules.DueFreeUnits(Game, placing.Team).Any(d => d.Tier == placing.Tier)))

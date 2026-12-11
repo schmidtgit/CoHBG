@@ -108,7 +108,7 @@ public class BoardAidsTests : BunitContext
     public void Buying_lists_each_unit_s_price_and_stats_and_back_leaves_it()
     {
         var cut = Render<Home>();
-        cut.FindAll(".settings label.check").First(l => l.TextContent.Contains("Free board")).QuerySelector("input")!.Change(true);
+        cut.FindAll(".settings label.check").First(l => l.TextContent.Contains("Sandbox")).QuerySelector("input")!.Change(true);
         cut.Find("button.start").Click();
         Button(cut, "Add unit");
 

@@ -51,6 +51,24 @@ public class CommanderTests
     }
 
     [Fact]
+    public void The_sandbox_switches_the_commander_and_the_new_one_starts_with_no_tier()
+    {
+        var game = NewGame();
+        var history = new Model.Log.GameHistory(game.Setup);
+        history.Do(new Model.Log.ChooseCommander(Us, Commanders.InfantryDoctrine.Name));
+        history.Do(new Model.Log.AdjustExperience(Us, 2));
+        history.Do(new Model.Log.UnlockCommanderTier(Us, 1));
+        Assert.Equal(1, history.Game.State.CommanderOf(Us)!.Unlocked);
+
+        var outcome = history.Do(new Model.Log.ChooseCommander(Us, Commanders.EliteVehicleDoctrine.Name, Sandbox: true));
+
+        Assert.Contains("switched from Chris's Infantry Doctrine to Elite Vehicle Doctrine (sandbox)", outcome.Text);
+        Assert.True(history.Game.State.CommanderOf(Us)!.Is(Commanders.EliteVehicleDoctrine));
+        Assert.Equal(0, history.Game.State.CommanderOf(Us)!.Unlocked);
+        Assert.Throws<InvalidOperationException>(() => history.Do(new Model.Log.ChooseCommander(Us, Commanders.EliteVehicleDoctrine.Name, Sandbox: true)));
+    }
+
+    [Fact]
     public void Tiers_unlock_left_to_right_for_xp_even_into_negative()
     {
         var game = NewGame();

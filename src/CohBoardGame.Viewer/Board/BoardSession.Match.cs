@@ -382,6 +382,9 @@ public sealed partial class BoardSession
         }
     }
 
+    /// <summary>The round in which each team's purchases last opened the buy panel.</summary>
+    private readonly Dictionary<TeamId, int> _buyPanelRound = [];
+
     /// <summary>When the match moves on to one of the person's steps, get the board ready for it.</summary>
     private void FollowMatch()
     {
@@ -425,6 +428,13 @@ public sealed partial class BoardSession
             case MatchStep.Purchases:
                 BuyMode = true;
                 AddTeam = team;
+                // The team's first pick of the round opens the buy panel (later picks keep whatever the player has open).
+                if (_buyPanelRound.GetValueOrDefault(team) != Game.Round)
+                {
+                    _buyPanelRound[team] = Game.Round;
+                    Tool = Tool.Add;
+                    Selected = null;
+                }
                 break;
             case MatchStep.Repairs:
                 Tool = Tool.Select;

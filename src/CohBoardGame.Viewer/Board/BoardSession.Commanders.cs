@@ -11,8 +11,8 @@ using CohBoardGame.Model.Units;
 namespace CohBoardGame.Viewer.Board;
 
 /// <summary>
-/// Commanders (docs/RULES.md CMD-1 to CMD-5): the hand drawn from the physical deck (typed in, or drawn by the tool),
-/// picking one, unlocking its tiers, placing the free units, and the abilities. In a match each is allowed only in its
+/// Commanders (docs/RULES.md CMD-1 to CMD-5): each team's commander, picked at random when the game starts (the sandbox
+/// sets any other), unlocking its tiers, placing the free units, and the abilities. In a match each is allowed only in its
 /// step (<see cref="MatchFlow.WhyNot"/>): picking and trading XP at any time; unlocking, Elite Vehicles, paid healing and
 /// Supply Phase abilities on the team's purchase pick; free units in the Supply Phase; "start of the Maneuver Phase"
 /// abilities before the team's first CP; unit abilities in the team's Maneuver turn.
@@ -37,23 +37,35 @@ public sealed partial class BoardSession
     /// <summary>Units the team can buy only through its commander (the Command Panther, Elite Vehicle Doctrine tier 3).</summary>
     public IEnumerable<UnitProfile> CommanderUnits(TeamId team) => CommanderRules.UnitsFor(State, team);
 
-    /// <summary>The team picks its commander (once; it cannot switch). <paramref name="sandbox"/>: any card of its deck, hand or not.</summary>
+    /// <summary>
+    /// The team picks its commander (once; it cannot switch). <paramref name="sandbox"/>: any card of its faction's deck,
+    /// hand or not, and it may switch (the new one starts with no tier unlocked).
+    /// </summary>
     public void ChooseCommander(TeamId team, Commander commander, bool sandbox = false) =>
         Do(new ChooseCommander(team, commander.Name, sandbox), select: false);
 
-    /// <summary>The commander cards the team drew (null: none entered).</summary>
+    /// <summary>The commander cards the team drew (null: none; a new game picks its commanders without a hand).</summary>
     public CommanderHand? HandOf(TeamId team) => State.HandOf(team);
 
-    /// <summary>The cards the team may be dealt: its faction's deck, or only the universal ones without core commanders.</summary>
-    public IReadOnlyList<Commander> DeckOf(TeamId team) => CommanderRules.Available(Game, team);
+    /// <summary>The commanders the sandbox may set for the team: every card of its faction's deck (CMD-1).</summary>
+    public IReadOnlyList<Commander> DeckOf(TeamId team) => Commanders.DeckFor(Setup[team].Faction);
 
-    /// <summary>The cards the player drew from the physical deck.</summary>
-    public void SetHand(TeamId team, IReadOnlyList<Commander> cards) =>
-        Do(new SetCommanderHand(team, [.. cards.Select(c => c.Name)]), select: false);
-
-    /// <summary>The tool draws the team's hand from its deck (the cards go into the log).</summary>
-    public void DrawHand(TeamId team) =>
-        Do(new DrawCommanderHand(team, [.. CommanderRules.Deal(Setup[team].Faction, Random.Shared, modelledOnly: false, Game.CoreCommanders).Select(c => c.Name)]), select: false);
+    /// <summary>
+    /// Gives each team without a commander one at random (owner: the viewer picks them rather than dealing a hand to pick
+    /// from; the sandbox switches it): any card of the team's deck (only the universal ones without
+    /// <paramref name="core"/> commanders), for a computer team a fully Modelled one (CMD-3). Logged as each team's pick,
+    /// so a replay is exact. Not a person's move: the match's own checks are skipped.
+    /// </summary>
+    private void PickCommanders(IEnumerable<TeamId> computer, bool core)
+    {
+        var ais = computer.ToHashSet();
+        foreach (var team in Setup.Teams.Where(t => State.CommanderOf(t.Team) is null))
+        {
+            var deck = Commanders.For(team.Faction, core).Where(c => !ais.Contains(team.Team) || c.IsModelled).ToList();
+            if (deck.Count > 0)
+                History.Do(new ChooseCommander(team.Team, deck[Random.Shared.Next(deck.Count)].Name));
+        }
+    }
 
     // ------------------------------------------------------------------ abilities
 
