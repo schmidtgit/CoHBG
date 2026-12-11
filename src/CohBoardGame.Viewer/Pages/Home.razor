@@ -6,8 +6,13 @@
 @using CohBoardGame.Viewer.Board
 @using CohBoardGame.Ai
 @inject IJSRuntime JS
+@inject NavigationManager Nav
 
-@if (session is null)
+@if (EditorRequested)
+{
+    <MapEditor />
+}
+else if (session is null)
 {
     <PageTitle>Company of Heroes · Tactical Board Game Assistant</PageTitle>
 
@@ -29,6 +34,10 @@
                     <button class="choice map @(map == selectedMap ? "on" : "")" role="tab" aria-selected="@(map == selectedMap ? "true" : "false")" @onclick="() => selectedMap = map">@map.Name</button>
                 }
             </div>
+            @if (selectedMap.Description is { } about)
+            {
+                <p class="map-about">@about</p>
+            }
         </section>
 
         <section class="teams" aria-label="Teams">
@@ -68,6 +77,10 @@
             </label>
             <button class="start" @onclick="Start">Play</button>
         </div>
+        @if (DebugBuild)
+        {
+            <a class="editor-link" href="map-editor">Map editor</a>
+        }
         @if (loadProblem is not null)
         {
             <p class="message">@loadProblem</p>
@@ -81,6 +94,16 @@ else
 
 @code {
     private BoardSession? session;
+#if DEBUG
+    /// <summary>A debug build (dotnet run): the setup screen links to the map editor.</summary>
+    private static readonly bool DebugBuild = true;
+#else
+    private static readonly bool DebugBuild = false;
+#endif
+
+    /// <summary>The map editor at /?map-editor: a static host that serves only index.html for "/" still reaches it.</summary>
+    private bool EditorRequested => new Uri(Nav.Uri).Query.TrimStart('?').Split('&').Contains("map-editor");
+
     private MapEntry selectedMap = Maps.All[0];
     private Faction team1 = Factions.Us;
     private Faction team2 = Factions.Wehrmacht;

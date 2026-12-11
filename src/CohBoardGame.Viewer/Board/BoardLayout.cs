@@ -33,8 +33,32 @@ public sealed record BoardLayout(
         [Maps.TroisPonts.Id] = TroisPonts,
     };
 
+    /// <summary>The printed map's layout, or for a map from a file (<see cref="MapFile"/>) one fitted to its hexes.</summary>
     public static BoardLayout For(MapEntry map) =>
-        ByMap.TryGetValue(map.Id, out var layout) ? layout : throw new KeyNotFoundException($"No board layout for map '{map.Name}'.");
+        ByMap.TryGetValue(map.Id, out var layout) ? layout : Fit(map.Create().Tiles.Select(t => t.Coord));
+
+    /// <summary>
+    /// A layout around <paramref name="hexes"/>, hexes the size of the printed boards', with a small margin: for maps
+    /// from files and the map editor.
+    /// </summary>
+    public static BoardLayout Fit(IEnumerable<HexCoord> hexes)
+    {
+        var list = hexes.ToList();
+        if (list.Count == 0)
+            list.Add(default);
+        const double hexWidth = 70.11, rowHeight = 57.57, margin = 8;
+        var across = list.Select(h => h.Q + h.R / 2.0).ToList();
+        var (minX, maxX) = (across.Min() * hexWidth, across.Max() * hexWidth);
+        var (minR, maxR) = (list.Min(h => h.R), list.Max(h => h.R));
+        var corner = rowHeight / 1.5;
+        return new BoardLayout(
+            OriginX: margin + hexWidth / 2 - minX,
+            OriginY: margin + corner - rowHeight * minR,
+            HexWidth: hexWidth,
+            RowHeight: rowHeight,
+            Width: maxX - minX + hexWidth + 2 * margin,
+            Height: rowHeight * (maxR - minR) + 2 * corner + 2 * margin);
+    }
 
     /// <summary>Distance from a hex centre to its top corner.</summary>
     public double CornerRadius => RowHeight / 1.5;

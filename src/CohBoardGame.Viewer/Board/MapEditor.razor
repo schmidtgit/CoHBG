@@ -1,0 +1,474 @@
+@using CohBoardGame.Model
+@using CohBoardGame.Model.Content
+@using CohBoardGame.Model.Hexes
+@using CohBoardGame.Model.Map
+@using static CohBoardGame.Viewer.Board.BoardLayout
+@inject IJSRuntime JS
+
+@* The map editor: a map's name, description and starting stockpile, and its hexes (terrain, buildings, flags, spawns,
+   cover and red lines), drawn as the board draws them. It writes a map file (MapFile); put the file in the model's
+   Content/Maps folder and the map is in the game. *@
+<PageTitle>Map editor · Company of Heroes</PageTitle>
+
+@{
+    var file = ToFile();
+    var problems = file.Problems();
+    var draft = Draft(file);
+    var frame = Fit(Positions());
+}
+<main class="map-editor">
+    <header class="editor-head">
+        <a class="back" href="./">‹ Back</a>
+        <h1>Map editor</h1>
+    </header>
+
+    <div class="editor-grid">
+        <aside class="editor-side">
+            <section>
+                <h2>Map</h2>
+                <label class="field">Name <input @bind="name" @bind:event="oninput" placeholder="e.g. Hill 192" /></label>
+                <label class="field" title="Saved games name the map by its id, so keep it once games are played on the map">Id <small>(names the file; empty: from the name)</small>
+                    <input class="map-id" @bind="id" @bind:event="oninput" placeholder="@(MapFile.IdFor(name) is { Length: > 0 } fromName ? fromName : "e.g. hill-192")" spellcheck="false" />
+                </label>
+                <label class="field">Description <small>(optional)</small>
+                    <textarea rows="3" @bind="description" @bind:event="oninput" placeholder="A line or two for the setup screen"></textarea>
+                </label>
+                <div class="field">Starting resources
+                    <div class="resources-in">
+                        <label title="Manpower"><span class="res-dot res-manpower"></span><input type="number" min="0" @bind="manpower" /></label>
+                        <label title="Fuel"><span class="res-dot res-fuel"></span><input type="number" min="0" @bind="fuel" /></label>
+                        <label title="Munitions"><span class="res-dot res-munitions"></span><input type="number" min="0" @bind="munitions" /></label>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Board</h2>
+                <div class="start-from">
+                    <select @bind="template" aria-label="Start from">
+                        <option value="blank-odd">Blank, long odd rows (as Across the Don)</option>
+                        <option value="blank-even">Blank, long even rows (as Trois Ponts)</option>
+                        @foreach (var map in Maps.All)
+                        {
+                            <option value="map:@map.Id">@map.Name</option>
+                        }
+                    </select>
+                    <button @onclick="StartFrom" title="Replace the board being edited">Start from</button>
+                </div>
+                <div class="size">
+                    <label>Columns <input type="number" min="1" max="30" @bind="columns" @bind:after="Resize" /></label>
+                    <label>Rows <input type="number" min="1" max="30" @bind="rows" @bind:after="Resize" /></label>
+                </div>
+                <label class="open" title="Go on with a map file saved from here">
+                    Open a map file
+                    <InputFile OnChange="OpenFile" accept=".json,application/json" />
+                </label>
+                @if (openProblem is not null)
+                {
+                    <p class="message">@openProblem</p>
+                }
+            </section>
+
+            <section>
+                <h2>Tools</h2>
+                <div class="tools" role="radiogroup" aria-label="Tool">
+                    @foreach (var (tool, label) in Tools)
+                    {
+                        <button class="tool @(this.tool == tool ? "on" : "")" role="radio" aria-checked="@(this.tool == tool ? "true" : "false")" @onclick="() => Pick(tool)">@label</button>
+                    }
+                </div>
+                @if (tool == Tool.Building)
+                {
+                    <label class="field">Kind
+                        <select @bind="buildingKind">
+                            <option value="@StructureKind.Building">Building</option>
+                            <option value="@StructureKind.DestroyedBuilding">Destroyed building</option>
+                            <option value="@StructureKind.Bunker">Bunker</option>
+                            <option value="@StructureKind.Cathedral">Cathedral</option>
+                        </select>
+                    </label>
+                }
+                @if (tool == Tool.Flag)
+                {
+                    <div class="flag-pick">
+                        @foreach (var type in Enum.GetValues<ResourceType>())
+                        {
+                            <button title="Add a @type icon" @onclick="() => { if (flagIcons.Count < 4) flagIcons.Add(type); }"><span class="res-dot res-@type.ToString().ToLowerInvariant()"></span>@type</button>
+                        }
+                    </div>
+                    <p class="flag-now">Flag:
+                        @foreach (var icon in flagIcons)
+                        {
+                            <span class="res-dot res-@icon.ToString().ToLowerInvariant()" title="@icon"></span>
+                        }
+                        @(flagIcons.Count == 0 ? "no icons yet" : "")
+                        @if (flagIcons.Count > 0)
+                        {
+                            <button class="clear" @onclick="() => flagIcons.Clear()">Clear</button>
+                        }
+                    </p>
+                }
+                <p class="hint">@ToolHint()</p>
+            </section>
+
+            <section class="output">
+                <h2>File</h2>
+                @if (problems.Count == 0)
+                {
+                    <p class="ready">Ready to play: @hexes.Count hexes, @hexes.Values.Count(h => h.Flag.Count > 0) flags.</p>
+                }
+                else
+                {
+                    <ul class="problems">
+                        @foreach (var problem in problems)
+                        {
+                            <li>@problem</li>
+                        }
+                    </ul>
+                }
+                <button class="download" @onclick="Download" title="@(problems.Count == 0 ? "" : "The map is not playable yet; the file is written anyway")">Download @FileName(file)</button>
+                <p class="hint">Put the file in <code>src/CohBoardGame.Model/Content/Maps</code> and deploy: the map joins the setup screen.</p>
+            </section>
+        </aside>
+
+        <div class="editor-board">
+            <MapPreview Board="draft" Layout="frame">
+                @foreach (var hex in Positions())
+                {
+                    var on = hexes.TryGetValue(hex, out var spec);
+                    if (!on)
+                    {
+                        <polygon class="ghost @(tool == Tool.Hex ? "live" : "")" data-hex="@Position(hex)" points="@frame.Polygon(hex, 1)" @onclick="() => Click(hex)" />
+                        continue;
+                    }
+                    if (SideTool)
+                    {
+                        var (cx, cy) = frame.Center(hex);
+                        foreach (var side in HexDirections.All)
+                        {
+                            var (ax, ay) = frame.Corner(hex, (int)side);
+                            var (bx, by) = frame.Corner(hex, (int)side + 1);
+                            <polygon class="zone" data-hex="@Position(hex)" data-side="@side" points="@F(cx),@F(cy) @F(ax),@F(ay) @F(bx),@F(by)" @onclick="() => ClickSide(hex, side)"><title>@side side</title></polygon>
+                        }
+                    }
+                    else
+                    {
+                        <polygon class="hit @(picked == hex ? "picked" : "")" data-hex="@Position(hex)" points="@frame.Polygon(hex, 1)" @onclick="() => Click(hex)" />
+                    }
+                    if (spec!.Structure is { } kind && kind != StructureKind.DestroyedBuilding && spec.Building is { } number)
+                    {
+                        var (lx, ly) = frame.Center(hex);
+                        <g class="building-no"><text x="@F(lx)" y="@F(ly + 20)">@($"B{number}")</text></g>
+                    }
+                }
+            </MapPreview>
+            <p class="board-note">@(hexes.Count) hexes · columns 0–@(columns - 1), rows 0–@(rows - 1) · a hex is "column,row" as on the board</p>
+        </div>
+    </div>
+</main>
+
+@code {
+    private enum Tool { Hex, Water, Building, JoinBuilding, Flag, Spawn1, Spawn2, TankTrap, Ice, LightCover, HeavyCover, RedLine, Erase }
+
+    private static readonly (Tool Tool, string Label)[] Tools =
+    [
+        (Tool.Hex, "Hexes"), (Tool.Water, "Water"), (Tool.Building, "Building"), (Tool.JoinBuilding, "Join buildings"),
+        (Tool.Flag, "Flag"), (Tool.Spawn1, "Spawn 1"), (Tool.Spawn2, "Spawn 2"), (Tool.TankTrap, "Tank trap"), (Tool.Ice, "Ice"),
+        (Tool.LightCover, "Light cover"), (Tool.HeavyCover, "Heavy cover"), (Tool.RedLine, "Red line"), (Tool.Erase, "Erase"),
+    ];
+
+    /// <summary>One hex being edited (a mutable <see cref="MapHex"/>).</summary>
+    private sealed class EditHex
+    {
+        public bool Water, TankTrap, Ice;
+        public StructureKind? Structure;
+        public int? Building;
+        public int? Spawn;
+        public List<ResourceType> Flag = [];
+        public readonly CoverLevel[] Cover = new CoverLevel[6];
+        public readonly bool[] Red = new bool[6];
+    }
+
+    private string name = "";
+
+    /// <summary>The id typed in (empty: the one the name gives, <see cref="MapFile.IdFor"/>).</summary>
+    private string id = "";
+    private string description = "";
+    private int manpower = 6, fuel = 6, munitions = 6;
+    private int columns = 13, rows = 11;
+    private string template = "blank-odd";
+    private Dictionary<HexCoord, EditHex> hexes = [];
+    private Tool tool = Tool.Hex;
+    private StructureKind buildingKind = StructureKind.Building;
+    private readonly List<ResourceType> flagIcons = [ResourceType.Manpower, ResourceType.Victory];
+    private HexCoord? picked;
+    private string? openProblem;
+
+    protected override void OnInitialized() => Blank(longOddRows: true);
+
+    private bool SideTool => tool is Tool.LightCover or Tool.HeavyCover or Tool.RedLine;
+
+    /// <summary>Every position of the board's frame, "column,row" from 0: hexes of the map and the empty ones around them.</summary>
+    private IEnumerable<HexCoord> Positions()
+    {
+        for (var row = 0; row < rows; row++)
+            for (var column = 0; column < columns; column++)
+                yield return MapLibrary.At(column, row);
+    }
+
+    private void Blank(bool longOddRows)
+    {
+        hexes = [];
+        (columns, rows) = (13, 11);
+        foreach (var hex in Positions())
+        {
+            var (column, row) = MapLibrary.BoardPosition(hex);
+            var longRow = row % 2 == 1 == longOddRows;
+            if (longRow ? column <= 12 : longOddRows ? column <= 11 : column >= 1)
+                hexes[hex] = new EditHex();
+        }
+        picked = null;
+    }
+
+    private void StartFrom()
+    {
+        openProblem = null;
+        if (template == "blank-odd" || template == "blank-even")
+        {
+            Blank(template == "blank-odd");
+            return;
+        }
+        var entry = Maps.Named(template["map:".Length..]);
+        Load(MapFile.From(entry.Create(), entry.Name, entry.Description, entry.StartingStockpile), keepName: true);
+    }
+
+    private async Task OpenFile(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            await using var stream = e.File.OpenReadStream(maxAllowedSize: 5_000_000);
+            using var reader = new StreamReader(stream);
+            Load(MapFile.FromJson(await reader.ReadToEndAsync()), keepName: false);
+            openProblem = null;
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException)
+        {
+            openProblem = ex.Message;
+        }
+    }
+
+    /// <summary>Takes a map file into the editor; a printed map keeps the name typed so far (it is a starting point).</summary>
+    private void Load(MapFile file, bool keepName)
+    {
+        if (!keepName || string.IsNullOrWhiteSpace(name))
+            name = keepName ? $"{file.Name} (edited)" : file.Name;
+        if (!keepName)
+            id = file.Id;
+        if (!keepName || string.IsNullOrWhiteSpace(description))
+            description = file.Description ?? "";
+        (manpower, fuel, munitions) = (file.StartingResources.Manpower, file.StartingResources.Fuel, file.StartingResources.Munitions);
+        hexes = [];
+        foreach (var h in file.Hexes)
+        {
+            var spec = new EditHex
+            {
+                Water = h.Water == true, TankTrap = h.TankTrap == true, Ice = h.Ice == true,
+                Structure = h.Structure, Building = h.Building, Spawn = h.Spawn?.Value, Flag = [.. h.Flag ?? []],
+            };
+            foreach (var side in h.LightCover ?? [])
+                spec.Cover[(int)side] = CoverLevel.Light;
+            foreach (var side in h.HeavyCover ?? [])
+                spec.Cover[(int)side] = CoverLevel.Heavy;
+            foreach (var side in h.RedLines ?? [])
+                spec.Red[(int)side] = true;
+            hexes[h.Hex] = spec;
+        }
+        var positions = hexes.Keys.Select(MapLibrary.BoardPosition).ToList();
+        columns = Math.Max(1, positions.Count == 0 ? 13 : positions.Max(p => p.Column) + 1);
+        rows = Math.Max(1, positions.Count == 0 ? 11 : positions.Max(p => p.Row) + 1);
+        picked = null;
+    }
+
+    /// <summary>A smaller frame drops the hexes outside it.</summary>
+    private void Resize()
+    {
+        (columns, rows) = (Math.Clamp(columns, 1, 30), Math.Clamp(rows, 1, 30));
+        foreach (var hex in hexes.Keys.ToList())
+        {
+            var (column, row) = MapLibrary.BoardPosition(hex);
+            if (column < 0 || row < 0 || column >= columns || row >= rows)
+                RemoveHex(hex);
+        }
+    }
+
+    private void Pick(Tool next)
+    {
+        tool = next;
+        picked = null;
+    }
+
+    private void Click(HexCoord hex)
+    {
+        if (tool == Tool.Hex)
+        {
+            if (hexes.ContainsKey(hex))
+                RemoveHex(hex);
+            else
+                hexes[hex] = new EditHex();
+            return;
+        }
+        if (!hexes.TryGetValue(hex, out var h))
+            return;
+        switch (tool)
+        {
+            case Tool.Water:
+                h.Water = !h.Water;
+                if (h.Water)
+                    (h.Structure, h.Building) = (null, null);
+                break;
+            case Tool.Building:
+                if (h.Structure == buildingKind)
+                    (h.Structure, h.Building) = (null, null);
+                else
+                    (h.Structure, h.Building, h.Water) = (buildingKind, NextBuildingNumber(), false);
+                break;
+            case Tool.JoinBuilding:
+                Join(hex, h);
+                break;
+            case Tool.Flag:
+                h.Flag = h.Flag.SequenceEqual(flagIcons) ? [] : [.. flagIcons];
+                break;
+            case Tool.Spawn1:
+                h.Spawn = h.Spawn == 1 ? null : 1;
+                break;
+            case Tool.Spawn2:
+                h.Spawn = h.Spawn == 2 ? null : 2;
+                break;
+            case Tool.TankTrap:
+                h.TankTrap = !h.TankTrap;
+                break;
+            case Tool.Ice:
+                h.Ice = !h.Ice;
+                break;
+            case Tool.Erase:
+                foreach (var side in HexDirections.All)
+                    SetRed(hex, side, false);
+                hexes[hex] = new EditHex();
+                break;
+        }
+    }
+
+    /// <summary>Join buildings: the first building hex tapped, then each one to join to it (its whole building joins).</summary>
+    private void Join(HexCoord hex, EditHex h)
+    {
+        if (h.Structure is null or StructureKind.DestroyedBuilding)
+            return;
+        if (picked is not { } first || first == hex || !hexes.TryGetValue(first, out var target) || target.Structure is null)
+        {
+            picked = picked == hex ? null : hex;
+            return;
+        }
+        var from = h.Building;
+        foreach (var other in hexes.Values.Where(o => o.Structure is not null && o.Building == from))
+            (other.Structure, other.Building) = (target.Structure, target.Building);
+    }
+
+    private int NextBuildingNumber() => hexes.Values.Select(h => h.Building ?? 0).DefaultIfEmpty().Max() + 1;
+
+    private void ClickSide(HexCoord hex, HexDirection side)
+    {
+        var h = hexes[hex];
+        switch (tool)
+        {
+            case Tool.LightCover:
+            case Tool.HeavyCover:
+                var level = tool == Tool.LightCover ? CoverLevel.Light : CoverLevel.Heavy;
+                h.Cover[(int)side] = h.Cover[(int)side] == level ? CoverLevel.None : level;
+                break;
+            case Tool.RedLine:
+                SetRed(hex, side, !h.Red[(int)side]);
+                break;
+        }
+    }
+
+    /// <summary>A red line is on the edge: both hexes have it.</summary>
+    private void SetRed(HexCoord hex, HexDirection side, bool on)
+    {
+        if (hexes.TryGetValue(hex, out var h))
+            h.Red[(int)side] = on;
+        if (hexes.TryGetValue(hex.Neighbor(side), out var other))
+            other.Red[(int)side.Opposite()] = on;
+    }
+
+    private void RemoveHex(HexCoord hex)
+    {
+        foreach (var side in HexDirections.All)
+            SetRed(hex, side, false);
+        hexes.Remove(hex);
+        if (picked == hex)
+            picked = null;
+    }
+
+    private string ToolHint() => tool switch
+    {
+        Tool.Hex => "Tap an empty (dashed) position to add a hex, a hex to remove it.",
+        Tool.Water => "Tap a hex to make it water (no building), again to make it land.",
+        Tool.Building => "Tap a hex to put a one-hex building of this kind on it, again to remove it.",
+        Tool.JoinBuilding => "Tap a building, then the buildings to join to it: they become one multi-hex building (same B number).",
+        Tool.Flag => "Pick the flag's icons (one per point of income), then tap a hex. Tapping a hex with the same flag removes it.",
+        Tool.Spawn1 => "Tap the hexes of Team 1's Spawn Area.",
+        Tool.Spawn2 => "Tap the hexes of Team 2's Spawn Area.",
+        Tool.TankTrap => "Tap a hex for a printed tank trap (a footbridge, say), again to remove it.",
+        Tool.Ice => "Tap a hex for ice (snow maps), again to remove it.",
+        Tool.LightCover => "Tap near a side of a hex: a light cover line inside that hex, on that side. Again to remove it.",
+        Tool.HeavyCover => "Tap near a side of a hex: a heavy cover line inside that hex, on that side. Again to remove it.",
+        Tool.RedLine => "Tap near a side of a hex: a red impassable line along that edge (for both hexes). Again to remove it.",
+        _ => "Tap a hex to clear everything on it (the hex stays).",
+    };
+
+    private MapFile ToFile()
+    {
+        static List<HexDirection>? Sides(Func<HexDirection, bool> has) => HexDirections.All.Where(has).ToList() is { Count: > 0 } s ? s : null;
+        var list = hexes
+            .OrderBy(p => p.Key.R).ThenBy(p => MapLibrary.BoardPosition(p.Key).Column)
+            .Select(p => new MapHex(p.Key)
+            {
+                Water = p.Value.Water ? true : null,
+                Structure = p.Value.Structure,
+                Building = p.Value.Structure is null or StructureKind.DestroyedBuilding ? null : p.Value.Building,
+                TankTrap = p.Value.TankTrap ? true : null,
+                Ice = p.Value.Ice ? true : null,
+                Spawn = p.Value.Spawn is { } team ? new TeamId(team) : null,
+                Flag = p.Value.Flag.Count > 0 ? [.. p.Value.Flag] : null,
+                LightCover = Sides(d => p.Value.Cover[(int)d] == CoverLevel.Light),
+                HeavyCover = Sides(d => p.Value.Cover[(int)d] == CoverLevel.Heavy),
+                RedLines = Sides(d => p.Value.Red[(int)d]),
+            })
+            .ToList();
+        return new MapFile(MapFile.FormatName, MapFile.CurrentVersion, string.IsNullOrWhiteSpace(id) ? MapFile.IdFor(name) : id.Trim(), name.Trim(),
+            string.IsNullOrWhiteSpace(description) ? null : description.Trim(), new MapResources(manpower, fuel, munitions), list);
+    }
+
+    private static GameMap Draft(MapFile file)
+    {
+        try
+        {
+            return file.Draft();
+        }
+        catch (InvalidDataException)
+        {
+            return new MapBuilder(file.Name).Build();
+        }
+    }
+
+    /// <summary>"column,row" as on the board.</summary>
+    private static string Position(HexCoord hex) => MapLibrary.BoardPosition(hex) is var (column, row) ? $"{column},{row}" : "";
+
+    private static string FileName(MapFile file) => $"{(file.Id is { Length: > 0 } id ? id : "map")}.json";
+
+    private async Task Download()
+    {
+        var file = ToFile();
+        await JS.InvokeVoidAsync("cohFiles.download", FileName(file), file.ToJson());
+    }
+}

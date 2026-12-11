@@ -518,3 +518,21 @@ the starting stockpile is 6/4/4. The terrain is not symmetric. Water: (7,2), (7,
 bridges (8,2), (6,4) and (8,9) are ordinary hexes. Red lines: (9,1) SW and SE (pond), (6,2)–(7,1) and (6,3)–(6,4). No
 tank traps. Cover lines were picked out by colour and checked by eye; lines under the spawn banners ((7,1) NE, (4,10) W
 and SW) are guesses. The arena plays it in its map rotation; `--map trois-ponts` plays only it.
+
+## Map editor and map files
+
+The viewer has a map editor: *Map editor* under **Play** in a debug build (`dotnet run`), at `/map-editor`, and at
+`/?map-editor` anywhere (the published site on the Bunny CDN has no fallback to `index.html`, so only the second works
+there). It sets the map's name, its id (which names the file and saved games use; from the name unless set by hand), an
+optional description for the setup screen, and the starting
+Manpower, Fuel and Munitions, and draws the board as the game does: start from a blank board or a printed map, then
+add or remove hexes and set water, buildings (joined into multi-hex buildings), flags (one icon per point of income),
+each team's Spawn Area, printed tank traps, ice, light and heavy cover (inside a hex, per side) and red lines (on an
+edge, for both hexes). It lists what keeps the map from being playable (a name, both Spawn Areas, at least one flag)
+and **Download** writes `<id>.json`; *Open a map file* goes on with one.
+
+A map file (`MapFile`, format `coh-board-game-map`) lists only what is on each hex, by its position on the board
+("column,row", as saved games). Put it in `src/CohBoardGame.Model/Content/Maps/` and rebuild: it is built into the
+model and joins `Maps.All` after the printed maps, so it shows on the setup screen, saved games on it load, and the
+arena plays it (with `--map all`). A board for it is fitted to its hexes (`BoardLayout.Fit`). A file that is not a
+playable map, or whose id is taken, is left out (`Maps.FileProblems`), and a test fails on it.

@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- Maps made with the viewer's map editor: drop the .json file here and it is in Maps.All. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Content/Maps/*.json" />
+  </ItemGroup>
+
 </Project>

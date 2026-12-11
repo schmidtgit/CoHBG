@@ -20,6 +20,9 @@ public sealed record Faction(string Name, IReadOnlyList<TierBuilding> Buildings,
 /// <summary>A playable map, and the stockpile each player starts with on it (from the Mission Booklet).</summary>
 public sealed record MapEntry(string Id, string Name, Func<GameMap> Create, ResourceAmounts StartingStockpile)
 {
+    /// <summary>A line or two about the map, for the setup screen (null: none).</summary>
+    public string? Description { get; init; }
+
     public override string ToString() => Name;
 }
 
@@ -95,7 +98,16 @@ public static class Maps
         return () => map.Value;
     }
 
-    public static readonly IReadOnlyList<MapEntry> All = [AcrossTheDon, MoroRiver, TroisPonts];
+    /// <summary>The printed maps transcribed in <see cref="MapLibrary"/>.</summary>
+    public static readonly IReadOnlyList<MapEntry> Printed = [AcrossTheDon, MoroRiver, TroisPonts];
+
+    private static readonly (IReadOnlyList<MapEntry> Maps, IReadOnlyList<string> Problems) Files = MapFile.Embedded(Printed.Select(m => m.Id));
+
+    /// <summary>Every map: the printed ones, then the map files in <c>Content/Maps</c> (see <see cref="MapFile"/>).</summary>
+    public static readonly IReadOnlyList<MapEntry> All = [.. Printed, .. Files.Maps];
+
+    /// <summary>Map files in <c>Content/Maps</c> that were left out, and why.</summary>
+    public static IReadOnlyList<string> FileProblems => Files.Problems;
 
     /// <summary>The map with this id or name, in any case: "moro-river" or "Moro River".</summary>
     public static MapEntry Named(string idOrName) =>

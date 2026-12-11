@@ -7,8 +7,9 @@
 
 @* A map drawn from its data the way the board draws it (terrain, buildings, cover, red lines, flags, spawns), with
    nothing to click: the setup screen's picture of the map. Given a game's State (the end-of-game screen), its flags in
-   their owners' colours, destroyed buildings and the units where they stand. *@
-<svg class="board map-preview" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMid meet" role="img" aria-label="@Map.Name">
+   their owners' colours, destroyed buildings and the units where they stand. The map editor draws its map being made
+   (Board) on a layout of its own, with its clickable layer on top (ChildContent). *@
+<svg class="board map-preview" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMid meet" role="img" aria-label="@(Map?.Name ?? M.Name)">
     @foreach (var tile in M.Tiles)
     {
         <polygon class="hex @TerrainClass(tile)" points="@L.Polygon(tile.Coord)" />
@@ -73,25 +74,32 @@
             </g>
         }
     }
+    @ChildContent
 </svg>
 
 @code {
-    [Parameter, EditorRequired] public MapEntry Map { get; set; } = null!;
+    /// <summary>The map to draw (or <see cref="Board"/>).</summary>
+    [Parameter] public MapEntry? Map { get; set; }
+
+    /// <summary>A board to draw instead of <see cref="Map"/>'s, e.g. the map editor's.</summary>
+    [Parameter] public GameMap? Board { get; set; }
+
+    /// <summary>Where to draw it (null: the map's own layout).</summary>
+    [Parameter] public BoardLayout? Layout { get; set; }
+
+    /// <summary>More to draw on top, in the same coordinates.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
 
     /// <summary>A game on this map, to draw as it stands (null: the map alone).</summary>
     [Parameter] public GameState? State { get; set; }
 
-    private MapEntry? _drawn;
     private GameMap M = null!;
     private BoardLayout L = null!;
 
     protected override void OnParametersSet()
     {
-        if (_drawn == Map)
-            return;
-        _drawn = Map;
-        M = Map.Create();
-        L = BoardLayout.For(Map);
+        M = Board ?? Map?.Create() ?? throw new InvalidOperationException("MapPreview needs a Map or a Board.");
+        L = Layout ?? (Board is null && Map is { } entry ? BoardLayout.For(entry) : BoardLayout.Fit(M.Tiles.Select(t => t.Coord)));
     }
 
     private static string TerrainClass(Tile tile) => tile.Terrain switch
