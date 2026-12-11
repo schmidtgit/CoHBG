@@ -125,16 +125,21 @@ public static class Retreat
     /// (its own hex at 0), nearest first. A hex where <paramref name="stopsAt"/> holds ends the way: nothing is reached
     /// through it.
     /// </summary>
-    private static IEnumerable<(HexCoord Hex, int Steps)> Walk(GameState state, Unit unit, int limit, Func<HexCoord, bool> stopsAt)
+    /// <remarks>
+    /// A list, not an iterator: in the published (AOT-compiled) viewer, a <c>yield return</c> at the top of this
+    /// <c>while</c> loop froze the page in the next garbage collection (dotnet/runtime#134743).
+    /// </remarks>
+    private static List<(HexCoord Hex, int Steps)> Walk(GameState state, Unit unit, int limit, Func<HexCoord, bool> stopsAt)
     {
         var start = state.LocationOf(unit);
         var reached = new Dictionary<HexCoord, int> { [start] = 0 };
         var queue = new Queue<HexCoord>([start]);
+        var walked = new List<(HexCoord Hex, int Steps)>();
         while (queue.Count > 0)
         {
             var hex = queue.Dequeue();
             var steps = reached[hex];
-            yield return (hex, steps);
+            walked.Add((hex, steps));
             if (steps == limit || (steps > 0 && stopsAt(hex)))
                 continue;
             foreach (var d in HexDirections.All)
@@ -147,5 +152,6 @@ public static class Retreat
                 }
             }
         }
+        return walked;
     }
 }
