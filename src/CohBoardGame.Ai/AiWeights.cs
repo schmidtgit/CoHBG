@@ -63,6 +63,50 @@ public sealed record AiWeights
     /// <summary>Pull of flags the team does not hold on its capturing units, scaled by the flag's income value.</summary>
     public double FlagPressure { get; init; } = 0.6;
 
+    /// <summary>
+    /// Each capturing unit can take one flag a round, so in the pull (<see cref="FlagPressure"/>) each pulls towards one
+    /// flag: a unit standing on a flag it is taking pulls no other, and the rest are matched to the flags they draw
+    /// the most to, best first. A flag left without a unit of its own still pulls the nearest one at this share (1: every
+    /// unit pulls every flag near it, as before, so two squads would head for one flag and leave another).
+    /// </summary>
+    [Share]
+    public double SharedFlagPull { get; init; } = 0.5;
+
+    /// <summary>
+    /// In the pull (<see cref="FlagPressure"/>), a capturing unit that cannot get onto the flag before this round's
+    /// captures (its CP left, and turns left for the enemy) pulls it at this share. A flag taken this round beats standing
+    /// a hex from a better one with no CP left: squads walked past a flag they could take to stop next to the Victory
+    /// flag, and took nothing (as <see cref="SpawnLater"/> does for new units).
+    /// </summary>
+    [Share]
+    public double LaterPull { get; init; } = 0.5;
+
+    /// <summary>
+    /// How much a flag counts by where it lies for the team (<see cref="FlagZone"/>): within
+    /// <see cref="MapKnowledge.ZoneReach"/> steps of our Spawn Area (home), of the enemy's (enemy), or between them
+    /// (contested). It multiplies what the flag is worth when holding it, its pull on capturers and the fight over it, for
+    /// both teams alike (it is what the flag matters to us): home flags above the others make the AI defend, enemy flags
+    /// above them make it raid. All 1: every flag by its income alone.
+    /// </summary>
+    [Bounds(0.25, 4)]
+    public double HomeFlags { get; init; } = 1;
+
+    /// <inheritdoc cref="HomeFlags"/>
+    [Bounds(0.25, 4)]
+    public double ContestedFlags { get; init; } = 1;
+
+    /// <inheritdoc cref="HomeFlags"/>
+    [Bounds(0.25, 4)]
+    public double EnemyFlags { get; init; } = 1;
+
+    /// <summary>The <see cref="HomeFlags"/>, <see cref="ContestedFlags"/> or <see cref="EnemyFlags"/> weight of a zone.</summary>
+    public double FlagsIn(FlagZone zone) => zone switch
+    {
+        FlagZone.Home => HomeFlags,
+        FlagZone.Enemy => EnemyFlags,
+        _ => ContestedFlags,
+    };
+
     /// <summary>Weight of the damage each side expects to deal if the Damage Phase came now.</summary>
     public double ExpectedExchange { get; init; } = 0.8;
 
@@ -117,6 +161,12 @@ public sealed record AiWeights
     /// <summary>Bonus for Infantry standing in cover against the enemy (per static cover die).</summary>
     public double Cover { get; init; } = 0.6;
 
+    /// <summary>
+    /// <see cref="Cover"/> for Infantry in an intact bunker (BLD-8), per cover die: it starts as a house's, and the bunker's
+    /// +1 AP die counts in the expected fire. Training may find a bunker worth more.
+    /// </summary>
+    public double BunkerCover { get; init; } = 0.6;
+
     /// <summary>A passenger near the enemy counts as standing in this many cover dice (it cannot be targeted at all).</summary>
     public double PassengerCover { get; init; } = 2;
 
@@ -145,6 +195,13 @@ public sealed record AiWeights
     /// </summary>
     [Bounds(0, 0.5)]
     public double Spread { get; init; } = 0.05;
+
+    /// <summary>
+    /// Not a knob: in the game's first this many rounds <see cref="Spread"/> is off. The opening is a race for the flags:
+    /// a squad three hexes from one needs all of a turn's CP, and spreading them left squads a hex short when the round
+    /// ended. A turn's CP then go into one unit until it gets where it is going, the rest (if it has CP to spare) to the next.
+    /// </summary>
+    public int OpeningRounds { get; init; } = 2;
 
     /// <summary>Value of a set-up machine gun covering a flag (per point of the flag's income value): Overwatch and pins deny it.</summary>
     public double MachineGunDenial { get; init; } = 0.5;
@@ -338,6 +395,15 @@ public sealed record AiWeights
     /// the unit retreats out of it (it cannot capture this round) and loses the building's cover.
     /// </summary>
     public double BuildingFall { get; init; } = 3;
+
+    /// <summary>
+    /// Shooting down an empty building (BLD-5, BLD-6) the enemy is likelier to use than we are: its cover drops to a
+    /// destroyed building's (3 dice to 1; a bunker also loses its AP die). Per cover die lost, valued as
+    /// <see cref="Cover"/> (<see cref="BunkerCover"/>) against <see cref="ExpectedExchange"/>, times how much nearer the
+    /// enemy's Infantry are to it than ours (0 to 1), credited per point of its health the shots take. Destroyed buildings
+    /// still block sight (LOS-1), so it opens no lines.
+    /// </summary>
+    public double BuildingDenial { get; init; } = 1;
 
     /// <summary>Value of clearing enemy wire or tank traps from a flag we want (per point of its income value), or from a hex we assault.</summary>
     public double DefenseRemoval { get; init; } = 0.4;

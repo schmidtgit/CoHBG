@@ -34,11 +34,101 @@ public sealed partial class ManeuverPlanner(AiWeights w, Random random)
 
     /// <summary>
     /// The next step for the team, or null to end its turn: the best single step, or with <see cref="Search"/> planning
-    /// whole turns, the next step of the best turn.
+    /// whole turns, the next step of the best turn. A retreat it chooses waits for the final retreat step
+    /// (<see cref="Retreats"/>): the unit stays where the enemy has to deal with it, and the turn is planned as if it had
+    /// gone.
     /// </summary>
-    public IReadOnlyList<GameAction>? Next(Game game, TeamId team, int cpLeft, EvalContext context) =>
-        Opening(game, team, cpLeft) is { } ability ? [ability]
-        : Search.PlansTurns ? NextPlanned(game, team, cpLeft, context) : NextStep(game, team, cpLeft, context);
+    public IReadOnlyList<GameAction>? Next(Game game, TeamId team, int cpLeft, EvalContext context)
+    {
+        for (var i = 0; i < 12; i++)
+        {
+            var planned = AsPlanned(game, team);
+            var step = Opening(planned, team, cpLeft) is { } ability ? [ability]
+                : Search.PlansTurns ? NextPlanned(planned, team, cpLeft, context) : NextStep(planned, team, cpLeft, context);
+            if (step is [RetreatUnit retreat])
+            {
+                _retreats[retreat.Unit] = retreat.To;
+                continue;
+            }
+            return step is null ? null : WithForcedRetreats(planned, step);
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Retreats the team means to make this round and has not made yet (unit and hex): chosen in its turns, made in the
+    /// final retreat step (<see cref="FinalRetreats"/>). Retreating early is legal but rarely good: a unit left standing
+    /// draws the enemy's moves and fire, and then leaves before the Damage Phase. Only when another of our units is to
+    /// end on its hex does it retreat at once (<see cref="WithForcedRetreats"/>).
+    /// </summary>
+    private readonly Dictionary<UnitId, HexCoord> _retreats = [];
+
+    private int _retreatsRound = -1;
+
+    /// <summary>Where each unit that means to retreat stands on the real board (as of the last <see cref="AsPlanned"/>).</summary>
+    private readonly Dictionary<UnitId, HexCoord?> _standing = [];
+
+    /// <summary>The retreats the team means to make this round (<see cref="_retreats"/>).</summary>
+    public IReadOnlyDictionary<UnitId, HexCoord> Retreats => _retreats;
+
+    /// <summary>Remembers that the unit is to retreat to <paramref name="to"/> this round (as choosing the retreat does).</summary>
+    internal void PlanRetreat(Game game, UnitId unit, HexCoord to)
+    {
+        AsPlanned(game, game.State[unit].Team);
+        _retreats[unit] = to;
+    }
+
+    /// <summary>
+    /// The game as the team plans it: its units that mean to retreat already retreated (the same game if none). A
+    /// retreat that can no longer be made (the unit is gone or cannot retreat) is forgotten, and all of them at a new round.
+    /// </summary>
+    private Game AsPlanned(Game game, TeamId team)
+    {
+        if (_retreatsRound != game.Round)
+        {
+            _retreats.Clear();
+            _retreatsRound = game.Round;
+        }
+        _standing.Clear();
+        if (_retreats.Count == 0)
+            return game;
+        var planned = game.Clone();
+        foreach (var (id, to) in _retreats.OrderBy(r => r.Key.Value).ToList())
+        {
+            if (!game.State.TryGetUnit(id, out var unit) || unit.Team != team || !CanRetreat(unit) || !TryApply(planned, [new RetreatUnit(id, to)]))
+                _retreats.Remove(id);
+            else
+                _standing[id] = unit.Hex;
+        }
+        return _retreats.Count == 0 ? game : planned;
+    }
+
+    /// <summary>
+    /// The step as played on the real board: a unit that means to retreat retreats first if the step puts another of our
+    /// units on its hex (the plan saw that hex empty). That is the one time an early retreat pays.
+    /// </summary>
+    private IReadOnlyList<GameAction> WithForcedRetreats(Game planned, IReadOnlyList<GameAction> step)
+    {
+        if (_retreats.Count == 0)
+            return step;
+        var after = planned.Clone();
+        if (!TryApply(after, step))
+            return step;
+        var forced = new List<GameAction>();
+        foreach (var (id, to) in _retreats.OrderBy(r => r.Key.Value).ToList())
+        {
+            // Where the unit stands on the real board: the hex it left in the plan.
+            if (_standing.GetValueOrDefault(id) is not { } hex)
+                continue;
+            var there = planned.State.UnitsOn(hex).Select(u => u.Id).ToHashSet();
+            if (after.State.UnitsOn(hex).Any(u => !there.Contains(u.Id)))
+            {
+                forced.Add(new RetreatUnit(id, to));
+                _retreats.Remove(id);
+            }
+        }
+        return forced.Count == 0 ? step : [.. forced, .. step];
+    }
 
     /// <summary>For commander abilities used at the start of the Maneuver Phase (strikes, recon, group moves, round buffs).</summary>
     private PurchasePlanner? _commander;
@@ -98,14 +188,19 @@ public sealed partial class ManeuverPlanner(AiWeights w, Random random)
     /// <summary>
     /// The final retreat step at the end of the Maneuver Phase (nobody moves after it): retreat each Infantry unit whose
     /// retreat makes the position better (it would die for nothing, or saves VP). Applied to <paramref name="game"/>.
+    /// The retreats planned in the team's turns (<see cref="Retreats"/>) are made now unless staying has turned out
+    /// better (they need no <see cref="AiWeights.MinimumGain"/>): the enemy has spent its turns on those units.
     /// </summary>
     public IReadOnlyList<GameAction> FinalRetreats(Game game, TeamId team)
     {
         var context = new EvalContext(game, team, TurnContext.Settled, w);
+        var planned = _retreatsRound == game.Round ? _retreats.Keys.ToHashSet() : [];
+        _retreats.Clear();
         var retreats = new List<GameAction>();
         for (var i = 0; i < 12; i++)
         {
-            var bestScore = Evaluator.Score(game, team, w, context) + w.MinimumGain;
+            var stay = Evaluator.Score(game, team, w, context);
+            var bestGain = 0.0;
             GameAction? best = null;
             foreach (var unit in game.State.Units.Where(u => u.Team == team && CanRetreat(u)))
             {
@@ -115,10 +210,11 @@ public sealed partial class ManeuverPlanner(AiWeights w, Random random)
                 var trial = game.Clone();
                 if (!TryApply(trial, [retreat]))
                     continue;
-                var score = Evaluator.Score(trial, team, w, context);
-                if (score > bestScore)
+                // A planned retreat goes unless staying is better; any other must gain MinimumGain.
+                var gain = Evaluator.Score(trial, team, w, context) - stay - (planned.Contains(unit.Id) ? 0 : w.MinimumGain);
+                if (gain > bestGain || (gain == bestGain && best is null && planned.Contains(unit.Id)))
                 {
-                    bestScore = score;
+                    bestGain = gain;
                     best = retreat;
                 }
             }

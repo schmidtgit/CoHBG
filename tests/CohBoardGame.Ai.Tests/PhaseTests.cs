@@ -110,8 +110,9 @@ public class FlagValueTests
         TestBoard.Add(game, TestBoard.Ger, Wehrmacht.Kubelwagen, TestBoard.H(4, 0));
         var driving = Term(game, TestBoard.Ger, "pressure");
 
-        // 4 moves a round (3 CP and a Speed Die) against 3: 4 steps count as 3.
-        Assert.Equal(1 / (1 + 3.0), driving / walking * (1 / (1 + 4.0)), 6);
+        // 4 moves a round (3 CP and a Speed Die) against 3: 4 steps count as 3. And the car gets there this round, the
+        // squad (3 CP) does not: its pull counts at LaterPull.
+        Assert.Equal(1 / (1 + 3.0), driving / walking * (AiWeights.Default.LaterPull / (1 + 4.0)), 6);
     }
 
     [Fact]

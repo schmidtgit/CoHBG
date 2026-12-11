@@ -248,7 +248,8 @@ hex, every turn, dice) is too big to search, so it is cut down:
   move at all, so the last turn of the round can safely pick off what is in range. Unspent actions that can still be
   used this round have a little value (split moves, keep options open), and while more turns follow, CP poured into
   one unit cost a little (`Spread`): many units moved a little can each still follow up, and give the enemy more to
-  answer. A step must gain `MinimumGain`, capped at 0.5: self-play pushed the Wehrmacht's to 1.9, and against people
+  answer. Not in the first `OpeningRounds` (2): the opening is a race for the flags, and a turn's CP go into one squad
+  until it gets there. A step must gain `MinimumGain`, capped at 0.5: self-play pushed the Wehrmacht's to 1.9, and against people
   it then passed its turns with its reserves at home.
 - **Flags as the Supply Phase will see them.** A unit on an enemy flag neutralizes it (even if it then dies) unless
   the hex is assaulted or the unit is pinned, survivors capture, and an assaulter that destroys the defender takes the
@@ -263,13 +264,30 @@ hex, every turn, dice) is too big to search, so it is cut down:
   (3 CP, at most 3 per unit, plus Speed Dice; passengers move with their transport), so a Kubelwagen or Jeep, faster
   still with its speed upgrade and with a squad inside, reaches flags far away. New units spawn on the hex from which
   they reach the most valuable flag next round.
+- **One flag per squad, this round first.** A squad can take one flag a round, so in the pull towards flags each squad
+  pulls one: a squad on a flag it is taking pulls no other, the others are matched one to a flag, and a flag left
+  without one feels the nearest at `SharedFlagPull`. A squad that cannot get onto a flag before the round's captures
+  (no CP left for it) pulls it at `LaterPull`: before, squads walked past a flag they could take to stop next to the
+  Victory flag, and took nothing that round.
+- **Home, contested and enemy flags.** A flag within 3 steps of our Spawn Area is a home flag, within 3 of the enemy's
+  an enemy flag, the rest contested; `HomeFlags`, `ContestedFlags` and `EnemyFlags` (all 1 to start, 0.25 to 4)
+  multiply what each counts for (holding it, the pull, the fight over it), so training can make a faction defend or
+  raid.
+- **Buildings.** HE and Flame on an enemy in a building count what they do to the building (`BuildingDamage`,
+  `BuildingFall`). Infantry in a bunker count its cover by `BunkerCover` (as a house's to start) and its AP die in the
+  damage forecast. In the Damage Phase the AI also shoots down empty buildings the enemy's Infantry are nearer to than
+  ours (`BuildingDenial`): the cover they lose, 3 dice to 1 (a bunker also its AP die). A destroyed building still
+  blocks sight, so it opens no lines.
 - **Taking from the enemy.** An enemy flag counts twice a neutral one (they lose the income, we gain it), and more
   when the enemy is short of that resource (`ResourceNeed`); stealing a Victory flag swings the VP race both ways.
 - **Fortifying.** Wire (against Infantry) and tank traps (against vehicles) on its own flags count for the team
   holding them, so a wrench unit standing on a flag uses spare actions to fortify it. Sandbags facing the enemy count
   through the cover they add to the damage forecast.
 - **Final retreats.** After the last turn each side, in turn order, retreats Infantry that would die for nothing
-  (positions are final, so the forecast is exact).
+  (positions are final, so the forecast is exact). A retreat the AI chooses during its turns waits for this step: the
+  unit stays where the enemy has to spend moves and fire on it, the rest of the round is planned as if it had gone
+  (`ManeuverPlanner.Retreats`), and it leaves here unless staying has turned out better. It retreats at once only
+  when another of its units is to end on its hex. (An early "forward" retreat to a Major is not planned.)
 - **Transports.** A passenger cannot be targeted and fires out from its transport's hex, so a loaded half-track or
   scout car is a mobile, protected firing position (a sniper inside is the classic). The AI counts the passenger's
   reach from wherever the transport can drive, values the cover it gets inside, counts passengers towards flag

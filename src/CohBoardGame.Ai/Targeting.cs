@@ -35,16 +35,58 @@ public static class Targeting
     /// <summary>
     /// What <paramref name="expected"/> damage to the building on a hex is worth to <paramref name="team"/> (BLD-5, BLD-6):
     /// progress towards its fall and the chance it falls, for the unit standing in it (enemy: for us; ours: against us).
-    /// An empty building is worth nothing to shoot.
+    /// An empty building is worth its <paramref name="denial"/> (<see cref="BuildingsWorthDenying"/>) per point of its
+    /// health the damage takes, or nothing.
     /// </summary>
-    private static double BuildingWorth(GameState state, TeamId team, AiWeights w, HexCoord hex, double expected)
+    private static double BuildingWorth(GameState state, TeamId team, AiWeights w, HexCoord hex, double expected,
+        IReadOnlyDictionary<HexCoord, double> denial)
     {
-        if (expected <= 0 || state.HolderAt(hex) is not { } holder || Buildings.HealthLeft(state, hex) is not { } health || health <= 0)
+        if (expected <= 0 || Buildings.HealthLeft(state, hex) is not { } health || health <= 0)
             return 0;
+        if (state.HolderAt(hex) is not { } holder)
+            return denial.TryGetValue(hex, out var denied) ? denied * Math.Min(expected, health) / health : 0;
         var progress = Math.Min(expected, health);
         var falls = Math.Min(1, expected / health);
         var worth = w.BuildingDamage * progress + w.BuildingFall * falls * falls;
         return holder.Team == team ? -w.FriendlyFire * worth : worth;
+    }
+
+    /// <summary>
+    /// Empty buildings worth shooting down (<see cref="AiWeights.BuildingDenial"/>): those the enemy's Infantry are nearer
+    /// to than ours, by the cover dice its fall takes from whoever stands in it later (a house's 3 to a destroyed
+    /// building's 1; a bunker also loses its AP die). Nearness is 1 next to it, and falls with the rounds a unit needs to
+    /// get there (1 / (1 + steps / pace)).
+    /// </summary>
+    private static Dictionary<HexCoord, double> BuildingsWorthDenying(GameState state, TeamId team, AiWeights w)
+    {
+        var worth = new Dictionary<HexCoord, double>();
+        if (w.BuildingDenial <= 0 || !state.BuildingsTakeDamage)
+            return worth;
+        var infantry = state.Units
+            .Where(u => u.Type.BenefitsFromCover() && u.Type.CanMove() && !u.Has(UnitStatus.Retreating))
+            .Select(u => (Ours: u.Team == team, At: state.LocationOf(u), Pace: Math.Max(1, Evaluator.Pace(state, u))))
+            .ToList();
+        foreach (var tile in state.Map.Tiles)
+        {
+            var hex = tile.Coord;
+            if (!Buildings.TakesDamage(state, hex) || state.UnitsOn(hex).Any())
+                continue;
+            double ours = 0, theirs = 0;
+            foreach (var (mine, at, pace) in infantry)
+            {
+                var near = 1 / (1 + Math.Max(0, at.DistanceTo(hex) - 1) / (double)pace);
+                if (mine)
+                    ours = Math.Max(ours, near);
+                else
+                    theirs = Math.Max(theirs, near);
+            }
+            if (theirs <= ours)
+                continue;
+            var bunker = state.StructureAt(hex) == StructureKind.Bunker;
+            var lost = state.StructureAt(hex).CoverDice() - StructureKind.DestroyedBuilding.CoverDice() + (bunker ? 1 : 0);
+            worth[hex] = w.BuildingDenial * (bunker ? w.BunkerCover : w.Cover) / Math.Max(0.01, w.ExpectedExchange) * lost * (theirs - ours);
+        }
+        return worth;
     }
 
     /// <param name="attackers">Which of the team's units may place damage (null: all that can).</param>
@@ -90,13 +132,17 @@ public static class Targeting
 
         var enemies = state.Units.Where(u => u.Team != team && u.Hex is not null).ToList();
         var defenses = attackDefenses ? DefensesWorthClearing(state, team, w) : [];
+        var denial = attackDefenses ? BuildingsWorthDenying(state, team, w) : [];
         var options = new List<(Shooter Shooter, List<Option> Options)>();
         foreach (var shooter in shooters)
         {
             var shells = Combat.Shells(shooter.Unit, shooter.Only);
-            var list = shells ? SplashOptions(state, shooter, enemies, seen) : DirectOptions(state, shooter, enemies, seen);
+            var list = shells ? SplashOptions(state, shooter, enemies, seen, denial.Keys) : DirectOptions(state, shooter, enemies, seen);
             if (!shells)
+            {
                 list.AddRange(DefenseOptions(state, shooter, defenses.Keys, seen));
+                list.AddRange(BuildingOptions(state, shooter, denial.Keys, seen));
+            }
             if (list.Count > 0)
                 options.Add((shooter, list));
         }
@@ -157,7 +203,7 @@ public static class Targeting
             foreach (var (hex, damage) in option.Buildings)
             {
                 var before = onBuilding.GetValueOrDefault(hex);
-                gain += BuildingWorth(state, team, w, hex, before + damage) - BuildingWorth(state, team, w, hex, before);
+                gain += BuildingWorth(state, team, w, hex, before + damage, denial) - BuildingWorth(state, team, w, hex, before, denial);
             }
             if (PinTarget(shooter, option) is { } target && !pinnedByPlan.Contains(target.Id))
                 gain += w.Pin * target.Stats.Attacks.Length;
@@ -232,7 +278,7 @@ public static class Targeting
         }
 
         if (all is not null)
-            return Search(state, team, w, all, greedy!, defenses, stays, alreadyPlaced, alreadyPinned, PinTarget);
+            return Search(state, team, w, all, greedy!, defenses, denial, stays, alreadyPlaced, alreadyPinned, PinTarget);
 
         var kills = new Dictionary<UnitId, double>();
         var killVp = 0.0;
@@ -252,7 +298,7 @@ public static class Targeting
     /// on a target, improves each by moving one or two shots while that adds anything, and keeps the better.
     /// </summary>
     private static TargetPlan Search(GameState state, TeamId team, AiWeights w, List<(Shooter Shooter, List<Option> Options)> all,
-        int[] greedy, Dictionary<HexCoord, double> defenses, Func<Unit, double>? stays,
+        int[] greedy, Dictionary<HexCoord, double> defenses, Dictionary<HexCoord, double> denial, Func<Unit, double>? stays,
         AssignedDice alreadyPlaced, IReadOnlySet<UnitId> alreadyPinned, Func<Shooter, Option, Unit?> pinTarget)
     {
         const double Better = 1e-9;
@@ -336,7 +382,7 @@ public static class Targeting
                     onBuilding[hex] = onBuilding.GetValueOrDefault(hex) + damage;
             }
             foreach (var (hex, damage) in onBuilding)
-                score += BuildingWorth(state, team, w, hex, damage);
+                score += BuildingWorth(state, team, w, hex, damage, denial);
             return score;
         }
 
@@ -516,21 +562,23 @@ public static class Targeting
     }
 
     /// <summary>
-    /// Every hex on or next to an enemy the splash unit can shell, with everything the blast would hit. A heavy vehicle
-    /// splitting its damage shells with its HE only (<see cref="Shooter.Only"/>); otherwise its other dice go to the
-    /// enemy on the centre.
+    /// Every hex on or next to an enemy the splash unit can shell, and every empty building worth bringing down
+    /// (<paramref name="emptyBuildings"/>), with everything the blast would hit. A heavy vehicle splitting its damage shells
+    /// with its HE only (<see cref="Shooter.Only"/>); otherwise its other dice go to the enemy on the centre.
     /// </summary>
-    private static List<Option> SplashOptions(GameState state, Shooter shooter, List<Unit> enemies, IReadOnlySet<HexCoord> seen)
+    private static List<Option> SplashOptions(GameState state, Shooter shooter, List<Unit> enemies, IReadOnlySet<HexCoord> seen,
+        IEnumerable<HexCoord> emptyBuildings)
     {
         var unit = shooter.Unit;
         var list = new List<Option>();
-        foreach (var center in enemies.SelectMany(e => Combat.SplashArea(state, e.Hex!.Value)).Distinct())
+        var nearEnemies = enemies.SelectMany(e => Combat.SplashArea(state, e.Hex!.Value)).ToHashSet();
+        foreach (var center in nearEnemies.Concat(emptyBuildings.Where(b => !nearEnemies.Contains(b))))
         {
             var he = Combat.SplashDiceAt(state, unit, center, seen);
             if (he.Count == 0)
                 continue;
             var victims = Combat.SplashVictims(state, unit.Team, center, seen).ToList();
-            if (!victims.Any(v => v.Team != unit.Team))
+            if (nearEnemies.Contains(center) && !victims.Any(v => v.Team != unit.Team))
                 continue;
             var hits = victims.Select(v => (v, new Hit(unit, he, Splash: true))).ToList();
 
@@ -548,6 +596,17 @@ public static class Targeting
             list.Add(new Option(assignment, hits, Combat.SplashArea(state, center).Select(h => (h, he.Count)).ToList(), buildings.Count > 0 ? buildings : null));
         }
         return list;
+    }
+
+    /// <summary>Shooting straight at an empty building worth bringing down (no unit hit, no XP): its HE and Flame dice.</summary>
+    private static IEnumerable<Option> BuildingOptions(GameState state, Shooter shooter, IEnumerable<HexCoord> hexes, IReadOnlySet<HexCoord> seen)
+    {
+        foreach (var hex in hexes)
+        {
+            var dice = Buildings.DiceAt(state, shooter.Unit, hex, seen, shooter.Only);
+            if (dice.Count > 0 && !state.HexAt(hex).HasBattlefieldDefenses)
+                yield return new Option(new Assignment(shooter.Unit.Id, Only: shooter.Only, Hex: hex), [], [(hex, dice.Count)], [(hex, BuildingDamageOf(dice))]);
+        }
     }
 
     /// <summary>Shooting straight at a hex's defenses (no unit hit, no XP).</summary>

@@ -61,6 +61,14 @@ public static class UnitValues
         };
 }
 
+/// <summary>Where a flag lies for a team (<see cref="MapKnowledge.ZoneOf"/>, <see cref="AiWeights.HomeFlags"/>).</summary>
+public enum FlagZone
+{
+    Home,
+    Contested,
+    Enemy,
+}
+
 /// <summary>
 /// Facts about a map that never change during a game, computed once: walking distances to every flag and to each
 /// team's Spawn Area (around water and red lines, ignoring units and battlefield defenses).
@@ -90,6 +98,20 @@ public sealed class MapKnowledge
     public int DistanceToFlag(HexCoord flag, HexCoord hex) => _toFlag[flag].GetValueOrDefault(hex, 99);
 
     public int DistanceToSpawn(TeamId team, HexCoord hex) => _toSpawn.TryGetValue(team, out var d) ? d.GetValueOrDefault(hex, 99) : 99;
+
+    /// <summary>How near a Spawn Area a flag lies to be the team's home flag (or the enemy's), in Infantry steps.</summary>
+    public const int ZoneReach = 3;
+
+    /// <summary>
+    /// Where a flag lies for <paramref name="team"/>: within <see cref="ZoneReach"/> steps of its Spawn Area (home), of
+    /// <paramref name="enemy"/>'s (enemy), or neither or both (contested).
+    /// </summary>
+    public FlagZone ZoneOf(TeamId team, TeamId enemy, HexCoord flag)
+    {
+        var home = DistanceToSpawn(team, flag) <= ZoneReach;
+        var theirs = DistanceToSpawn(enemy, flag) <= ZoneReach;
+        return home == theirs ? FlagZone.Contested : home ? FlagZone.Home : FlagZone.Enemy;
+    }
 
     private static Dictionary<HexCoord, int> Walk(GameState state, IReadOnlyList<HexCoord> starts)
     {

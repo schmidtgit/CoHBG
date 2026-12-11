@@ -351,17 +351,20 @@ public static class Evaluator
             }
             Add("sure kills", w.SureKill * sure);
         }
-        var (flags, victoryFlags) = ProjectedFlags(game, me, w, kills, pinned, needMine, needTheirs);
+        // What each flag matters to us by where it lies (AiWeights.HomeFlags, ContestedFlags, EnemyFlags).
+        double Zone(HexCoord flag) => w.FlagsIn(knowledge.ZoneOf(me, opp, flag));
+        var (flags, victoryFlags) = ProjectedFlags(game, me, w, kills, pinned, needMine, needTheirs, Zone);
         Add("flags", flags);
         if (w.ProductionValue > 0)
             Add("production", w.ProductionValue * (Production(state, me, kills, needMine, w) - Production(state, opp, kills, needTheirs, w)));
         if (phase.Endgame > 0 && w.FlagMajority > 0)
             Add("majority", w.FlagMajority * phase.Endgame * Game.VictoryFlagBonus * w.VictoryPoint * Math.Clamp(victoryFlags, -1, 1));
-        Add("pressure", w.FlagPressure * (Pressure(game, me, routes, w, needMine, needTheirs) - Pressure(game, opp, routes, w, needTheirs, needMine)));
+        Add("pressure", w.FlagPressure * (Pressure(game, me, routes, w, needMine, needTheirs, Zone, moves: true)
+            - Pressure(game, opp, routes, w, needTheirs, needMine, Zone, moves: turn.EnemyTurnsLeft > 0)));
         Add("fortification", Fortification(game, me, knowledge, w, needMine) - Fortification(game, opp, knowledge, w, needTheirs));
         Add("weapon cover", WeaponCover(game, me, w) - WeaponCover(game, opp, w));
         if (w.Presence > 0)
-            Add("presence", w.Presence * Presence(game, me, routes, w, needMine, needTheirs));
+            Add("presence", w.Presence * Presence(game, me, routes, w, needMine, needTheirs, Zone));
         if (w.Engagement > 0)
             Add("engagement", w.Engagement * (Engagement(state, me, w) - Engagement(state, opp, w)));
         // The health Wrenches bring back at the end of the round (SUP-12): damaged vehicles and emplacements next to them.
@@ -406,13 +409,14 @@ public static class Evaluator
             {
                 var enemy = enemyHexes.MinBy(e => e.DistanceTo(hex));
                 if (enemy.DistanceTo(hex) <= 6)
-                    Add("cover", w.Cover * Combat.CoverDice(state, hex, enemy));
+                    Add("cover", (state.StructureAt(hex) == StructureKind.Bunker ? w.BunkerCover : w.Cover) * Combat.CoverDice(state, hex, enemy));
             }
         }
         Add("flexibility", w.Flexibility * turn.OurMoreChance * Math.Min(spareActions, ManeuverPlanner.CpPerTurn * turn.OurTurnsLeft));
-        if (turn.OurMore && w.Spread > 0)
+        if (turn.OurMore && w.Spread > 0 && game.Round > w.OpeningRounds)
         {
-            // CP spread over many units rather than poured into one: each can still follow up later this round.
+            // CP spread over many units rather than poured into one: each can still follow up later this round (not in
+            // the opening, the race for the flags: AiWeights.OpeningRounds).
             var concentration = state.Units.Where(u => u.Team == me).Sum(u => u.CpSpent * (u.CpSpent - 1));
             Add("spread", -w.Spread * turn.OurMoreChance * concentration);
         }
@@ -488,7 +492,7 @@ public static class Evaluator
     /// the hex and captures.
     /// </summary>
     private static (double Value, double VictoryFlags) ProjectedFlags(Game game, TeamId me, AiWeights w, IReadOnlyDictionary<UnitId, double> kills,
-        IReadOnlySet<UnitId> pinned, ResourceNeeds mine, ResourceNeeds theirs)
+        IReadOnlySet<UnitId> pinned, ResourceNeeds mine, ResourceNeeds theirs, Func<HexCoord, double> zone)
     {
         var state = game.State;
         double Dies(Unit u) => kills.GetValueOrDefault(u.Id);
@@ -526,7 +530,7 @@ public static class Evaluator
                 pMe = survives * capMe + (1 - survives) * restMe;
                 pThem = survives * capThem + (1 - survives) * restThem;
             }
-            total += mine.ValueOf(income, w) * pMe - theirs.ValueOf(income, w) * pThem;
+            total += zone(hex) * (mine.ValueOf(income, w) * pMe - theirs.ValueOf(income, w) * pThem);
             if (income.Victory > 0)
                 victoryFlags += pMe - pThem;
         }
@@ -555,40 +559,83 @@ public static class Evaluator
     }
 
     /// <summary>
-    /// For each flag the team does not hold and has no unit on: its value times how close the team's nearest capturing
-    /// unit is (1/2 one step away, 1/3 two steps, ...), where fast units are closer (<see cref="Slowness"/>). A flag the
-    /// enemy holds is worth its value to us plus what losing it costs the enemy. Passengers count: they get out next to
-    /// the flag. Units on flags count in <see cref="ProjectedFlags"/>, and so does a unit assaulting one (by the odds that
+    /// For each flag the team does not hold and has no unit on: its value times how close a capturing unit is (1/2 one
+    /// step away, 1/3 two steps, ...), where fast units are closer (<see cref="Slowness"/>). A unit takes one flag a round
+    /// (<see cref="AiWeights.SharedFlagPull"/>): one standing on a flag it is taking pulls towards no other, the others are
+    /// matched one to a flag, the most value × pull first, and a flag left without a unit feels its nearest one's pull at
+    /// that share. A flag the enemy holds is worth its value to us plus what losing it costs the enemy; each counts by its
+    /// zone (<paramref name="zone"/>, what it matters to the evaluating team). A unit that cannot get onto the flag this
+    /// round (more steps than its CP left, or <paramref name="moves"/> false: the team has no turn left) pulls it at
+    /// <see cref="AiWeights.LaterPull"/>. Passengers count: they get out next to the flag. Units on flags count in <see cref="ProjectedFlags"/>, and so does a unit assaulting one (by the odds that
     /// it takes the hex), so it adds no pull to the flag it assaults: standing on the hex is not holding it, and counting
     /// it here made hopeless assaults on fortified flags look like a step onto them. Distances follow
     /// <see cref="Routes"/>: around terrain the unit cannot cross, and slowed by defenses in the way.
     /// </summary>
-    private static double Pressure(Game game, TeamId team, Routes routes, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
+    private static double Pressure(Game game, TeamId team, Routes routes, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs,
+        Func<HexCoord, double> zone, bool moves)
     {
         var state = game.State;
         var capturers = state.Units
             .Where(u => u.Team == team && CouldCapture(u, game.Round))
             .Select(u => (Hex: state.LocationOf(u), u.Type, Assaults: u.Has(UnitStatus.Assaulting) ? u.Hex : null,
-                Weight: u.Profile.IsWeaponTeam ? w.WeaponTeamCapture : 1.0, Slowness: Slowness(state, u, w)))
+                Weight: u.Profile.IsWeaponTeam ? w.WeaponTeamCapture : 1.0, Slowness: Slowness(state, u, w),
+                // A passenger gets as far as its transport drives this round, and steps out.
+                Cp: !moves ? 0 : CommandPoints.Available(u)
+                    + (u.CarriedBy is { } carrier && state.TryGetUnit(carrier, out var transport) ? CommandPoints.Available(transport) : 0),
+                // On a flag it is taking (or assaulting): that is its flag this round.
+                Committed: u.Hex is { } at && state.Map[at].ControlPoint is not null && state.FlagAt(at) != team))
             .ToList();
         if (capturers.Count == 0)
             return 0;
-        var pressure = 0.0;
+        var flags = new List<(double Value, double[] Pull)>();
         foreach (var flag in routes.Flags)
         {
             var owner = state.FlagAt(flag);
             if (owner == team || state.HolderAt(flag)?.Team == team)
                 continue;
-            var pull = 0.0;
-            foreach (var c in capturers)
+            var pull = new double[capturers.Count];
+            for (var j = 0; j < capturers.Count; j++)
             {
-                if (c.Assaults != flag)
-                    pull = Math.Max(pull, c.Weight / (1 + c.Slowness * routes.DistanceToFlag(flag, c.Hex, c.Type)));
+                var c = capturers[j];
+                if (c.Assaults == flag)
+                    continue;
+                var steps = routes.DistanceToFlag(flag, c.Hex, c.Type);
+                pull[j] = c.Weight / (1 + c.Slowness * steps) * (steps <= c.Cp ? 1 : w.LaterPull);
             }
             var income = state.Map[flag].ControlPoint!.Income;
             var value = mine.ValueOf(income, w) + (owner is not null ? w.PressureDenial * theirs.ValueOf(income, w) : 0);
-            pressure += value * pull;
+            flags.Add((zone(flag) * value, pull));
         }
+        var shared = Math.Clamp(w.SharedFlagPull, 0, 1);
+        var matched = new double[flags.Count];
+        if (shared < 1)
+        {
+            // One flag per free unit, the most value × pull first.
+            var flagTaken = new bool[flags.Count];
+            var unitTaken = capturers.Select(c => c.Committed).ToArray();
+            while (true)
+            {
+                int bestFlag = -1, bestUnit = -1;
+                var best = 0.0;
+                for (var i = 0; i < flags.Count; i++)
+                {
+                    if (flagTaken[i])
+                        continue;
+                    for (var j = 0; j < capturers.Count; j++)
+                    {
+                        if (!unitTaken[j] && flags[i].Value * flags[i].Pull[j] > best)
+                            (best, bestFlag, bestUnit) = (flags[i].Value * flags[i].Pull[j], i, j);
+                    }
+                }
+                if (bestFlag < 0)
+                    break;
+                matched[bestFlag] = flags[bestFlag].Pull[bestUnit];
+                flagTaken[bestFlag] = unitTaken[bestUnit] = true;
+            }
+        }
+        var pressure = 0.0;
+        for (var i = 0; i < flags.Count; i++)
+            pressure += flags[i].Value * Math.Max(matched[i], shared * flags[i].Pull.Max());
         return pressure;
     }
 
@@ -601,7 +648,7 @@ public static class Evaluator
     /// emplacement only where it stands). Contested flags draw the army in, and a unit left far behind, like a tank
     /// idling at its spawn, adds little until it moves up.
     /// </summary>
-    private static double Presence(Game game, TeamId me, Routes routes, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs)
+    private static double Presence(Game game, TeamId me, Routes routes, AiWeights w, ResourceNeeds mine, ResourceNeeds theirs, Func<HexCoord, double> zone)
     {
         var state = game.State;
         var opp = game.Other(me);
@@ -651,7 +698,7 @@ public static class Evaluator
             if (ours + enemy <= 0)
                 continue;
             var income = tile.ControlPoint!.Income;
-            total += (mine.ValueOf(income, w) + theirs.ValueOf(income, w)) * (ours - enemy) / (ours + enemy);
+            total += zone(tile.Coord) * (mine.ValueOf(income, w) + theirs.ValueOf(income, w)) * (ours - enemy) / (ours + enemy);
         }
         return total;
     }

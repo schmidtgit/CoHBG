@@ -9,6 +9,9 @@ public static class TestWeights
 {
     public static AiWeights Soviet { get; } = Load("soviet.json");
 
+    /// <summary>The US weights of 2026-12-11 (a VP worth much, Fuel little), with which squads walked past flags in round 1.</summary>
+    public static AiWeights Us { get; } = Load("us.json");
+
     private static AiWeights Load(string file) =>
         AiWeights.FromJson(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Weights", file)));
 }

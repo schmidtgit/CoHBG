@@ -112,6 +112,7 @@ public sealed partial class ManeuverPlanner
     /// </summary>
     public async Task ThinkAsync(Game game, TeamId team, int cpLeft, EvalContext context, Func<Task> pause, CancellationToken cancel = default)
     {
+        game = AsPlanned(game, team); // as Next sees it: units that mean to retreat already gone
         if (!Search.PlansTurns || Planned(game, cpLeft, take: false, out _))
             return;
         var plan = new List<IReadOnlyList<GameAction>>();

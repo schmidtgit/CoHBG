@@ -299,7 +299,8 @@ public class WeightsTests
         static double Spread(Game g, TurnContext turn)
         {
             var terms = new Dictionary<string, double>();
-            Evaluator.Score(g, TestBoard.Us, AiWeights.Default with { Noise = 0 }, new EvalContext(g, TestBoard.Us, turn), terms);
+            // Past the opening (AiWeights.OpeningRounds), where CP are not spread.
+            Evaluator.Score(g, TestBoard.Us, AiWeights.Default with { Noise = 0, OpeningRounds = 0 }, new EvalContext(g, TestBoard.Us, turn), terms);
             return terms.GetValueOrDefault("spread");
         }
         var poured = game.Clone();

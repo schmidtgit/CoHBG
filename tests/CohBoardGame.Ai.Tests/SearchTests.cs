@@ -5,15 +5,21 @@ public class SearchTests
 {
     private static readonly AiWeights Quiet = AiWeights.Default with { Noise = 0 };
 
+    /// <summary>
+    /// The weights the <see cref="LastTurn"/> tests were written for: a flag the squads cannot reach this round pulls in
+    /// full (LaterPull 1). That pull is the greedy trap they rely on; with less of it the greedy step finds the kill too.
+    /// </summary>
+    private static readonly AiWeights LastTurnWeights = Quiet with { LaterPull = 1 };
+
     /// <summary>The last turn of a round: two Riflemen, Grenadiers on 2 health within reach.</summary>
-    private static (Game Game, EvalContext Context) LastTurn()
+    private static (Game Game, EvalContext Context) LastTurn(AiWeights? w = null)
     {
         var game = TestBoard.New();
         TestBoard.Add(game, TestBoard.Us, UsForces.Riflemen, TestBoard.H(-5, 2));
         TestBoard.Add(game, TestBoard.Us, UsForces.Riflemen, TestBoard.H(-5, 4));
         var grens = TestBoard.Add(game, TestBoard.Ger, Wehrmacht.Grenadiers, TestBoard.H(-2, 3));
         game.State.Put(grens with { Health = 2 });
-        return (game, new EvalContext(game, TestBoard.Us, TurnContext.For(4, 4, weGoFirst: false), Quiet));
+        return (game, new EvalContext(game, TestBoard.Us, TurnContext.For(4, 4, weGoFirst: false), w ?? LastTurnWeights));
     }
 
     /// <summary>Plays the planner's turn on the game; the steps played.</summary>
@@ -35,14 +41,16 @@ public class SearchTests
     [Fact]
     public void A_planned_turn_uses_several_units_and_ends_better_than_the_best_step_each_time()
     {
-        var (greedyGame, context) = LastTurn();
-        PlayTurn(new ManeuverPlanner(Quiet, new Random(1)), greedyGame, context);
-        var (plannedGame, _) = LastTurn();
-        var planned = PlayTurn(new ManeuverPlanner(Quiet, new Random(1)) { Search = SearchLimits.Turn }, plannedGame, context);
+        var w = LastTurnWeights;
+        var (greedyGame, context) = LastTurn(w);
+        PlayTurn(new ManeuverPlanner(w, new Random(1)), greedyGame, context);
+        var (plannedGame, _) = LastTurn(w);
+        var planned = PlayTurn(new ManeuverPlanner(w, new Random(1)) { Search = SearchLimits.Turn }, plannedGame, context);
 
         Assert.True(planned.Select(s => s[0]).OfType<BuildDefenses>().Select(b => b.Unit).Distinct().Count() == 2
             || planned.Count >= 2, string.Join(" | ", planned.Select(s => string.Join(";", s))));
-        Assert.True(Evaluator.Score(plannedGame, TestBoard.Us, Quiet, context) > Evaluator.Score(greedyGame, TestBoard.Us, Quiet, context) + 0.5);
+        var (plannedScore, greedyScore) = (Evaluator.Score(plannedGame, TestBoard.Us, w, context), Evaluator.Score(greedyGame, TestBoard.Us, w, context));
+        Assert.True(plannedScore > greedyScore + 0.5, $"planned {plannedScore:F3}, greedy {greedyScore:F3}");
     }
 
     [Fact]
@@ -65,7 +73,7 @@ public class SearchTests
     public void The_plan_is_played_without_thinking_again_unless_the_board_changes()
     {
         var (game, context) = LastTurn();
-        var planner = new ManeuverPlanner(Quiet, new Random(1)) { Search = SearchLimits.Turn };
+        var planner = new ManeuverPlanner(LastTurnWeights, new Random(1)) { Search = SearchLimits.Turn };
         var first = planner.Next(game.Clone(), TestBoard.Us, 3, context)!;
         foreach (var action in first)
             action.Apply(game);
@@ -88,7 +96,7 @@ public class SearchTests
     {
         // The match counts the move of a unit destroyed by Overwatch on its way; the plan cannot see that.
         var (game, context) = LastTurn();
-        var planner = new ManeuverPlanner(Quiet, new Random(1)) { Search = SearchLimits.Turn };
+        var planner = new ManeuverPlanner(LastTurnWeights, new Random(1)) { Search = SearchLimits.Turn };
         var first = planner.Next(game.Clone(), TestBoard.Us, 3, context)!;
         var before = ManeuverPlanner.CpSpent(game, TestBoard.Us);
         foreach (var action in first)
@@ -104,7 +112,7 @@ public class SearchTests
     public async Task Thinking_in_the_background_leaves_the_plan_ready()
     {
         var (game, context) = LastTurn();
-        var planner = new ManeuverPlanner(Quiet, new Random(1)) { Search = SearchLimits.Deep with { Replies = 0 } };
+        var planner = new ManeuverPlanner(LastTurnWeights, new Random(1)) { Search = SearchLimits.Deep with { Replies = 0 } };
         var pauses = 0;
         await planner.ThinkAsync(game.Clone(), TestBoard.Us, 3, context, () => { pauses++; return Task.CompletedTask; });
 
@@ -117,8 +125,8 @@ public class SearchTests
     public async Task Out_of_time_for_the_turn_it_goes_on_one_step_at_a_time()
     {
         var (game, context) = LastTurn();
-        var planner = new ManeuverPlanner(Quiet, new Random(1)) { Search = SearchLimits.Deep with { Seconds = 1e-6 } };
-        var greedy = new ManeuverPlanner(Quiet, new Random(1));
+        var planner = new ManeuverPlanner(LastTurnWeights, new Random(1)) { Search = SearchLimits.Deep with { Seconds = 1e-6 } };
+        var greedy = new ManeuverPlanner(LastTurnWeights, new Random(1));
 
         await planner.ThinkAsync(game.Clone(), TestBoard.Us, 3, context, () => Task.CompletedTask); // uses up the time
         await planner.ThinkAsync(game.Clone(), TestBoard.Us, 3, context, () => Task.CompletedTask);
