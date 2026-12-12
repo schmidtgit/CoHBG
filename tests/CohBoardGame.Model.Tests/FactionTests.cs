@@ -87,9 +87,22 @@ public class NewMechanicsTests
     public void Infantry_cannot_build_in_the_round_they_spawned()
     {
         var game = NewGame(Factions.British, Factions.Wehrmacht);
-        game.UpdateEconomy(T1, e => e with { Tier = 2 });
+        game.UpdateEconomy(T1, e => e with { Tier = 2, FreeSpawns = 0 }); // bought, not a starting unit
         Purchasing.Spawn(game, T1, British.InfantrySection, SpawnHex(game, T1));
         Assert.Empty(Purchasing.SpawnHexes(game, T1, British.MortarEmplacement));
+    }
+
+    [Fact]
+    public void Starting_infantry_may_build_an_emplacement_in_round_1s_supply_phase_even_after_moving()
+    {
+        // Owner (2026-12-12): the starting Infantry Section moved with all its CP, then builds a Mortar Emplacement.
+        var game = NewGame(Factions.British, Factions.Wehrmacht);
+        var section = Purchasing.Spawn(game, T1, British.InfantrySection, SpawnHex(game, T1));
+        game.State.Put(game.State[section.Id] with { CpSpent = 3 });
+        game.UpdateEconomy(T1, e => e with { Tier = 2 });
+
+        Assert.Equal(1, game.Round);
+        Assert.NotEmpty(Purchasing.SpawnHexes(game, T1, British.MortarEmplacement));
     }
 
     [Fact]

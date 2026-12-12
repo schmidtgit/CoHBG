@@ -195,7 +195,7 @@ public static class Purchasing
         if (!SpawnHexes(game, team, profile).Contains(hex))
         {
             throw new InvalidOperationException(profile.Type == UnitType.Emplacement
-                ? $"{profile.Name} must be built next to an own infantry unit with a Wrench it has not used this round."
+                ? $"{profile.Name} must be built next to an own Infantry unit with a Wrench it has not used this round (and that was not bought this round)."
                 : $"{profile.Name} cannot spawn on {hex}: use the Spawn Area" +
                   (profile.Type == UnitType.Infantry ? ", an empty own transport there, or next to a spawn point." : " or a spawn point for its tier."));
         }
@@ -220,6 +220,11 @@ public static class Purchasing
             unit = unit.With(option.Option.Slow >= 2 ? UnitStatus.DoubleSlowed : UnitStatus.Slowed, true); // a commander's drop
         else if (state.Map[hex].SpawnArea != team)
             unit = unit.With(UnitStatus.Slowed, true); // next to a spawn point
+        // Starting infantry (free, in the Spawn Area, not Slowed) are on the board before round 1's Maneuver Phase: they
+        // count as there before the round, so they may build in its Supply Phase (EMP-1: a unit bought in a Supply Phase
+        // may not build in that one). A Slowed unit keeps this round, so its Slow lasts into the next.
+        if (free && !unit.Has(UnitStatus.Slowed) && !unit.Has(UnitStatus.DoubleSlowed))
+            unit = unit with { SpawnedInRound = game.Round - 1 };
         state.Put(unit);
         if (route is { } used)
             CommanderRules.CountSpawn(state, team, used.Tier);

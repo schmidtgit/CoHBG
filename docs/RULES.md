@@ -261,8 +261,10 @@ understands them, plus rulings the project owner confirmed. Use it to implement 
 
 ### Emplacements
 
-- **EMP-1** In the Supply Phase, an Infantry unit may build one emplacement per wrench on an adjacent hex. It cannot
-  in the round it spawned. `[R 4.1.2 · done · Purchasing.Spawn]`
+- **EMP-1** In the Supply Phase, an Infantry unit may build one emplacement per wrench on an adjacent hex, whatever CP
+  it spent. It cannot in the round it spawned: a unit bought in a Supply Phase cannot build in that one. Owner
+  (2026-12-12): starting infantry are on the board before round 1, so they may build in round 1's Supply Phase.
+  `[R 4.1.2, Owner · done · Purchasing.Spawn, Purchasing.Builders]`
 - **EMP-2** Emplacements cannot be built on barbed wire, water, buildings or occupied hexes, or across red lines. They
   can be built from inside a building or a transport. `[R 4.1.2 · done]`
 - **EMP-3** Emplacements spawn packed up; those that deal damage must set up to fire. `[R 4.1.2 · done]`

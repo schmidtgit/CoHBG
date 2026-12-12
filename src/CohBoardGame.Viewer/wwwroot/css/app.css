@@ -191,18 +191,18 @@ html, body {
 
 .hex { stroke: #4a4536; stroke-width: .8; cursor: pointer; }
 .hex.blocked { cursor: not-allowed; }
-.hex.open { fill: #cdbf94; }
+.hex.open { fill: #c3c69b; }
 .hex.water { fill: #6f95b3; }
 .hex.spawn-1 { fill: #b9c8e6; }
 .hex.spawn-2 { fill: #e6c0b9; }
 @media (hover: hover) { .hex:hover { stroke: #000; stroke-width: 2; } }
-/* Map themes (MapTheme; Forest is the ground above): only the ground changes. Winter is snow, with deeper water and
-   spawn tints so they stand out from it; desert is a warm tan, kept off yellow so light-cover lines stay clear. */
+/* Map themes (MapTheme; Forest is the sage ground above): only the ground changes. Winter is snow, with deeper water
+   and spawn tints so they stand out from it; desert is a sandy tan, kept off yellow so light-cover lines stay clear. */
 .theme-winter .hex.open { fill: #dde2df; }
 .theme-winter .hex.water { fill: #5b84a6; }
 .theme-winter .hex.spawn-1 { fill: #a9bce4; }
 .theme-winter .hex.spawn-2 { fill: #e7b2a8; }
-.theme-desert .hex.open { fill: #d5af86; }
+.theme-desert .hex.open { fill: #d2b88e; }
 .theme-desert .hex.water { fill: #6a97b0; }
 
 .structure { stroke-width: 3; fill: rgba(70, 70, 70, .55); stroke: #3b3b3b; }
