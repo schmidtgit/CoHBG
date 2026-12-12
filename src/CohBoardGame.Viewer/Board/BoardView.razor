@@ -7,6 +7,7 @@
 @using CohBoardGame.Model.Rules
 @using CohBoardGame.Model.State
 @using CohBoardGame.Ai
+@using CohBoardGame.Viewer.Online
 @using static CohBoardGame.Viewer.Board.BoardLayout
 @inject IJSRuntime JS
 @implements IDisposable
@@ -39,7 +40,7 @@
             <div class="whose-row">
                 @if (turn is { } whose)
                 {
-                    <span class="whose"><b>@S.TeamName(whose.Team)</b>@(S.Human == whose.Team ? " (you)" : S.AiTeams.Contains(whose.Team) ? " (computer)" : "") · @whose.What</span>
+                    <span class="whose"><b>@S.TeamName(whose.Team)</b>@(S.Human == whose.Team ? " (you)" : S.AiTeams.Contains(whose.Team) ? " (computer)" : S.IsRemote(whose.Team) ? " (opponent)" : "") · @whose.What</span>
                     @if (whose.Cp is { } cp)
                     {
                         <span class="cp" title="Command Points left in this turn">
@@ -53,11 +54,11 @@
                 }
                 else if (hudAt?.Step == MatchStep.Repairs)
                 {
-                    <span class="whose">Repairs · @(S.AtTable ? "both teams pick" : "pick") where each Wrench repairs 1 health</span>
+                    <span class="whose">Repairs · @(S.AtTable ? "both teams pick where each Wrench repairs 1 health" : S.IsOnline && !S.RepairStep ? $"waiting for {S.OpponentName}'s repairs" : "pick where each Wrench repairs 1 health")</span>
                 }
                 else if (hudAt?.Step == MatchStep.Damage)
                 {
-                    <span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first · " : "Step 2: every other unit · ")@(S.TargetsRevealed ? "the computer's targets are in" : S.AtTable ? "both teams assign their damage" : "assign your damage")</span>
+                    <span class="whose">@(S.MachineGunStep ? "Step 1: machine guns fire first · " : "Step 2: every other unit · ")@(S.TargetsRevealed ? "the computer's targets are in" : S.AtTable ? "both teams assign their damage" : S.WaitingForOpponent ? $"waiting for {S.OpponentName}'s targets" : "assign your damage")</span>
                 }
                 else if (S.Game.Winner is { } won)
                 {
@@ -97,17 +98,21 @@
                     }
                     @if (S.OperationToPick is { } card)
                     {
-                        var other = S.AtTable ? "The other team" : "The computer";
+                        var other = S.AtTable ? "The other team" : S.VersusAi ? "The computer" : S.OpponentName;
                         <button class="primary" title="@other only learns: short, 2–4 turns" @onclick="() => S.PickOperation(OperationSide.Top)">Top: @card.Top turns</button>
                         <button class="primary" title="@other only learns: long, 3–5 turns" @onclick="() => S.PickOperation(OperationSide.Bottom)">Bottom: @card.Bottom turns</button>
                     }
-                    @if (DamageStep)
+                    @if (DamageStep && S.WaitingForOpponent)
+                    {
+                        <button class="primary" disabled title="Your targets are locked in">Waiting for @S.OpponentName…</button>
+                    }
+                    else if (DamageStep)
                     {
                         <button class="primary" title="@NextDamageTitle" @onclick="S.Fire">Next</button>
                     }
                     @if (S.RepairStep)
                     {
-                        <button class="primary" title="Repair as listed (the computer repairs too) and end the round" @onclick="S.FinishRepairs">Next</button>
+                        <button class="primary" title="@(S.IsOnline ? $"Lock in these repairs; the round ends once {S.OpponentName} has picked theirs" : "Repair as listed (the computer repairs too) and end the round")" @onclick="S.FinishRepairs">Next</button>
                     }
                     @if (S.Acting is not null && step.Step == MatchStep.Maneuver && step.Begun)
                     {
@@ -650,7 +655,7 @@
             <h1>@S.State.Map.Name <span class="round">· Round @S.Game.Round</span></h1>
             @if (confirmNewGame)
             {
-                <span class="buttons"><span class="label">Leave this game? It stays in this browser as the last game until you play another.</span><button @onclick="OnNewGame">Yes</button><button @onclick="() => confirmNewGame = false">No</button></span>
+                <span class="buttons"><span class="label">@(S.IsOnline ? "Leave this game? Come back with its link, or with Continue last game until you play another." : "Leave this game? It stays in this browser as the last game until you play another.")</span><button @onclick="OnNewGame">Yes</button><button @onclick="() => confirmNewGame = false">No</button></span>
             }
             else
             {
@@ -662,6 +667,10 @@
         @if (S.Game.Winner is { } winner)
         {
             <p class="game-over">Game over: <b class="team-text-@winner.Value">@S.TeamName(winner)</b> wins.</p>
+        }
+        @if (Connection is { } online)
+        {
+            @OnlineCard(online)
         }
         @if (S.Flow is { } flow)
         {
@@ -683,13 +692,17 @@
                         @if (S.IsHumanStep(MatchStep.FailedAssault) && S.Unloading is null)
                         {
                             <button class="primary" @onclick="S.RetreatFailedAssault">Pick where it retreats</button>
-                            <button title="No hex to retreat to: the match moves on, and you can sort it out by hand" @onclick="S.SkipFailedAssault">It cannot retreat</button>
+                            @if (!S.IsOnline)
+                            {
+                                @* Over the internet a unit with nowhere to go is left by both boards alike, by themselves. *@
+                                <button title="No hex to retreat to: the match moves on, and you can sort it out by hand" @onclick="S.SkipFailedAssault">It cannot retreat</button>
+                            }
                         }
                     </div>
                 }
                 else
                 {
-                    <p class="hint">You are looking back in the log. The match goes on from the latest action (⏭); an action from here discards the later ones.</p>
+                    <p class="hint">You are looking back in the log. The match goes on from the latest action (⏭)@(S.IsOnline ? "." : "; an action from here discards the later ones.")</p>
                 }
                 @if (computerProblem is not null)
                 {
@@ -834,7 +847,10 @@
                 {
                     <button class="end-round" title="Both teams collect income; units get their CP back" @onclick="S.EndRound">End round</button>
                 }
-                @if (confirmRestart)
+                @if (S.IsOnline)
+                {
+                }
+                else if (confirmRestart)
                 {
                     <span class="label">Wipe the board?</span>
                     <button @onclick="() => { confirmRestart = false; S.Restart(); }">Yes</button>
@@ -942,11 +958,19 @@
                 <p class="hint">
                     @if (machineGuns)
                     {
-                        <text>Set-up machine guns fire first@(S.AtTable ? ", both teams'" : ", at the same time as the computer's"): what they hit is pinned and cannot fire this phase. </text>
+                        <text>Set-up machine guns fire first@(S.AtTable ? ", both teams'" : $", at the same time as {S.OpponentName}'s"): what they hit is pinned and cannot fire this phase. </text>
                     }
                     @if (S.AtTable)
                     {
                         <text>Both teams assign all their damage: tap a unit, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses), or Suggest targets. Next rolls the dice for everyone at once.</text>
+                    }
+                    else if (S.WaitingForOpponent)
+                    {
+                        <text>Your targets are locked in. @(machineGuns ? "The machine guns fire" : "The dice are rolled") as soon as @S.OpponentName has locked in theirs.</text>
+                    }
+                    else if (S.IsOnline)
+                    {
+                        <text>Tap one of your @(machineGuns ? "machine guns" : "units"), then a highlighted target@(machineGuns ? "" : " (a unit, a hex for HE Splash, or a hex's defenses)"). Next locks your targets in; @S.OpponentName does the same, without seeing yours, then @(machineGuns ? "the machine guns fire" : "the dice are rolled").</text>
                     }
                     else if (machineGuns)
                     {
@@ -957,7 +981,11 @@
                         <text>Tap one of your units, then a highlighted target (a unit, a hex for HE Splash, or a hex's defenses). Next locks your targets in; then the computer shows its own, and Next again rolls the dice.</text>
                     }
                 </p>
-                @if (guns.Count == 0)
+                @if (S.WaitingForOpponent)
+                {
+                    <p>Waiting for @S.OpponentName…</p>
+                }
+                else if (guns.Count == 0)
                 {
                     <p>None of your units can fire in this step.</p>
                 }
@@ -1013,7 +1041,7 @@
             var repairs = S.PlannedRepairs();
             <div class="card repairs">
                 <h2>Supply Phase · repairs</h2>
-                <p class="hint">Each Wrench repairs one adjacent allied vehicle or emplacement by 1 health (two Wrenches: two units, or both on one). A unit in a building or transport repairs too, but not the transport it rides in. Next ends the round@(S.AtTable ? "" : "; the computer repairs its own units").</p>
+                <p class="hint">Each Wrench repairs one adjacent allied vehicle or emplacement by 1 health (two Wrenches: two units, or both on one). A unit in a building or transport repairs too, but not the transport it rides in. Next @(S.IsOnline ? $"locks them in; {S.OpponentName} picks its own, and the round ends once both are in" : S.AtTable ? "ends the round" : "ends the round; the computer repairs its own units").</p>
                 <ul class="mechanics">
                     @foreach (var (mechanic, targets) in S.RepairChoices())
                     {
@@ -1297,7 +1325,7 @@
             <div class="card">
                 <h2>Hex</h2>
                 <p class="hex-info">@Describe(inspectedTile)</p>
-                @if (Buildings.IsIntact(S.State, inspected) && (!S.VersusAi || S.SandboxTools) && S.Unloading is null)
+                @if (Buildings.IsIntact(S.State, inspected) && (!S.VersusAi && !S.IsOnline || S.SandboxTools) && S.Unloading is null)
                 {
                     <div class="buttons">
                         <button title="Building damage is not tracked: mark this hex destroyed by hand. The unit inside retreats one hex, out of the building."
@@ -1355,7 +1383,7 @@
                 var xp = S.EconomyOf(id).Experience;
                 <div class="team-commander">
                     <div class="team-head">
-                        <b class="team-text-@id.Value">@team.Faction.Name@(S.AiTeams.Contains(id) ? " (computer)" : S.Human == id ? " (you)" : "")</b>
+                        <b class="team-text-@id.Value">@team.Faction.Name@(S.AiTeams.Contains(id) ? " (computer)" : S.Human == id ? " (you)" : S.IsRemote(id) ? " (opponent)" : "")</b>
                         @if (FreeTools)
                         {
                             @* Sandbox: set the team's commander to any card of its faction's deck (a switch starts with no tier unlocked). *@
@@ -1549,6 +1577,17 @@
     /// <summary>Leave this board and go back to game setup.</summary>
     [Parameter] public EventCallback OnNewGame { get; set; }
 
+    /// <summary>The relay this board keeps in step with, in a game over the internet (null: a game on this device).</summary>
+    [Parameter] public OnlineConnection? Connection { get; set; }
+
+    /// <summary>Where a finished game on this device is sent in the background (null: nowhere).</summary>
+    [Parameter] public RelaySettings? Relay { get; set; }
+
+    /// <summary>The game was already over when the board opened (a loaded file): it is not sent again.</summary>
+    private bool overAtStart;
+    private bool replaySent;
+    private bool inviteCopied;
+
     private bool confirmNewGame;
 
     /// <summary>The end-of-game screen is open (Statistics in the header, once the game is over).</summary>
@@ -1588,19 +1627,37 @@
     protected override void OnParametersSet()
     {
         if (savedVersion < 0)
+        {
             savedVersion = S.History.Version; // nothing new to keep until the first action
+            overAtStart = S.Game.IsOver;
+        }
     }
+
+    /// <summary>The game record kept in the browser: with where it is kept online, to come back to it.</summary>
+    private GameRecord Autosave() => S.Record() with { Online = Connection?.Info };
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (firstRender && Connection is { } online)
+        {
+            online.Changed += OnlineChanged;
+            online.Start(work => InvokeAsync(work));
+        }
+        if (Connection is { } connection && S.HasOutgoing)
+            connection.Kick();
         if (!computerPlaying && AutoPlay && computerProblem is null && S.AiCanAdvance)
             _ = PlayComputer();
+        if (!replaySent && !overAtStart && Relay is not null && !S.IsOnline && S.Humans.Count > 0 && S.Flow is not null && S.Game.IsOver && S.History.AtEnd)
+        {
+            replaySent = true;
+            _ = SendReplay(S.Record());
+        }
         if (S.History.Version == savedVersion)
             return;
         savedVersion = S.History.Version;
         try
         {
-            await JS.InvokeVoidAsync("localStorage.setItem", AutosaveKey, S.Record().ToJson());
+            await JS.InvokeVoidAsync("localStorage.setItem", AutosaveKey, Autosave().ToJson());
             saveProblem = null;
         }
         catch (JSException e)
@@ -1693,7 +1750,7 @@
                 <div class="hud-name">
                     <b>@team.Faction.Name</b>
                     <span class="hud-tier" title="@tierTitle">Tier @e.Tier</span>
-                    @if ((S.Human == id ? "you" : S.AiTeams.Contains(id) ? "computer" : null) is { } who)
+                    @if ((S.Human == id ? "you" : S.AiTeams.Contains(id) ? "computer" : S.IsRemote(id) ? "opponent" : null) is { } who)
                     {
                         <small>@who</small>
                     }
@@ -2197,14 +2254,110 @@
         return stepping ? ("next", null, NextStepTitle, null, true) : null;
     }
 
-    public void Dispose() => disposed = true;
+    public void Dispose()
+    {
+        disposed = true;
+        if (Connection is { } online)
+            online.Changed -= OnlineChanged;
+    }
+
+    // ------------------------------------------------------------------ over the internet
+
+    private void OnlineChanged() => StateHasChanged();
+
+    /// <summary>
+    /// A game played on this device that has just ended goes to the game server in the background, for the record. It
+    /// fails silently: nothing depends on it.
+    /// </summary>
+    private async Task SendReplay(GameRecord record)
+    {
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            using var document = System.Text.Json.JsonDocument.Parse(record.ToJson());
+            await Relay!.Client().SaveReplayAsync(GameVersion.Current, document.RootElement, timeout.Token);
+        }
+        catch (Exception)
+        {
+            // Deliberately ignored: the player is not told, and nothing waits on it.
+        }
+    }
+
+    private async Task CopyInvite(string link)
+    {
+        try
+        {
+            inviteCopied = await JS.InvokeAsync<bool>("cohOnline.copy", link);
+        }
+        catch (JSException)
+        {
+            inviteCopied = false;
+        }
+    }
+
+    private async Task ReloadPage() => await JS.InvokeVoidAsync("location.reload");
+
+    /// <summary>
+    /// The game over the internet: who plays what, whether the other player is here, the link to send them until they
+    /// join, and anything that stops the game (the connection, another version).
+    /// </summary>
+    private RenderFragment OnlineCard(OnlineConnection online) => __builder =>
+    {
+        var me = S.Online!.Team;
+        var opponent = S.TeamName(S.Game.Other(me));
+        var state = online.Problem is not null ? "problem" : !online.Connected ? "offline" : online.OpponentJoined ? "live" : "waiting";
+        <div class="online-card @state" role="status">
+            <p class="online-line">
+                <span class="online-dot" aria-hidden="true"></span>
+                <span>Online · you play <b class="team-text-@me.Value">@S.TeamName(me)</b> ·
+                    @if (!online.OpponentJoined)
+                    {
+                        <text>waiting for your opponent to join</text>
+                    }
+                    else if (online.OpponentIdle is { } idle && idle > 60)
+                    {
+                        <text>@opponent was last here @(idle < 3600 ? $"{(int)(idle / 60)} min" : $"{(int)(idle / 3600)} h") ago</text>
+                    }
+                    else
+                    {
+                        <text>@opponent is connected</text>
+                    }
+                </span>
+            </p>
+            @if (!online.OpponentJoined && online.InviteLink is { } link)
+            {
+                <p class="hint">Send this link to your opponent: it joins them to this game as @opponent.</p>
+                <div class="invite-link">
+                    <input readonly value="@link" aria-label="Invite link" onfocus="this.select()" />
+                    <button @onclick="() => CopyInvite(link)">@(inviteCopied ? "Copied" : "Copy")</button>
+                </div>
+            }
+            @if (online.Problem is { } problem)
+            {
+                <p class="message">@problem</p>
+                @if (online.VersionProblem)
+                {
+                    <div class="buttons"><button class="primary" @onclick="ReloadPage">Reload</button></div>
+                }
+            }
+            else if (S.OnlineProblem is { } stuck)
+            {
+                <p class="message">@stuck</p>
+            }
+            else if (!online.Connected)
+            {
+                <p class="message">The game server cannot be reached: trying again…</p>
+            }
+        </div>
+    };
 
 
     private string StepText(MatchFlow flow, MatchPosition p)
     {
         string Name(TeamId? team) => team is { } t ? S.TeamName(t) : "";
         var mine = p.Team is { } acting && S.IsHuman(acting);
-        var who = Name(p.Team) + (S.Human is null ? "" : " (computer)");
+        var who = Name(p.Team) + (S.VersusAi && S.Human is not null ? " (computer)" : "");
+        var opponent = S.OpponentName;
         if (S.AtTable)
             return TableStepText(p, Name);
         var first = S.Game.FirstTeam is null ? "" : $"Round {S.Game.Round}, {Name(S.Game.FirstThisRound)} goes first. ";
@@ -2213,7 +2366,7 @@
             MatchStep.Start => "Rolling for turn order…",
             MatchStep.Setup when mine => $"{first}Place your free starting infantry: pick a unit, then tap a highlighted spawn hex ({S.EconomyOf(p.Team!.Value).FreeSpawns} left).",
             MatchStep.Setup => $"{first}{who} places its starting infantry…",
-            MatchStep.Operation when mine && p.Begun && S.OperationToPick is { } card => $"{first}You drew an Operations card: pick its top option ({card.Top} turns; the computer only learns \"short, 2–4\") or its bottom one ({card.Bottom} turns; \"long, 3–5\"). You move first each turn; the computer moves last.",
+            MatchStep.Operation when mine && p.Begun && S.OperationToPick is { } card => $"{first}You drew an Operations card: pick its top option ({card.Top} turns; {opponent} only learns \"short, 2–4\") or its bottom one ({card.Bottom} turns; \"long, 3–5\"). You move first each turn; {opponent} moves last.",
             MatchStep.Operation when mine => $"{first}Drawing your Operations card…",
             MatchStep.Operation => $"{first}{who} draws an Operations card and picks the number of turns…",
             MatchStep.Maneuver when mine && p.Begun => $"Your turn {p.Turn} of {S.TurnsText(p.Turn)}: {S.CpLeftThisTurn} of {ManeuverPlanner.CpPerTurn} CP left. Tap a unit, then where it goes (green), what it assaults (orange) or the transport it gets into (blue).",
@@ -2223,6 +2376,9 @@
             MatchStep.FinalRetreats => $"{who}: final retreats…",
             MatchStep.Smoke when mine => $"Smoke, at the beginning of the Damage Phase: tap a unit marked with a smoke cloud, then Smoke ({SmokeCost(p.Team!.Value)}) to fill its hex until the round ends, or Done with smoke.",
             MatchStep.Smoke => $"{who}: smoke…",
+            MatchStep.Damage when S.WaitingForOpponent => $"Damage Phase, step {(S.MachineGunStep ? 1 : 2)}: your targets are locked in; waiting for {opponent}'s.",
+            MatchStep.Damage when S.IsOnline => S.MachineGunStep ? "Damage Phase, step 1: pick your machine guns' targets, then Next."
+                : $"Damage Phase, step 2: pick your units' targets, then Next. The dice are rolled once {opponent} has locked in theirs.",
             MatchStep.Damage when S.Human is not null => S.MachineGunStep ? "Damage Phase, step 1: pick your machine guns' targets, then Next."
                 : S.TargetsRevealed ? "Damage Phase, step 2: the computer's targets are on the board. Next rolls the dice."
                 : "Damage Phase, step 2: pick your units' targets, then Next shows the computer's.",
@@ -2236,9 +2392,10 @@
                 : "Your assault failed: pick where the unit retreats to.",
             MatchStep.FailedAssault => $"{who}: a failed assault retreats…",
             MatchStep.Supply => "Supply: flags are captured and income collected…",
-            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit or Tier Building (Buy unit), upgrade (units marked $ on the board: tap one) or commander tier (Commanders), then the computer picks. Done buying when you have finished.",
+            MatchStep.Purchases when mine => "Purchases, your pick: buy one unit or Tier Building (Buy unit), upgrade (units marked $ on the board: tap one) or commander tier (Commanders), then {opponent} picks. Done buying when you have finished.",
             MatchStep.Purchases => $"{who} is buying…",
-            MatchStep.Repairs => "Repairs: each Wrench repairs one adjacent vehicle or emplacement by 1. Pick where yours go in the list (filled in with a suggestion), then Next ends the round; the computer repairs its own.",
+            MatchStep.Repairs when S.IsOnline && !S.RepairStep => $"Repairs: waiting for {opponent} to pick where its Wrenches go.",
+            MatchStep.Repairs => $"Repairs: each Wrench repairs one adjacent vehicle or emplacement by 1. Pick where yours go in the list (filled in with a suggestion), then Next {(S.IsOnline ? $"locks them in; {opponent} picks its own" : "ends the round; the computer repairs its own")}.",
             MatchStep.EndOfRound => "The round ends…",
             _ => S.Game.Winner is { } winner ? $"{Name(winner)} wins with {S.Game.VictoryPoints(winner)} VP." : "The match is over.",
         };
@@ -2320,7 +2477,8 @@
 
     /// <summary>The Damage Phase's Next, as its tooltip says.</summary>
     private string NextDamageTitle =>
-        S.MachineGunStep ? "Fire the machine guns (the computer's at the same time); then the other units' targets"
+        S.IsOnline ? (S.MachineGunStep ? $"Lock in your machine guns' targets; they fire with {S.OpponentName}'s" : $"Lock in your targets; the dice are rolled once {S.OpponentName} has locked in theirs")
+        : S.MachineGunStep ? "Fire the machine guns (the computer's at the same time); then the other units' targets"
         : S.TargetsRevealed || S.AtTable ? "Roll the dice for every target"
         : "Lock in your targets: the computer then shows its own, before any die is rolled";
 

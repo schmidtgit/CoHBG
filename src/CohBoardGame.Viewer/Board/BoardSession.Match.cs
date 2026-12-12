@@ -44,13 +44,14 @@ public sealed partial class BoardSession
     /// <summary>The teams people play: both at the table, one against the computer, none when watching.</summary>
     public IReadOnlyList<TeamId> Humans { get; private set; } = [];
 
-    public bool IsHuman(TeamId team) => !AiTeams.Contains(team);
+    /// <summary>Whether a person plays the team on this device (not the computer, not the other player over the internet).</summary>
+    public bool IsHuman(TeamId team) => !AiTeams.Contains(team) && !IsRemote(team);
 
     /// <summary>Whether the computer plays a team (against the computer, or watching it play itself).</summary>
     public bool VersusAi => AiTeams.Count > 0;
 
     /// <summary>Two people at the table, playing the match: both teams are people, taking turns on this device.</summary>
-    public bool AtTable => Flow is not null && AiTeams.Count == 0;
+    public bool AtTable => Flow is not null && AiTeams.Count == 0 && Online is null;
 
     /// <summary>
     /// The team whose decision the match waits for, when people play it (null: the computer's step, a step the match
@@ -68,7 +69,7 @@ public sealed partial class BoardSession
     {
         AiTeams = Setup.Teams.Select(t => t.Team).Where(t => aiTeams?.Contains(t) == true).ToList();
         Humans = Setup.Teams.Select(t => t.Team).Where(IsHuman).ToList();
-        if (AiTeams.Count == 0 && !table)
+        if (AiTeams.Count == 0 && !table && Online is null)
             return;
         Flow = new MatchFlow(History, AiTeams.ToDictionary(t => t, t =>
             (IGameAi)new HeuristicAi(AiWeights.ForFaction(Setup[t].Faction.Name), Random.Shared.Next(), search: AiSearch)))
@@ -76,7 +77,7 @@ public sealed partial class BoardSession
             OperationsDeck = operationsDeck,
             CoreCommanders = coreCommanders,
         };
-        Human = Humans.Count == 1 && AiTeams.Count == 1 ? Humans[0] : null;
+        Human = Humans.Count == 1 && (AiTeams.Count == 1 || Online is not null) ? Humans[0] : null;
         if (Human is { } me)
             _addTeam = me;
         PlaceProfile = Setup[_addTeam].Faction.Units[0];
@@ -85,19 +86,20 @@ public sealed partial class BoardSession
 
     /// <summary>
     /// At the table, the steps the match runs itself (rolling for turn order, a turn beginning, the Supply Phase, the end
-    /// of a round) happen at once, so the board always waits for a person.
+    /// of a round) happen at once, so the board always waits for a person. Over the internet, the browser whose move it
+    /// was plays them (and sends them with its move).
     /// </summary>
     private void RunMatchSteps()
     {
-        if (!AtTable || Flow is not { } flow)
+        if (Flow is not { } flow || VersusAi || !MayPlayMatchSteps)
             return;
         for (var i = 0; i < 200 && History.AtEnd && Unloading is null && flow.CanAdvance && flow.Advance(); i++)
         {
         }
     }
 
-    /// <summary>The game record to save: the log, and which teams the computer plays.</summary>
-    public GameRecord Record() => History.ToRecord() with { AiTeams = AiTeams.Count > 0 ? AiTeams : null };
+    /// <summary>The game record to save: the log, which teams the computer plays, and the game's version.</summary>
+    public GameRecord Record() => History.ToRecord() with { AiTeams = AiTeams.Count > 0 ? AiTeams : null, Game = Viewer.Online.GameVersion.Current };
 
     public MatchPosition? Position => Flow?.Position;
 
@@ -279,8 +281,15 @@ public sealed partial class BoardSession
         });
     }
 
-    /// <summary>The last thing people did that Undo takes back (null: nothing).</summary>
-    public LoggedAction? Undoable => History.AtEnd && Unloading is null ? Flow?.Undoable : null;
+    /// <summary>
+    /// The last thing people did that Undo takes back (null: nothing). Over the internet only this browser's own moves
+    /// since the other player's last entry, on its own move.
+    /// </summary>
+    public LoggedAction? Undoable =>
+        !History.AtEnd || Unloading is not null || Flow is not { } flow ? null
+        : Online is null ? flow.Undoable
+        : MyMove && CurrentCommitStep is null && flow.UndoCount is var n and > 0 && History.Log.Count - n >= _opponentFloor ? flow.Undoable
+        : null;
 
     /// <summary>Takes back the last thing people did (a move, a purchase, ending a step), for good.</summary>
     public void Undo()
@@ -516,7 +525,7 @@ public sealed partial class BoardSession
     /// <summary>People's guns that place damage in the current step: set-up machine guns first, then the rest (not pinned).</summary>
     public IReadOnlyList<Gun> Guns()
     {
-        if (!IsHumanStep(MatchStep.Damage) || TargetsRevealed)
+        if (!IsHumanStep(MatchStep.Damage) || TargetsRevealed || Committed)
             return [];
         var machineGunStep = MachineGunStep;
         var pinned = Pinned;
@@ -566,14 +575,14 @@ public sealed partial class BoardSession
         try
         {
             var skippedTargets = false;
-            for (var step = 0; step < 3 && History.AtEnd && Unloading is null && IsHumanStep(MatchStep.Damage); step++)
+            for (var step = 0; step < 3 && History.AtEnd && Unloading is null && IsHumanStep(MatchStep.Damage) && !Committed; step++)
             {
                 if (TargetsRevealed ? PlacedShots().Count > 0 : Guns().Any(HasTarget))
                     break;
                 skippedTargets |= !MachineGunStep && !TargetsRevealed;
                 Fire();
             }
-            if (skippedTargets)
+            if (skippedTargets && !IsOnline)
                 Message = $"{(AtTable ? "No unit" : "None of your units")} had anything to shoot at. {Message}";
         }
         finally
@@ -932,6 +941,12 @@ public sealed partial class BoardSession
     {
         if (Flow is not { } flow || !IsHumanStep(MatchStep.Damage))
             return;
+        if (IsOnline)
+        {
+            // Over the internet both teams lock in their targets, then the browser whose came last rolls.
+            Try(() => Commit([.. Plan.Values], null));
+            return;
+        }
         Try(() =>
         {
             if (MachineGunStep)

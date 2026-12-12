@@ -19,6 +19,56 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
   </ItemGroup>
 
+  <!-- The game's version for play over the internet (Online/GameVersion.cs): a hash of the code that decides how a log
+       replays and whose step it is (the model, its maps and the match flow). Two viewers play together only with the
+       same one. Line endings and folders are evened out, so the same sources give the same hash on any machine. -->
+  <ItemGroup>
+    <RulesSource Include="..\CohBoardGame.Model\**\*.cs;..\CohBoardGame.Model\Content\Maps\*.json;..\CohBoardGame.Ai\MatchFlow.cs"
+                 Exclude="..\CohBoardGame.Model\bin\**;..\CohBoardGame.Model\obj\**" />
+  </ItemGroup>
+
+  <UsingTask TaskName="HashRulesSources" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Root ParameterType="System.String" Required="true" />
+      <Hash ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Using Namespace="System.Text" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var root = System.IO.Path.GetFullPath(Root).TrimEnd('/', '\\');
+        var files = Files.Select(f => f.GetMetadata("FullPath"))
+            .Select(full => (Full: full, Name: (full.StartsWith(root) ? full.Substring(root.Length) : full).Replace('\\', '/').TrimStart('/')))
+            .OrderBy(f => f.Name, System.StringComparer.Ordinal);
+        using (var sha = SHA256.Create())
+        {
+            var text = new StringBuilder();
+            foreach (var file in files)
+                text.Append(file.Name).Append('\n').Append(System.IO.File.ReadAllText(file.Full).Replace("\r", "")).Append('\0');
+            var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(text.ToString()));
+            Hash = string.Concat(bytes.Take(6).Select(b => b.ToString("x2")));
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="WriteRulesHash" BeforeTargets="CoreCompile;GenerateMSBuildEditorConfigFileShouldRun">
+    <HashRulesSources Files="@(RulesSource)" Root="$(MSBuildProjectDirectory)\..">
+      <Output TaskParameter="Hash" PropertyName="RulesHash" />
+    </HashRulesSources>
+    <PropertyGroup>
+      <RulesHashFile>$(IntermediateOutputPath)GameVersion.g.cs</RulesHashFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(RulesHashFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="// Written by the build (WriteRulesHash in the project file).;namespace CohBoardGame.Viewer.Online%3B;public static partial class GameVersion { public const string RulesHash = &quot;$(RulesHash)&quot;%3B }" />
+    <ItemGroup>
+      <Compile Include="$(RulesHashFile)" />
+      <FileWrites Include="$(RulesHashFile)" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <ProjectReference Include="..\CohBoardGame.Model\CohBoardGame.Model.csproj" />
     <ProjectReference Include="..\CohBoardGame.Ai\CohBoardGame.Ai.csproj" />

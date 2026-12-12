@@ -16,8 +16,12 @@ public sealed partial class BoardSession
     /// <summary>The person's repairs: for each mechanic, the target of each of its Wrenches (null: not used).</summary>
     private readonly Dictionary<UnitId, UnitId?[]> _repairs = [];
 
-    /// <summary>Whether people choose their repairs now (and the board shows the latest position).</summary>
-    public bool RepairStep => History.AtEnd && IsHumanStep(MatchStep.Repairs);
+    /// <summary>
+    /// Whether people choose their repairs now (and the board shows the latest position). Over the internet, when this
+    /// browser's team has a choice to make and has not locked it in.
+    /// </summary>
+    public bool RepairStep => History.AtEnd && IsHumanStep(MatchStep.Repairs)
+        && (Online is not { } seat || Supply.HasRepairChoice(State, seat.Team) && !Committed);
 
     /// <summary>The person's units with Wrenches and something to repair, with what each can repair.</summary>
     public IReadOnlyList<(Unit Mechanic, IReadOnlyList<Unit> Targets)> RepairChoices() =>
@@ -106,6 +110,11 @@ public sealed partial class BoardSession
     {
         if (Flow is not { } flow || !RepairStep)
             return;
+        if (IsOnline)
+        {
+            Try(() => Commit(null, RepairOrders()));
+            return;
+        }
         PersonActed();
         Try(() =>
         {

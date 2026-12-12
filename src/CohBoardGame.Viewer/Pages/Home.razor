@@ -4,14 +4,28 @@
 @using CohBoardGame.Model.Log
 @using CohBoardGame.Model.State
 @using CohBoardGame.Viewer.Board
+@using CohBoardGame.Viewer.Online
 @using CohBoardGame.Ai
+@using System.Text.Json
 @inject IJSRuntime JS
 @inject NavigationManager Nav
-@implements IDisposable
+@inject IServiceProvider Services
+@implements IAsyncDisposable
 
 @if (EditorRequested)
 {
     <MapEditor />
+}
+else if (connecting is { } busy)
+{
+    <PageTitle>Company of Heroes · Tactical Board Game Assistant</PageTitle>
+    <main class="setup">
+        <header class="logo">
+            <h1 class="title"><span class="big">Company</span> <span class="of">of</span> <span class="big">Heroes</span></h1>
+            <p class="tagline">Tactical Board Game Assistant</p>
+        </header>
+        <p class="connecting" role="status">@busy</p>
+    </main>
 }
 else if (session is null)
 {
@@ -76,7 +90,7 @@ else if (session is null)
                 Load
                 <InputFile OnChange="LoadFile" accept=".json,application/json" />
             </label>
-            <button class="start" @onclick="Start">Play</button>
+            <button class="start" title="@(Invited is not null ? "Make the game on the game server, then send the link it gives to your opponent" : null)" @onclick="Start">@(Invited is not null ? "Play online" : "Play")</button>
         </div>
         @if (DebugBuild)
         {
@@ -90,7 +104,7 @@ else if (session is null)
 }
 else
 {
-    <BoardView S="session" OnNewGame="BackToSetup" />
+    <BoardView S="session" Connection="connection" Relay="Relay" OnNewGame="BackToSetup" />
 }
 
 @code {
@@ -110,7 +124,29 @@ else
 
     private void Redraw(object? sender, LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
 
-    public void Dispose() => Nav.LocationChanged -= Redraw;
+    public async ValueTask DisposeAsync()
+    {
+        Nav.LocationChanged -= Redraw;
+        await LeaveOnline();
+    }
+
+    /// <summary>Where games over the internet are kept (wwwroot/appsettings.json); tests give their own.</summary>
+    private RelaySettings Relay => field ??= Services.GetService(typeof(RelaySettings)) as RelaySettings ?? new RelaySettings();
+
+    /// <summary>The game over the internet on the board (null: a game on this device).</summary>
+    private OnlineConnection? connection;
+
+    /// <summary>What the page is doing while it reaches the game server (null: nothing).</summary>
+    private string? connecting;
+
+    /// <summary>The game to join, from a link: <c>/?join=…</c>.</summary>
+    private string? JoinRequested => new Uri(Nav.Uri).Query.TrimStart('?').Split('&')
+        .Where(p => p.StartsWith("join=", StringComparison.Ordinal)).Select(p => Uri.UnescapeDataString(p["join=".Length..])).FirstOrDefault(p => p.Length > 0);
+
+    /// <summary>The team the invited player plays (null: nobody is invited).</summary>
+    private int? invite;
+
+    private int? Invited => sandbox ? null : invite;
 
     private MapEntry selectedMap = Maps.All[0];
     private Faction team1 = Factions.Us;
@@ -128,7 +164,7 @@ else
 
     private static string Actions(int count) => count == 1 ? "1 action" : $"{count} actions";
 
-    private bool IsComputer(int team) => !sandbox && computer[team];
+    private bool IsComputer(int team) => !sandbox && computer[team] && Invited != team;
 
     private Faction FactionOf(int team) => team == 1 ? team1 : team2;
 
@@ -143,8 +179,9 @@ else
     {
         var faction = FactionOf(team);
         var ai = IsComputer(team);
+        var invited = Invited == team;
         <div class="team team-@team">
-            <h2><span class="team-text-@team">Team @team</span> · spawns @SpawnSide(team)@(ai ? " · computer" : "")</h2>
+            <h2><span class="team-text-@team">Team @team</span> · spawns @SpawnSide(team)@(ai ? " · computer" : invited ? " · invited player" : Invited is not null ? " · you" : "")</h2>
             <div class="crest-tile">
                 @Crest(faction, "crest-big")
                 <b class="faction-name">@faction.Name</b>
@@ -160,9 +197,13 @@ else
                 }
             </div>
             <div class="player" role="radiogroup" aria-label="Team @team player">
-                <button class="seg human @(ai ? "" : "on")" role="radio" aria-checked="@(ai ? "false" : "true")" @onclick="() => SetComputer(team, false)">Human</button>
+                <button class="seg human @(ai || invited ? "" : "on")" role="radio" aria-checked="@(ai || invited ? "false" : "true")"
+                        title="A person at this device (two people take turns on it: hot seat)" @onclick="() => SetComputer(team, false)">Human</button>
                 <button class="seg computer @(ai ? "on" : "")" role="radio" aria-checked="@(ai ? "true" : "false")" disabled="@sandbox"
                         title="@(sandbox ? "The sandbox has no computer player" : "")" @onclick="() => SetComputer(team, true)">Computer</button>
+                <button class="seg invite @(invited ? "on" : "")" role="radio" aria-checked="@(invited ? "true" : "false")" disabled="@sandbox"
+                        title="@(sandbox ? "The sandbox is played on one device" : "Someone else plays this team on their own device: you get a link to send them")"
+                        @onclick="() => SetInvite(team)">Invite</button>
             </div>
         </div>
     };
@@ -190,7 +231,16 @@ else
     private void SetComputer(int team, bool value)
     {
         computer[team] = value;
+        if (invite == team || value)
+            invite = null; // a game over the internet is a person against a person
         KeepComputerFactions();
+    }
+
+    /// <summary>Someone else plays the team, on their own device; this device plays the other team.</summary>
+    private void SetInvite(int team)
+    {
+        invite = team;
+        computer[1] = computer[2] = false;
     }
 
     /// <summary>A team the computer plays gets a faction it can play.</summary>
@@ -202,8 +252,13 @@ else
             team2 = HeuristicAi.Factions.First(f => f != team1);
     }
 
-    private void Start()
+    private async Task Start()
     {
+        if (Invited is { } invited)
+        {
+            await CreateOnline(invited);
+            return;
+        }
         var setup = GameSetup.Create(selectedMap, team1, team2);
         var ais = new List<TeamId>();
         if (IsComputer(1))
@@ -213,7 +268,9 @@ else
         session = new BoardSession(setup, ais, operationsDeck, table: !sandbox, coreCommanders: coreCommanders, dealHands: true);
     }
 
-    private static string Opponent(GameRecord record) => record.AiTeams switch
+    private static string Opponent(GameRecord record) => record.Online is { } online
+        ? $" · online, you play {(online.Team.Value == 1 ? record.Team1 : record.Team2)}"
+        : record.AiTeams switch
     {
         { Count: >= 2 } => " · computer vs computer",
         { Count: 1 } teams => $" · computer plays {(teams[0].Value == 1 ? record.Team1 : record.Team2)}",
@@ -225,15 +282,123 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender)
-            await ReadAutosave();
+        if (!firstRender)
+            return;
+        if (JoinRequested is { } game && !EditorRequested)
+            await JoinOnline(game, null);
+        await ReadAutosave();
     }
 
     private async Task BackToSetup()
     {
         session = null;
+        await LeaveOnline();
         await ReadAutosave();
     }
+
+    private async Task LeaveOnline()
+    {
+        if (connection is not { } leaving)
+            return;
+        connection = null;
+        await leaving.DisposeAsync();
+        if (JoinRequested is not null)
+            Nav.NavigateTo("", replace: true); // a reload starts at the setup screen, not back in the game
+    }
+
+    // ------------------------------------------------------------------ games over the internet
+
+    /// <summary>
+    /// Makes the game on the relay (this device plays the team not invited, and is its host), deals the hands and plays
+    /// the match's first steps, and shows the board with the link to send. The page's address becomes that link, so a
+    /// reload comes back to the game.
+    /// </summary>
+    private async Task CreateOnline(int invited)
+    {
+        var setup = GameSetup.Create(selectedMap, team1, team2);
+        var me = invited == 1 ? setup.Team2.Team : setup.Team1.Team;
+        var header = OnlineHeader.For(setup, me, operationsDeck, coreCommanders);
+        connecting = $"Making the game on the game server ({Relay.Url})…";
+        StateHasChanged();
+        try
+        {
+            var relay = Relay.Client();
+            var player = await OnlineConnection.PlayerIdAsync(JS);
+            using var document = JsonDocument.Parse(header.ToJson());
+            var game = await relay.CreateAsync(player, GameVersion.Current, document.RootElement);
+            var board = new BoardSession(setup, [], operationsDeck, table: true, coreCommanders: coreCommanders, dealHands: true,
+                online: new OnlineSeat(me, me));
+            Show(board, new OnlineConnection(relay, player, game, board) { InviteLink = InviteLink(game.Id) }, game.Id);
+        }
+        catch (Exception e) when (e is RelayException or HttpRequestException or TaskCanceledException or JsonException)
+        {
+            loadProblem = $"Could not make the game on the game server at {Relay.Url}: {e.Message}";
+        }
+        finally
+        {
+            connecting = null;
+        }
+    }
+
+    /// <summary>
+    /// Joins a game from its link, or comes back to one (the relay knows this browser by the id in its cookie): replays
+    /// what the relay has and shows the board. A third player is turned away.
+    /// </summary>
+    private async Task JoinOnline(string id, string? relayUrl)
+    {
+        var settings = relayUrl is { Length: > 0 } url && url.TrimEnd('/') != Relay.Url.TrimEnd('/') ? new RelaySettings { Url = url, Http = null } : Relay;
+        connecting = "Joining the game…";
+        StateHasChanged();
+        try
+        {
+            var relay = settings.Client();
+            var player = await OnlineConnection.PlayerIdAsync(JS);
+            var game = await relay.JoinAsync(id, player, GameVersion.Current);
+            var header = OnlineHeader.FromJson(game.Header.GetRawText());
+            var setup = header.ToSetup();
+            var team = game.You == 1 ? header.Host : setup.Teams.First(t => t.Team != header.Host).Team;
+            var entries = game.Entries.Select(e => (e.Seq, e.Seat, SyncEntry.FromJson(e.Data.GetRawText()))).ToList();
+            var opponent = setup.Teams.First(t => t.Team != team).Faction.Name;
+            var message = game.You == 1 || game.Entries.Any(e => e.Seat == game.You)
+                ? $"Back in the game: you play {setup[team].Faction.Name} against {opponent}."
+                : $"You joined the game: you play {setup[team].Faction.Name} against {opponent}.";
+            var board = BoardSession.Join(header, team, entries, message);
+            Show(board, new OnlineConnection(relay, player, game, board) { InviteLink = InviteLink(game.Id) }, game.Id);
+        }
+        catch (RelayException e)
+        {
+            loadProblem = e.Error switch
+            {
+                "full" => "That game already has two players: you cannot join it.",
+                "not-found" => "There is no such game on the game server (check the link).",
+                _ => $"The game server refused: {e.Message}",
+            };
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException)
+        {
+            loadProblem = $"Could not reach the game server at {settings.Url}: {e.Message}";
+        }
+        catch (InvalidDataException e)
+        {
+            loadProblem = $"This game cannot be shown here: {e.Message}";
+        }
+        finally
+        {
+            connecting = null;
+            StateHasChanged(); // called after the first render too, which does not draw the page again by itself
+        }
+    }
+
+    private void Show(BoardSession board, OnlineConnection online, string id)
+    {
+        loadProblem = null;
+        session = board;
+        connection = online;
+        if (JoinRequested != id)
+            Nav.NavigateTo($"?join={Uri.EscapeDataString(id)}", replace: true);
+    }
+
+    private string InviteLink(string id) => $"{Nav.BaseUri}?join={Uri.EscapeDataString(id)}";
 
     private async Task ReadAutosave()
     {
@@ -251,9 +416,11 @@ else
         }
     }
 
-    private void Continue()
+    private async Task Continue()
     {
-        if (autosave is { } record)
+        if (autosave is { Online: { } online })
+            await JoinOnline(online.Id, online.Relay);
+        else if (autosave is { } record)
             Open(record, "Continued the last game.");
     }
 

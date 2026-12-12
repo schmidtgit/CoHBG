@@ -14,6 +14,18 @@
       "port": 5280
     },
     {
+      "name": "coh-relay",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "src/CohBoardGame.Server",
+        "--launch-profile",
+        "http"
+      ],
+      "port": 5390
+    },
+    {
       "name": "coh-viewer-lan",
       "runtimeExecutable": "dotnet",
       "runtimeArgs": [

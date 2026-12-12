@@ -14,10 +14,11 @@ public sealed record LoggedAction(int Round, string Text, GameAction Action);
 /// A saved game: the setup (map id and faction names) and every action in order. The <see cref="LoggedAction.Text"/>
 /// and round are for people reading the file; replaying uses only the actions. Hexes are written as printed on the
 /// board, "column,row". <see cref="AiTeams"/> names the teams the computer plays in a game against the AI (none in a
-/// table companion game), so loading it brings the AI opponent back.
+/// table companion game), so loading it brings the AI opponent back. <see cref="Game"/> is the version of the game the
+/// viewer played it with, and <see cref="Online"/> says where a game played over the internet is kept (docs/MULTIPLAYER.md).
 /// </summary>
 public sealed record GameRecord(string Format, int Version, string Map, string Team1, string Team2, IReadOnlyList<LoggedAction> Actions,
-    IReadOnlyList<TeamId>? AiTeams = null)
+    IReadOnlyList<TeamId>? AiTeams = null, string? Game = null, OnlineGame? Online = null)
 {
     public const string FormatName = "coh-board-game-log";
 
@@ -69,12 +70,18 @@ public sealed record GameRecord(string Format, int Version, string Map, string T
     WriteIndented = true,
     Converters = [typeof(HexCoordJsonConverter), typeof(UnitIdJsonConverter), typeof(TeamIdJsonConverter)])]
 [JsonSerializable(typeof(GameRecord))]
+[JsonSerializable(typeof(SyncEntry))]
+[JsonSerializable(typeof(OnlineHeader))]
 internal sealed partial class GameLogJson : JsonSerializerContext
 {
     /// <summary>Writes arrows, minus signs and "+" as they are (the file is read by people, never embedded in HTML).</summary>
     /// <remarks>Created on first use: the generated <see cref="Default"/> is not ready while static fields initialise.</remarks>
     public static GameLogJson Readable =>
         field ??= new(new JsonSerializerOptions(Default.Options) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+
+    /// <summary>As <see cref="Readable"/>, on one line: what is sent over the internet.</summary>
+    public static GameLogJson Compact =>
+        field ??= new(new JsonSerializerOptions(Default.Options) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, WriteIndented = false });
 }
 
 /// <summary>A hex as printed on the board: "column,row".</summary>

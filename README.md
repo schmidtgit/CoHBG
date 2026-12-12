@@ -8,14 +8,17 @@ src/CohBoardGame.Model          the rules model (no dependencies)
 src/CohBoardGame.Ai             heuristic AI and the match runner (depends only on the model; runs headless)
 src/CohBoardGame.Arena          console app: AI vs AI fights and self-play tuning, saving replayable logs
 src/CohBoardGame.Viewer         Blazor WebAssembly viewer (static site); also replays AI game logs
+src/CohBoardGame.Server         relay for games over the internet (knows nothing of the rules; docs/MULTIPLAYER.md)
 tests/CohBoardGame.Model.Tests  xunit tests for the rules
 tests/CohBoardGame.Ai.Tests     xunit tests for the AI (one full game)
-tests/CohBoardGame.Viewer.Tests bUnit tests that drive the viewer
+tests/CohBoardGame.Viewer.Tests bUnit tests that drive the viewer (games online through an in-process relay)
+tests/CohBoardGame.Server.Tests tests for the relay
 ```
 
 ```bash
 dotnet test
 dotnet run --project src/CohBoardGame.Viewer      # http://localhost:5280
+dotnet run --project src/CohBoardGame.Server      # the relay for games over the internet, http://localhost:5390
 dotnet publish src/CohBoardGame.Viewer -c Release -o publish   # static site in publish/wwwroot
 ```
 
@@ -30,6 +33,9 @@ To host under a sub-path (e.g. GitHub Pages `/repo/`), change `<base href="/">` 
 ## Viewer
 
 Pick the map, each team's faction and who plays them:
+
+- **Over the internet**: *Invite* as a team's player makes the game on the relay and gives a link (`/?join=…`) to send;
+  whoever opens it plays that team on their own device. See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md).
 
 - **Two people at the table**: both teams take turns on one device, and the board runs the rulebook's round
   (`MatchFlow` with no AI). The header across the top shows the round, the phase (Setup, Maneuver, Damage,

@@ -57,3 +57,6 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# The relay's games and replays when run locally
+src/CohBoardGame.Server/data/

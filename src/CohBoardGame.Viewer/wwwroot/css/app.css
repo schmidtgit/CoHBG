@@ -389,7 +389,7 @@ html, body {
 .setup .choice.faction .name {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.setup .player { display: grid; grid-template-columns: 1fr 1fr; margin-top: .6rem; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.setup .player { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: .6rem; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .setup .seg { font: inherit; font-size: .85rem; padding: .45rem .3rem; border: 0; background: #fff; cursor: pointer; color: var(--ink); }
 .setup .seg + .seg { border-left: 1px solid var(--line); }
 .setup .seg.on { background: var(--ink); color: #fff; }
@@ -419,6 +419,7 @@ html, body {
 .setup .start { border: 2px solid var(--action); background: var(--action); color: #fff; }
 .setup .start:hover, .setup .load:hover { filter: brightness(1.12); }
 .setup .message { margin-top: .8rem; }
+.setup .connecting { margin-top: 2rem; text-align: center; color: var(--muted); }
 
 @media (max-width: 560px) {
     .setup { padding-top: 1.4rem; }
@@ -872,3 +873,15 @@ html, body {
 /* The AP die over Infantry in a bunker (BLD-8), where the spotted eye goes. */
 .bunker-die { pointer-events: none; }
 .bunker-die image { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)); }
+
+/* A game over the internet: the side panel's card with the connection, the other player and the invite link. */
+.online-card { margin: .5rem 0; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.online-card .online-line { display: flex; align-items: center; gap: .45rem; margin: 0; }
+.online-card .online-dot { width: .6rem; height: .6rem; border-radius: 50%; background: #9aa0a6; flex: none; }
+.online-card.live .online-dot { background: #2f9e44; }
+.online-card.waiting .online-dot { background: #f2a900; }
+.online-card.offline .online-dot, .online-card.problem .online-dot { background: #c92a2a; }
+.online-card .hint { margin: .4rem 0 .3rem; }
+.online-card .invite-link { display: flex; gap: .35rem; }
+.online-card .invite-link input { flex: 1; min-width: 0; font: inherit; font-size: .8rem; padding: .3rem .4rem; border: 1px solid var(--line); border-radius: 4px; }
+.online-card .message { margin: .4rem 0 0; }

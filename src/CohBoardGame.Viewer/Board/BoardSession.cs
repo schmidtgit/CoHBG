@@ -54,9 +54,11 @@ public sealed partial class BoardSession
     /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
     /// <param name="coreCommanders">The factions' core commanders are dealt as well as the universal ones.</param>
     /// <param name="dealHands">Each team the people play starts with its commander hand dealt (<see cref="DealHands"/>).</param>
+    /// <param name="online">This browser's part in a game over the internet (<see cref="BoardSession.Online"/>).</param>
     public BoardSession(GameSetup setup, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true,
-        bool dealHands = false)
-        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table, coreCommanders: coreCommanders, dealHands: dealHands)
+        bool dealHands = false, OnlineSeat? online = null)
+        : this(new GameHistory(setup), aiTeams: aiTeams, operationsDeck: operationsDeck, table: table, coreCommanders: coreCommanders, dealHands: dealHands,
+            online: online)
     {
     }
 
@@ -66,10 +68,12 @@ public sealed partial class BoardSession
     /// <param name="table">With no computer: two people play the match by the rules (else a free board, copied by hand).</param>
     /// <param name="coreCommanders">For a new match: the factions' core commanders are dealt (a saved one already says).</param>
     /// <param name="dealHands">For a new game (an empty log): each team the people play starts with its commander hand dealt.</param>
+    /// <param name="online">This browser's part in a game over the internet (both teams' hands are dealt by the host).</param>
     public BoardSession(GameHistory history, string? message = null, IReadOnlyCollection<TeamId>? aiTeams = null, bool operationsDeck = true, bool table = false, bool coreCommanders = true,
-        bool dealHands = false)
+        bool dealHands = false, OnlineSeat? online = null)
     {
         History = history;
+        Online = online;
         Setup = history.Setup;
         Layout = BoardLayout.For(Setup.Map);
         _addTeam = Setup.Team1.Team;
@@ -78,6 +82,8 @@ public sealed partial class BoardSession
         // Before the match starts, so the hands come ahead of its first step (and Undo never takes them back).
         if (dealHands && history.Log.Count == 0)
             DealHands(aiTeams ?? [], coreCommanders);
+        if (online is not null)
+            _confirmed = [];
         StartFlow(aiTeams, operationsDeck, table, coreCommanders);
         Refresh();
     }
@@ -249,7 +255,8 @@ public sealed partial class BoardSession
     /// either team's commander by hand.
     /// </summary>
     private string? WhyNot(MatchFlow flow, GameAction action) =>
-        action is RestartGame ? null
+        WhyNotOnline(action) is { } online ? online
+        : action is RestartGame ? null
         : action is ChooseCommander { Sandbox: true } ? FreeTools ? null : "Setting a commander by hand needs Sandbox tools."
         : Humans.Count == 0 ? MatchFlow.IsSandbox(action) ? null : "The computer plays both sides; Sandbox tools change the board by hand."
         : flow.WhyNot(action, Human ?? MatchFlow.TeamOf(action, Game) ?? flow.Position.Team ?? Team1) ?? Overspends(action);
@@ -706,11 +713,12 @@ public sealed partial class BoardSession
             : new HashSet<HexCoord>();
         if (Flow is not null)
         {
-            if (!IsHumanStep(Ai.MatchStep.Damage) || !History.AtEnd)
+            if (!IsHumanStep(Ai.MatchStep.Damage) || !History.AtEnd || Committed)
             {
                 Aiming = null;
                 AimTargets = new HashSet<HexCoord>();
             }
+            SkipStuckAssaultsOnline();
             SkipDamageWithNothingToShoot(); // last: it fires, which refreshes again
         }
     }
