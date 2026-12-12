@@ -60,3 +60,6 @@ nunit-*.xml
 
 # The relay's games and replays when run locally
 src/CohBoardGame.Server/data/
+
+# The relay's certificates on a server (deploy/relay)
+deploy/relay/certbot/

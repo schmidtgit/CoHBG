@@ -1,0 +1,57 @@
+# The relay for games over the internet behind nginx, with a Let's Encrypt certificate from certbot.
+# Settings in .env (copy .env.example). Start: docker compose up -d. Update: docker compose pull && docker compose up -d.
+name: coh-relay
+
+services:
+  relay:
+    image: ${RELAY_IMAGE:-ghcr.io/schmidtgit/coh-relay:latest}
+    restart: unless-stopped
+    environment:
+      # nginx passes on the player's address (the relay limits new games per address) and https.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      # The site the viewer is served from (e.g. https://coh.302.name), or * for any.
+      Relay__AllowedOrigins__0: ${VIEWER_ORIGIN:-*}
+    volumes:
+      - relay-data:/data
+    expose:
+      - "8080"
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - relay
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:-relay.302.name}
+    entrypoint: ["/bin/sh", "/etc/nginx/relay/entrypoint.sh"]
+    volumes:
+      - ./nginx:/etc/nginx/relay:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+
+  certbot:
+    image: certbot/certbot:latest
+    restart: unless-stopped
+    depends_on:
+      - nginx
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:-relay.302.name}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL:?Set LETSENCRYPT_EMAIL in .env}
+    # The first certificate once the domain points here (tried every 10 minutes, within Let's Encrypt's limits), then
+    # a renewal check twice a day; nginx picks up a new certificate by itself.
+    entrypoint: >
+      /bin/sh -c 'trap exit TERM;
+      until certbot certonly --webroot -w /var/www/certbot -d "$$RELAY_DOMAIN" --email "$$LETSENCRYPT_EMAIL"
+      --agree-tos --no-eff-email --non-interactive --keep-until-expiring; do sleep 600 & wait $$!; done;
+      while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $$!; done'
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+
+volumes:
+  # Every game and replay, kept forever: back it up (docker run --rm -v coh-relay_relay-data:/data -v "$PWD":/out
+  # alpine tar czf /out/relay-data.tgz -C /data .).
+  relay-data:

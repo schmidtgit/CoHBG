@@ -1,0 +1,28 @@
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name ${RELAY_DOMAIN};
+
+    ssl_certificate /etc/letsencrypt/live/${RELAY_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${RELAY_DOMAIN}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    # Finished games sent by viewers are at most 8 MB.
+    client_max_body_size 10m;
+
+    location / {
+        proxy_pass http://relay:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # A viewer waits up to 30 seconds on the relay for the other player's move (a long poll).
+        proxy_read_timeout 75s;
+        proxy_buffering off;
+    }
+}

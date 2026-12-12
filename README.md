@@ -19,6 +19,7 @@ tests/CohBoardGame.Server.Tests tests for the relay
 dotnet test
 dotnet run --project src/CohBoardGame.Viewer      # http://localhost:5280
 dotnet run --project src/CohBoardGame.Server      # the relay for games over the internet, http://localhost:5390
+                                                  # (hosted at https://relay.302.name: deploy/relay/README.md)
 dotnet publish src/CohBoardGame.Viewer -c Release -o publish   # static site in publish/wwwroot
 ```
 

@@ -10,8 +10,9 @@ on one device is sent to it in the background, for the record (any failure is ig
 dotnet run --project src/CohBoardGame.Server     # http://localhost:5390, keeps its files in src/CohBoardGame.Server/data
 ```
 
-The viewer finds the relay in `wwwroot/appsettings.json` (`"Relay"`, `http://localhost:5390` until it is hosted; edit
-the deployed file to move it, no rebuild needed). On the relay, `Relay:AllowedOrigins` (appsettings or the
+It runs at `https://relay.302.name` from a Docker image behind nginx and certbot: deploy/relay/README.md. The viewer
+finds it in `wwwroot/appsettings.json` (`"Relay"`; edit the deployed file to move it, no rebuild needed), and under
+`dotnet run` in `appsettings.Development.json` (the local one above). On the relay, `Relay:AllowedOrigins` (appsettings or the
 environment, `Relay__AllowedOrigins__0=https://…`) lists the sites the viewer is served from; `*` allows any.
 `Relay:StoragePath` is where games and replays are kept.
 

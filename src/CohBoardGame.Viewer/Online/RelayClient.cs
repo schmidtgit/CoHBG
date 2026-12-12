@@ -9,10 +9,10 @@ namespace CohBoardGame.Viewer.Online;
 public sealed class RelaySettings
 {
     /// <summary>
-    /// The relay until it is hosted somewhere: a local instance (<c>dotnet run --project src/CohBoardGame.Server</c>).
-    /// <c>wwwroot/appsettings.json</c> overrides it ("Relay").
+    /// The hosted relay (deploy/relay). <c>wwwroot/appsettings.json</c> overrides it ("Relay"), and
+    /// <c>appsettings.Development.json</c> points <c>dotnet run</c> at a local one (<c>dotnet run --project src/CohBoardGame.Server</c>).
     /// </summary>
-    public const string DefaultUrl = "http://localhost:5390";
+    public const string DefaultUrl = "https://relay.302.name";
 
     public string Url { get; init; } = DefaultUrl;
 

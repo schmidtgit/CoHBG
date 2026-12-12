@@ -104,7 +104,7 @@ else if (session is null)
 }
 else
 {
-    <BoardView S="session" Connection="connection" Relay="Relay" OnNewGame="BackToSetup" />
+    <BoardView S="session" Connection="connection" Relay="RegisteredRelay" OnNewGame="BackToSetup" />
 }
 
 @code {
@@ -130,8 +130,11 @@ else
         await LeaveOnline();
     }
 
-    /// <summary>Where games over the internet are kept (wwwroot/appsettings.json); tests give their own.</summary>
-    private RelaySettings Relay => field ??= Services.GetService(typeof(RelaySettings)) as RelaySettings ?? new RelaySettings();
+    /// <summary>The relay set up for this site (wwwroot/appsettings.json); tests give their own, or none.</summary>
+    private RelaySettings? RegisteredRelay => Services.GetService(typeof(RelaySettings)) as RelaySettings;
+
+    /// <summary>Where games over the internet are kept. Finished games are sent only to a relay set up for the site.</summary>
+    private RelaySettings Relay => field ??= RegisteredRelay ?? new RelaySettings();
 
     /// <summary>The game over the internet on the board (null: a game on this device).</summary>
     private OnlineConnection? connection;
