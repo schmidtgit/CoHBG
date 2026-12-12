@@ -9,7 +9,7 @@
    nothing to click: the setup screen's picture of the map. Given a game's State (the end-of-game screen), its flags in
    their owners' colours, destroyed buildings and the units where they stand. The map editor draws its map being made
    (Board) on a layout of its own, with its clickable layer on top (ChildContent). *@
-<svg class="board map-preview" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMid meet" role="img" aria-label="@(Map?.Name ?? M.Name)">
+<svg class="board map-preview theme-@((Theme ?? Map?.Theme ?? MapTheme.Forest).ToString().ToLowerInvariant())" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMid meet" role="img" aria-label="@(Map?.Name ?? M.Name)">
     @foreach (var tile in M.Tiles)
     {
         <polygon class="hex @TerrainClass(tile)" points="@L.Polygon(tile.Coord)" />
@@ -83,6 +83,9 @@
 
     /// <summary>A board to draw instead of <see cref="Map"/>'s, e.g. the map editor's.</summary>
     [Parameter] public GameMap? Board { get; set; }
+
+    /// <summary>The ground's colours (MapTheme); the map entry's if not given.</summary>
+    [Parameter] public MapTheme? Theme { get; set; }
 
     /// <summary>Where to draw it (null: the map's own layout).</summary>
     [Parameter] public BoardLayout? Layout { get; set; }

@@ -196,6 +196,14 @@ html, body {
 .hex.spawn-1 { fill: #b9c8e6; }
 .hex.spawn-2 { fill: #e6c0b9; }
 @media (hover: hover) { .hex:hover { stroke: #000; stroke-width: 2; } }
+/* Map themes (MapTheme; Forest is the ground above): only the ground changes. Winter is snow, with deeper water and
+   spawn tints so they stand out from it; desert is a warm tan, kept off yellow so light-cover lines stay clear. */
+.theme-winter .hex.open { fill: #dde2df; }
+.theme-winter .hex.water { fill: #5b84a6; }
+.theme-winter .hex.spawn-1 { fill: #a9bce4; }
+.theme-winter .hex.spawn-2 { fill: #e7b2a8; }
+.theme-desert .hex.open { fill: #d5af86; }
+.theme-desert .hex.water { fill: #6a97b0; }
 
 .structure { stroke-width: 3; fill: rgba(70, 70, 70, .55); stroke: #3b3b3b; }
 .structure.destroyed { fill: rgba(120, 80, 130, .45); stroke: #7d4d8a; }
@@ -336,7 +344,7 @@ html, body {
 }
 .logo .tagline::before, .logo .tagline::after { content: ""; flex: 1; height: 1px; background: #6d6a5d; }
 
-/* Map: the board drawn from its data, arrows on the sides, the maps as tabs underneath. */
+/* Map: the board drawn from its data, arrows on the sides, its name and description underneath. */
 .setup .map-frame { position: relative; background: #e7e1d1; border: 1px solid var(--line); border-radius: 10px; padding: .5rem; }
 .setup .map-preview { display: block; width: 100%; height: auto; max-height: 22rem; }
 .setup .map-preview .hex { cursor: default; stroke-width: .6; }
@@ -347,7 +355,8 @@ html, body {
 }
 .setup .map-step.prev { left: .4rem; }
 .setup .map-step.next { right: .4rem; }
-.setup .map-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; margin-top: .6rem; }
+.setup .map-name { margin: .6rem 0 0; text-align: center; font-family: var(--display); font-weight: 600; font-size: 1.25rem; letter-spacing: .04em; }
+.setup .map-count { font-size: .75rem; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: .35rem; }
 
 .setup .choice {
     font: inherit; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; color: var(--ink);
@@ -789,7 +798,8 @@ html, body {
 
 /* ---------------------------------------------------------------- setup screen extras */
 
-.setup .map-about { margin: .5rem auto 0; max-width: 32rem; text-align: center; font-size: .9rem; color: var(--muted); }
+.setup .map-about { margin: .35rem auto 0; max-width: 34rem; text-align: center; font-size: .9rem; color: var(--muted); }
+.setup .map-about p { margin: 0 0 .4rem; }
 .setup .editor-link { display: block; margin-top: .9rem; text-align: center; font-size: .85rem; color: var(--muted); }
 
 /* ---------------------------------------------------------------- map editor */

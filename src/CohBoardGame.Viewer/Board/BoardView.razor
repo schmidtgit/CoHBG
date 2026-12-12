@@ -141,7 +141,7 @@
 
     <div class="map-area">
     <div class="board-wrap">
-    <svg class="board" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMin meet" style="--zoom: @F(zoom)">
+    <svg class="board theme-@S.Setup.Map.Theme.ToString().ToLowerInvariant()" viewBox="0 0 @F(L.Width) @F(L.Height)" preserveAspectRatio="xMidYMin meet" style="--zoom: @F(zoom)">
         <defs>
             @foreach (var team in S.Setup.Teams)
             {

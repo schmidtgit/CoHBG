@@ -32,6 +32,26 @@ public class SetupScreenTests : BunitContext
     }
 
     [Fact]
+    public void A_maps_description_shows_under_it_a_paragraph_at_a_time_and_its_theme_colours_the_ground()
+    {
+        var cut = Render<Home>();
+        while (!cut.Find("h2.map-name").TextContent.StartsWith("No Man's Land"))
+            cut.Find("button.map-step.next").Click();
+
+        Assert.Contains("theme-desert", cut.Find("svg.map-preview").ClassName);
+        var nml = Maps.Named("no-man-s-land");
+        Assert.Equal(nml.Description, cut.Find(".map-about p").TextContent);
+
+        while (!cut.Find("h2.map-name").TextContent.StartsWith("Carentan"))
+            cut.Find("button.map-step.next").Click();
+        Assert.Contains("theme-forest", cut.Find("svg.map-preview").ClassName);
+        Assert.Equal(2, cut.FindAll(".map-about p").Count); // its description has two paragraphs
+
+        cut.Find("button.start").Click();
+        Assert.Contains("theme-forest", cut.Find("svg.board").ClassName);
+    }
+
+    [Fact]
     public void The_map_is_drawn_from_its_data_without_the_printed_image_and_the_arrows_step_through_the_maps()
     {
         var cut = Render<Home>();
@@ -40,13 +60,16 @@ public class SetupScreenTests : BunitContext
         Assert.Empty(cut.FindAll("svg.map-preview image"));
         Assert.DoesNotContain("flags ·", cut.Find(".map-pick").TextContent); // the spawn sides are on the team cards
 
-        // The maps by file name: the next after Across the Don, and back past it to the last (Trois Ponts).
+        // Only the arrows pick the map (by file name): the next after Across the Don, and back past it to the last.
+        Assert.Empty(cut.FindAll("button.choice.map"));
+        Assert.StartsWith("Across the Don", cut.Find("h2.map-name").TextContent);
         cut.Find("button.map-step.next").Click();
-        Assert.Contains("on", cut.FindAll("button.choice.map").Single(b => b.TextContent == Maps.All[1].Name).ClassName);
+        Assert.StartsWith(Maps.All[1].Name, cut.Find("h2.map-name").TextContent);
         cut.Find("button.map-step.prev").Click();
         cut.Find("button.map-step.prev").Click();
         Assert.Equal("Trois Ponts", Maps.All[^1].Name);
-        Assert.Contains("on", cut.FindAll("button.choice.map").Single(b => b.TextContent == "Trois Ponts").ClassName);
+        Assert.StartsWith("Trois Ponts", cut.Find("h2.map-name").TextContent);
+        Assert.Contains("5 / 5", cut.Find("h2.map-name").TextContent);
         Assert.Equal(138, cut.FindAll("svg.map-preview polygon.hex").Count);
         Assert.Contains("spawns top", Team(cut, 1).QuerySelector("h2")!.TextContent);
     }

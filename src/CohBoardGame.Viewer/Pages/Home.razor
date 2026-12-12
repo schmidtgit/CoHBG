@@ -29,15 +29,15 @@ else if (session is null)
                 <MapPreview Map="selectedMap" />
                 <button class="map-step next" title="Next map" aria-label="Next map" @onclick="() => StepMap(1)">›</button>
             </div>
-            <div class="map-tabs" role="tablist">
-                @foreach (var map in Maps.All)
-                {
-                    <button class="choice map @(map == selectedMap ? "on" : "")" role="tab" aria-selected="@(map == selectedMap ? "true" : "false")" @onclick="() => selectedMap = map">@map.Name</button>
-                }
-            </div>
+            <h2 class="map-name" aria-live="polite">@selectedMap.Name <span class="map-count">@(MapIndex + 1) / @Maps.All.Count</span></h2>
             @if (selectedMap.Description is { } about)
             {
-                <p class="map-about">@about</p>
+                <div class="map-about">
+                    @foreach (var paragraph in about.Split(["\r\n\r\n", "\n\n"], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                    {
+                        <p>@paragraph</p>
+                    }
+                </div>
             }
         </section>
 
@@ -135,11 +135,9 @@ else
     /// <summary>"left", "top", ...: where the team spawns on the selected map.</summary>
     private string SpawnSide(int team) => selectedMap.Create().SpawnSide(new TeamId(team)).ToString().ToLowerInvariant();
 
-    private void StepMap(int by)
-    {
-        var i = Maps.All.ToList().IndexOf(selectedMap);
-        selectedMap = Maps.All[(i + by + Maps.All.Count) % Maps.All.Count];
-    }
+    private int MapIndex => Maps.All.ToList().IndexOf(selectedMap);
+
+    private void StepMap(int by) => selectedMap = Maps.All[(MapIndex + by + Maps.All.Count) % Maps.All.Count];
 
     private RenderFragment TeamCard(int team) => __builder =>
     {

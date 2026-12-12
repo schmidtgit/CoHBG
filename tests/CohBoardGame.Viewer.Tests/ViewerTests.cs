@@ -107,11 +107,19 @@ public class ViewerTests : BunitContext
         Assert.Equal(12, cut.FindAll("rect.flag").Count);
     }
 
+    /// <summary>Steps the setup screen's map arrows to the map with this name.</summary>
+    private static void PickMap(IRenderedComponent<Home> cut, string name)
+    {
+        for (var i = 0; i < Maps.All.Count && !cut.Find("h2.map-name").TextContent.StartsWith(name); i++)
+            cut.Find("button.map-step.next").Click();
+        Assert.StartsWith(name, cut.Find("h2.map-name").TextContent);
+    }
+
     [Fact]
     public void Moro_river_spawns_top_and_bottom()
     {
         var cut = Render<Home>();
-        cut.FindAll("button.choice").First(b => b.TextContent == "Moro River").Click();
+        PickMap(cut, "Moro River");
         cut.FindAll(".teams > div")[1].QuerySelector("button.seg.human")!.Click();
         Assert.Contains("spawns top", cut.FindAll(".teams h2")[0].TextContent);
         Assert.Contains("spawns bottom", cut.FindAll(".teams h2")[1].TextContent);
@@ -127,7 +135,7 @@ public class ViewerTests : BunitContext
     public void Trois_ponts_spawns_top_and_bottom()
     {
         var cut = Render<Home>();
-        cut.FindAll("button.choice").First(b => b.TextContent == "Trois Ponts").Click();
+        PickMap(cut, "Trois Ponts");
         cut.FindAll(".teams > div")[1].QuerySelector("button.seg.human")!.Click();
         Assert.Contains("spawns top", cut.FindAll(".teams h2")[0].TextContent);
         Assert.Contains("spawns bottom", cut.FindAll(".teams h2")[1].TextContent);
